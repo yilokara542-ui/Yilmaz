@@ -2,3 +2,4 @@ work-*/
 render.mp4
 .render.hf-transaction-*/
 .hyperframes/render-outputs.json
+.hyperframes/video-state.json
