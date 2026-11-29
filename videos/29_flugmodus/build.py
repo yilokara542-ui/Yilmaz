@@ -11,7 +11,7 @@ from strich import *  # noqa
 
 W = json.load(open(os.path.join(HERE, "assets/words.json"), encoding="utf-8"))
 VO_END = W[-1]["e"]
-TOTAL = round(VO_END + 2.8, 2)   # kurzer stummer Nachlauf der Schluss-Szene
+TOTAL = round(VO_END + 4.5, 2)   # verlängert auf >60 s (User-Wunsch 29.11.)
 T = []
 SCENES = []
 

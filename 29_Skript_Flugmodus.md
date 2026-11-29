@@ -1,6 +1,6 @@
 # 29 – Skript: „Flugmodus im Flugzeug ist egal?“ (Format D · Strichmännchen-Mythos)
 
-Themen-Liste Nr. 30 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (57 s) + 2,8 s stummer Nachlauf = 59,8 s · keine Musik · Ganzer-Satz-Untertitel Nunito · Hook „Du Opfer denkst …“ („Opfer“ nur hörbar) · Beleidigung „Du dummer eingeschränkter Bastard.“ flüssig, ohne Untertitel – **diesmal ohne Zoom, Wackeln, roten Blitz und Sting** (User-Wunsch), nur der Zeigefinger-Gag · **3× „Digga“**.
+Themen-Liste Nr. 30 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (57 s) + 4,5 s stummer Nachlauf = 61,5 s (verlängert auf Wunsch) · keine Musik · Ganzer-Satz-Untertitel Nunito · Hook „Du Opfer denkst …“ („Opfer“ nur hörbar) · Beleidigung „Du dummer eingeschränkter Bastard.“ flüssig, ohne Untertitel – **diesmal ohne Zoom, Wackeln, roten Blitz und Sting** (User-Wunsch), nur der Zeigefinger-Gag · **3× „Digga“**.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
@@ -16,7 +16,7 @@ Themen-Liste Nr. 30 · Stimme „Mark“, trocken-sarkastisch · eine durchgehen
 | 36,2–40,8 s | Ergebnis? Kein Absturz. Aber Anzeigen, die kurz gesponnen haben. | Lila „?“ → Cockpit-Anzeige zuckt, „Kein Absturz“, „Anzeigen spinnen kurz“ |
 | 41–49,8 s | Und was kostet dich der Flugmodus? Geld? Nein. Musik? Nein. WLAN? Nein, das darfst du wieder anmachen. Digga, gar nichts. | ✕-Liste + rotes „gar nichts“ |
 | 50,4–52,9 s | Bonus: Dein Akku ist nach der Landung nicht leer. | Akku rot → voll, „nach der Landung: voll“ |
-| 53–59,8 s | Digga, mach einfach den Flugmodus an. Dir schreibt da oben eh keiner. | Schalter geht an, „0 neue Nachrichten“, Figur traurig |
+| 53–61,5 s | Digga, mach einfach den Flugmodus an. Dir schreibt da oben eh keiner. | Schalter geht an, „0 neue Nachrichten“, Figur traurig |
 
 **Fakten:** Ein Handy ohne Flugmodus sucht in der Höhe ständig nach Funkmasten und sendet dabei mit erhöhter Leistung; das kann als Störgeräusch (Brummen/Knattern) in den Headsets der Piloten zu hören sein – derselbe Effekt wie bei einem Handy neben einem Lautsprecher. Eine Sammlung des Airline-Verbands IATA nannte für 2003–2009 75 Vorfälle, bei denen elektronische Geräte von Passagieren als mögliche Störquelle vermutet wurden (nicht bewiesen). Moderne Flugzeuge sind abgeschirmt, ein Absturz durch Handys ist nicht belegt. WLAN an Bord darf man im Flugmodus nutzen, wenn die Airline es anbietet. Im Flugmodus spart das Handy Akku, weil es nicht nach Netz sucht.
 **Caption:** Flugmodus egal? ✈️🙄 Nicht ganz. #flugzeug #mythos #wissen #fyp
