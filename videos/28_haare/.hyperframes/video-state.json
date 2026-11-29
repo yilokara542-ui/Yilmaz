@@ -442,5 +442,16 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "4f668c17-1db7-4c55-bb6b-1e631ca166ac",
+      "completedAt": 1795975069511,
+      "output": "/home/user/Yilmaz/videos/28_haare/render.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
