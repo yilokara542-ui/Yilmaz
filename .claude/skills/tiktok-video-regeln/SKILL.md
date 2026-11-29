@@ -121,7 +121,7 @@ Danach: geschätzte Länge in Sekunden, Wortzahl, Caption (max. 150 Zeichen + 3�
 - [ ] Figur angezogen, Untertitel Poppins ≤ 64 px, 60 fps mit weichen Überblendungen
 - [ ] Räume dekoriert (mind. 5 Deko-Objekte pro Innenraum), kein Erklär-Block > 2 Sätze, Story bleibt durchgehend spannend
 - [ ] Neuer Ort → erst Überblick von oben, dann Details · Bedrohungen wirken unheimlich (nicht niedlich)
-- [ ] Beleidigung ernst/langsam/herablassend (Seufzer, Pausen) + Zoom/Wackeln/roter Blitz/Sting
+- [ ] Beleidigung flüssig ohne Seufzer/Pausen + Zoom/Wackeln/roter Blitz/Sting; Hook „Du Opfer denkst …“ („Opfer“ ohne Untertitel)
 - [ ] Alle Regeln aus dem Feedback-Log unten erfüllt
 
 ---
@@ -251,7 +251,9 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 
 **Länge & Tempo (aus Feedback 23.11., ersetzt die 60-s-Regel):** Das Voiceover läuft **immer in originaler Geschwindigkeit** – niemals verlangsamen oder beschleunigen (kein atempo). Ein Video **unter 1 Minute ist in Ordnung**. Am Ende darf die Schluss-Szene 2–3 s stumm nachlaufen (kleine Animation), mehr nicht.
 
-**Beleidigung ernst & herablassend vortragen (aus Feedback 27.11.):** Nach dem Lacher erst ein Seufzer, dann die Beleidigung langsam, kalt und von oben herab – Prompt: `[laughs] ... [sighs] ... [serious, slow, condescending, cold] Du ... dummer ... eingeschränkter ... Bastard. ...` (danach mit `[dry, calm]` normal weiter; alles in EINEM Take, nichts schneiden). Bild dazu spannend: Ruck-Zoom aufs Gesicht bei „dummer“ (≈1,45×, 0,25 s, power4.out) + kurzes Wackeln, bei „Bastard“ roter Rand-Blitz (opacity .8, yoyo) + zweiter Zoom (≈1,75×); dazu je ein tiefer Sting-Sound (55/82 Hz, ~1,2 s Ausklang) auf „dummer“ und „Bastard“.
+**Beleidigung normal vortragen (aus Feedback 29.11., ersetzt die Regel vom 27.11.):** Die Beleidigung wird wieder **normal und flüssig** gesprochen – **kein Seufzer, keine „…“-Pausen zwischen den Wörtern**. Prompt: `[laughs] [deadpan] Du dummer Hurensohn. ...` (danach `[dry, calm]` weiter, alles in EINEM Take). Bild bleibt spannend: Ruck-Zoom aufs Gesicht beim ersten Wort nach „Du“ (≈1,45×, 0,25 s) + kurzes Wackeln, beim letzten Wort roter Rand-Blitz + zweiter Zoom (≈1,75×), je ein tiefer Sting-Sound.
+
+**Hook mit „Du Opfer denkst …“ (aus Feedback 29.11.):** Der Hook beginnt mit „Du Opfer denkst, …“. „Opfer“ ist nur hörbar – im Untertitel steht „Du denkst, …“ (Beleidigungen nie untertiteln, außer der User erlaubt es ausdrücklich).
 
 **Andere Beleidigung auf Wunsch (aus Feedback 27.11.):** Nennt der User für ein Video eine eigene Beleidigung (z. B. „Werd Mann, du Bastard.“), wird sie wörtlich statt der Standard-Beleidigung genommen – gleiche Stelle, gleiche ernste Vortragsweise, gleicher Bild-Gag, kein Untertitel.
 
@@ -342,3 +344,4 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 | 2026-11-27 | Video 23: „Mache die Beleidigung aufregender und sage sie ernster und herablassender“ | Abschnitt 11c: Beleidigung mit [sighs] + [serious, slow, condescending, cold] und „…“-Pausen zwischen den Wörtern; Ruck-Zoom, Wackeln, roter Rand-Blitz und Sting-Sounds im Finger-Gag; Checkliste ergänzt |
 | 2026-11-27 | Video 27: Thema Ex-Freundin – „Nimm als Beleidigung diesmal ‚Werd Mann, du Bastard‘ und benutze wieder das Wort Digga“ | Pflicht-Beleidigung ist austauschbar, wenn der User für ein Video eine andere nennt (wörtlich übernehmen, gleiche ernste Vortragsweise + Zoom/Wackeln/roter Blitz/Sting, ohne Untertitel); „Digga“ bleibt in 3–4 Sätzen Standard |
 | 2026-11-29 | Video 28: Thema Nr. 7 „Nasse Haare machen krank?“ – „Nimm als Beleidigung ‚Du dummer Hurensohn‘“ | Beleidigung für dieses Video wörtlich übernommen (gleiche ernste Vortragsweise, Zoom/Wackeln/roter Blitz/Sting, ohne Untertitel); Regel „andere Beleidigung auf Wunsch“ bestätigt |
+| 2026-11-29 | Video 28: „Sage die Beleidigung wieder normal ohne die Pausen oder das Ausatmen. Und benutze am Anfang den Satz ‚Du Opfer denkst‘“ | Abschnitt 11c: Beleidigung wieder flüssig ohne [sighs]/„…“-Pausen (Bild-Effekte bleiben); Hook beginnt mit „Du Opfer denkst, …“, „Opfer“ nicht im Untertitel; Checkliste angepasst |

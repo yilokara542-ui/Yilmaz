@@ -1,11 +1,11 @@
 # 28 – Skript: „Nasse Haare machen krank?“ (Format D · Strichmännchen-Mythos)
 
-Themen-Liste Nr. 7 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (61,6 s) + 2,8 s stummer Nachlauf = 64,4 s · keine Musik · Ganzer-Satz-Untertitel Nunito · **Beleidigung diesmal „Du dummer Hurensohn.“** (User-Wunsch) – ernst, langsam, herablassend, ohne Untertitel · **3× „Digga“**.
+Themen-Liste Nr. 7 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (61,9 s, v2 29.11.) + 2,8 s stummer Nachlauf = 64,7 s · keine Musik · Ganzer-Satz-Untertitel Nunito · **Beleidigung diesmal „Du dummer Hurensohn.“** (User-Wunsch) – v2: normal und flüssig (ohne Seufzer/Pausen), ohne Untertitel · **Hook „Du Opfer denkst …“** („Opfer“ nur hörbar) · **3× „Digga“**.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
-| 0–3,1 s | Du denkst, mit nassen Haaren rausgehen macht dich krank? *(lacht)* | Figur mit nassen Haaren im Schnee, Gedankenblase Fieberthermometer, „HA HA“ |
-| 4,5–8,3 s | *(Seufzer)* Du … dummer … Hurensohn. *(kein Untertitel)* | Zeigefinger-Gag, Ruck-Zoom + Wackeln bei „dummer“, roter Blitz + Zoom, Sting |
+| 0–3,3 s | Du Opfer denkst, mit nassen Haaren rausgehen macht dich krank? *(lacht)* | Figur mit nassen Haaren im Schnee, Gedankenblase Fieberthermometer, „HA HA“ |
+| 4,1–6 s | Du dummer Hurensohn. *(flüssig, kein Untertitel)* | Zeigefinger-Gag, Ruck-Zoom + Wackeln bei „dummer“, roter Blitz + Zoom, Sting |
 | 8,6–12,4 s | Digga, eine Erkältung kommt von Viren. Nicht von Kälte. | Virus ✓ vs. Schneeflocke ✕ |
 | 12,4–16,4 s | Ohne Virus kannst du mit nassen Haaren durch den Schnee laufen. Nichts passiert. | Figur läuft durch Schnee, „kein Virus“, „Nichts passiert“ |
 | 16,5–23 s | Wie bei einem Feuer: Holz allein brennt nicht. Du brauchst ein Streichholz. Das Virus ist das Streichholz. | Holzstapel → Streichholz → Feuer, „Virus = Streichholz“ |

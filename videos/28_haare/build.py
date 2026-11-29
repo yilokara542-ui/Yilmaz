@@ -182,7 +182,7 @@ tw(f'tl.to("#a2-cam",{{scale:1.75,svgOrigin:"330 760",duration:.35,ease:"power2.
 B = (g("b-v", virus(300, 760, 110) + pill("b-p1", 300, 1010, "Virus", "lila", 48, 1) + checkcircle(300, 1110, 38), 0)
      + g("b-k", flake(780, 760, 110, "#7FB2D9", 14) + pill("b-p2", 780, 1010, "Kälte", "red", 48, 1) + xcircle(780, 1110, 38), 0))
 scene("b", t_digga1, t_ohne, B)
-pop("#b-v", t_viren - 0.05); pop("#b-k", t_kaelte - 0.05)
+pop("#b-v", ws("Erkältung") - 0.05); pop("#b-k", t_kaelte - 0.05)
 
 # C Ohne Virus durch den Schnee – nichts passiert
 C = (snow("cs", 16, 5, 150, 1250) + ground(1290) + stick("c", 540, 1290, 1.2, "smile", "down", extra=wet_hair())
@@ -301,7 +301,7 @@ if cur:
 blocks = []
 for s_ in sents:
     txt0 = " ".join(DISPLAY.get(re.sub(r"[^\wäöüß]", "", w["t"]), None) and w["t"].replace(re.sub(r"[^\wäöüß]", "", w["t"]), DISPLAY[re.sub(r"[^\wäöüß]", "", w["t"])]) or w["t"] for w in s_)
-    txt = txt0.replace("Neunzehnhundertachtundsechzig", "1968")
+    txt = txt0.replace("Neunzehnhundertachtundsechzig", "1968").replace("Du Opfer denkst", "Du denkst")  # „Opfer“ nur hörbar
     if blocks and "Hurensohn" not in txt and "Hurensohn" not in blocks[-1]["txt"] and len(blocks[-1]["txt"]) + len(txt) + 1 <= 36 and s_[0]["s"] - blocks[-1]["e"] < 0.6:
         blocks[-1]["txt"] += " " + txt; blocks[-1]["e"] = s_[-1]["e"]
     else:
