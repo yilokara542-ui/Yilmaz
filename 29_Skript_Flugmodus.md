@@ -1,11 +1,11 @@
 # 29 – Skript: „Flugmodus im Flugzeug ist egal?“ (Format D · Strichmännchen-Mythos)
 
-Themen-Liste Nr. 30 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (57 s) + 4,5 s stummer Nachlauf = 61,5 s (verlängert auf Wunsch) · keine Musik · Ganzer-Satz-Untertitel Nunito · Hook „Du Opfer denkst …“ („Opfer“ nur hörbar) · Beleidigung „Du dummer eingeschränkter Bastard.“ flüssig, ohne Untertitel – **diesmal ohne Zoom, Wackeln, roten Blitz und Sting** (User-Wunsch), nur der Zeigefinger-Gag · **3× „Digga“**.
+Themen-Liste Nr. 30 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (57 s) + 4,5 s stummer Nachlauf = 61,5 s (verlängert auf Wunsch) · keine Musik · Ganzer-Satz-Untertitel Nunito · Hook „Du Opfer denkst …“ („Opfer“ nur hörbar) · v2: statt Beleidigung der Roast „Wie konnten deine Eltern sowas Dummes auf die Welt bringen?“ (User-Wunsch), ohne Untertitel – **diesmal ohne Zoom, Wackeln, roten Blitz und Sting** (User-Wunsch), nur der Zeigefinger-Gag · **3× „Digga“**.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
 | 0–3,6 s | Du Opfer denkst, der Flugmodus im Flugzeug ist egal? *(lacht)* | Figur im Flugzeugsitz zuckt mit den Schultern, Handy „Flugmodus“ aus, „HA HA“ |
-| 3,9–6,2 s | Du dummer eingeschränkter Bastard. *(kein Untertitel)* | Zeigefinger-Gag (ohne Effekte) |
+| ~3,9–7 s | Wie konnten deine Eltern sowas Dummes auf die Welt bringen? *(kein Untertitel)* | Zeigefinger-Gag (ohne Effekte) |
 | 6,6–12 s | Digga, abstürzen wird das Flugzeug nicht. Aber dein Handy sucht da oben die ganze Zeit nach Netz. | Flugzeug am Himmel, „Absturz: nein“, Handy „Suche Netz…“ |
 | 12–14,2 s | Und dafür funkt es mit voller Kraft. | Handy mit roten Funkwellen, „volle Kraft“ |
 | 14,2–17,2 s | Das kann der Pilot hören. Als Brummen im Kopfhörer. | Pilot mit Headset, „bzzzz“, „Brummen im Kopfhörer“ |

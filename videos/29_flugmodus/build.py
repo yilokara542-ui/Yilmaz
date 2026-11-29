@@ -11,7 +11,7 @@ from strich import *  # noqa
 
 W = json.load(open(os.path.join(HERE, "assets/words.json"), encoding="utf-8"))
 VO_END = W[-1]["e"]
-TOTAL = round(VO_END + 4.5, 2)   # verlängert auf >60 s (User-Wunsch 29.11.)
+TOTAL = round(max(VO_END + 2.8, 61.5), 2)   # Nachlauf so verlängern, dass > 60 s (User-Wunsch 29.11.)
 T = []
 SCENES = []
 
@@ -110,7 +110,7 @@ def screen_txt(x, y, t, size=34, col=INK):
 
 
 # ================= CUES =================
-t_flug = ws("Flugmodus"); t_egal = ws("egal"); t_du_f = ws("Du", t_egal)
+t_flug = ws("Flugmodus"); t_egal = ws("egal"); t_du_f = ws("Wie", t_egal)
 t_ha = [w for w in W if w["s"] == t_egal][0]["e"] + 0.15; t_gag = t_du_f - 0.3
 t_digga1 = ws("Digga"); t_absturz = ws("abstürzen"); t_aber = ws("Aber", t_absturz); t_netz = ws("Netz")
 t_und_f = ws("Und", t_netz); t_kraft = ws("Kraft")
@@ -190,7 +190,7 @@ A1 = (ground(1290) + win + seat + stick("a1", 330, 1290, 1.15, "smug", "shrug")
 scene("a1", 0, t_gag, A1)
 pop("#a1-ph", t_flug); pop("#a1-ha", t_ha, .5, .2)
 
-# A2 Gag – Beleidigung (ohne Untertitel) – diesmal OHNE Zoom/Wackeln/roten Blitz (User-Wunsch 29.11.)
+# A2 Gag – Roast „Wie konnten deine Eltern …“ (statt Beleidigung, Feedback 29.11.; ohne Untertitel) – diesmal OHNE Zoom/Wackeln/roten Blitz (User-Wunsch 29.11.)
 A2 = ground(1290) + stick("a2", 330, 1290, 1.25, "shock", "down", stubble=True) + g("a2-fg", finger(470, 760, 1.0), 1)
 scene("a2", t_gag, t_digga1, A2)
 tw(f'tl.fromTo("#a2-fg",{{x:700}},{{x:0,duration:.35,ease:"power3.out"}},{t_gag + 0.05:.3f});')
@@ -300,13 +300,13 @@ blocks = []
 for s_ in sents:
     txt0 = " ".join(DISPLAY.get(re.sub(r"[^\wäöüß]", "", w["t"]), None) and w["t"].replace(re.sub(r"[^\wäöüß]", "", w["t"]), DISPLAY[re.sub(r"[^\wäöüß]", "", w["t"])]) or w["t"] for w in s_)
     txt = txt0.replace("Zweitausenddrei", "2003").replace("Zweitausendneun", "2009").replace("fünfundsiebzig", "75").replace("Du Opfer denkst", "Du denkst")  # „Opfer“ nur hörbar
-    if blocks and "Bastard" not in txt and "Bastard" not in blocks[-1]["txt"] and len(blocks[-1]["txt"]) + len(txt) + 1 <= 36 and s_[0]["s"] - blocks[-1]["e"] < 0.6:
+    if blocks and "Eltern" not in txt and "Eltern" not in blocks[-1]["txt"] and len(blocks[-1]["txt"]) + len(txt) + 1 <= 36 and s_[0]["s"] - blocks[-1]["e"] < 0.6:
         blocks[-1]["txt"] += " " + txt; blocks[-1]["e"] = s_[-1]["e"]
     else:
         blocks.append({"txt": txt, "s": s_[0]["s"], "e": s_[-1]["e"]})
 subs = []
 for k, b in enumerate(blocks):
-    if "Bastard" in b["txt"]:   # Beleidigung nur hörbar
+    if "Eltern" in b["txt"]:   # Beleidigung nur hörbar
         continue   # Beleidigung nur hörbar, nicht als Untertitel (Feedback 22.11.)
     nxt = blocks[k + 1]["s"] if k + 1 < len(blocks) else TOTAL
     end = nxt if (nxt - b["e"] < 0.8 or k + 1 == len(blocks)) else b["e"] + 0.25
