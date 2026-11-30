@@ -179,18 +179,13 @@ A1 = (ground(1290) + stick("a1", 330, 1290, 1.2, "neutral", "ear", extra=zits())
 scene("a1", 0, t_gag, A1)
 pop("#a1-c", t_versch - 0.4); pop("#a1-ha", t_ha, .5, .2)
 
-# A2 Gag – „Wie kann man so ekelhaft sein, du Bastard?“ (ohne Untertitel; Zoom/Wackeln/roter Blitz/Sting = Standard)
+# A2 Gag – „Wie kann man so ekelhaft sein, du Bastard?“ (ohne Untertitel; kein Zoom/Wackeln – Feedback 30.11.; roter Blitz + Sting bleiben)
 A2 = (f'<g id="a2-cam">' + ground(1290) + stick("a2", 330, 1290, 1.25, "shock", "down", stubble=True, extra=zits()) + g("a2-fg", finger(470, 760, 1.0), 1) + '</g>'
       + f'<rect id="a2-red" x="0" y="0" width="1080" height="1920" fill="none" stroke="{RED}" stroke-width="60" opacity="0"/>')
 scene("a2", t_gag, t_digga1, A2)
 tw(f'tl.fromTo("#a2-fg",{{x:700}},{{x:0,duration:.35,ease:"power3.out"}},{t_gag + 0.05:.3f});')
 tw(f'tl.to("#a2-fg",{{x:-24,duration:.12,yoyo:true,repeat:3,ease:"sine.inOut"}},{t_gag + 0.5:.3f});')
-tw(f'tl.fromTo("#a2-cam",{{scale:1,svgOrigin:"330 760"}},{{scale:1.45,svgOrigin:"330 760",duration:.25,ease:"power4.out"}},{t_ekel - 0.05:.3f});')
-for k in range(6):
-    tw(f'tl.to("#a2-cam",{{x:{(-1)**k * 10},duration:.05}},{t_ekel + 0.25 + k*0.05:.3f});')
-tw(f'tl.to("#a2-cam",{{x:0,duration:.05}},{t_ekel + 0.55:.3f});')
 tw(f'tl.fromTo("#a2-red",{{opacity:0}},{{opacity:.8,duration:.15,yoyo:true,repeat:1}},{t_bastard:.3f});')
-tw(f'tl.to("#a2-cam",{{scale:1.75,svgOrigin:"330 760",duration:.35,ease:"power2.in"}},{t_bastard:.3f});')
 
 # B Pickel = kleiner Sack: Talg, Bakterien, Eiter
 B = (section(540, 980) + g("b-g", germs(540, 990, 7), 0)

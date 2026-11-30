@@ -1,11 +1,11 @@
 # 30 – Skript: „Pickel ausdrücken, damit sie schneller weggehen?“ (Format D · Strichmännchen-Mythos)
 
-Themen-Liste Nr. 12 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (63,8 s) + 2,8 s stummer Nachlauf = 66,6 s · keine Musik · Ganzer-Satz-Untertitel Nunito · **Hook „Du Ekelhafter drückst …“** (User-Wunsch; „Ekelhafter“ nur hörbar) · **Beleidigung „Wie kann man so ekelhaft sein, du Bastard?“** (User-Wunsch) flüssig, ohne Untertitel, mit Zoom/Wackeln/rotem Blitz/Sting · **3× „Digga“**.
+Themen-Liste Nr. 12 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (63,8 s) + 2,8 s stummer Nachlauf = 66,6 s · keine Musik · Ganzer-Satz-Untertitel Nunito · **Hook „Du Ekelhafter drückst …“** (User-Wunsch; „Ekelhafter“ nur hörbar) · **Beleidigung „Wie kann man so ekelhaft sein, du Bastard?“** (User-Wunsch) flüssig, ohne Untertitel, v2: ohne Zoom/Wackeln (nur roter Blitz + Sting) · **3× „Digga“**.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
 | 0–3,8 s | Du Ekelhafter drückst deine Pickel aus, damit sie schneller verschwinden? *(lacht)* | Standard-Figur mit Pickeln drückt im Gesicht, Gedankenblase glatte Haut, „HA HA“ |
-| 4,5–7,2 s | Wie kann man so ekelhaft sein, du Bastard? *(kein Untertitel)* | Zeigefinger-Gag, Zoom + Wackeln bei „ekelhaft“, roter Blitz + Zoom bei „Bastard“, Sting |
+| 4,5–7,2 s | Wie kann man so ekelhaft sein, du Bastard? *(kein Untertitel)* | Zeigefinger-Gag, roter Blitz + Sting bei „Bastard“ (v2: ohne Zoom/Wackeln) |
 | 7,6–13,4 s | Digga, ein Pickel ist ein kleiner Sack unter der Haut. Voll mit Talg, Bakterien und Eiter. | Haut-Querschnitt mit Sack, „Pickel = kleiner Sack“, Talg/Bakterien/Eiter |
 | 13,4–18,1 s | Wenn du drückst, kommt oben ein bisschen raus. Aber unten platzt der Sack auf. | Finger drücken, oben kleiner Tropfen, unten reißt der Sack, „unten: platzt auf!“ |
 | 18,1–23 s | Wie bei einer Zahnpastatube mit Loch hinten: Du drückst vorne, und es quillt hinten raus. | Tube, Finger vorne, Paste quillt hinten raus |

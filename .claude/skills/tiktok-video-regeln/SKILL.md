@@ -121,7 +121,7 @@ Danach: geschätzte Länge in Sekunden, Wortzahl, Caption (max. 150 Zeichen + 3�
 - [ ] Figur angezogen, Untertitel Poppins ≤ 64 px, 60 fps mit weichen Überblendungen
 - [ ] Räume dekoriert (mind. 5 Deko-Objekte pro Innenraum), kein Erklär-Block > 2 Sätze, Story bleibt durchgehend spannend
 - [ ] Neuer Ort → erst Überblick von oben, dann Details · Bedrohungen wirken unheimlich (nicht niedlich)
-- [ ] Beleidigung flüssig ohne Seufzer/Pausen + Zoom/Wackeln/roter Blitz/Sting; Hook „Du Opfer denkst …“ („Opfer“ ohne Untertitel)
+- [ ] Beleidigung flüssig ohne Seufzer/Pausen, Zeigefinger-Gag ohne Zoom/Wackeln (nur roter Blitz + Sting); Hook „Du Opfer denkst …“ („Opfer“ ohne Untertitel)
 - [ ] Alle Regeln aus dem Feedback-Log unten erfüllt
 
 ---
@@ -251,7 +251,7 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 
 **Länge & Tempo (aus Feedback 23.11., ersetzt die 60-s-Regel):** Das Voiceover läuft **immer in originaler Geschwindigkeit** – niemals verlangsamen oder beschleunigen (kein atempo). Ein Video **unter 1 Minute ist in Ordnung**. Am Ende darf die Schluss-Szene 2–3 s stumm nachlaufen (kleine Animation), mehr nicht. **Liegt das Video knapp unter 60 s, den Nachlauf auf bis zu ca. 4–5 s verlängern, damit es über 1 Minute kommt (Feedback 29.11.).**
 
-**Beleidigung normal vortragen (aus Feedback 29.11., ersetzt die Regel vom 27.11.):** Die Beleidigung wird wieder **normal und flüssig** gesprochen – **kein Seufzer, keine „…“-Pausen zwischen den Wörtern**. Prompt: `[laughs] [deadpan] Du dummer Hurensohn. ...` (danach `[dry, calm]` weiter, alles in EINEM Take). Bild bleibt spannend: Ruck-Zoom aufs Gesicht beim ersten Wort nach „Du“ (≈1,45×, 0,25 s) + kurzes Wackeln, beim letzten Wort roter Rand-Blitz + zweiter Zoom (≈1,75×), je ein tiefer Sting-Sound.
+**Beleidigung normal vortragen (aus Feedback 29.11., ersetzt die Regel vom 27.11.):** Die Beleidigung wird wieder **normal und flüssig** gesprochen – **kein Seufzer, keine „…“-Pausen zwischen den Wörtern**. Prompt: `[laughs] [deadpan] Du dummer Hurensohn. ...` (danach `[dry, calm]` weiter, alles in EINEM Take). Bild (aus Feedback 30.11.): **KEIN Ranzoomen und KEIN Wackeln/Vibrieren** – nur Zeigefinger-Gag, beim letzten Wort der Beleidigung ein roter Rand-Blitz und ein tiefer Sting-Sound.
 
 **Hook mit „Du Opfer denkst …“ (aus Feedback 29.11.):** Der Hook beginnt mit „Du Opfer denkst, …“. „Opfer“ ist nur hörbar – im Untertitel steht „Du denkst, …“ (Beleidigungen nie untertiteln, außer der User erlaubt es ausdrücklich).
 
@@ -349,3 +349,4 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 | 2026-11-29 | Video 29: „Lasse das Video paar Sekunden weiter laufen, sodass es über eine Minute ist“ | Abschnitt 11c: Liegt das Video knapp unter 60 s, den stummen Nachlauf der Schluss-Szene so verlängern (bis ca. 4–5 s), dass es knapp über 1 Minute kommt; Voiceover bleibt unverändert |
 | 2026-11-29 | Video 29: „Mach die Beleidigung weg und füge stattdessen den Satz ‚Wie konnten deine Eltern sowas Dummes auf die Welt bringen?‘ ein“ | Für dieses Video: statt Beleidigung der Roast-Satz an derselben Stelle (nach dem Lacher, Zeigefinger-Gag, ohne Untertitel – zählt als Beleidigung); Voiceover komplett neu in einem Take |
 | 2026-11-30 | Video 30: Thema Nr. 12 – „Fange mit dem Satz an ‚Du Ekelhafter drückst deine Pickel aus …‘ und nimm als Beleidigung ‚Wie kann man so ekelhaft sein, du Bastard‘“ | Hook-Anrede auf Wunsch austauschbar („Du Ekelhafter …“ statt „Du Opfer …“), Schimpfwort im Hook nur hörbar; Beleidigung wörtlich übernommen, Standard-Effekte (Zoom/Wackeln/roter Blitz/Sting) wieder aktiv |
+| 2026-11-30 | Video 30: „Mache die Vibrationen und das Ranzoomen bei der Beleidigung weg“ | Abschnitt 11c + Checkliste: ab sofort Standard – kein Zoom, kein Wackeln bei der Beleidigung; nur Zeigefinger-Gag, roter Rand-Blitz und Sting beim letzten Wort |
