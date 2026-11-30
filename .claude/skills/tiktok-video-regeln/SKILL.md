@@ -286,6 +286,7 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 - Sprecher **ruhig, trocken, sarkastisch** (nicht hyperenergetisch), deutliches normales Tempo ≈ **2,4 Wörter/s**, kurze Pausen 0,25–0,5 s zwischen Sätzen; Roast-Zeilen mit leicht abfälligem Unterton.
 - **Keine Hintergrundmusik** (Pausen fast still), höchstens sehr dezente Effekte (Pop, Wisch, „Ha“). Lautheit ≈ −16 bis −14 LUFS.
 - ElevenLabs-Tags z. B. `[dry, sarcastic, calm]`, bei Pointen `[deadpan]`.
+- **Stimme (ab 30.11., User-Wunsch):** ElevenLabs-Bibliotheksstimme **„Voice Commander Xtreme – 90s toy commercial“** (voice_id `Tsns2HvNFKfGiNjllgqo`), Modell `eleven_v4`, 1 Take. Vorher „Mark – Natural Conversations“ (`UgBBYS2sOqTuMpoF3BR0`). Keine Stimmen anderer Creator klonen – nur Bibliotheksstimmen oder die eigene Stimme des Users.
 
 ### Checkliste Format D
 - [ ] Mythos-Frage als Hook, rotes „HA“/Gag in den ersten 5 s
@@ -350,3 +351,4 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 | 2026-11-29 | Video 29: „Mach die Beleidigung weg und füge stattdessen den Satz ‚Wie konnten deine Eltern sowas Dummes auf die Welt bringen?‘ ein“ | Für dieses Video: statt Beleidigung der Roast-Satz an derselben Stelle (nach dem Lacher, Zeigefinger-Gag, ohne Untertitel – zählt als Beleidigung); Voiceover komplett neu in einem Take |
 | 2026-11-30 | Video 30: Thema Nr. 12 – „Fange mit dem Satz an ‚Du Ekelhafter drückst deine Pickel aus …‘ und nimm als Beleidigung ‚Wie kann man so ekelhaft sein, du Bastard‘“ | Hook-Anrede auf Wunsch austauschbar („Du Ekelhafter …“ statt „Du Opfer …“), Schimpfwort im Hook nur hörbar; Beleidigung wörtlich übernommen, Standard-Effekte (Zoom/Wackeln/roter Blitz/Sting) wieder aktiv |
 | 2026-11-30 | Video 30: „Mache die Vibrationen und das Ranzoomen bei der Beleidigung weg“ | Abschnitt 11c + Checkliste: ab sofort Standard – kein Zoom, kein Wackeln bei der Beleidigung; nur Zeigefinger-Gag, roter Rand-Blitz und Sting beim letzten Wort |
+| 2026-11-30 | Video 30: „Benutze ab sofort diese Stimme bei ElevenLabs“ (Beispielvideo eines anderen Kanals) → Stimmtest mit 4 Bibliotheksstimmen, User wählte Nr. 2 | Abschnitt 11c (Ton): neue Standard-Stimme „Voice Commander Xtreme“ (`Tsns2HvNFKfGiNjllgqo`); fremde Stimmen werden nicht geklont, sondern eine ähnliche Bibliotheksstimme gesucht |

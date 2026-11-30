@@ -1,6 +1,6 @@
 # 30 – Skript: „Pickel ausdrücken, damit sie schneller weggehen?“ (Format D · Strichmännchen-Mythos)
 
-Themen-Liste Nr. 12 · Stimme „Mark“, trocken-sarkastisch · eine durchgehende Aufnahme in Originaltempo (63,8 s) + 2,8 s stummer Nachlauf = 66,6 s · keine Musik · Ganzer-Satz-Untertitel Nunito · **Hook „Du Ekelhafter drückst …“** (User-Wunsch; „Ekelhafter“ nur hörbar) · **Beleidigung „Wie kann man so ekelhaft sein, du Bastard?“** (User-Wunsch) flüssig, ohne Untertitel, v2: ohne Zoom/Wackeln (nur roter Blitz + Sting) · **3× „Digga“**.
+Themen-Liste Nr. 12 · v3: **Stimme „Voice Commander Xtreme“** (User-Wunsch 30.11.) · eine durchgehende Aufnahme in Originaltempo (61,5 s) + 2,8 s stummer Nachlauf = 64,3 s · keine Musik · Ganzer-Satz-Untertitel Nunito · **Hook „Du Ekelhafter drückst …“** (User-Wunsch; „Ekelhafter“ nur hörbar) · **Beleidigung „Wie kann man so ekelhaft sein, du Bastard?“** (User-Wunsch) flüssig, ohne Untertitel, v2: ohne Zoom/Wackeln (nur roter Blitz + Sting) · **3× „Digga“**.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
