@@ -1,6 +1,6 @@
 # 32 – Skript: „10.000 Schritte am Tag?“ (Format D · erstes Video nach Viral-Feedback)
 
-Stimme „Voice Commander Xtreme“ · eine durchgehende Aufnahme in Originaltempo (73,7 s) + 1,5 s Nachlauf = 75,2 s · Hook „Du Opfer denkst …“ („Opfer“ nur hörbar) · Beleidigung „Du dummer eingeschränkter Bastard.“ ohne Untertitel, ohne Zoom/Wackeln (roter Blitz + Sting) · 3× „Digga“.
+v2: **Stimme „DiMario – Moderator“** (neue Standard-Stimme) · eine durchgehende Aufnahme in Originaltempo (72,7 s) + 1,5 s Nachlauf = 74,2 s · Hook „Du Opfer denkst …“ („Opfer“ nur hörbar) · Beleidigung „Du dummer eingeschränkter Bastard.“ ohne Untertitel, ohne Zoom/Wackeln (roter Blitz + Sting) · 3× „Digga“.
 
 **Neu nach Viral-Feedback:** großer Titel „Mythos #32 · 10.000 Schritte?“ ab Sekunde 0 · Start mitten in der Aktion (Figur läuft, Zähler zählt) · Teaser „Das Peinlichste kommt am Ende“ (Sek. 14) mit Auflösung am Schluss · Quelle im Bild · Erwachsenen-Themen (Dating, Fitness, Werbung) statt Schule · mehr Sprechtext statt langem stummem Nachlauf · Loop-Ende (letzter Satz führt zurück zum Hook, Titel erscheint wieder).
 

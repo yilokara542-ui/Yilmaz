@@ -253,7 +253,7 @@ G3 = (ax + curve + g("g3-m1", f'<line x1="430" y1="1100" x2="430" y2="700" strok
       + text(940, 1160, "", 30, INK, 900) + pill("g3-src", 540, 1290, "Lee et al., JAMA Intern. Med. 2019", "white", 30, 1))
 scene("g3", t_digga2, t_was, G3)
 tw(f'tl.to("#g3-c",{{strokeDashoffset:0.45,duration:.7,ease:"none"}},{t_4400 - 0.3:.3f});'); pop("#g3-m1", t_4400 + 0.3)
-tw(f'tl.to("#g3-c",{{strokeDashoffset:0,duration:.9,ease:"none"}},{t_7500 - 0.2:.3f});'); pop("#g3-m2", t_kaum - 0.3)
+tw(f'tl.to("#g3-c",{{strokeDashoffset:0,duration:.9,ease:"none"}},{t_7500 - 0.2:.3f});'); pop("#g3-m2", t_7500 + 0.3)
 
 # H Was 10.000 Schritte garantieren – ✕-Liste – gar nichts – leerer Akku
 rows = [("h-r0", "Sixpack", t_sixpack), ("h-r1", "Abnehmen", t_abnehmen)]
