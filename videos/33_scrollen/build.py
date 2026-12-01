@@ -170,8 +170,7 @@ def walk(fid):
 
 # ================= CUES =================
 t_fett = ws("fett"); t_haesslich = ws("hässlich"); t_broke = ws("broke"); t_single = ws("single"); t_bist = ws("bist", t_single)
-t_du_f = ws("Du", t_bist); t_bastard = ws("Bastard", t_du_f)
-t_ha = [w for w in W if w["s"] == t_bist][0]["e"] + 0.15; t_gag = t_du_f - 0.3
+t_ha = [w for w in W if w["s"] == t_bist][0]["e"] + 0.15; t_digga1 = ws("Digga"); t_gag = t_digga1  # Beleidigung entfernt (Feedback 01.12.)
 t_digga1 = ws("Digga"); t_stunde = ws("Stunde", t_digga1); t_teaser = ws("Punkt"); t_vier1 = ws("vier", t_teaser)
 t_p1 = ws("Punkt", t_vier1 + 0.1); t_liegen = ws("liegen"); t_daumen = ws("Daumen"); t_muskel = ws("Muskel", t_daumen)
 t_p2 = ws("Punkt", t_muskel); t_365 = ws("dreihundertfünfundsechzig"); t_mindest = ws("Mindestlohn"); t_5000 = ws("fünftausend")
@@ -257,19 +256,13 @@ labels = [("a1-l0", "fett", t_fett, 230, 500), ("a1-l1", "hässlich", t_haesslic
 A1 = (title_bar("Fett, broke & single?", TAG) + ground(1290) + stick("a1", 380, 1290, 1.2, "smug", "hold") + feed_phone("a1p", 640, 930, .85)
       + "".join(pill(lid, x, y, t, "red", 46) for lid, t, tt, x, y in labels)
       + g("a1-ha", text(860, 1220, "HA", 100, RED, 900) + text(960, 1150, "HA", 66, RED, 900)))
-scene("a1", 0, t_gag, A1)
+scene("a1", 0, t_digga1, A1)
 scroll("a1p", 0, t_gag)
 for lid, t, tt, x, y in labels:
     pop(f"#{lid}", tt - 0.05, .7)
 pop("#a1-ha", t_ha, .5, .2)
 
-# A2 Gag – Beleidigung (ohne Untertitel; kein Zoom/Wackeln; roter Blitz + Sting bei „Bastard“)
-A2 = (ground(1290) + stick("a2", 330, 1290, 1.25, "shock", "hold") + g("a2-fg", finger(470, 760, 1.0), 1)
-      + f'<rect id="a2-red" x="0" y="0" width="1080" height="1920" fill="none" stroke="{RED}" stroke-width="60" opacity="0"/>')
-scene("a2", t_gag, t_digga1, A2)
-tw(f'tl.fromTo("#a2-fg",{{x:700}},{{x:0,duration:.35,ease:"power3.out"}},{t_gag + 0.05:.3f});')
-tw(f'tl.to("#a2-fg",{{x:-24,duration:.12,yoyo:true,repeat:3,ease:"sine.inOut"}},{t_gag + 0.5:.3f});')
-tw(f'tl.fromTo("#a2-red",{{opacity:0}},{{opacity:.8,duration:.15,yoyo:true,repeat:1}},{t_bastard:.3f});')
+# A2 entfernt: keine Beleidigung in diesem Video (Feedback 01.12. „Mache die Beleidigung raus und erzähle direkt weiter“)
 
 # B Über 1 Stunde am Tag – Teaser „Punkt 4 tut am meisten weh“
 B = (feed_phone("bp", 330, 900, 1.1) + clock(780, 860, 160, 1, 0) + pill("b-p1", 780, 1110, "> 1 Std. / Tag", "lila", 46, 0)

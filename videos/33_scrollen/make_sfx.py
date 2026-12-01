@@ -19,7 +19,6 @@ def splash(t0):
     noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
     for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
-whoosh(C["t_gag"], .35, .22)
 for k in ("t_fett", "t_haesslich", "t_broke", "t_single", "t_stunde", "t_p1", "t_daumen", "t_p2", "t_365", "t_5000", "t_p3", "t_zwei", "t_augen", "t_panda", "t_wlan", "t_p4", "t_2018", "t_30a", "t_einsam", "t_depressiv", "t_muskeln", "t_geld", "t_freundin", "t_limit", "t_schlafz", "t_menschen"):
     pop(C[k], 880)
 tone(C["t_teaser"], 500, 900, .5, .12, .3)
@@ -28,7 +27,6 @@ tone(C["t_gar"], 300, 120, .4, .2, .2)
 def sting(t0, g=.35):
     L = int(1.2*SR); x = np.arange(L)/SR
     add(t0, g*(np.sin(2*np.pi*55*x) + .5*np.sin(2*np.pi*82*x))*np.exp(-x*2.5)); noise(t0, .2, .05, 4, g*.6)
-sting(C["t_bastard"], .45)
 out = out/max(1e-6, np.max(np.abs(out)))*.5
 with wave.open(os.path.join(HERE, "assets/sfx_bed.wav"), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes())

@@ -1,11 +1,10 @@
 # 33 – Skript: „Wie kannst du TikTok gucken, obwohl du fett, hässlich, broke und single bist?“ (Roast #33)
 
-Stimme **„DiMario – Moderator“** · eine durchgehende Aufnahme in Originaltempo (74,9 s) + 1,5 s Nachlauf = 76,4 s · Hook-Schimpfwort „Bastard“ nur hörbar · Beleidigung „Du dummer eingeschränkter Bastard.“ ohne Untertitel, ohne Zoom/Wackeln (roter Blitz + Sting) · 3× „Digga“ · Viral-Regeln: Titelkarte „Roast #33 · Fett, broke & single?“ ab Sek. 0, Action-Start (scrollender Feed), Teaser „Punkt 4 tut am meisten weh“, Quelle im Bild, Loop-Ende.
+Stimme **„DiMario – Moderator“** · v2: eine durchgehende Aufnahme in Originaltempo (72,8 s) + 1,5 s Nachlauf = 74,3 s · Hook-Schimpfwort „Bastard“ nur hörbar · **v2: keine Extra-Beleidigung** – nach dem Lacher geht es direkt weiter (User-Wunsch) · 3× „Digga“ · Viral-Regeln: Titelkarte „Roast #33 · Fett, broke & single?“ ab Sek. 0, Action-Start (scrollender Feed), Teaser „Punkt 4 tut am meisten weh“, Quelle im Bild, Loop-Ende.
 
 | Zeit | Voiceover | Bild / Animation |
 |---|---|---|
 | 0–5,1 s | Wie kannst du Bastard TikTok gucken, obwohl du fett, hässlich, broke und single bist? *(lacht)* | Titelkarte, Figur mit scrollendem Feed, vier rote Labels poppen wortgenau auf, „HA HA“ |
-| 5,8–8,3 s | Du dummer eingeschränkter Bastard. *(kein Untertitel)* | Zeigefinger-Gag, roter Blitz + Sting |
 | 8,7–14,6 s | Digga, im Schnitt hängen Leute über eine Stunde am Tag auf TikTok. Und Punkt vier tut am meisten weh. | Scrollender Feed + Uhr „> 1 Std. / Tag“, Teaser-Label |
 | 15–22,5 s | Punkt eins: fett. Eine Stunde scrollen heißt eine Stunde liegen. Dein Daumen ist der einzige Muskel, der trainiert. | Figur liegt im Bett, Daumen mit Hantel „pumpt“ |
 | 22,5–31 s | Punkt zwei: broke. Eine Stunde am Tag sind 365 Stunden im Jahr. Mit Mindestlohn wären das über 5.000 Euro. | Rechnung baut sich auf, 8 Münzen fallen (Bounce), leere Geldbörse „0,00 €“ |
