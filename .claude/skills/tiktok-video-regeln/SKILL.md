@@ -121,7 +121,7 @@ Danach: geschätzte Länge in Sekunden, Wortzahl, Caption (max. 150 Zeichen + 3�
 - [ ] Figur angezogen, Untertitel Poppins ≤ 64 px, 60 fps mit weichen Überblendungen
 - [ ] Räume dekoriert (mind. 5 Deko-Objekte pro Innenraum), kein Erklär-Block > 2 Sätze, Story bleibt durchgehend spannend
 - [ ] Neuer Ort → erst Überblick von oben, dann Details · Bedrohungen wirken unheimlich (nicht niedlich)
-- [ ] Beleidigung flüssig ohne Seufzer/Pausen, Zeigefinger-Gag ohne Zoom/Wackeln (nur roter Blitz + Sting); Hook „Du Opfer denkst …“ („Opfer“ ohne Untertitel)
+- [ ] Hook „Du Opfer denkst, …, du Bastard?“ + Lacher, danach direkt weiter (kein Extra-Beleidigungssatz, kein Finger-Gag); „Opfer“/„du Bastard“ ohne Untertitel
 - [ ] Alle Regeln aus dem Feedback-Log unten erfüllt
 
 ---
@@ -247,7 +247,9 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 | 8. Die echte Ursache | 51–56 s | „Und warum wird dein Bart dann wirklich dicker? Weil du älter wirst. Hormone. Nicht dein Rasierer.“ → drei Figuren nebeneinander (jung → Bart → Vollbart), lila Zeitpfeil „Alter“, Label „Hormone“, durchgestrichener Rasierer. |
 | 9. Schluss-Punchline | 57–64 s | „Also hör auf, jeden Morgen deine fünf Haare zu rasieren, in der Hoffnung, dass ein Bart draus wird.“ → Kalender-Montage Mo/Di/Do/Sa/So (jeden Tag rasieren), rotes Label „5 Haare“, traurige Figur, Gedankenblase mit Vollbart. **Endet hart** nach dem letzten Wort (keine Abschlusskarte, kein „Folg mir“). |
 
-**Pflicht-Beleidigung (aus Feedback 22.11., 3. Korrektur 24.11.):** Direkt **nach dem Lacher im Hook** kommt wörtlich **„Du dummer eingeschränkter Bastard.“** (vorher „Du fetter Bastard.“) – Bild: Zeigefinger-Gag, schockierte Figur mit Stoppeln. **Die Beleidigung bekommt KEINEN Untertitel** – nur hörbar, nicht lesbar (aus Feedback 22.11.). **Kein „Du Elender.“ / „Du Genie.“** als Extra-Satz. Weitere Roasts („Genau wie du …“) bleiben.
+**Beleidigung NEU (aus Feedback 01.12., ersetzt alle früheren Beleidigungs-Regeln):** Es gibt **keinen eigenen Beleidigungssatz mehr** nach dem Lacher und keinen Zeigefinger-Gag/roten Blitz/Sting dafür. Stattdessen wird **„, du Bastard“ direkt ans Ende des Einleitungssatzes (Hook) angehängt**, z. B. „Du Opfer denkst, ein Studium garantiert dir einen guten Job, du Bastard?“ → [laughs] → direkt weiter mit „Digga, …“. „Opfer“ und „du Bastard“ sind nur hörbar – im Untertitel steht „Du denkst, … Job?“. Prompt-Muster: `[dry, sarcastic] Du Opfer denkst, …, du Bastard? [laughs] ... [dry] Digga, …`. Gibt der User für ein Video eine eigene Beleidigung vor, wird sie stattdessen genommen.
+
+~~**Pflicht-Beleidigung (aus Feedback 22.11., 3. Korrektur 24.11.):** Direkt **nach dem Lacher im Hook** kommt wörtlich **„Du dummer eingeschränkter Bastard.“** (vorher „Du fetter Bastard.“) – Bild: Zeigefinger-Gag, schockierte Figur mit Stoppeln. **Die Beleidigung bekommt KEINEN Untertitel** – nur hörbar, nicht lesbar (aus Feedback 22.11.). **Kein „Du Elender.“ / „Du Genie.“** als Extra-Satz. Weitere Roasts („Genau wie du …“) bleiben.~~ *(veraltet seit 01.12.)*
 
 **Länge & Tempo (aus Feedback 23.11., ersetzt die 60-s-Regel):** Das Voiceover läuft **immer in originaler Geschwindigkeit** – niemals verlangsamen oder beschleunigen (kein atempo). Ein Video **unter 1 Minute ist in Ordnung**. Am Ende darf die Schluss-Szene 2–3 s stumm nachlaufen (kleine Animation), mehr nicht. **Liegt das Video knapp unter 60 s, den Nachlauf auf bis zu ca. 4–5 s verlängern, damit es über 1 Minute kommt (Feedback 29.11.).**
 
@@ -359,3 +361,4 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 | 2026-12-01 | „Findest du die Stimme passend?“ → Empfehlung DiMario; „Trag DiMario als Standard-Stimme ein“ | Abschnitt 11c (Ton): Standard-Stimme jetzt „DiMario – Moderator“ (`DQ4rTqXxHr077oQgsA9D`) |
 | 2026-12-01 | Video 33: „Mache die Beleidigung ‚Du dummer eingeschränkter Bastard‘ für dieses Video raus und erzähle direkt weiter“ | Nur für Video 33: kein Beleidigungssatz und kein Zeigefinger-Gag nach dem Lacher, direkt weiter mit „Digga, …“ (der Hook enthält schon „Bastard“). Standard-Beleidigung bleibt für andere Videos |
 | 2026-12-01 | Video 33: „Korrigiere den Satz zu ‚Du guckst am Tag durchschnittlich mehr als 3 Stunden TikTok, du Penner‘“ | Satz übernommen; „du Penner“ nur hörbar (kein Untertitel); abhängige Rechnung (Punkt 2) mitgezogen: 3 Std. → >1.000 Std./Jahr → >15.000 €; „Digga“ dorthin verschoben, damit 3× bleibt |
+| 2026-12-01 | Video 34: „Lasse ab jetzt die Beleidigung weg und füge ‚du Bastard‘ direkt nach dem Ende der Einleitung ans Ende des Satzes an. Übernimm es als Skill“ | Abschnitt 11c + Checkliste: kein Beleidigungssatz/Finger-Gag mehr; „, du Bastard“ hängt am Hook-Satz, nur hörbar; gilt für alle künftigen Videos |

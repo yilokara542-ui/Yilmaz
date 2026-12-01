@@ -234,8 +234,8 @@ def raincloud(x, y, s=1.0):
 
 
 # ================= CUES =================
-t_studium = ws("Studium"); t_job0 = ws("Job"); t_du_f = ws("Du", t_job0); t_bastard = ws("Bastard")
-t_ha = [w for w in W if w["s"] == t_job0][0]["e"] + 0.15; t_gag = t_du_f - 0.3
+t_studium = ws("Studium"); t_job0 = ws("Job"); t_bastard = ws("Bastard")
+t_ha = [w for w in W if w["s"] == t_bastard][0]["e"] + 0.15; t_digga1 = ws("Digga"); t_gag = t_digga1  # keine Extra-Beleidigung mehr (Feedback 01.12.)
 t_digga1 = ws("Digga"); t_vertrag = ws("Arbeitsvertrag"); t_ticket = ws("Eintrittskarte")
 t_und_b = ws("Und", t_ticket); t_teaser = ws("Bitterste")
 t_wie = ws("Wie", t_teaser); t_fahren = ws("fahren"); t_auto = ws("Auto")
@@ -309,17 +309,11 @@ A1 = (title_bar("Studium = guter Job?", TAG) + ground(1290) + stick("a1", 360, 1
       + g("a1-d", diploma(430, 560, .9), 1)
       + g("a1-c", cloud(760, 560, 1.1, f'<g transform="translate(760,560)"><rect x="-70" y="-40" width="140" height="90" rx="12" fill="#8E6B4A" stroke="{INK}" stroke-width="5"/><rect x="-26" y="-60" width="52" height="24" rx="8" fill="none" stroke="{INK}" stroke-width="5"/>' + text(0, 22, "€€€", 34, YEL, 900) + '</g>'), 0)
       + g("a1-ha", text(820, 1200, "HA", 100, RED, 900) + text(920, 1130, "HA", 66, RED, 900)))
-scene("a1", 0, t_gag, A1)
+scene("a1", 0, t_digga1, A1)
 tw(f'tl.fromTo("#a1-d",{{y:0,rotation:0,svgOrigin:"430 560"}},{{y:-120,rotation:200,svgOrigin:"430 560",duration:.6,yoyo:true,repeat:1,ease:"power1.out"}},0);')
 pop("#a1-c", t_studium + 0.2); pop("#a1-ha", t_ha, .5, .2)
 
-# A2 Gag – Beleidigung (ohne Untertitel; kein Zoom/Wackeln; roter Blitz + Sting bei „Bastard“)
-A2 = (ground(1290) + stick("a2", 330, 1290, 1.25, "shock", "down", extra=gradcap()) + g("a2-fg", finger(470, 760, 1.0), 1)
-      + f'<rect id="a2-red" x="0" y="0" width="1080" height="1920" fill="none" stroke="{RED}" stroke-width="60" opacity="0"/>')
-scene("a2", t_gag, t_digga1, A2)
-tw(f'tl.fromTo("#a2-fg",{{x:700}},{{x:0,duration:.35,ease:"power3.out"}},{t_gag + 0.05:.3f});')
-tw(f'tl.to("#a2-fg",{{x:-24,duration:.12,yoyo:true,repeat:3,ease:"sine.inOut"}},{t_gag + 0.5:.3f});')
-tw(f'tl.fromTo("#a2-red",{{opacity:0}},{{opacity:.8,duration:.15,yoyo:true,repeat:1}},{t_bastard:.3f});')
+# A2 entfällt: „, du Bastard“ hängt jetzt am Hook-Satz (Feedback 01.12.)
 
 # B Bachelor = kein Arbeitsvertrag, sondern Eintrittskarte
 B = (g("b-c", doc(290, 820, "Arbeitsvertrag") + xcircle(290, 1030, 40), 0) + g("b-t", ticket(740, 820, 1.0) + checkcircle(740, 1030, 40), 0)
@@ -423,7 +417,7 @@ if cur:
 blocks = []
 for s_ in sents:
     txt0 = " ".join(DISPLAY.get(re.sub(r"[^\wäöüß]", "", w["t"]), None) and w["t"].replace(re.sub(r"[^\wäöüß]", "", w["t"]), DISPLAY[re.sub(r"[^\wäöüß]", "", w["t"])]) or w["t"] for w in s_)
-    txt = txt0.replace("Du Opfer denkst", "Du denkst").replace("Zweitausendzweiundzwanzig", "2022").replace("fünf Jahre", "5 Jahre").replace("drei Jahre", "3 Jahre")  # „Opfer“ nur hörbar
+    txt = txt0.replace("Du Opfer denkst", "Du denkst").replace(", du Bastard?", "?").replace("Zweitausendzweiundzwanzig", "2022").replace("fünf Jahre", "5 Jahre").replace("drei Jahre", "3 Jahre")  # „Opfer“ nur hörbar
     if blocks and "Bastard" not in txt and "Bastard" not in blocks[-1]["txt"] and len(blocks[-1]["txt"]) + len(txt) + 1 <= 36 and s_[0]["s"] - blocks[-1]["e"] < 0.6:
         blocks[-1]["txt"] += " " + txt; blocks[-1]["e"] = s_[-1]["e"]
     else:

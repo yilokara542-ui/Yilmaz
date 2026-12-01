@@ -1,11 +1,10 @@
 # 34 – Skript: „Studium garantiert einen guten Job?“ (Mythos #34)
 
-Themen-Liste (30 Erwachsenen-Themen) Nr. 15 · Stimme **„DiMario – Moderator“** · eine durchgehende Aufnahme in Originaltempo (68,5 s) + 1,5 s Nachlauf = 70 s · Hook „Du Opfer denkst …“ („Opfer“ nur hörbar) · Beleidigung „Du dummer eingeschränkter Bastard.“ ohne Untertitel, Zeigefinger + roter Blitz + Sting (kein Zoom/Wackeln) · 3× „Digga“ · Viral-Regeln: Titelkarte ab Sek. 0, Action-Start (Diplom-Wurf), Teaser „Das Bitterste kommt am Ende“ + Auflösung, Quelle im Bild, Loop-Ende.
+Themen-Liste (30 Erwachsenen-Themen) Nr. 15 · Stimme **„DiMario – Moderator“** · v2: eine durchgehende Aufnahme in Originaltempo (66,2 s) + 1,5 s Nachlauf = 67,7 s · **Hook „Du Opfer denkst, …, du Bastard?“** (neue Standard-Regel: kein eigener Beleidigungssatz mehr; „Opfer“/„du Bastard“ nur hörbar) · 3× „Digga“ · Viral-Regeln: Titelkarte ab Sek. 0, Action-Start (Diplom-Wurf), Teaser „Das Bitterste kommt am Ende“ + Auflösung, Quelle im Bild, Loop-Ende.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
-| 0–3,4 s | Du Opfer denkst, ein Studium garantiert dir einen guten Job? *(lacht)* | Titelkarte, Absolvent mit Doktorhut wirft Diplom hoch, Gedankenblase Geldkoffer, „HA HA“ |
-| 4,4–6,6 s | Du dummer eingeschränkter Bastard. *(kein Untertitel)* | Zeigefinger-Gag, roter Blitz + Sting |
+| 0–4,6 s | Du Opfer denkst, ein Studium garantiert dir einen guten Job, du Bastard? *(lacht)* | Titelkarte, Absolvent mit Doktorhut wirft Diplom hoch, Gedankenblase Geldkoffer, „HA HA“ |
 | 6,9–11,8 s | Digga, ein Bachelor ist kein Arbeitsvertrag. Er ist eine Eintrittskarte. Mehr nicht. | Arbeitsvertrag ✕ vs. Ticket „EINTRITT“ ✓, „Mehr nicht.“ |
 | 11,9–14,1 s | Und das Bitterste kommt am Ende. | Sanduhr + Teaser-Label |
 | 14,2–18,4 s | Wie ein Führerschein: Du darfst fahren. Aber keiner schenkt dir ein Auto. | Führerschein, Auto mit ✕ |
