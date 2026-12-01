@@ -288,7 +288,7 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 - Sprecher **ruhig, trocken, sarkastisch** (nicht hyperenergetisch), deutliches normales Tempo ≈ **2,4 Wörter/s**, kurze Pausen 0,25–0,5 s zwischen Sätzen; Roast-Zeilen mit leicht abfälligem Unterton.
 - **Keine Hintergrundmusik** (Pausen fast still), höchstens sehr dezente Effekte (Pop, Wisch, „Ha“). Lautheit ≈ −16 bis −14 LUFS.
 - ElevenLabs-Tags z. B. `[dry, sarcastic, calm]`, bei Pointen `[deadpan]`.
-- **Stimme (ab 30.11., User-Wunsch):** ElevenLabs-Bibliotheksstimme **„Voice Commander Xtreme – 90s toy commercial“** (voice_id `Tsns2HvNFKfGiNjllgqo`), Modell `eleven_v4`, 1 Take. Vorher „Mark – Natural Conversations“ (`UgBBYS2sOqTuMpoF3BR0`). Keine Stimmen anderer Creator klonen – nur Bibliotheksstimmen oder die eigene Stimme des Users.
+- **Stimme (ab 01.12., User-Wunsch):** ElevenLabs-Bibliotheksstimme **„DiMario – Moderator“** (voice_id `DQ4rTqXxHr077oQgsA9D`), Modell `eleven_v4`, 1 Take – energisch, frech, sarkastisch; passt zum trockenen Roast-Humor. Vorher: „Voice Commander Xtreme“ (`Tsns2HvNFKfGiNjllgqo`, 30.11.–01.12., zu werbig/überdreht, dehnt die Länge) und „Mark – Natural Conversations“ (`UgBBYS2sOqTuMpoF3BR0`). Keine Stimmen anderer Creator klonen – nur Bibliotheksstimmen oder die eigene Stimme des Users.
 
 ### Checkliste Format D
 - [ ] Mythos-Frage als Hook, rotes „HA“/Gag in den ersten 5 s
@@ -356,3 +356,4 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 | 2026-11-30 | Video 30: „Benutze ab sofort diese Stimme bei ElevenLabs“ (Beispielvideo eines anderen Kanals) → Stimmtest mit 4 Bibliotheksstimmen, User wählte Nr. 2 | Abschnitt 11c (Ton): neue Standard-Stimme „Voice Commander Xtreme“ (`Tsns2HvNFKfGiNjllgqo`); fremde Stimmen werden nicht geklont, sondern eine ähnliche Bibliotheksstimme gesucht |
 | 2026-12-01 | Video 31: „Du Bastard bist schon Mitte 20 und hast immer noch kein Haar im Gesicht“ | Hook-Anrede mit Schimpfwort („Du Bastard bist …“) übernommen, im Untertitel nur „Du bist …“; erstes Video komplett mit neuer Stimme und ohne Zoom/Wackeln |
 | 2026-12-01 | „Mache ein komplettes Video nach deinem Feedback, wähle ein eigenes Thema, behalte die Beleidigungen“ (Video 32 „10.000 Schritte“) | Abschnitt 11c: Viral-Regeln ①–⑧ (Titel ab Sek. 0, Action-Start, Teaser + Auflösung, Quelle im Bild, Erwachsenen-Themen, Länge über Text, Loop-Ende, Caption + Pin-Kommentar); Beleidigungen bleiben |
+| 2026-12-01 | „Findest du die Stimme passend?“ → Empfehlung DiMario; „Trag DiMario als Standard-Stimme ein“ | Abschnitt 11c (Ton): Standard-Stimme jetzt „DiMario – Moderator“ (`DQ4rTqXxHr077oQgsA9D`) |
