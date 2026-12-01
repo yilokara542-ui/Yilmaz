@@ -19,7 +19,7 @@ def splash(t0):
     noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
     for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
-for k in ("t_fett", "t_haesslich", "t_broke", "t_single", "t_stunde", "t_p1", "t_daumen", "t_p2", "t_365", "t_5000", "t_p3", "t_zwei", "t_augen", "t_panda", "t_wlan", "t_p4", "t_2018", "t_30a", "t_einsam", "t_depressiv", "t_muskeln", "t_geld", "t_freundin", "t_limit", "t_schlafz", "t_menschen"):
+for k in ("t_fett", "t_haesslich", "t_broke", "t_single", "t_stunde", "t_penner", "t_p1", "t_daumen", "t_p2", "t_365", "t_5000", "t_p3", "t_zwei", "t_augen", "t_panda", "t_wlan", "t_p4", "t_2018", "t_30a", "t_einsam", "t_depressiv", "t_muskeln", "t_geld", "t_freundin", "t_limit", "t_schlafz", "t_menschen"):
     pop(C[k], 880)
 tone(C["t_teaser"], 500, 900, .5, .12, .3)
 for k in range(8): tone(C["t_5000"] + .1 + k*.09, 1800 + k*60, 2100, .06, .07, .03)

@@ -170,10 +170,10 @@ def walk(fid):
 
 # ================= CUES =================
 t_fett = ws("fett"); t_haesslich = ws("hässlich"); t_broke = ws("broke"); t_single = ws("single"); t_bist = ws("bist", t_single)
-t_ha = [w for w in W if w["s"] == t_bist][0]["e"] + 0.15; t_digga1 = ws("Digga"); t_gag = t_digga1  # Beleidigung entfernt (Feedback 01.12.)
-t_digga1 = ws("Digga"); t_stunde = ws("Stunde", t_digga1); t_teaser = ws("Punkt"); t_vier1 = ws("vier", t_teaser)
+t_ha = [w for w in W if w["s"] == t_bist][0]["e"] + 0.15; t_digga1 = ws("guckst"); t_gag = t_digga1  # Beleidigung entfernt; Szene B startet mit „Du guckst …“ (Feedback 01.12.)
+t_stunde = ws("Stunden", t_digga1); t_penner = ws("Penner"); t_teaser = ws("Punkt"); t_vier1 = ws("vier", t_teaser)
 t_p1 = ws("Punkt", t_vier1 + 0.1); t_liegen = ws("liegen"); t_daumen = ws("Daumen"); t_muskel = ws("Muskel", t_daumen)
-t_p2 = ws("Punkt", t_muskel); t_365 = ws("dreihundertfünfundsechzig"); t_mindest = ws("Mindestlohn"); t_5000 = ws("fünftausend")
+t_p2 = ws("Punkt", t_muskel); t_365 = ws("tausend", t_p2); t_mindest = ws("Mindestlohn"); t_5000 = ws("fünfzehntausend")
 t_p3 = ws("Punkt", t_5000); t_zwei = ws("zwei", t_p3); t_augen = ws("Augenringe")
 t_genau = ws("Genau"); t_acht = ws("acht", t_genau); t_panda = ws("Panda"); t_wlan = ws("WLAN")
 t_p4 = ws("Punkt", t_wlan); t_2018 = ws("Zweitausendachtzehn"); t_30a = ws("dreißig", t_2018)
@@ -265,7 +265,7 @@ pop("#a1-ha", t_ha, .5, .2)
 # A2 entfernt: keine Beleidigung in diesem Video (Feedback 01.12. „Mache die Beleidigung raus und erzähle direkt weiter“)
 
 # B Über 1 Stunde am Tag – Teaser „Punkt 4 tut am meisten weh“
-B = (feed_phone("bp", 330, 900, 1.1) + clock(780, 860, 160, 1, 0) + pill("b-p1", 780, 1110, "> 1 Std. / Tag", "lila", 46, 0)
+B = (feed_phone("bp", 330, 900, 1.1) + clock(780, 860, 160, 3, 0) + pill("b-p1", 780, 1110, "> 3 Std. / Tag", "red", 46, 0)
      + g("b-t", pill("b-tp", 540, 470, "Punkt 4 tut am meisten weh …", "red", 46, 1), 0))
 scene("b", t_digga1, t_p1, B)
 scroll("bp", t_digga1, t_p1)
@@ -284,9 +284,9 @@ tw(f'tl.to("#c1-t",{{y:-30,duration:.25,yoyo:true,repeat:5,ease:"sine.inOut"}},{
 
 # C2 Punkt 2: broke – 365 Std./Jahr × Mindestlohn = über 5.000 €
 coins = "".join(g(f"c2-c{k}", coin(300 + (k % 4) * 160, 760, 46), 0) for k in range(8))
-C2 = (head(2, "broke") + text(540, 520, "1 Std. × 365 Tage", 64, INK, 900)
-      + g("c2-a", text(540, 640, "= 365 Std. / Jahr", 64, LILA, 900), 0)
-      + coins + g("c2-b", text(540, 1080, "× Mindestlohn = über 5.000 €", 54, RED, 900), 0)
+C2 = (head(2, "broke") + text(540, 520, "3 Std. × 365 Tage", 64, INK, 900)
+      + g("c2-a", text(540, 640, "= über 1.000 Std. / Jahr", 60, LILA, 900), 0)
+      + coins + g("c2-b", text(540, 1080, "× Mindestlohn = über 15.000 €", 54, RED, 900), 0)
       + f'<g transform="translate(540,1250)"><rect x="-150" y="-60" width="300" height="120" rx="20" fill="#8E6B4A" stroke="{INK}" stroke-width="6"/>' + text(0, 18, "0,00 €", 44, "#ffffff", 900) + '</g>')
 scene("c2", t_p2, t_p3, C2)
 pop("#c2-a", t_365); pop("#c2-b", t_mindest)
@@ -363,7 +363,7 @@ if cur:
 blocks = []
 for s_ in sents:
     txt0 = " ".join(DISPLAY.get(re.sub(r"[^\wäöüß]", "", w["t"]), None) and w["t"].replace(re.sub(r"[^\wäöüß]", "", w["t"]), DISPLAY[re.sub(r"[^\wäöüß]", "", w["t"])]) or w["t"] for w in s_)
-    txt = txt0.replace("Wie kannst du Bastard TikTok", "Wie kannst du TikTok").replace("dreihundertfünfundsechzig", "365").replace("fünftausend", "5.000").replace("Zweitausendachtzehn", "2018").replace("dreißig Minuten", "30 Minuten").replace("zwei Uhr", "2 Uhr").replace("acht Uhr", "8 Uhr")  # „Bastard“ im Hook nur hörbar
+    txt = txt0.replace("Wie kannst du Bastard TikTok", "Wie kannst du TikTok").replace(", du Penner.", ".").replace("fünfzehntausend", "15.000").replace("über tausend Stunden", "über 1.000 Stunden").replace("drei Stunden", "3 Stunden").replace("Zweitausendachtzehn", "2018").replace("dreißig Minuten", "30 Minuten").replace("zwei Uhr", "2 Uhr").replace("acht Uhr", "8 Uhr")  # „Bastard“/„Penner“ nur hörbar
     if blocks and "Bastard" not in txt and "Bastard" not in blocks[-1]["txt"] and len(blocks[-1]["txt"]) + len(txt) + 1 <= 36 and s_[0]["s"] - blocks[-1]["e"] < 0.6:
         blocks[-1]["txt"] += " " + txt; blocks[-1]["e"] = s_[-1]["e"]
     else:
