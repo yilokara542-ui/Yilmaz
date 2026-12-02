@@ -1,6 +1,6 @@
 # 36 – Skript: „2 Stunden Schlaf in der Schule?“ (Schlaf #36)
 
-Wunschthema des Users · Stimme **„DiMario – Moderator“** · eine durchgehende Aufnahme in Originaltempo (64,8 s) + 1,5 s Nachlauf = 66,3 s · Hook „Du Opfer gehst …, du Bastard?“ (Schimpfwörter nur hörbar) + Mini-Roast „du Clown“ (nur hörbar, rote Clownsnase im Bild) · 3× „Digga“ (+ Loop-Satz).
+Wunschthema des Users · Stimme **„DiMario – Moderator“** · eine durchgehende Aufnahme in Originaltempo (68,1 s, v2 mit „du Bastard“ im Flüster-Satz) + 1,5 s Nachlauf = 69,6 s · Hook „Du Opfer gehst …, du Bastard?“ (Schimpfwörter nur hörbar) + Mini-Roast „du Clown“ (nur hörbar, rote Clownsnase im Bild) · 3× „Digga“ (+ Loop-Satz).
 
 **Aufbau nach 11d:** Schulstunden als Ebenen (1. → 3. → 5. → 6. Stunde) mit Badge „n. STUNDE · Uhrzeit“ + Stundenplan-Fortschrittssymbol oben links · Hintergrund wird von Stunde zu Stunde dunkler · Teilen-Aufruf mit Chat-Animation nach 9 s · Teaser „die sechste Stunde ist die schlimmste“ · Quellen im Bild · ehrlicher Zusatz · Flüster-Twist → Spotlight-Roast · Loop-Ende (nachts zocken bis 4 → Titel wieder da) · weiße Untertitel mit schwarzer Kontur, lange Sätze in zwei Zeilenblöcke geteilt.
 
@@ -18,7 +18,7 @@ Wunschthema des Users · Stimme **„DiMario – Moderator“** · eine durchgeh
 | 43–49,3 s | Sechste Stunde: Jeder nervt dich. Dein Gefühlszentrum reagiert bis zu 60 % stärker. | Badge 6. Stunde, Mitschüler „Hast du nen Stift?“, roter Kopf mit Dampf, Wut-Balken, Quelle |
 | 49,4–55 s | Ehrlich gesagt: Eine Nacht macht dich nicht kaputt. Aber jede Woche so, und deine Noten gehen mit. | „1 Nacht = kein Drama“, Mo–Fr „2 Std.“, Noten-Kurve fällt |
 | 55,3–58 s | Und du hast ausgeschlafen und trotzdem eine Sechs? | „ausgeschlafen ✓“, Mathe-Test mit roter 6 |
-| 58,2–59,7 s | Dann liegt's nicht am Schlaf. *(flüstert)* | Lippen „*flüster*“ |
+| 58,2–59,7 s | Dann liegt's nicht am Schlaf, du Bastard. *(flüstert, „du Bastard“ nur hörbar)* | Lippen „*flüster*“ |
 | 59,9–61,2 s | Dann liegt's an dir! *(laut)* | Spotlight + Zeigefinger |
 | 61,5–66,3 s | Digga, und heute Nacht zockst du trotzdem wieder bis vier. | Loop: Titelkarte, nachts am Bildschirm mit Controller, Uhr 04:00 |
 

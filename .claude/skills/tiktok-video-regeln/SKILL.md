@@ -315,7 +315,7 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 3. **Teilen-Aufruf nach ca. 8–12 s:** „Schick das an einen Freund, der …“ mit Chat-Animation (Handy, Nachricht „bist du wach??“, Video fliegt rein, gelber Pfeil). Teilen ist das stärkste Viral-Signal.
 4. **Serien-/Ebenen-Struktur mit Fortschrittsanzeige:** Thema als Leiter/Eisberg/Level aufbauen („Ebene 1 … Ebene 4“), Badge „EBENE n · Wert“, und ein **kleines Fortschritts-Symbol oben links** (Mini-Eisberg mit rotem Punkt = aktuelle Tiefe), das während des ganzen Erklärteils sichtbar bleibt. Hält Zuschauer drin („wie tief geht's noch?“).
 5. **Steigerung durch Farbe:** je tiefer/schlimmer, desto dunkler der Hintergrund (Creme → Hellblau → Tiefblau → fast Schwarz).
-6. **Flüster-Twist:** Pointe als Lippen-Nahaufnahme mit Label „*flüster*“, dann harter Schnitt auf **Spotlight-Roast** (dunkler Hintergrund, Lichtkegel, Figur rot vor Scham, Zeigefinger). Ersetzt/ergänzt den dunklen Roast-Cutaway.
+6. **Flüster-Twist:** Der geflüsterte Satz endet immer mit **„, du Bastard.“** (mitgeflüstert, nur hörbar, nicht im Untertitel; Feedback 02.12.), z. B. „Dann liegt's nicht am Schlaf, du Bastard.“ Pointe als Lippen-Nahaufnahme mit Label „*flüster*“, dann harter Schnitt auf **Spotlight-Roast** (dunkler Hintergrund, Lichtkegel, Figur rot vor Scham, Zeigefinger). Ersetzt/ergänzt den dunklen Roast-Cutaway.
 7. **Ehrlicher Zusatz bei unsicheren Fakten** („Ob der Schlaf schuld ist, weiß noch keiner.“) – schützt vor „Fake“-Kommentaren.
 8. **Cliffhanger-Ende „Teil 2“** statt Loop, wenn das Thema mehrteilig ist: letzte Ebene nur anteasern (leuchtende Augen im Dunkeln), rotes „TEIL 2“ – bringt Follower. Teil 2 dann zeitnah posten.
 9. **Untertitel-Stil des viralen Videos:** weiße Schrift mit dicker schwarzer Kontur (TikTok-Look), fett, ganze Sätze, gleiche Position (unteres Drittel). Für neue Videos übernehmen (auf dunklem Hintergrund ohne Kontur ok).
@@ -330,7 +330,7 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 - [ ] Beleidigung am Ende des Erklärsatzes, später 1–2 Mini-Roasts (nur hörbar)
 - [ ] Teilen-Aufruf mit Chat-Animation nach 8–12 s
 - [ ] Ebenen/Level mit Badge + Fortschritts-Symbol oben links (bei Serien-/Listen-Themen)
-- [ ] Flüster-Twist → Spotlight-Roast
+- [ ] Flüster-Twist („…, du Bastard.“ geflüstert, ohne Untertitel) → Spotlight-Roast
 - [ ] Ehrlicher Zusatz bei unsicheren Fakten
 - [ ] Untertitel weiß mit schwarzer Kontur
 - [ ] Ende: „Teil 2“-Cliffhanger (mehrteilig) oder Loop (einteilig)
@@ -396,3 +396,4 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 | 2026-12-01 | Video 33: „Korrigiere den Satz zu ‚Du guckst am Tag durchschnittlich mehr als 3 Stunden TikTok, du Penner‘“ | Satz übernommen; „du Penner“ nur hörbar (kein Untertitel); abhängige Rechnung (Punkt 2) mitgezogen: 3 Std. → >1.000 Std./Jahr → >15.000 €; „Digga“ dorthin verschoben, damit 3× bleibt |
 | 2026-12-01 | Video 34: „Lasse ab jetzt die Beleidigung weg und füge ‚du Bastard‘ direkt nach dem Ende der Einleitung ans Ende des Satzes an. Übernimm es als Skill“ | Abschnitt 11c + Checkliste: kein Beleidigungssatz/Finger-Gag mehr; „, du Bastard“ hängt am Hook-Satz, nur hörbar; gilt für alle künftigen Videos |
 | 2026-12-02 | „Dieses Video ist viral gegangen, übernimm die wichtigen Skills aus dem Video“ (Schlaf-Eisberg, 68,5 s) | Neuer Abschnitt 11d (Viral-Learnings + Serien-Format E „Eisberg“): Alltagsproblem-Hook mit wörtlichem Bild-Gag, Beleidigung im Erklärsatz, Teilen-Aufruf mit Chat-Animation, Ebenen + Fortschritts-Symbol, dunkler werdender Hintergrund, Flüster-Twist → Spotlight-Roast, ehrlicher Zusatz, „Teil 2“-Cliffhanger, weiße Untertitel mit schwarzer Kontur, Referenzbilder in `referenz/format_e_eisberg_*` |
+| 2026-12-02 | Video 36: „Füge am Ende vom Flüstern noch die Beleidigung ‚Du Bastard‘ hinzu“ | Abschnitt 11d.6: Flüster-Satz endet immer mit „, du Bastard.“ (mitgeflüstert, nicht untertitelt); Voiceover komplett neu in einem Take; Checkliste angepasst |
