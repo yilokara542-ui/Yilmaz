@@ -335,6 +335,8 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 - [ ] Untertitel weiß mit schwarzer Kontur
 - [ ] Ende: „Teil 2“-Cliffhanger (mehrteilig) oder Loop (einteilig)
 
+**Umsetzungs-Notizen (Video 36, 02.12.):** „Ebenen“ funktionieren auch als **Zeitabschnitte** (z. B. Schulstunden 1. → 6. mit Badge „n. STUNDE · Uhrzeit“ + Mini-Stundenplan oben links). Untertitel: Sätze über ca. 46 Zeichen in zwei Blöcke teilen (bevorzugt nach Komma/Doppelpunkt, Zahl + Einheit nie trennen), max. 2 Zeilen; Schimpfwörter auf Wortebene entfernen. Technik: Szenen-Container-IDs mit Präfix `sc-`, damit sie nie mit Figuren-IDs kollidieren (sonst bewegt/dreht GSAP die ganze Szene).
+
 ## 12. Feedback-Log (wird laufend erweitert)
 
 **Pflege-Anweisung für Claude:** Wenn der User Feedback zu einem Video, Skript, Hook oder Stil gibt:
