@@ -1,6 +1,6 @@
 ---
 name: tiktok-video-regeln
-description: Verbindliche Regeln für die faceless TikTok-Videos des Users (Alltagstechnik einfach und animiert erklärt). Nutzen, sobald ein Video-Skript, Hook, Storyboard, Bild-/Animations-Prompt, Untertitel, Caption oder eine Video-Idee für den Account geschrieben, geprüft oder überarbeitet wird. Ebenfalls nutzen, wenn der User Feedback zu einem Video/Skript gibt: dann dieses Regelwerk erweitern. Enthält die Formate D „Strichmännchen-Mythos“ (STANDARD für neue Videos seit 22.11.), A „Erklär-Story“, B „Regel-Serie“ (Nacht-Szenario, mehrteilig) und C „Block-Stadt“.
+description: Verbindliche Regeln für die faceless TikTok-Videos des Users (Alltagstechnik einfach und animiert erklärt). Nutzen, sobald ein Video-Skript, Hook, Storyboard, Bild-/Animations-Prompt, Untertitel, Caption oder eine Video-Idee für den Account geschrieben, geprüft oder überarbeitet wird. Ebenfalls nutzen, wenn der User Feedback zu einem Video/Skript gibt: dann dieses Regelwerk erweitern. Enthält die Formate D „Strichmännchen-Mythos“ (STANDARD für neue Videos seit 22.11.), E „Eisberg“ + Viral-Learnings (Abschnitt 11d, aus viralem Video 02.12.), A „Erklär-Story“, B „Regel-Serie“ (Nacht-Szenario, mehrteilig) und C „Block-Stadt“.
 ---
 
 # TikTok-Video-Regeln – „Alltagstechnik einfach erklärt“
@@ -304,6 +304,37 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 - [ ] Ruhige, trockene Stimme ohne Musik, ca. 50–65 s, Ende nach der Pointe (Callback auf den Hook) + 2–3 s Nachlauf
 - [ ] Fakten stimmen (Abschnitt 9), eigene Zeichnungen, keine Marken
 
+## 11d. Viral-Learnings aus „Schlaf-Eisberg“ (viral gegangen, hochgeladen 02.12., 68,5 s) – gelten für ALLE neuen Videos
+Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg_0-47s.png`, `referenz/format_e_eisberg_48-68s.png`, `referenz/format_e_eisberg_ende.png`.
+
+**Ablauf des viralen Videos (Kurzfassung):** Hook „Du pennst am Wochenende zwölf Stunden und wachst trotzdem auf, als hätte dich ein LKW überfahren?“ (Bett, Uhr dreht sich, LKW fährt durchs Bild, Sterne um den Kopf) → „Weil du zu lange pennst, du hirntoter Idiot.“ (Zeigefinger, Sterne) → „Das ist der Schlaf-Eisberg. Je tiefer, desto kranker.“ → **Teilen-Aufruf** „Schick das an einen deiner Freunde, die zu lange schlafen.“ (Chat-Animation „bist du wach??“ → Video wird gesendet, Pfeil) → Ebene 1 „10–12 Std.“ (innere Uhr, Schlaftrunkenheit, Akku 72 % → 39 %, „du Vollidiot“, „ab 11 Std. nicht empfohlen“, Grabstein „RIP – schlief gern 12 Stunden“, ehrlicher Zusatz „Ob der Schlaf schuld ist, weiß noch keiner.“) → Ebene 2 „8–9 Std.“ (Skala mit grünem Bereich ✓, Gehirn speichert, Körper repariert, Hunger normal, „PERFEKT“) → Twist: „Und trotzdem ist aus dir nichts geworden?“ (Lebenslauf) → *flüster* (Lippen-Nahaufnahme) „Dann liegt's nicht am Schlaf.“ → Spotlight + Zeigefinger: „Dann liegt's an dir!“ → „Und jetzt wird's dunkel.“ Ebene 3 „5–7 Std.“, Ebene 4 „2–4 Std.“ (immer dunkler) → leuchtende Augen „Was da ganz unten passiert, kommt in Teil zwei.“ (rotes „TEIL 2“).
+
+**Übernommene Regeln:**
+1. **Hook = nachvollziehbares Alltagsproblem als Frage** („Du … und trotzdem …?“) – jeder erkennt sich sofort wieder; dazu ein **wörtlich genommenes Bild** (LKW überfährt das Bett, Sterne um den Kopf).
+2. **Beleidigung im Erklärsatz** am Satzende („Weil du zu lange pennst, du hirntoter Idiot.“) – passt zur Regel vom 01.12. („…, du Bastard?“); zusätzlich 1–2 kurze Mini-Roasts später („du Vollidiot“), nur hörbar.
+3. **Teilen-Aufruf nach ca. 8–12 s:** „Schick das an einen Freund, der …“ mit Chat-Animation (Handy, Nachricht „bist du wach??“, Video fliegt rein, gelber Pfeil). Teilen ist das stärkste Viral-Signal.
+4. **Serien-/Ebenen-Struktur mit Fortschrittsanzeige:** Thema als Leiter/Eisberg/Level aufbauen („Ebene 1 … Ebene 4“), Badge „EBENE n · Wert“, und ein **kleines Fortschritts-Symbol oben links** (Mini-Eisberg mit rotem Punkt = aktuelle Tiefe), das während des ganzen Erklärteils sichtbar bleibt. Hält Zuschauer drin („wie tief geht's noch?“).
+5. **Steigerung durch Farbe:** je tiefer/schlimmer, desto dunkler der Hintergrund (Creme → Hellblau → Tiefblau → fast Schwarz).
+6. **Flüster-Twist:** Pointe als Lippen-Nahaufnahme mit Label „*flüster*“, dann harter Schnitt auf **Spotlight-Roast** (dunkler Hintergrund, Lichtkegel, Figur rot vor Scham, Zeigefinger). Ersetzt/ergänzt den dunklen Roast-Cutaway.
+7. **Ehrlicher Zusatz bei unsicheren Fakten** („Ob der Schlaf schuld ist, weiß noch keiner.“) – schützt vor „Fake“-Kommentaren.
+8. **Cliffhanger-Ende „Teil 2“** statt Loop, wenn das Thema mehrteilig ist: letzte Ebene nur anteasern (leuchtende Augen im Dunkeln), rotes „TEIL 2“ – bringt Follower. Teil 2 dann zeitnah posten.
+9. **Untertitel-Stil des viralen Videos:** weiße Schrift mit dicker schwarzer Kontur (TikTok-Look), fett, ganze Sätze, gleiche Position (unteres Drittel). Für neue Videos übernehmen (auf dunklem Hintergrund ohne Kontur ok).
+10. **Nahaufnahme per hartem Schnitt** (Figur größer, Schweißtropfen) bei Roasts – **kein** animiertes Ranzoomen/Wackeln (Feedback 30.11. gilt weiter).
+11. **Dichte Mikro-Animationen:** Uhrzeiger drehen sich, Akku fällt, Grabstein, Skala mit Marker, Gehirn/Teller-Icons – jede 1–2 s etwas Neues.
+12. **Ton:** keine stillen Lücken (durchgehender Ton) – vermutlich leiser Musik-/Atmo-Teppich; bei Gelegenheit testen (sehr leise, unter −30 dB unter der Stimme).
+
+**Eisberg-Format als neues Serien-Format E:** Titel „[THEMA]-EISBERG“, 3–4 Ebenen vom „normalen“ zum „krassen“ Ende, je Ebene 2–4 Fakten + 1 Roast, Teil 1 endet vor der letzten Ebene mit „Teil 2“-Cliffhanger. Bewährte Bausteine aus Format D (Strichmännchen, Creme-Look, Quelle im Bild, „Digga“, DiMario-Stimme) bleiben.
+
+### Checkliste Viral-Learnings
+- [ ] Hook = Alltagsproblem-Frage + wörtliches Bild-Gag
+- [ ] Beleidigung am Ende des Erklärsatzes, später 1–2 Mini-Roasts (nur hörbar)
+- [ ] Teilen-Aufruf mit Chat-Animation nach 8–12 s
+- [ ] Ebenen/Level mit Badge + Fortschritts-Symbol oben links (bei Serien-/Listen-Themen)
+- [ ] Flüster-Twist → Spotlight-Roast
+- [ ] Ehrlicher Zusatz bei unsicheren Fakten
+- [ ] Untertitel weiß mit schwarzer Kontur
+- [ ] Ende: „Teil 2“-Cliffhanger (mehrteilig) oder Loop (einteilig)
+
 ## 12. Feedback-Log (wird laufend erweitert)
 
 **Pflege-Anweisung für Claude:** Wenn der User Feedback zu einem Video, Skript, Hook oder Stil gibt:
@@ -362,3 +393,4 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 | 2026-12-01 | Video 33: „Mache die Beleidigung ‚Du dummer eingeschränkter Bastard‘ für dieses Video raus und erzähle direkt weiter“ | Nur für Video 33: kein Beleidigungssatz und kein Zeigefinger-Gag nach dem Lacher, direkt weiter mit „Digga, …“ (der Hook enthält schon „Bastard“). Standard-Beleidigung bleibt für andere Videos |
 | 2026-12-01 | Video 33: „Korrigiere den Satz zu ‚Du guckst am Tag durchschnittlich mehr als 3 Stunden TikTok, du Penner‘“ | Satz übernommen; „du Penner“ nur hörbar (kein Untertitel); abhängige Rechnung (Punkt 2) mitgezogen: 3 Std. → >1.000 Std./Jahr → >15.000 €; „Digga“ dorthin verschoben, damit 3× bleibt |
 | 2026-12-01 | Video 34: „Lasse ab jetzt die Beleidigung weg und füge ‚du Bastard‘ direkt nach dem Ende der Einleitung ans Ende des Satzes an. Übernimm es als Skill“ | Abschnitt 11c + Checkliste: kein Beleidigungssatz/Finger-Gag mehr; „, du Bastard“ hängt am Hook-Satz, nur hörbar; gilt für alle künftigen Videos |
+| 2026-12-02 | „Dieses Video ist viral gegangen, übernimm die wichtigen Skills aus dem Video“ (Schlaf-Eisberg, 68,5 s) | Neuer Abschnitt 11d (Viral-Learnings + Serien-Format E „Eisberg“): Alltagsproblem-Hook mit wörtlichem Bild-Gag, Beleidigung im Erklärsatz, Teilen-Aufruf mit Chat-Animation, Ebenen + Fortschritts-Symbol, dunkler werdender Hintergrund, Flüster-Twist → Spotlight-Roast, ehrlicher Zusatz, „Teil 2“-Cliffhanger, weiße Untertitel mit schwarzer Kontur, Referenzbilder in `referenz/format_e_eisberg_*` |
