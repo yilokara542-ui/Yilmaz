@@ -50,8 +50,12 @@ def g(gid, inner, op=0):
 DARK_SCENES = []
 
 
+BGS = {}
+
+
 def scene(sid, t0, t1, inner, dark=False):
     SCENES.append((sid, t0, t1, inner, dark))
+    BGS[sid] = BG
     if dark:
         DARK_SCENES.append((t0, t1))
 
@@ -234,7 +238,7 @@ def raincloud(x, y, s=1.0):
 
 
 # ================= CUES =================
-t_zuerst = ws("zuerst"); t_haha = ws("haha"); t_bastard = ws("Bastard")
+t_zuerst = ws("zuerst"); t_haha = ws("ignoriert"); t_bastard = ws("Bastard")
 t_ha = [w for w in W if w["s"] == t_bastard][0]["e"] + 0.15
 t_digga1 = ws("Digga"); t_mann = ws("Mann"); t_push = ws("PushBenachrichtigung")
 t_schick = ws("Schick"); t_hey1 = ws("Hey", t_schick); t_teaser = ws("Härteste")
@@ -297,11 +301,11 @@ def spotlight(x):
 
 
 # ================= SZENEN =================
-# A1 Hook: Titel ab Sek. 0; er schreibt schon (Action-Start) – blaue Blasen stapeln sich, sie antwortet nur „haha“ – HA HA
+# A1 Hook: Titel ab Sek. 0; er schreibt schon (Action-Start) – blaue Blasen stapeln sich, sie liest nur – keine Antwort (ignoriert) – HA HA
 mine = [("Hey", 0.0), ("Hey :)", 0.35), ("Wie war dein Tag?", 0.7), ("Heyyy??", 1.05)]
 chat = "".join(bubble(930, 640 + k * 100, t, True, 34, f"a1-m{k}") for k, (t, dt) in enumerate(mine))
 A1 = (title_bar("Zuerst schreiben?", TAG) + ground(1290) + stick("a1", 210, 1290, 1.05, "smile", "hold", moods=("shock",))
-      + big_phone(720, 860, 520, 820, "Sie", chat + bubble(500, 1080, "haha", False, 36, "a1-r"))
+      + big_phone(720, 860, 520, 820, "Sie", chat + g("a1-r", text(930, 1170, "Gelesen ✓✓", 30, "#7A8090", 800, "end") + text(500, 1100, "…", 60, "#CFC7BC", 900)))
       + g("a1-ha", text(240, 640, "HA", 100, RED, 900) + text(340, 570, "HA", 66, RED, 900)))
 scene("a1", 0, t_digga1, A1)
 for k, (t, dt) in enumerate(mine):
@@ -401,37 +405,63 @@ L = (title_bar("Zuerst schreiben?", TAG) + ground(1290) + stick("l", 210, 1290, 
 scene("l", t_digga3, TOTAL, L)
 pop("#l-m", t_hey2, .7)
 
-# ================= UNTERTITEL: ganzer Satz (Format D) =================
-DISPLAY = {"zweitausendelf": "2011", "Drei-Minuten-YouTube-Workout": "3-Minuten-YouTube-Workout"}
+# ================= UNTERTITEL =================
+REPL = [("Zweitausendelf", "2011")]
+SW = []   # Schimpfwörter nur hörbar: auf Wortebene entfernen
+for i, w in enumerate(W):
+    c = re.sub(r"\W", "", w["t"])
+    if c in ("Opfer", "Bastard", "Clown"):
+        if c != "Opfer":
+            SW.pop()   # „du“ davor
+            SW[-1] = dict(SW[-1], t=re.sub(r"[,]$", "", SW[-1]["t"]) + w["t"][-1])
+        continue
+    SW.append(dict(w))
 sents = []; cur = []
-for w in W:
+for w in SW:
     cur.append(w)
     if re.search(r"[.?!]$", w["t"]):
         sents.append(cur); cur = []
 if cur:
     sents.append(cur)
+NOSPLIT = {("null", "Komma"), ("Komma", "fünf"), ("fünf", "Promille."), ("vierzig", "Prozent"), ("sechzig", "Prozent"), ("zwei", "Stunden"), ("siebzehn", "Stunden"), ("bis", "vier."), ("die", "Schule"), ("in", "die")}
+
+
+def split(ws_):
+    L = lambda a: len(" ".join(x["t"] for x in a))
+    if L(ws_) <= 46:
+        return [ws_]
+    best = None
+    for i in range(2, len(ws_) - 1):
+        if (ws_[i - 1]["t"], ws_[i]["t"]) in NOSPLIT:
+            continue
+        sc = abs(L(ws_[:i]) - L(ws_[i:])) - (20 if re.search(r"[:,]$", ws_[i - 1]["t"]) else 0) - (6 if ws_[i]["t"] in ("und", "so", "der", "dein", "Und") else 0)
+        if best is None or sc < best[0]:
+            best = (sc, i)
+    i = best[1]
+    return split(ws_[:i]) + split(ws_[i:])
+
+
+sents = [p_ for s_ in sents for p_ in split(s_)]
 blocks = []
 for s_ in sents:
-    txt0 = " ".join(DISPLAY.get(re.sub(r"[^\wäöüß]", "", w["t"]), None) and w["t"].replace(re.sub(r"[^\wäöüß]", "", w["t"]), DISPLAY[re.sub(r"[^\wäöüß]", "", w["t"])]) or w["t"] for w in s_)
-    txt = txt0.replace("Du Opfer schreibst", "Du schreibst").replace(", du Bastard?", "?").replace(", du Clown.", ".").replace("Zweitausendelf", "2011")  # Schimpfwörter nur hörbar
-    if blocks and "Bastard" not in txt and "Bastard" not in blocks[-1]["txt"] and len(blocks[-1]["txt"]) + len(txt) + 1 <= 36 and s_[0]["s"] - blocks[-1]["e"] < 0.6:
+    txt = " ".join(w["t"] for w in s_)
+    for a, b in REPL:
+        txt = txt.replace(a, b)
+    if False:
         blocks[-1]["txt"] += " " + txt; blocks[-1]["e"] = s_[-1]["e"]
     else:
         blocks.append({"txt": txt, "s": s_[0]["s"], "e": s_[-1]["e"]})
 subs = []
 for k, b in enumerate(blocks):
-    if "Bastard" in b["txt"]:   # Beleidigung nur hörbar
-        continue   # Beleidigung nur hörbar, nicht als Untertitel (Feedback 22.11.)
+    assert not re.search(r"Opfer|Bastard|Clown", b["txt"]), b
     nxt = blocks[k + 1]["s"] if k + 1 < len(blocks) else TOTAL
     end = nxt if (nxt - b["e"] < 0.8 or k + 1 == len(blocks)) else b["e"] + 0.25
-    dark = any(a <= b["s"] < z for a, z in DARK_SCENES)
-    subs.append(f'<div id="sub{k}" class="clip sub" data-start="{b["s"]:.3f}" data-duration="{end-b["s"]:.3f}" data-track-index="9" style="color:#ffffff">{html.escape(b["txt"])}</div>')
-
+    subs.append(f'<div id="sub{k}" class="clip sub" data-start="{b["s"]:.3f}" data-duration="{end-b["s"]:.3f}" data-track-index="9">{html.escape(b["txt"])}</div>')
 # ================= HTML =================
 scene_html = []
 for sid, t0, t1, inner, dark in SCENES:
-    scene_html.append(f'<div id="{sid}" class="clip scene" data-start="{t0:.3f}" data-duration="{max(0.05, min(t1, TOTAL)-t0):.3f}" data-track-index="1">'
-                      f'<svg viewBox="0 0 1080 1920" width="1080" height="1920"><rect width="1080" height="1920" fill="{BG}"/>{inner}</svg></div>')
+    scene_html.append(f'<div id="sc-{sid}" class="clip scene" data-start="{t0:.3f}" data-duration="{max(0.05, min(t1, TOTAL)-t0):.3f}" data-track-index="1">'
+                      f'<svg viewBox="0 0 1080 1920" width="1080" height="1920"><rect width="1080" height="1920" fill="{BGS[sid]}"/>{inner}</svg></div>')
 doc_ = f'''<!doctype html>
 <html lang="de" data-resolution="portrait">
   <head>

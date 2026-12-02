@@ -1,4 +1,4 @@
-# 35 – Skript: „Du schreibst ihr immer zuerst?“ (Dating #35 · erstes Video nach Viral-Learnings 11d)
+# 35 – Skript (v2, 02.12.: Hook „wieso du ignoriert wirst“): „Du schreibst ihr immer zuerst?“ (Dating #35 · erstes Video nach Viral-Learnings 11d)
 
 Themen-Liste Nr. 21 · Stimme **„DiMario – Moderator“** · eine durchgehende Aufnahme in Originaltempo (63,8 s) + 1,5 s Nachlauf = 65,3 s · Hook „Du Opfer schreibst …, du Bastard?“ (Schimpfwörter nur hörbar) + Mini-Roast „du Clown“ (nur hörbar) · 3× „Digga“.
 
@@ -6,7 +6,7 @@ Themen-Liste Nr. 21 · Stimme **„DiMario – Moderator“** · eine durchgehen
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
-| 0–5,8 s | Du Opfer schreibst ihr jeden Tag zuerst und wunderst dich, warum sie nur mit „haha“ antwortet, du Bastard? *(lacht)* | Titelkarte „Dating #35 · Zuerst schreiben?“, Figur + Handy, 4 blaue Blasen poppen, graue „haha“-Antwort, Figur schockiert, „HA HA“ |
+| 0–5,8 s | Du Opfer schreibst ihr jeden Tag zuerst und wunderst dich, wieso du ignoriert wirst, du Bastard? *(lacht)* | Titelkarte „Dating #35 · Zuerst schreiben?“, Figur + Handy, 4 blaue Blasen poppen, „Gelesen ✓✓“, keine Antwort, Figur schockiert, „HA HA“ |
 | 7,3–11,3 s | Digga, du bist für sie kein Mann. Du bist eine Push-Benachrichtigung. | Sperrbildschirm 21:47, Mitteilung „Du: Hey“, Daumen wischt sie weg |
 | 11,4–14,6 s | Schick das an einen Freund, der ihr gerade wieder „Hey“ geschrieben hat. | Chat mit „Kumpel“, Video „Das bist du“ fliegt rein, gelber Pfeil |
 | 14,6–16,2 s | Und das Härteste kommt am Ende. | Sanduhr + Teaser-Label |
@@ -18,7 +18,7 @@ Themen-Liste Nr. 21 · Stimme **„DiMario – Moderator“** · eine durchgehen
 | 44,2–48,2 s | Ehrlich gesagt: Das klappt nur, wenn sie dich überhaupt schon ein bisschen mag. | Ehrlicher Zusatz, Frau + Herz |
 | 48,3–55,1 s | So geht's: Nicht dreimal hintereinander schreiben. Echte Fragen statt „Hey“. Und ein eigenes Leben haben. | ✓-Checkliste |
 | 55,4–57 s | Und wenn sie trotzdem nicht antwortet? | Chat „Gelesen 21:48“, Tipp-Punkte verschwinden |
-| 57,3–59,1 s | Dann liegt's nicht an der Nachricht. *(flüstert)* | Lippen-Nahaufnahme „*flüster*“ |
+| 57,3–59,1 s | Dann liegt's nicht an der Nachricht, du Bastard. *(flüstert, „du Bastard“ nur hörbar)* | Lippen-Nahaufnahme „*flüster*“ |
 | 59,3–60,5 s | Dann liegt's an dir! *(laut)* | Spotlight, Figur rot vor Scham, Zeigefinger |
 | 60,9–65,3 s | Digga, und jetzt schreibst du ihr trotzdem wieder „Hey“. | Loop: Titelkarte + „Hey“-Blase |
 
