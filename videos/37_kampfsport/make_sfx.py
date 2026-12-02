@@ -19,13 +19,13 @@ def splash(t0):
     noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
     for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
-for k in ("t_verteidigen", "t_zweimal", "t_chance", "t_probe", "t_rolle", "t_gefaehrlich", "t_zurueck", "t_jahrelang", "t_gummi", "t_siehst", "t_meter", "t_getroffen", "t_fitness", "t_reflexe", "t_selbst", "t_unbesiegbar", "t_kommentare"):
+for k in ("t_verteidigen", "t_boxen0", "t_mma0", "t_chance", "t_probe", "t_sand", "t_zurueck", "t_boxhs", "t_dabei", "t_ringen", "t_wuergen", "t_gummi", "t_siehst", "t_meter", "t_getroffen", "t_fitness", "t_reflexe", "t_selbst", "t_unbesiegbar", "t_kommentare"):
     pop(C[k], 880)
 for k in range(5): whoosh(0.2 + k * .36, .2, .12)
 whoosh(C["t_messer1"] - .2, .3, .25); tone(C["t_messer1"], 2400, 3000, .3, .06, .15)
 for k in range(5): tap(C["t_pratzen"] + k * .24)
 whoosh(C["t_schnell"], .2, .25); whoosh(C["t_nah"], .2, .2)
-for k in ("t_weiss", "t_gelb", "t_schwarz"): tone(C[k], 523, 784, .25, .12, .15)
+for k in ("t_boxen", "t_mma", "t_strasse"): tone(C[k], 523, 784, .25, .12, .15)
 tone(C["t_teaser"], 500, 900, .5, .12, .3); noise(C["t_schick"], .35, .1, 10, .25); tone(C["t_held"], 900, 1400, .15, .1, .05)
 tone(C["t_weg"] - .5, 300, 600, .4, .1, .2)
 tone(C["t_km"], 140, 70, .6, .3, .25)

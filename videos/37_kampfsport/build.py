@@ -127,7 +127,7 @@ def spotlight(x):
 
 BLUEB = "#3B82F6"; GREYB = "#E4E1DC"
 TAG = "Kampfsport #37"
-TITLE = "Kampfsport hilft?"
+TITLE = "Boxen & MMA?"
 BG1, BG3, BG5, BG6 = BG, "#E1E7EE", "#C7D1DE", "#A7B4C7"   # je später, desto dunkler (11d.5)
 BGS = {}
 
@@ -332,15 +332,50 @@ def mat(y=1290):
     return f'<rect x="60" y="{y - 10}" width="960" height="40" rx="10" fill="#7BA7D9" stroke="{INK}" stroke-width="5"/>'
 
 
+def fighter(fid, x, y, s=1.0, kind="box", mood="smile", pose="both", moods=(), extra=""):
+    """Kämpfer: Shorts + Boxhandschuhe (box) bzw. offene MMA-Handschuhe (mma)."""
+    lh, le, re_, rh = ARMS[pose]
+    col = RED if kind == "box" else "#2B2B33"
+    shorts = (f'<path d="M -40 -214 L 40 -214 L 46 -120 L 6 -120 L 0 -160 L -6 -120 L -46 -120 Z" fill="{col if kind == "box" else "#3B82F6"}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+              f'<rect x="-42" y="-220" width="84" height="16" rx="5" fill="#ffffff" stroke="{INK}" stroke-width="4"/>')
+    r = 30 if kind == "box" else 20
+    gloves = "".join(f'<circle cx="{px}" cy="{py}" r="{r}" fill="{col}" stroke="{INK}" stroke-width="5"/>' + (f'<path d="M {px - r + 6} {py + 8} L {px + r - 6} {py + 8}" stroke="#ffffff" stroke-width="4"/>' if kind == "box" else f'<rect x="{px - 14}" y="{py - 4}" width="28" height="8" fill="#ffffff"/>') for px, py in (lh, rh))
+    return stick(fid, x, y, s, mood, pose, moods, extra=shorts + gloves + extra)
+
+
+def sandbag(x, y):
+    return (f'<line x1="{x}" y1="{y - 380}" x2="{x}" y2="{y - 300}" stroke="#3A3A44" stroke-width="8"/>'
+            f'<rect x="{x - 70}" y="{y - 300}" width="140" height="300" rx="40" fill="#8E2F34" stroke="{INK}" stroke-width="7"/>'
+            f'<rect x="{x - 70}" y="{y - 250}" width="140" height="18" fill="#2B2B33"/><rect x="{x - 70}" y="{y - 60}" width="140" height="18" fill="#2B2B33"/>')
+
+
+def octagon_bg():
+    import math
+    pts = " ".join(f"{540 + 520 * math.cos(math.radians(22.5 + k * 45)):.0f},{900 + 420 * math.sin(math.radians(22.5 + k * 45)):.0f}" for k in range(8))
+    return (f'<polygon points="{pts}" fill="#EEF1F5" stroke="#9AA3B5" stroke-width="10"/>'
+            + "".join(f'<line x1="{60 + k * 60}" y1="560" x2="{60 + k * 60}" y2="1300" stroke="#9AA3B5" stroke-width="2" opacity=".5"/>' for k in range(17)))
+
+
+def progress_stage(cur):
+    """Fortschritts-Symbol oben links: Boxen → MMA → Straße, roter Punkt = aktuelle Stufe (11d.4)."""
+    out = f'<rect x="44" y="110" width="190" height="240" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(139, 156, "STUFE", 24, INK, 900)
+    for k, t in enumerate(("Boxen", "MMA", "Straße")):
+        y = 196 + k * 50
+        if k == cur:
+            out += f'<rect x="56" y="{y - 26}" width="166" height="40" rx="12" fill="{RED_BG}" stroke="{RED}" stroke-width="3"/><circle cx="206" cy="{y - 6}" r="9" fill="{RED}"/>'
+        out += text(72, y + 4, t, 26, RED if k == cur else (INK if k < cur else "#9A9088"), 900, "start")
+    return out
+
+
 # ================= CUES =================
-t_verteidigen = ws("verteidigen"); t_zweimal = ws("zweimal"); t_kampfsport = ws("Kampfsport"); t_bastard = ws("Bastard")
+t_verteidigen = ws("verteidigen"); t_boxen0 = ws("Boxen"); t_mma0 = ws("MMA"); t_bastard = ws("Bastard")
 t_ha = [w for w in W if w["s"] == t_bastard][0]["e"] + 0.2
 t_digga1 = ws("Digga"); t_messer1 = ws("Messer"); t_chance = ws("Chance")
 t_schick = ws("Schick"); t_probe = ws("Probetrainings"); t_held = ws("Actionheld")
 t_teaser = ws("Und", t_held); t_move1 = ws("Move")
-t_weiss = ws("Weißer"); t_rolle = ws("Rolle"); t_gefaehrlich = ws("gefährlich")
-t_gelb = ws("Gelber"); t_pratzen = ws("Pratzen"); t_aber1 = ws("Aber", t_pratzen); t_zurueck = ws("zurück"); t_clown = ws("Clown")
-t_schwarz = ws("Schwarzer"); t_jahrelang = ws("jahrelang"); t_gummi = ws("Gummi"); t_langsam = ws("langsam", t_gummi)
+t_boxen = ws("Boxen", t_move1); t_pratzen = ws("Pratzen"); t_sand = ws("Sandsäcke"); t_aber1 = ws("Aber", t_sand); t_zurueck = ws("zurück"); t_clown = ws("Clown")
+t_hs = ws("Und", t_clown); t_boxhs = ws("Boxhandschuhe"); t_dabei = ws("dabei")
+t_mma = ws("MMA", t_dabei); t_ringen = ws("ringen"); t_wuergen = ws("würgen"); t_gummi = ws("Gummi"); t_langsam = ws("langsam", t_gummi)
 t_strasse = ws("Auf", t_langsam); t_schnell = ws("schnell", t_strasse); t_nah = ws("nah", t_schnell); t_siehst = ws("siehst")
 t_1983 = ws("Neunzehnhundert"); t_angreifer = ws("Angreifer"); t_meter = ws("sechs"); t_sek = ws("anderthalb")
 t_trainer = ws("Und", t_sek); t_kaempft = ws("kämpft"); t_getroffen = ws("getroffen")
@@ -351,19 +386,19 @@ t_digga4 = ws("Digga", t_km); t_kommentare = ws("Kommentare"); t_rennen = ws("re
 # ================= SZENEN =================
 BGA, BGB, BGC, BGD = BG, "#E1E7EE", "#C7D1DE", "#3A3F5C"
 
-# A1 Hook: Titel ab Sek. 0, er macht schon Kampfsport-Moves (Action-Start)
+# A1 Hook: Titel ab Sek. 0, er boxt schon (Action-Start)
 A1 = (title_bar(TITLE, TAG) + mat(1290)
-      + g("a1-fig", gi("a1", 400, 1290, 1.05, "y", "smug", "both", moods=("shock",)), 1)
-      + g("a1-k", text(640, 820, "HIYAA!", 60, LILA, 900), 0)
-      + pill("a1-p1", 760, 560, "2× pro Woche", "lila", 40, 0) + pill("a1-p2", 760, 660, "Selbstverteidigung ✓", "lila", 38, 0)
+      + g("a1-fig", fighter("a1", 400, 1290, 1.05, "box", "smug", "both", moods=("shock",)), 1)
+      + g("a1-k", text(660, 820, "BAM!", 60, LILA, 900), 0)
+      + pill("a1-p1", 760, 560, "Boxen ✓", "lila", 42, 0) + pill("a1-p2", 760, 660, "MMA ✓", "lila", 42, 0)
       + g("a1-ha", text(170, 640, "HA", 100, RED, 900) + text(270, 560, "HA", 66, RED, 900), 0))
 scene("a1", 0, t_digga1, A1)
 tw(f'tl.to("#a1-fig",{{x:40,duration:.18,yoyo:true,repeat:{int(t_ha / .36) * 2 - 1},ease:"power2.inOut"}},0.2);')
-pop("#a1-k", 0.3, .5); hide("#a1-k", 1.4); pop("#a1-p2", t_verteidigen); pop("#a1-p1", t_zweimal)
+pop("#a1-k", 0.3, .5); hide("#a1-k", 1.4); pop("#a1-p1", t_boxen0); pop("#a1-p2", t_mma0)
 hide("#a1-p1", t_ha); hide("#a1-p2", t_ha); mood("a1", t_ha - .1, "smug", "shock"); pop("#a1-ha", t_ha, .5, .2)
 
-# B Gegen ein Messer keine Chance: Messer schiebt sich rein, Gürtel fällt runter (wörtlich: „Gürtel ab“)
-B = (ground(1290) + gi("b", 330, 1290, 1.1, "b", "smile", "both", moods=("shock",), extra=g("b-sw", drop(48, -470, .4, WATER), 0))
+# B Gegen ein Messer keine Chance
+B = (ground(1290) + fighter("b", 330, 1290, 1.1, "mma", "smile", "both", moods=("shock",), extra=g("b-sw", drop(48, -470, .4, WATER), 0))
      + g("b-k", knife(840, 1010, .9, 180), 1)
      + pill("b-p", 540, 480, "keine Chance", "red", 60, 0))
 scene("b", t_digga1, t_schick, B)
@@ -371,62 +406,63 @@ tw(f'tl.fromTo("#b-k",{{x:600}},{{x:0,duration:.35,ease:"power3.out"}},{t_messer
 mood("b", t_messer1, "smile", "shock"); show("#b-sw", t_messer1 + .2); pop("#b-p", t_chance - .1, .5, .2)
 
 # C Teilen-Aufruf mit Chat-Animation
-vid = (f'<rect x="560" y="700" width="200" height="300" rx="20" fill="{BLUEB}"/>' + text(660, 790, "HIYAA", 30, "#ffffff", 900)
+vid = (f'<rect x="560" y="700" width="200" height="300" rx="20" fill="{BLUEB}"/>' + text(660, 790, "BAM!", 30, "#ffffff", 900)
        + f'<polygon points="640,830 640,910 710,870" fill="#ffffff"/>' + text(660, 975, "Das bist du", 24, "#ffffff", 900))
-C = (big_phone(540, 860, 560, 860, "Kumpel", bubble(320, 640, "Bro ich bin jetzt Kämpfer", False, 28) + g("c-v", vid, 0))
+C = (big_phone(540, 860, 560, 860, "Kumpel", bubble(320, 640, "Bro ich mach jetzt MMA", False, 28) + g("c-v", vid, 0))
      + g("c-a", f'<path d="M 800 520 L 930 420" stroke="{YEL}" stroke-width="22" stroke-linecap="round"/><polygon points="960,395 900,410 940,460" fill="{YEL}"/>', 0)
      + pill("c-p", 540, 330, "Schick das einem Freund", "lila", 46, 1))
 scene("c", t_schick, t_teaser, C)
 pop("#c-v", t_probe, .5, .25); pop("#c-a", t_held)
 
-# D Teaser: verschlossene Box „der einzige Move“
+# D Teaser: verschlossene Kiste „der einzige Move“
 D = (f'<rect x="300" y="620" width="480" height="440" rx="30" fill="#C89A5E" stroke="{INK}" stroke-width="8"/>'
      f'<rect x="300" y="620" width="480" height="110" rx="30" fill="#B5844A" stroke="{INK}" stroke-width="8"/>'
      f'<rect x="490" y="700" width="100" height="90" rx="16" fill="{YEL}" stroke="{INK}" stroke-width="6"/><path d="M 510 700 L 510 670 Q 540 630 570 670 L 570 700" stroke="{INK}" stroke-width="8" fill="none"/>'
      + text(540, 960, "?", 180, "#ffffff", 900) + pill("d-p", 540, 450, "Am Ende: der einzige Move, der hilft", "red", 36, 1))
-scene("d", t_teaser, t_weiss, D)
+scene("d", t_teaser, t_boxen, D)
 
-# E1 Weißer Gürtel: Rolle vorwärts → hält sich für gefährlich
-E1 = (progress_belt(0) + belt_badge("e1-b", "Weißer Gürtel", "white") + mat(1290)
-      + g("e1-r", gi("e1", 0, 0, 1.0, "w", "smug", "down"), 1)
-      + pill("e1-p1", 540, 520, "Rolle vorwärts", "lila", 44, 0)
-      + g("e1-st", "".join(text(760 + dx, 700 + dy, "★", 54, YEL, 900) for dx, dy in ((0, 0), (90, -60), (150, 30))) + pill("e1-p2", 800, 820, "„gefährlich“", "red", 42, 1), 0))
-scene("e1", t_weiss, t_gelb, E1, bg=BGA)
-tw(f'tl.set("#e1-r",{{x:240,y:1290}},{t_weiss:.3f});')
-tw(f'tl.to("#e1-r",{{x:420,rotation:360,svgOrigin:"0 -240",duration:.8,ease:"power1.inOut"}},{t_rolle - .1:.3f});')
-pop("#e1-p1", t_rolle); pop("#e1-st", t_gefaehrlich - .2)
+# E1 Boxen: Pratzen + Sandsack – schlagen nicht zurück – Clownsnase
+E1 = (progress_stage(0) + pill("e1-b", 640, 200, "Stufe 1 · Boxen", "white", 46, 1) + mat(1290)
+      + stick("e1t", 780, 1290, 1.0, "neutral", "both") + pad(680, 1000, .8)
+      + g("e1-sb", sandbag(950, 1100), 0)
+      + g("e1-f", fighter("e1", 330, 1290, 1.05, "box", "smug", "both", extra=g("e1-n", f'<circle cx="0" cy="-406" r="16" fill="{RED}" stroke="{INK}" stroke-width="4"/>', 0)), 1)
+      + g("e1-pow", text(560, 900, "POW!", 64, RED, 900), 0)
+      + pill("e1-p", 540, 500, "Die schlagen nicht zurück", "red", 42, 0))
+scene("e1", t_boxen, t_hs, E1, bg=BGA)
+tw(f'tl.to("#e1-f",{{x:60,duration:.12,yoyo:true,repeat:9,ease:"power2.out"}},{t_pratzen:.3f});')
+pop("#e1-pow", t_pratzen + .1, .5); hide("#e1-pow", t_aber1); pop("#e1-sb", t_sand - .2, .9, .2)
+tw(f'tl.to("#e1-sb",{{rotation:6,svgOrigin:"950 720",duration:.4,yoyo:true,repeat:5,ease:"sine.inOut"}},{t_sand:.3f});')
+pop("#e1-p", t_zurueck - .4); pop("#e1-n", t_clown, .3, .2)
 
-# E2 Gelber Gürtel: haut auf Pratzen – Pratzen schlagen nicht zurück – Clownsnase
-E2 = (progress_belt(1) + belt_badge("e2-b", "Gelber Gürtel", "white") + mat(1290)
-      + stick("e2t", 760, 1290, 1.0, "neutral", "both", extra=g("", ""))
-      + pad(660, 1000, .8)
-      + g("e2-f", gi("e2", 330, 1290, 1.05, "y", "smug", "both", extra=g("e2-n", f'<circle cx="0" cy="-406" r="16" fill="{RED}" stroke="{INK}" stroke-width="4"/>', 0)), 1)
-      + g("e2-pow", text(620, 900, "POW!", 64, RED, 900), 0)
-      + pill("e2-p", 540, 500, "Pratzen schlagen nicht zurück", "red", 40, 0))
-scene("e2", t_gelb, t_schwarz, E2, bg=BGB)
-tw(f'tl.to("#e2-f",{{x:60,duration:.12,yoyo:true,repeat:9,ease:"power2.out"}},{t_pratzen:.3f});')
-pop("#e2-pow", t_pratzen + .1, .5); hide("#e2-pow", t_aber1); pop("#e2-p", t_zurueck - .3); pop("#e2-n", t_clown, .3, .2)
+# E1b Auf der Straße hast du keine Boxhandschuhe dabei
+E1b = (progress_stage(0) + pill("e1b-b", 640, 200, "Stufe 1 · Boxen", "white", 46, 1) + lamp(140, 1290) + ground(1290)
+       + stick("e1b", 460, 1290, 1.05, "smile", "both", moods=("shock",))
+       + g("e1b-g", f'<circle cx="780" cy="760" r="60" fill="{RED}" stroke="{INK}" stroke-width="6"/><circle cx="860" cy="790" r="60" fill="{RED}" stroke="{INK}" stroke-width="6"/>' + xcircle(900, 700, 44), 0)
+       + pill("e1b-p", 540, 520, "Handschuhe? Nicht dabei.", "red", 42, 0))
+scene("e1b", t_hs, t_mma, E1b, bg=BGB)
+pop("#e1b-g", t_boxhs, .6, .2); pop("#e1b-p", t_dabei - .3); mood("e1b", t_dabei, "smile", "shock")
 
-# E3 Schwarzer Gürtel: jahrelang trainiert – Gummimesser, langsam (Schnecke)
-E3 = (progress_belt(2) + belt_badge("e3-b", "Schwarzer Gürtel", "white") + mat(1290)
-      + gi("e3", 300, 1290, 1.05, "b", "smug", "both") + stick("e3p", 800, 1290, 1.0, "smile", "hold")
-      + g("e3-k", knife(780, 1000, .55, 180, "#4F7FD9", "#2E4F99", "GUMMI"), 0)
-      + pill("e3-p1", 540, 480, "10 Jahre Training", "lila", 44, 0)
-      + g("e3-s", snail(560, 1180, .9), 0))
-scene("e3", t_schwarz, t_strasse, E3, bg=BGC)
-pop("#e3-p1", t_jahrelang); pop("#e3-k", t_gummi - .3)
-tw(f'tl.to("#e3-k",{{x:-80,duration:{t_strasse - t_langsam:.2f},ease:"none"}},{t_langsam - .3:.3f});'); pop("#e3-s", t_langsam - .2)
+# E2 MMA: ringen & würgen – Gummimesser, langsam (Schnecke)
+E2 = (octagon_bg() + progress_stage(1) + pill("e2-b", 640, 200, "Stufe 2 · MMA", "white", 46, 1)
+      + fighter("e2", 330, 1290, 1.05, "mma", "smug", "both") + stick("e2p", 800, 1290, 1.0, "smile", "hold")
+      + pill("e2-p1", 300, 520, "ringen ✓", "lila", 42, 0) + pill("e2-p2", 620, 520, "würgen ✓", "lila", 42, 0)
+      + g("e2-k", knife(780, 1000, .55, 180, "#4F7FD9", "#2E4F99", "GUMMI"), 0)
+      + g("e2-s", snail(560, 1180, .9), 0))
+scene("e2", t_mma, t_strasse, E2, bg=BGC)
+pop("#e2-p1", t_ringen); pop("#e2-p2", t_wuergen); pop("#e2-k", t_gummi - .3)
+tw(f'tl.to("#e2-k",{{x:-80,duration:{t_strasse - t_langsam:.2f},ease:"none"}},{t_langsam - .3:.3f});'); pop("#e2-s", t_langsam - .2)
 
-# E4 Straße: schnell, von nah, oft unsichtbar
-E4 = (lamp(140, 1290) + ground(1290) + gi("e4", 420, 1290, 1.05, "b", "smug", "both", moods=("shock",))
-      + shadow_guy("e4s", 860, 1290, 1.05)
-      + g("e4-k", knife(760, 1000, .55, 180), 0)
-      + pill("e4-p1", 230, 500, "schnell", "red", 40, 0) + pill("e4-p2", 520, 500, "von nah", "red", 40, 0) + pill("e4-p3", 820, 500, "unsichtbar", "red", 40, 0))
-scene("e4", t_strasse, t_1983, E4, bg=BGD)
-pop("#e4-p1", t_schnell); pop("#e4-k", t_schnell, .6, .1)
-tw(f'tl.fromTo("#e4-k",{{x:200}},{{x:0,duration:.15,ease:"power4.out"}},{t_schnell:.3f});')
-tw(f'tl.to("#e4s",{{x:-30,duration:.2,ease:"power3.out"}},{t_nah:.3f});'); tw(f'tl.to("#e4-k",{{x:-30,duration:.2,ease:"power3.out"}},{t_nah:.3f});')
-pop("#e4-p2", t_nah); pop("#e4-p3", t_siehst - .2); mood("e4", t_nah + .1, "smug", "shock")
+# E3 Straße: schnell, von nah, oft unsichtbar
+E3 = (lamp(140, 1290) + ground(1290) + progress_stage(2) + pill("e3-b", 640, 200, "Stufe 3 · Straße", "red", 46, 1)
+      + fighter("e3", 420, 1290, 1.05, "mma", "smug", "both", moods=("shock",))
+      + shadow_guy("e3s", 860, 1290, 1.05)
+      + g("e3-k", knife(760, 1000, .55, 180), 0)
+      + pill("e3-p1", 230, 500, "schnell", "red", 40, 0) + pill("e3-p2", 520, 500, "von nah", "red", 40, 0) + pill("e3-p3", 820, 500, "unsichtbar", "red", 40, 0))
+scene("e3", t_strasse, t_1983, E3, bg=BGD)
+pop("#e3-p1", t_schnell); pop("#e3-k", t_schnell, .6, .1)
+tw(f'tl.fromTo("#e3-k",{{x:200}},{{x:0,duration:.15,ease:"power4.out"}},{t_schnell:.3f});')
+tw(f'tl.to("#e3s",{{x:-30,duration:.2,ease:"power3.out"}},{t_nah:.3f});'); tw(f'tl.to("#e3-k",{{x:-30,duration:.2,ease:"power3.out"}},{t_nah:.3f});')
+pop("#e3-p2", t_nah); pop("#e3-p3", t_siehst - .2); mood("e3", t_nah + .1, "smug", "shock")
 
 # F Beweis 1983: 6 Meter in 1,5 Sekunden (Quelle im Bild)
 F = (polaroid(80, 430, 920, 780, -2,
@@ -450,7 +486,7 @@ scene("g", t_trainer, t_ehrlich, G)
 pop("#g-l1", t_trainer + .4); pop("#g-l2", t_kaempft - .2); pop("#g-l3", t_kaempft + .3); pop("#g-p", t_getroffen - .3)
 
 # H Ehrlicher Zusatz: Kampfsport ist trotzdem gut
-H = (pill("h-p0", 540, 420, "Ehrlich gesagt:", "lila", 50, 1) + text(540, 560, "Kampfsport bringt dir …", 52, INK, 900)
+H = (pill("h-p0", 540, 420, "Ehrlich gesagt:", "lila", 50, 1) + text(540, 560, "Boxen & MMA bringen dir …", 52, INK, 900)
      + listrow("h-r0", 120, 700, 840, "Fitness", "check", 44) + listrow("h-r1", 120, 860, 840, "Reflexe", "check", 44)
      + listrow("h-r2", 120, 1020, 840, "Selbstvertrauen", "check", 44) + listrow("h-r3", 120, 1180, 840, "unbesiegbar", "x", 44))
 scene("h", t_ehrlich, t_und_move, H)
@@ -470,7 +506,7 @@ scene("k2", t_weg, t_schaffst, K2)
 
 # K3 Spotlight-Roast: „Und du schaffst nicht mal zwei Kilometer!“ – keucht, Schild 2 km
 K3 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(470)
-      + gi("k3", 470, 1290, 1.2, "b", "sad", "down", extra=f'<circle cx="0" cy="-418" r="54" fill="{PINK}" opacity=".85"/>' + face("sad", 0, -418, INK) + drop(52, -470, .4, WATER) + drop(-56, -450, .35, WATER))
+      + fighter("k3", 470, 1290, 1.2, "mma", "sad", "down", extra=f'<circle cx="0" cy="-418" r="54" fill="{PINK}" opacity=".85"/>' + face("sad", 0, -418, INK) + drop(52, -470, .4, WATER) + drop(-56, -450, .35, WATER))
       + g("k3-km", f'<rect x="760" y="560" width="220" height="140" rx="16" fill="#ffffff" stroke="{INK}" stroke-width="6"/><line x1="870" y1="700" x2="870" y2="1290" stroke="#9AA3B5" stroke-width="14"/>' + text(870, 655, "2 km", 64, INK, 900), 0)
       + g("k3-x", xcircle(975, 565, 34), 0))
 scene("k3", t_schaffst, t_digga4, K3, dark=True)
@@ -479,10 +515,10 @@ tw(f'tl.to("#k3",{{y:-8,duration:.25,yoyo:true,repeat:{int((t_digga4 - t_schaffs
 
 # L Kommentar-Aufruf + Loop: Titel wieder da, er macht wieder Moves
 cm = (f'<rect x="120" y="1020" width="840" height="190" rx="30" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
-      + f'<circle cx="200" cy="1080" r="34" fill="{PINK}" stroke="{INK}" stroke-width="4"/>' + text(260, 1094, "Karate? Boxen? MMA?", 44, INK, 900, "start")
+      + f'<circle cx="200" cy="1080" r="34" fill="{PINK}" stroke="{INK}" stroke-width="4"/>' + text(260, 1094, "Boxer oder MMA?", 44, INK, 900, "start")
       + text(260, 1170, "Antworten", 30, "#9A9088", 800, "start"))
 L = (title_bar(TITLE, TAG) + mat(1000)
-     + g("l-fig", gi("l", 400, 990, .95, "y", "smug", "both"), 1)
+     + g("l-fig", fighter("l", 400, 990, .95, "box", "smug", "both"), 1)
      + g("l-c", cm, 0) + g("l-ar", f'<path d="M 540 1240 L 540 1340" stroke="{YEL}" stroke-width="20" stroke-linecap="round"/><polygon points="500,1320 580,1320 540,1380" fill="{YEL}"/>', 0))
 scene("l", t_digga4, TOTAL, L)
 pop("#l-c", t_kommentare - .2, .8, .2); pop("#l-ar", t_kommentare + .2)

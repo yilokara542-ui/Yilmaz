@@ -1,29 +1,27 @@
-# 37 – Skript: „Kampfsport hilft?“ (Kampfsport #37)
+# 37 – Skript: „Boxen & MMA?“ (Kampfsport #37, v2)
 
-Wunschthema des Users (Pflichtsatz „Gegen ein Messer hast du trotzdem keine Chance.“ direkt nach dem Hook) · Stimme **„DiMario – Moderator“** · eine durchgehende Aufnahme in Originaltempo (70,9 s) + 1,5 s Nachlauf = 72,4 s · Hook „Du Opfer denkst, …, du Bastard?“ · Mini-Roast „du Clown“ · Flüster-Twist „Wegrennen, du Bastard.“ (alle Schimpfwörter nur hörbar) · 4× „Digga“.
+Wunschthema des Users · **v2 (Feedback 02.12.): Kampfsportarten = Boxen und MMA** (statt Gürtel-Stufen) · Pflichtsatz „Gegen ein Messer hast du trotzdem keine Chance.“ direkt nach dem Hook · Stimme **„DiMario – Moderator“** · eine durchgehende Aufnahme (71,4 s) + 1,5 s Nachlauf = 72,9 s · Hook „Du Opfer denkst, …, du Bastard?“ · Mini-Roast „du Clown“ · Flüster-Twist „Wegrennen, du Bastard.“ (alle Schimpfwörter nur hörbar) · 4× „Digga“.
 
-**Provokation für Kommentare:** Gürtel-Stufen werden einzeln geroastet (Weiß → Gelb → Schwarz), Ende mit Kommentar-Aufruf „Schreib in die Kommentare, welchen Kampfsport du machst …“ – Kampfsportler fühlen sich angesprochen und verteidigen sich in den Kommentaren. Gewalt bleibt cartoonhaft (kein Blut, kein Treffer im Bild), Botschaft ist ehrlich: Abstand + Wegrennen.
-
-**Aufbau nach 11d:** Gürtel als Ebenen mit Badge + Gürtel-Symbol oben links · Hintergrund wird dunkler (Creme → Hellblau → Blaugrau → Nacht-Straße) · Teilen-Aufruf mit Chat nach 9 s · Teaser „am Ende der einzige Move, der funktioniert“ (verschlossene Kiste, geht am Ende auf) · Quelle im Bild · ehrlicher Zusatz · Flüster-Twist → Spotlight-Roast · Loop (Titel + er macht wieder Moves).
+**Provokation:** Boxer und MMA-Kämpfer werden stufenweise geroastet (Stufe 1 Boxen → Stufe 2 MMA → Stufe 3 Straße, Symbol oben links, Hintergrund wird dunkler), Ende mit Kommentar-Aufruf „Schreib in die Kommentare, ob du Boxer oder MMA-Kämpfer bist …“. Gewalt cartoonhaft, ehrliche Botschaft (Abstand + Wegrennen).
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
-| 0–5,9 s | Du Opfer denkst, du kannst dich verteidigen, weil du zweimal die Woche Kampfsport machst, du Bastard? *(lacht)* | Titelkarte, Figur im Kampfanzug macht schon Moves („HIYAA!“), „2× pro Woche“, „Selbstverteidigung ✓“, „HA HA“ |
-| 6–9 s | Digga, gegen ein Messer hast du trotzdem keine Chance. | Messer schiebt sich ins Bild, Schock + Schweißtropfen, „keine Chance“ |
-| 9–13,7 s | Schick das an den Freund, der nach drei Probetrainings denkt, er ist ein Actionheld. | Chat „Bro ich bin jetzt Kämpfer“, Video „Das bist du“, Pfeil |
-| 13,8–17,4 s | Und am Ende kommt der einzige Move, der wirklich funktioniert. | Verschlossene Kiste „?“ |
-| 17,5–21,9 s | Weißer Gürtel: Du kannst eine Rolle vorwärts und hältst dich für gefährlich. | Badge, Rolle vorwärts, Sterne „gefährlich“ |
-| 22–27 s | Gelber Gürtel: Du haust auf Pratzen. Aber Pratzen schlagen nicht zurück, du Clown. | Schläge auf Pratze („POW!“), Clownsnase |
-| 27,1–34 s | Schwarzer Gürtel: Digga, du hast jahrelang trainiert. Aber im Training ist das Messer aus Gummi und kommt langsam. | „10 Jahre Training“, blaues Gummimesser, Schnecke |
-| 34,1–38,5 s | Auf der Straße kommt es schnell, von nah, und oft siehst du es gar nicht. | Nacht-Straße, Schattengestalt, „schnell · von nah · unsichtbar“ |
-| 38,5–45,4 s | 1983 hat ein Polizeitrainer gezeigt: Ein Angreifer schafft sechs Meter in nur anderthalb Sekunden. | Polaroid 1983: Läufer über 6 Meter, Stoppuhr 1,5 s, Quelle |
-| 45,5–50,6 s | Und selbst Kampfsport-Trainer sagen: Wer gegen ein Messer kämpft, wird fast sicher getroffen. | Trainer mit Pfeife + Klemmbrett „Abstand! · Weg hier! · nicht kämpfen“ |
-| 50,8–58,4 s | Ehrlich gesagt: Kampfsport ist trotzdem gut. Fitness, Reflexe, Selbstvertrauen. Nur unbesiegbar macht er dich nicht. | ✓ Fitness/Reflexe/Selbstvertrauen, ✕ unbesiegbar |
-| 58,6–61 s | Und der einzige Move, der wirklich funktioniert? | Kiste geht auf |
-| 61,3–62,8 s | Wegrennen, du Bastard. *(flüstert)* | Lippen „*flüster*“ + „WEGRENNEN“ |
-| 63,1–65,3 s | Und du schaffst nicht mal zwei Kilometer! *(laut)* | Spotlight, keuchende Figur, Schild „2 km“ ✕ |
-| 65,6–72,4 s | Digga, schreib in die Kommentare, welchen Kampfsport du machst, und ich sag dir, wie schnell du rennen musst. | Loop: Titelkarte, Kommentar „Karate? Boxen? MMA?“, Pfeil nach unten |
+| 0–5,8 s | Du Opfer denkst, du kannst dich verteidigen, weil du Boxen und MMA machst, du Bastard? *(lacht)* | Titelkarte „Boxen & MMA?“, Boxer tänzelt („BAM!“), „Boxen ✓“, „MMA ✓“, „HA HA“ |
+| 6–9,1 s | Digga, gegen ein Messer hast du trotzdem keine Chance. | Messer schiebt sich rein, Schock, „keine Chance“ |
+| 9,2–13,5 s | Schick das an den Freund, der nach drei Probetrainings denkt, er ist ein Actionheld. | Chat „Bro ich mach jetzt MMA“, Video „Das bist du“ |
+| 13,6–17,2 s | Und am Ende kommt der einzige Move, der wirklich funktioniert. | Verschlossene Kiste „?“ |
+| 17,4–22,3 s | Boxen: Du haust auf Pratzen und Sandsäcke. Aber die schlagen nicht zurück, du Clown. | Stufe 1: Schläge auf Pratze („POW!“), Sandsack schwingt, Clownsnase |
+| 22,4–25,9 s | Und deine Boxhandschuhe hast du auf der Straße sowieso nicht dabei. | Straße, Handschuhe ✕, „Handschuhe? Nicht dabei.“ |
+| 26–32,7 s | MMA: Digga, du kannst ringen und würgen. Aber im Training ist das Messer aus Gummi und kommt langsam. | Stufe 2: Octagon, „ringen ✓ würgen ✓“, Gummimesser, Schnecke |
+| 32,8–37,2 s | Auf der Straße kommt es schnell, von nah, und oft siehst du es gar nicht. | Stufe 3: Nacht-Straße, Schattengestalt, „schnell · von nah · unsichtbar“ |
+| 37,2–44,2 s | 1983 hat ein Polizeitrainer gezeigt: Ein Angreifer schafft sechs Meter in nur anderthalb Sekunden. | Polaroid 1983, Läufer 6 m, Stoppuhr 1,5 s, Quelle |
+| 44,3–49,2 s | Und selbst Kampfsport-Trainer sagen: Wer gegen ein Messer kämpft, wird fast sicher getroffen. | Trainer + Klemmbrett „Abstand! · Weg hier! · nicht kämpfen“ |
+| 49,5–57,9 s | Ehrlich gesagt: Boxen und MMA sind trotzdem gut. Fitness, Reflexe, Selbstvertrauen. Nur unbesiegbar machen sie dich nicht. | ✓/✕-Liste |
+| 58,1–60,4 s | Und der einzige Move, der wirklich funktioniert? | Kiste geht auf |
+| 60,7–62,2 s | Wegrennen, du Bastard. *(flüstert)* | Lippen „*flüster*“ + „WEGRENNEN“ |
+| 62,5–64,8 s | Und du schaffst nicht mal zwei Kilometer! *(laut)* | Spotlight, keuchender MMA-Kämpfer, Schild „2 km“ ✕ |
+| 65,2–72,9 s | Digga, schreib in die Kommentare, ob du Boxer oder MMA-Kämpfer bist, und ich sag dir, wie schnell du rennen musst. | Loop: Titelkarte, Kommentar „Boxer oder MMA?“, Pfeil |
 
-**Fakten:** Dennis Tueller, „How Close Is Too Close?“, SWAT Magazine 1983 („21-Fuß-Regel“: ein Angreifer überbrückt ca. 6,4 m in rund 1,5 s). Gängige Lehrmeinung in Selbstverteidigung/Polizeitraining: bei Messerangriffen mit Treffern rechnen, Abstand und Flucht vor Kampf. Ehrlicher Zusatz: Kampfsport bringt Fitness, Reflexe, Selbstvertrauen – nur nicht Unbesiegbarkeit.
-**Caption:** Kampfsport vs. Messer – wer gewinnt? 🥋🔪 #kampfsport #selbstverteidigung #mma #boxen #roast
-**Angepinnter Kommentar:** Welcher Kampfsport, welcher Gürtel? Ich sag dir, wie schnell du rennen musst 👇🏃
+**Fakten:** Dennis Tueller, „How Close Is Too Close?“, SWAT Magazine 1983 (ca. 6,4 m in rund 1,5 s). Lehrmeinung Selbstverteidigung/Polizei: bei Messer mit Treffern rechnen, Abstand und Flucht vor Kampf.
+**Caption:** Boxen & MMA gegen ein Messer? 🥊🔪 #boxen #mma #selbstverteidigung #kampfsport #roast
+**Angepinnter Kommentar:** Boxer oder MMA? Schreib's rein – ich sag dir, wie schnell du rennen musst 👇🏃
