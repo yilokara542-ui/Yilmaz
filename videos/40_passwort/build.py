@@ -449,6 +449,13 @@ def progress3(cur, labels=("123456", "Name+Jahr", "Überall gleich")):
     return out
 
 
+def lockphone(x, y, w=440, h=820, screen="", scr="#1F2433"):
+    """Handy (Sperrbildschirm), (x,y) = Mitte."""
+    return (f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="60" fill="#3A3A44" stroke="{INK}" stroke-width="8"/>'
+            f'<rect x="{x - w / 2 + 20}" y="{y - h / 2 + 20}" width="{w - 40}" height="{h - 40}" rx="44" fill="{scr}"/>'
+            f'<rect x="{x - 50}" y="{y - h / 2 + 34}" width="100" height="22" rx="11" fill="#0E0D12"/>' + screen)
+
+
 def laptop(x, y, w=520, screen=""):
     h = w * .62
     return (f'<rect x="{x - w / 2}" y="{y - h}" width="{w}" height="{h}" rx="22" fill="#3A3A44" stroke="{INK}" stroke-width="7"/>'
@@ -496,16 +503,26 @@ t_digga4 = ws("Digga", t_name2); t_computer = ws("Computer"); t_teil2 = ws("Teil
 # ================= SZENEN =================
 BGA, BGB, BGC = BG, "#E1E7EE", "#C7D1DE"
 
-# A1 Hook: Titel ab Sek. 0, er tippt schon sein Passwort (Action-Start)
-dots = "".join(f'<circle id="a1-d{k}" cx="{450 + k * 36}" cy="760" r="11" fill="{INK}" opacity="0"/>' for k in range(6))
+# A1 Hook: Titel ab Sek. 0, er tippt schon seinen Handy-Code (Action-Start)
+PX, PY = 650, 880
+keys = ""
+for n, lab in enumerate(["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", ""]):
+    if not lab:
+        continue
+    kx = PX - 120 + (n % 3) * 120; ky = PY - 120 + (n // 3) * 110
+    keys += (f'<circle cx="{kx}" cy="{ky}" r="46" fill="#3A4157"/>' + text(kx, ky + 15, lab, 42, "#ffffff", 800)
+             + (f'<circle id="a1-k{lab}" cx="{kx}" cy="{ky}" r="46" fill="#ffffff" opacity="0"/>' if lab in "123456" else ""))
+dots = "".join(f'<circle cx="{PX - 100 + k * 40}" cy="{PY - 210}" r="11" fill="none" stroke="#ffffff" stroke-width="3"/>'
+               f'<circle id="a1-d{k}" cx="{PX - 100 + k * 40}" cy="{PY - 210}" r="11" fill="#ffffff" opacity="0"/>' for k in range(6))
 A1 = (title_bar(TITLE, TAG) + ground(1290)
-      + laptop(640, 960, 560, text(640, 690, "Login", 40, INK, 900) + f'<rect x="420" y="720" width="440" height="80" rx="14" fill="#F3F1EE" stroke="{INK}" stroke-width="4"/>' + dots
-               + g("a1-ok", f'<rect x="500" y="830" width="280" height="64" rx="16" fill="#7BD88F" stroke="{INK}" stroke-width="4"/>' + text(640, 874, "sicher ✓", 36, INK, 900), 0))
-      + g("a1-fig", stick("a1", 200, 1290, 1.0, "smug", "hold", moods=("shock",)), 1)
+      + lockphone(PX, PY, 440, 820, text(PX, PY - 300, "21:47", 56, "#ffffff", 900) + text(PX, PY - 250, "Code eingeben", 28, "#C9CED6", 800) + dots + keys
+                  + g("a1-ok", f'<rect x="{PX - 140}" y="{PY + 300}" width="280" height="64" rx="16" fill="#7BD88F" stroke="{INK}" stroke-width="4"/>' + text(PX, PY + 344, "sicher ✓", 36, INK, 900), 0))
+      + g("a1-fig", stick("a1", 210, 1290, 1.0, "smug", "hold", moods=("shock",)), 1)
       + g("a1-ha", text(170, 640, "HA", 100, RED, 900) + text(270, 560, "HA", 66, RED, 900), 0))
 scene("a1", 0, t_digga1, A1)
 for k in range(6):
-    show(f"#a1-d{k}", 0.25 + k * 0.28)
+    tt = 0.25 + k * 0.28
+    show(f"#a1-d{k}", tt); tw(f'tl.fromTo("#a1-k{k + 1}",{{opacity:.6}},{{opacity:0,duration:.2}},{tt:.3f});')
 pop("#a1-ok", t_sicher0); mood("a1", t_ha - .1, "smug", "shock"); pop("#a1-ha", t_ha, .5, .2); hide("#a1-ok", t_ha)
 
 # B Fahrradschloss aus Pappe (wörtlich) – fällt auseinander
@@ -578,10 +595,12 @@ scene("k3", t_weil, t_digga4, K3, dark=True)
 pop("#k3-pw", t_weil + .2, .6, .2)
 
 # L Teil-2-Cliffhanger: Computer knackt … ?? Sekunden
-bar_ = (f'<rect x="300" y="760" width="480" height="40" rx="12" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
-        f'<g id="l-bar"><rect x="306" y="766" width="468" height="28" rx="8" fill="{RED}"/></g>')
-L = (laptop(540, 1000, 600, text(540, 700, "Knacke Passwort …", 40, INK, 900) + bar_ + text(540, 880, "?? Sekunden", 56, RED, 900))
-     + g("l-t2", text(540, 1240, "TEIL 2", 130, RED, 900), 0))
+bar_ = (f'<rect x="370" y="780" width="340" height="40" rx="12" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
+        f'<g id="l-bar"><rect x="376" y="786" width="328" height="28" rx="8" fill="{RED}"/></g>')
+lock_ic = (f'<path d="M 510 620 L 510 590 Q 510 555 540 555 Q 570 555 570 590 L 570 620" stroke="#ffffff" stroke-width="10" fill="none"/>'
+           f'<rect x="495" y="615" width="90" height="70" rx="12" fill="#ffffff"/>')
+L = (lockphone(540, 820, 440, 760, lock_ic + text(540, 750, "Code knacken …", 36, "#ffffff", 900) + bar_ + text(540, 900, "?? Sekunden", 52, RED, 900))
+     + g("l-t2", text(540, 1330, "TEIL 2", 120, RED, 900), 0))
 scene("l", t_digga4, TOTAL, L, dark=True)
 tw(f'tl.fromTo("#l-bar",{{scaleX:0,transformOrigin:"0% 50%"}},{{scaleX:.85,duration:{TOTAL - t_digga4 - .5:.2f},ease:"power1.inOut"}},{t_digga4:.3f});')
 pop("#l-t2", t_teil2, .5, .25)
