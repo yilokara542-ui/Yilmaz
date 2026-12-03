@@ -19,12 +19,11 @@ def splash(t0):
     noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
     for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
-for k in ("t_sicher0", "t_pappe", "t_dasselbe0", "t_beliebt", "t_hacker1", "t_name", "t_kevin", "t_profil", "t_gehackt", "t_lang", "t_jede", "t_2fa", "t_manager"):
+for k in ("t_sicher0", "t_pappe", "t_hallo", "t_ausr2", "t_milliarden", "t_beliebt", "t_hacker1", "t_name", "t_kevin", "t_profil", "t_gehackt", "t_lang", "t_jede", "t_2fa", "t_manager"):
     pop(C[k], 880)
 for k in range(6): tap(0.25 + k * .28)
 for k in ("t_stufe1", "t_stufe2", "t_stufe3"): tone(C[k], 523, 784, .25, .12, .15)
 for k in range(5): tone(C["t_gehackt"] + (k * .3 if k else 0) + (C["t_auto"] - C["t_gehackt"] if k else 0), 1200, 1600, .08, .08, .04)
-tone(C["t_teaser"], 500, 900, .5, .12, .3); noise(C["t_schick"], .35, .1, 10, .25); tone(C["t_benutzt"], 900, 1400, .15, .1, .05)
 noise(C["t_pappe"] + .3, .3, .1, 6, .3)
 tone(C["t_ex"] - .5, 300, 600, .4, .1, .2)
 tone(C["t_weil"], 140, 70, .6, .3, .25); tone(C["t_teil2"], 200, 100, .8, .25, .4)

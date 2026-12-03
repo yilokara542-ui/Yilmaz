@@ -1,10 +1,8 @@
 Du Opfer denkst, dein Passwort ist sicher, du Bastard?
 Digga, dein Passwort ist so sicher wie ein Fahrradschloss aus Pappe.
-Schick das an den Freund, der überall dasselbe Passwort benutzt.
-Und am Ende verrate ich dir, wer dein Passwort am schnellsten knackt.
-Stufe eins: eins, zwei, drei, vier, fünf, sechs. Digga, das ist jedes Jahr wieder eins der beliebtesten Passwörter in Deutschland. Hacker probieren es als Allererstes.
-Stufe zwei: dein Name und dein Geburtsjahr. Kevin zweitausenddrei mit Ausrufezeichen. Das steht alles auf deinem Profil, du Clown.
-Stufe drei: überall dasselbe Passwort. Wird eine Seite gehackt, probieren Hacker deine Daten automatisch auf allen anderen Seiten aus.
-Ehrlich gesagt: Ein langes Passwort, für jede Seite ein anderes, und Zwei-Faktor-Schutz halten die meisten Angriffe auf. Ein Passwort-Manager merkt sie sich für dich.
+Stufe eins: eins, zwei, drei, vier, fünf, sechs. Digga, das ist jedes Jahr wieder eins der beliebtesten Passwörter in Deutschland. Direkt dahinter: hallo, passwort und qwertz. Hacker probieren genau diese Listen als Allererstes.
+Stufe zwei: dein Name und dein Geburtsjahr. Kevin zweitausenddrei mit Ausrufezeichen. Das steht alles auf deinem Profil, du Clown. Und das Ausrufezeichen am Ende? Das probieren Hacker sowieso automatisch mit.
+Stufe drei: überall dasselbe Passwort. Im Netz kursieren Milliarden geleakte Zugangsdaten. Wird eine Seite gehackt, probieren Hacker deine Daten automatisch auf allen anderen Seiten aus.
+Ehrlich gesagt: Am sichersten sind vier zufällige Wörter hintereinander, für jede Seite ein anderes Passwort, und Zwei-Faktor-Schutz. Ein Passwort-Manager merkt sie sich für dich.
 Und wer knackt dein Passwort am schnellsten? Deine Ex, du Bastard. Weil es ihr Name ist!
 Digga, und wie schnell ein Computer dein Passwort wirklich knackt, kommt in Teil zwei.

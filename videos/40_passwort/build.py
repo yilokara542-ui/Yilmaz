@@ -486,12 +486,10 @@ def trophy(x, y, s=1.0):
 t_passwort0 = ws("Passwort"); t_sicher0 = ws("sicher"); t_bastard = ws("Bastard")
 t_ha = [w for w in W if w["s"] == t_bastard][0]["e"] + 0.2
 t_digga1 = ws("Digga"); t_fahrrad = ws("Fahrradschloss"); t_pappe = ws("Pappe")
-t_schick = ws("Schick"); t_dasselbe0 = ws("dasselbe"); t_benutzt = ws("benutzt")
-t_teaser = ws("Und", t_benutzt); t_knackt1 = ws("knackt")
-t_stufe1 = ws("Stufe"); t_123 = ws("eins", t_stufe1 + 0.6); t_sechs = ws("sechs"); t_beliebt = ws("beliebtesten"); t_hacker1 = ws("Hacker"); t_aller = ws("Allererstes")
-t_stufe2 = ws("Stufe", t_aller); t_name = ws("Name"); t_geburt = ws("Geburtsjahr"); t_kevin = ws("Kevin"); t_profil = ws("Profil"); t_clown = ws("Clown")
-t_stufe3 = ws("Stufe", t_clown); t_dasselbe = ws("dasselbe", t_stufe3); t_gehackt = ws("gehackt"); t_auto = ws("automatisch"); t_allen = ws("allen")
-t_ehrlich = ws("Ehrlich"); t_lang = ws("langes"); t_jede = ws("jede", t_lang); t_2fa = ws("ZweiFaktor"); t_manager = ws("PasswortManager")
+t_stufe1 = ws("Stufe"); t_123 = ws("eins", t_stufe1 + 0.6); t_sechs = ws("sechs"); t_beliebt = ws("beliebtesten"); t_hallo = ws("hallo"); t_hacker1 = ws("Hacker"); t_aller = ws("Allererstes")
+t_stufe2 = ws("Stufe", t_aller); t_name = ws("Name"); t_geburt = ws("Geburtsjahr"); t_kevin = ws("Kevin"); t_profil = ws("Profil"); t_clown = ws("Clown"); t_ausr2 = ws("Ausrufezeichen", t_clown)
+t_stufe3 = ws("Stufe", t_clown); t_dasselbe = ws("dasselbe", t_stufe3); t_milliarden = ws("Milliarden"); t_gehackt = ws("gehackt"); t_auto = ws("automatisch"); t_allen = ws("allen")
+t_ehrlich = ws("Ehrlich"); t_lang = ws("vier", t_ehrlich); t_jede = ws("jede", t_lang); t_2fa = ws("ZweiFaktor"); t_manager = ws("PasswortManager")
 t_und_wer = ws("Und", t_manager); t_ex = ws("Deine", t_und_wer); t_weil = ws("Weil", t_ex); t_name2 = ws("Name", t_weil)
 t_digga4 = ws("Digga", t_name2); t_computer = ws("Computer"); t_teil2 = ws("Teil", t_computer)
 
@@ -512,34 +510,19 @@ pop("#a1-ok", t_sicher0); mood("a1", t_ha - .1, "smug", "shock"); pop("#a1-ha", 
 
 # B Fahrradschloss aus Pappe (wörtlich) – fällt auseinander
 B = (g("b-l", padlock(540, 860, 1.6), 1) + pill("b-p", 540, 420, "so sicher wie Pappe", "red", 52, 0))
-scene("b", t_digga1, t_schick, B)
+scene("b", t_digga1, t_stufe1, B)
 pop("#b-p", t_pappe - .2)
 tw(f'tl.to("#b-l",{{rotation:-14,y:120,duration:.35,ease:"power2.in",svgOrigin:"540 1100"}},{t_pappe + .3:.3f});')
-
-# C Teilen-Aufruf
-vid = (f'<rect x="560" y="700" width="200" height="300" rx="20" fill="{BLUEB}"/>' + text(660, 790, "123456", 30, "#ffffff", 900)
-       + f'<polygon points="640,830 640,910 710,870" fill="#ffffff"/>' + text(660, 975, "Das bist du", 24, "#ffffff", 900))
-C = (big_phone(540, 860, 560, 860, "Kumpel", bubble(320, 640, "Ich nehm überall dasselbe", False, 28) + g("c-v", vid, 0))
-     + g("c-a", f'<path d="M 800 520 L 930 420" stroke="{YEL}" stroke-width="22" stroke-linecap="round"/><polygon points="960,395 900,410 940,460" fill="{YEL}"/>', 0)
-     + pill("c-p", 540, 330, "Schick das einem Freund", "lila", 46, 1))
-scene("c", t_schick, t_teaser, C)
-pop("#c-v", t_dasselbe0, .5, .25); pop("#c-a", t_benutzt)
-
-# D Teaser: Kiste „wer knackt dein Passwort am schnellsten?“
-D = (f'<rect x="300" y="620" width="480" height="440" rx="30" fill="#C89A5E" stroke="{INK}" stroke-width="8"/>'
-     f'<rect x="300" y="620" width="480" height="110" rx="30" fill="#B5844A" stroke="{INK}" stroke-width="8"/>'
-     f'<rect x="490" y="700" width="100" height="90" rx="16" fill="{YEL}" stroke="{INK}" stroke-width="6"/><path d="M 510 700 L 510 670 Q 540 630 570 670 L 570 700" stroke="{INK}" stroke-width="8" fill="none"/>'
-     + text(540, 960, "?", 180, "#ffffff", 900) + pill("d-p", 540, 450, "Am Ende: wer es am schnellsten knackt", "red", 36, 1))
-scene("d", t_teaser, t_stufe1, D)
 
 # E1 Stufe 1: 123456 – Platz 1, Hacker probieren es zuerst (Quelle)
 E1 = (progress3(0) + pill("e1-b", 700, 200, "Stufe 1", "white", 46, 1)
       + pwfield(540, 560, 600, "123456", "e1-f", INK, 80, 0)
-      + g("e1-t", trophy(540, 860, 1.2) + text(540, 1000, "jedes Jahr ganz oben", 44, RED, 900), 0)
-      + g("e1-h", shadow_guy("e1s", 950, 1290, .6) + bubble(540, 1110, "probier ich zuerst", False, 28), 0)
+      + g("e1-t", trophy(540, 820, 1.0) + text(540, 950, "jedes Jahr ganz oben", 44, RED, 900), 0)
+      + g("e1-l", pill("e1-l1", 260, 1060, "hallo", "white", 40, 1) + pill("e1-l2", 540, 1060, "passwort", "white", 40, 1) + pill("e1-l3", 820, 1060, "qwertz", "white", 40, 1), 0)
+      + g("e1-h", shadow_guy("e1s", 1000, 1290, .5) + bubble(400, 1200, "Liste: probier ich zuerst", False, 28), 0)
       + pill("e1-src", 540, 1330, "Quelle: Hasso-Plattner-Institut, jährliche Passwort-Rangliste", "white", 26, 1))
 scene("e1", t_stufe1, t_stufe2, E1, bg=BGA)
-tw(f'tl.set("#e1-f",{{opacity:1}},{t_123:.3f});'); pop("#e1-t", t_beliebt - .3, .7, .2); pop("#e1-h", t_hacker1)
+tw(f'tl.set("#e1-f",{{opacity:1}},{t_123:.3f});'); pop("#e1-t", t_beliebt - .3, .7, .2); pop("#e1-l", t_hallo - .2, .8); pop("#e1-h", t_hacker1)
 
 # E2 Stufe 2: Name + Geburtsjahr – steht auf deinem Profil
 prof = (f'<rect x="150" y="440" width="380" height="520" rx="30" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
@@ -550,25 +533,27 @@ E2 = (progress3(1) + pill("e2-b", 700, 200, "Stufe 2", "white", 46, 1) + g("e2-p
       + pwfield(770, 640, 430, "Kevin2003!", "e2-f", RED, 54, 0)
       + g("e2-ar", f'<path d="M 540 700 Q 620 760 700 700" stroke="{RED}" stroke-width="8" fill="none"/><polygon points="712,692 690,690 702,712" fill="{RED}"/>', 0)
       + g("e2-c", stick("e2s", 770, 1290, .75, "smug", "down", extra=f'<circle cx="0" cy="-406" r="16" fill="{RED}" stroke="{INK}" stroke-width="4"/>'), 0)
-      + pill("e2-p", 540, 1060, "steht alles auf deinem Profil", "red", 42, 0))
+      + pill("e2-p", 540, 1060, "steht alles auf deinem Profil", "red", 42, 0)
+      + pill("e2-p2", 540, 1060, "„!“ am Ende? Wird automatisch mitprobiert", "red", 36, 0))
 scene("e2", t_stufe2, t_stufe3, E2, bg=BGB)
-pop("#e2-pr", t_name - .2, .9, .2); pop("#e2-f", t_kevin - .1); pop("#e2-ar", t_profil - .3); pop("#e2-p", t_profil - .3); pop("#e2-c", t_clown - .1, .8)
+pop("#e2-pr", t_name - .2, .9, .2); pop("#e2-f", t_kevin - .1); pop("#e2-ar", t_profil - .3); pop("#e2-p", t_profil - .3); pop("#e2-c", t_clown - .1, .8); hide("#e2-c", t_ausr2 - .8); hide("#e2-p", t_ausr2 - .8); pop("#e2-p2", t_ausr2 - .8)
 
 # E3 Stufe 3: überall dasselbe Passwort – ein Schlüssel öffnet alles
 tiles = [("Mail", BLUEB, 240, 760), ("Shop", "#F4A23E", 540, 760), ("Social", "#C04FD0", 840, 760), ("Bank", "#2E8B57", 390, 990), ("Game", "#E3454C", 690, 990)]
 E3 = (progress3(2) + pill("e3-b", 700, 200, "Stufe 3", "red", 46, 1) + pwfield(540, 480, 520, "überall: Kevin2003!", None, INK, 40)
       + "".join(tile(x, y, l, c) + g(f"e3-o{k}", f'<rect x="{x - 90}" y="{y - 90}" width="180" height="180" rx="36" fill="#000000" opacity=".35"/>' + f'<rect x="{x - 70}" y="{y + 24}" width="140" height="44" rx="12" fill="{RED}"/>' + text(x, y + 56, "OFFEN", 28, "#ffffff", 900), 0) for k, (l, c, x, y) in enumerate(tiles))
       + g("e3-x", xcircle(240, 640, 40) + text(240, 585, "gehackt", 30, RED, 900), 0)
-      + pill("e3-p", 540, 1200, "automatisch überall ausprobiert", "red", 40, 0))
+      + pill("e3-m", 540, 1180, "Milliarden geleakte Logins im Netz", "red", 40, 0)
+      + pill("e3-p", 540, 1300, "automatisch überall ausprobiert", "red", 40, 0))
 scene("e3", t_stufe3, t_ehrlich, E3, bg=BGC)
 pop("#e3-x", t_gehackt - .2); pop("#e3-o0", t_gehackt)
 for k in range(1, 5):
     pop(f"#e3-o{k}", t_auto + (k - 1) * .3)
-pop("#e3-p", t_allen - .2)
+pop("#e3-m", t_milliarden - .1); pop("#e3-p", t_allen - .2)
 
 # H Ehrlicher Zusatz: so geht's richtig
 H = (pill("h-p0", 540, 420, "Ehrlich gesagt:", "lila", 50, 1)
-     + listrow("h-r0", 120, 580, 840, "lang (12+ Zeichen)", "check", 44) + listrow("h-r1", 120, 730, 840, "jede Seite ein anderes", "check", 44)
+     + listrow("h-r0", 120, 580, 840, "4 zufällige Wörter", "check", 44) + listrow("h-r1", 120, 730, 840, "jede Seite ein anderes", "check", 44)
      + listrow("h-r2", 120, 880, 840, "Zwei-Faktor-Schutz an", "check", 44) + listrow("h-r3", 120, 1030, 840, "Passwort-Manager", "check", 44))
 scene("h", t_ehrlich, t_und_wer, H)
 pop("#h-r0", t_lang - .1, .85); pop("#h-r1", t_jede - .1, .85); pop("#h-r2", t_2fa - .1, .85); pop("#h-r3", t_manager - .1, .85)
