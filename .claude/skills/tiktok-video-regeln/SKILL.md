@@ -290,7 +290,7 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 - Sprecher **ruhig, trocken, sarkastisch** (nicht hyperenergetisch), deutliches normales Tempo ≈ **2,4 Wörter/s**, kurze Pausen 0,25–0,5 s zwischen Sätzen; Roast-Zeilen mit leicht abfälligem Unterton.
 - **Keine Hintergrundmusik** (Pausen fast still), höchstens sehr dezente Effekte (Pop, Wisch, „Ha“). Lautheit ≈ −16 bis −14 LUFS.
 - ElevenLabs-Tags z. B. `[dry, sarcastic, calm]`, bei Pointen `[deadpan]`.
-- **Stimme (ab 01.12., User-Wunsch):** ElevenLabs-Bibliotheksstimme **„DiMario – Moderator“** (voice_id `DQ4rTqXxHr077oQgsA9D`), Modell `eleven_v4`, 1 Take – energisch, frech, sarkastisch; passt zum trockenen Roast-Humor. Vorher: „Voice Commander Xtreme“ (`Tsns2HvNFKfGiNjllgqo`, 30.11.–01.12., zu werbig/überdreht, dehnt die Länge) und „Mark – Natural Conversations“ (`UgBBYS2sOqTuMpoF3BR0`). Keine Stimmen anderer Creator klonen – nur Bibliotheksstimmen oder die eigene Stimme des Users.
+- **Stimme (ab 05.12., User-Wunsch):** ElevenLabs-Bibliotheksstimme **„Vali – Young man with a bass-heavy voice“** (voice_id `nkayp4imdkkDpvsEklDB`), Modell `eleven_v4`, 1 Take. Davor (01.–04.12.): „DiMario – Moderator“ (`DQ4rTqXxHr077oQgsA9D`). Noch früher: „Voice Commander Xtreme“ (`Tsns2HvNFKfGiNjllgqo`, 30.11.–01.12., zu werbig/überdreht, dehnt die Länge) und „Mark – Natural Conversations“ (`UgBBYS2sOqTuMpoF3BR0`). Keine Stimmen anderer Creator klonen – nur Bibliotheksstimmen oder die eigene Stimme des Users.
 
 ### Checkliste Format D
 - [ ] Mythos-Frage als Hook, rotes „HA“/Gag in den ersten 5 s
@@ -325,7 +325,7 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 
 13. **Provozieren für Kommentare (Wunsch 02.12., Video 37):** Zielgruppe direkt herausfordern (z. B. jede Gürtel-Stufe einzeln roasten), am Ende ein **Kommentar-Aufruf mit Versprechen** („Schreib in die Kommentare, welchen Kampfsport du machst, und ich sag dir, wie schnell du rennen musst.“) + Kommentar-Karte mit Beispielantworten und Pfeil nach unten, Titelkarte wieder da (Loop). Provokation nur über Roast/Humor – Gewalt cartoonhaft (kein Blut, kein Treffer im Bild), ehrliche Kernbotschaft.
 
-**Eisberg-Format als neues Serien-Format E:** Titel „[THEMA]-EISBERG“, 3–4 Ebenen vom „normalen“ zum „krassen“ Ende, je Ebene 2–4 Fakten + 1 Roast, Teil 1 endet vor der letzten Ebene mit „Teil 2“-Cliffhanger. Bewährte Bausteine aus Format D (Strichmännchen, Creme-Look, Quelle im Bild, „Digga“, DiMario-Stimme) bleiben.
+**Eisberg-Format als neues Serien-Format E:** Titel „[THEMA]-EISBERG“, 3–4 Ebenen vom „normalen“ zum „krassen“ Ende, je Ebene 2–4 Fakten + 1 Roast, Teil 1 endet vor der letzten Ebene mit „Teil 2“-Cliffhanger. Bewährte Bausteine aus Format D (Strichmännchen, Creme-Look, Quelle im Bild, „Digga“, Standard-Stimme Vali) bleiben.
 
 ### Checkliste Viral-Learnings
 - [ ] Hook = Alltagsproblem-Frage + wörtliches Bild-Gag
@@ -409,3 +409,4 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 | 2026-12-03 | „Mache ein komplettes Video als Teil 2, Thema ‚Diese Vorteile hat es, Kaffee zu trinken‘“ | Video 42: Teil 2 im selben Eisberg-Format, aber Thema vom User (Vorteile); offenes Versprechen aus Teil 1 (Energydrinks) wird als Teil-3-Cliffhanger weitergeführt; Hook-Einstieg mit wörtlichem Bild („nur die Spitze vom Eisberg“); kleines „TEIL n“-Label statt großer Titelkarte |
 | 2026-12-03 | „Mache genau die beiden Videos mit dem Thema Energydrink statt Kaffee, nimm Red Bull als Beispiel“ | Videos 43 + 44 als Energydrink-Version von #41/#42; Markennamen/Logos/Dosendesign werden nie gezeigt oder genannt (Skill-Regel keine Marken + keine Gesundheitsaussagen über echte Marken) – stattdessen eigene neutrale Produktgestaltung mit den typischen Zahlen der Marke („eine normale 250-ml-Dose“); dem User kurz erklären |
 | 2026-12-04 | Stimmtest 2 (`audio/stimmtest2/`): „Benutze beim nächsten Video die Stimme 5. Vali“ | Nächstes Video mit **Vali – Young man with a bass-heavy voice** (`nkayp4imdkkDpvsEklDB`, eleven_v4, gleiche Tags) als Test; DiMario bleibt Standard, bis der User Vali dauerhaft festlegt. Alternativen aus dem Test: Mark Albrecht `xj61lbryotizgwAuHImw`, Helmut/Wayne Steele `5KvpaGteYkNayiswuX2h`, Christian Plasa `nsFsExJHz4xV1sOX6Kdn`, Jan `keqaIOtp0ePlmN5jgQfy` |
+| 2026-12-05 | Nach Video 45/46: „Benutze wieder Vali“ | **Vali (`nkayp4imdkkDpvsEklDB`) ist ab jetzt Standard-Stimme** (ersetzt DiMario), eleven_v4, gleiche Tags ([dry, sarcastic] · [laughs] · [whispers] · [loud] · [dry, ominous]) |
