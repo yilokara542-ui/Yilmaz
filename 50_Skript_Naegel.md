@@ -1,24 +1,26 @@
-# 50 – Skript: „Nägelkauen-Eisberg“ (Teil 1)
+# 50 – Skript: „Nägelkauen-Eisberg“ (Teil 1) – v2
 
-Wunschthema des Users („Du Bastard knabberst deine Fingernägel ab, weil du kein Geld mehr für normales Essen hast“ – Hook wörtlich, Rechtschreibung korrigiert). Format E Eisberg, Stimme Vali, „Bastard“ nur hörbar, Untertitel top 1330 px, 75,9 s.
+Wunschthema des Users. **v2 (Feedback 05.12.):** komplett neu – der Essens-/Geld-Satz ist **nur Beleidigung im Hook**, kein Argument; direkt danach startet das echte Argument **Bakterien**. Hand/Finger/Nägel neu und detailliert gezeichnet (Knöchel, Nagelhaut, Lunula, gezackte Kante, Keime wackeln, Zähne beißen, Splitter fliegen, Entzündung schwillt an). Format E Eisberg, Stimme Vali, „Bastard“ nur hörbar, Untertitel top 1330 px, 84,5 s.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
-| 0–4,6 s | Du *Bastard* knabberst deine Fingernägel ab, weil du kein Geld mehr für normales Essen hast? *(lacht)* | Strichmännchen kaut an den Nägeln („knabber knabber“), leerer Geldbeutel „0,00 €“, leerer Teller |
-| 5,5–8,6 s | Digga, davon wirst du nicht mal satt, du Vollidiot. | Teller „Mittagessen“ mit Nagelstückchen, „satt? nein.“, „HA HA“ |
-| 8,8–13 s | Das ist der Nägelkauen-Eisberg. Je tiefer, desto ekliger. | Eisberg „NÄGELKAUEN-EISBERG“ |
-| 13,1–26,3 s | Ebene eins: Fingernägel sind Keratin. Dasselbe Zeug wie deine Haare. Dein Magen kann das kaum verdauen. Und ein Fingernagel wächst nur etwa dreieinhalb Millimeter im Monat. Das ist kein Essen. Das ist eine Diät. | Nagel = Haare, „Keratin“, Magen „kaum verdaubar“; Lineal „ca. 3,5 mm“, Teller „Diät“, Quelle |
-| 26,4–36,6 s | Ebene zwei: Unter deinen Nägeln sitzen Keime von allem, was du angefasst hast. Handy. Türklinke. Einkaufswagen. Und du steckst sie direkt in den Mund. | Hand mit Keimen, Handy/Türklinke/Einkaufswagen poppen auf, „direkt in den Mund“ |
-| 36,7–42,5 s | Digga, dazu kommen Entzündungen am Nagelbett. Und Zahnärzte warnen vor abgesplitterten Zähnen. | rote Nagelbetten, Zahn mit Riss „abgesplittert“ |
-| 42,5–51,3 s | Ehrlich gesagt: Du bist nicht allein. Je nach Studie kaut jeder Fünfte bis jeder Dritte an den Nägeln. Aber nur du nennst es Mittagessen, du Clown. | 5 Figuren, 1–2 markiert, „jeder 5. bis jeder 3.“, Figur mit Clownsnase + Teller „Mittagessen“ |
-| 51,4–57,3 s | So hörst du auf: Nägel kurz schneiden. Bitteren Nagellack drauf. Und deine Hände beschäftigen. | Liste ✓✓✓ |
-| 57,4–59,3 s | Und trotzdem bist du immer noch pleite? | Geldbeutel „0,00 €“, ? |
-| 59,6–61,8 s | Dann liegt's nicht an den Nägeln, du Bastard. *(flüstert)* | Lippen |
-| 62–63 s | Dann liegt's an dir! *(laut)* | Spotlight + „AN DIR“ |
-| 63,4–71 s | Und jetzt wird's dunkel. Ebene drei: Du knibbelst die Haut drumherum ab. Ebene vier: die Fußnägel. | rote Badges Ebene 3/4 |
-| 71,2–75,9 s | Digga, was da ganz unten passiert, kommt in Teil zwei. | leuchtende Augen, „TEIL 2“ |
+| 0–4,7 s | Du *Bastard* knabberst deine Fingernägel ab, weil du kein Geld mehr für normales Essen hast? *(lacht)* | Strichmännchen kaut, Nagelsplitter fliegen („knack“), Geldbeutel „0,00 €“ (nur Gag) |
+| 5,8–10 s | Digga, unter deinen Nägeln wohnen mehr Keime, als du denkst, du Vollidiot. | Finger-Nahaufnahme, Keime krabbeln unter der Nagelkante, „mehr als du denkst“, „HA HA“ |
+| 10,1–14,4 s | Das ist der Nägelkauen-Eisberg. Je tiefer, desto ekliger. | Eisberg |
+| 14,5–23,1 s | Ebene eins: Bakterien. Unter deinen Nägeln sitzt alles, was du heute angefasst hast. Handy. Türklinke. Einkaufswagen. | Finger + Handy/Türklinke/Einkaufswagen, gestrichelte Wege, je ein neuer Keim unterm Nagel |
+| 23,2–26,2 s | Und bei jedem Biss steckst du sie direkt in den Mund. | Finger fährt in den Mund, Zähne beißen, Splitter fliegen, „direkt in den Mund“ |
+| 26,4–31,7 s | Und ein abgekauter Nagel braucht vier bis sechs Monate, bis er wieder komplett nachgewachsen ist. | 3 Finger heute / 2 Monate / 5 Monate, „4 bis 6 Monate“ |
+| 31,8–42,8 s | Ebene zwei: dein Nagelbett. Digga, durch die kleinen Wunden kommen Bakterien unter die Haut. Die Stelle wird rot, dick und tut weh. Ärzte nennen das Nagelbettentzündung. | Keime wandern in den Finger, Rötung + Schwellung, „AUA“, „Nagelbettentzündung“ |
+| 42,8–50,2 s | Und noch was: deine Zähne. Zahnärzte warnen: Nägelkauen kann Zähne absplittern lassen und deinen Kiefer belasten. | Zahn bekommt Riss (wackelt), Gesicht mit belastetem Kiefer |
+| 50,2–58,1 s | Ehrlich gesagt: Du bist nicht allein. Je nach Studie kaut jeder Fünfte bis jeder Dritte an den Nägeln. Aber keiner so wie du, du Clown. | 5 Figuren, markiert, „jeder 5. bis jeder 3.“, Clown kaut |
+| 58,6–64,4 s | So hörst du auf: Nägel kurz schneiden. Bitteren Nagellack drauf. Und deine Hände beschäftigen. | Liste ✓✓✓ |
+| 64,6–67,3 s | Und trotzdem sagt keiner, dass du schöne Hände hast? | abgekaute Hand, Sprechblase „Schöne Hände!“ durchgestrichen |
+| 67,7–70,1 s | Dann liegt's nicht an den Nägeln, du Bastard. *(flüstert)* | Lippen |
+| 70,3–71,6 s | Dann liegt's an dir! *(laut)* | Spotlight + „AN DIR“ |
+| 71,9–79,4 s | Und jetzt wird's dunkel. Ebene drei: Du knibbelst die Haut drumherum ab. Ebene vier: die Fußnägel. | rote Badges |
+| 79,8–84,5 s | Digga, was da ganz unten passiert, kommt in Teil zwei. | Augen, „TEIL 2“ |
 
-**Fakten/Quellen:** Nägel bestehen aus Keratin (wie Haare), das für Verdauungsenzyme schwer abbaubar ist. Wachstum Fingernagel ≈ 3,47 mm/Monat (Yaemsiri u. a., J Eur Acad Dermatol Venereol 2010). Häufigkeit Nägelkauen ≈ 20–30 % der Bevölkerung, je nach Studie 3–47 % (Übersichtsarbeiten, PMC). Folgen: Nagelbettentzündung (Paronychie), Zahnschäden (Zahnärzteverbände). Tipps: kurze Nägel, Bitterlack, Hände beschäftigen (Habit-Reversal).
-**Caption:** Nägel kauen statt essen? 💀 Das passiert wirklich #nägelkauen #gesundheit #fakten #tiktoktipps #eisberg
+**Fakten/Quellen:** Unter Nägeln sammeln sich Keime aus der Umgebung; Nägelkauen begünstigt Nagelbettentzündungen (Paronychie) und kann Zähne absplittern lassen / den Kiefer belasten (Dermatologen- und Zahnärzteverbände). Abgekauter Fingernagel wächst in ca. 4–6 Monaten komplett nach (Wachstum ≈ 3,5 mm/Monat, Yaemsiri u. a. 2010). Häufigkeit ≈ 20–30 % (je nach Studie 3–47 %, Übersichtsarbeiten PMC).
+**Caption:** Was beim Nägelkauen wirklich in deinen Mund kommt 🤢 #nägelkauen #bakterien #fakten #tiktoktipps #eisberg
 **Angepinnter Kommentar:** Wer kaut gerade beim Schauen an den Nägeln? 👀👇 Teil 2 (Fußnägel 💀) kommt
 **Beim Hochladen:** „KI-generierte Inhalte“ einschalten.

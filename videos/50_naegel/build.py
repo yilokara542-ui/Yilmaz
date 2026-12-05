@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Video 50 „Nägelkauen-Eisberg (Teil 1)“ – Start mit „Du Bastard.“, Untertitel höher – Format E Eisberg, aufgebaut wie das virale Schlaf-Eisberg-Video (Viral-Learnings 11d, DiMario) – Format D „Strichmännchen-Mythos“ (Skill 11c).
+"""Video 50 v2 „Nägelkauen-Eisberg (Teil 1)“ – Essen nur als Beleidigung, Argument startet mit Bakterien – Start mit „Du Bastard.“, Untertitel höher – Format E Eisberg, aufgebaut wie das virale Schlaf-Eisberg-Video (Viral-Learnings 11d, DiMario) – Format D „Strichmännchen-Mythos“ (Skill 11c).
 
 Zeiten aus assets/words.json (wortgenau, inkl. eingefügter Gag-Pausen). Aufruf: python3 build.py
 """
@@ -682,43 +682,90 @@ def video_screen(x, y, w, h, gid_heart_on=None, date="vor 3 Jahren"):
 
 YEL = "#F4C23E"
 
-def hand(x, y, s=1.0, bitten=True, red_tip=False, gid=None, op=1):
-    """Hand von vorn (Handrücken), Finger nach oben, Nägel abgekaut."""
-    out = f'<g transform="translate({x},{y}) scale({s})">'
-    out += f'<rect x="-110" y="-40" width="220" height="200" rx="60" fill="{SKIN}" stroke="{INK}" stroke-width="6"/>'
-    for k, (fx, fh) in enumerate(((-78, 170), (-26, 200), (26, 190), (78, 150))):
-        out += f'<rect x="{fx - 24}" y="{-40 - fh}" width="48" height="{fh + 40}" rx="24" fill="{SKIN}" stroke="{INK}" stroke-width="6"/>'
-        ty = -40 - fh
+NAIL = "#FBE9DF"; NAIL_S = "#C9907A"; TIP = "#F2B2A6"; KNUCK = "#D9A983"
+
+
+def jag(x0, x1, y, n=6, amp=7):
+    pts = []
+    for k in range(n + 1):
+        pts.append(f"{x0 + (x1 - x0) * k / n:.1f},{y + (amp if k % 2 else -amp * .3):.1f}")
+    return " ".join(pts)
+
+
+def finger_big(x, y, s=1.0, nail=.35, grime=False, inflamed=False, gid=None, extra="", length=560):
+    """Großer Finger (Nahaufnahme), Spitze oben. nail = Länge der Nagelplatte (0..1, 1 = normal lang). Koordinaten lokal: Spitze bei y-360."""
+    o = f'<g transform="translate({x},{y}) scale({s})">'
+    o += f'<rect x="-115" y="-360" width="230" height="{length}" rx="115" fill="{SKIN}" stroke="{INK}" stroke-width="8"/>'
+    o += f'<path d="M -60 120 Q 0 140 60 120 M -50 150 Q 0 165 50 150" stroke="{KNUCK}" stroke-width="6" fill="none" stroke-linecap="round"/>'
+    if inflamed:
+        o += g(f"{gid}-inf", f'<ellipse cx="0" cy="-150" rx="140" ry="150" fill="{RED}" opacity=".35"/><ellipse cx="-104" cy="-150" rx="40" ry="90" fill="#E86A6A" stroke="{INK}" stroke-width="6"/>', 0)
+    top = -110 - 220 * nail          # obere Kante der Nagelplatte
+    o += f'<path d="M -80 -60 L -80 {top + 30} Q -80 {top} -50 {top} L 50 {top} Q 80 {top} 80 {top + 30} L 80 -60 Q 0 -30 -80 -60 Z" fill="{NAIL}" stroke="{NAIL_S}" stroke-width="6"/>'
+    o += f'<path d="M -56 -66 Q 0 -110 56 -66 Q 0 -46 -56 -66 Z" fill="#ffffff" opacity=".85"/>'   # Lunula
+    o += f'<path d="M -84 -58 Q 0 -24 84 -58" stroke="{KNUCK}" stroke-width="6" fill="none"/>'      # Nagelhaut
+    if nail < .6:
+        o += f'<polyline points="{jag(-78, 78, top + 2, 8, 9)}" stroke="{INK}" stroke-width="5" fill="none" stroke-linejoin="round"/>'
+        o += f'<path d="M -86 {top - 4} Q 0 {top - 60} 86 {top - 4}" fill="{TIP}" opacity=".9"/>'
+        o += "".join(f'<line x1="{dx}" y1="{top - 14}" x2="{dx + 6}" y2="{top - 30}" stroke="{RED}" stroke-width="4" stroke-linecap="round"/>' for dx in (-40, 6, 44))
+    else:
+        o += f'<path d="M -80 {top + 30} Q -80 {top} -50 {top} L 50 {top} Q 80 {top} 80 {top + 30}" fill="#ffffff" stroke="{NAIL_S}" stroke-width="6"/>'
+    if grime:
+        o += f'<path d="M -74 {top + 14} Q 0 {top + 30} 74 {top + 14}" stroke="#7A6A4A" stroke-width="10" fill="none" opacity=".75" stroke-linecap="round"/>'
+    o += extra + '</g>'
+    return f'<g id="{gid}">{o}</g>' if gid else o
+
+
+def bac(x, y, col="#7BD88F", gid=None, op=0, r=1.0):
+    legs = "".join(f'<line x1="{x + 30 * r * math.cos(a)}" y1="{y + 20 * r * math.sin(a)}" x2="{x + 40 * r * math.cos(a)}" y2="{y + 30 * r * math.sin(a)}" stroke="{INK}" stroke-width="3" stroke-linecap="round"/>' for a in [k * math.pi / 4 for k in range(8)])
+    inner = (legs + f'<ellipse cx="{x}" cy="{y}" rx="{30 * r}" ry="{21 * r}" fill="{col}" stroke="{INK}" stroke-width="4"/>'
+             + f'<circle cx="{x - 9 * r}" cy="{y - 4 * r}" r="{4 * r}" fill="{INK}"/><circle cx="{x + 9 * r}" cy="{y - 4 * r}" r="{4 * r}" fill="{INK}"/>'
+             + f'<path d="M {x - 9 * r} {y + 7 * r} Q {x} {y + 2 * r} {x + 9 * r} {y + 7 * r}" stroke="{INK}" stroke-width="3" fill="none"/>')
+    return f'<g id="{gid}" opacity="{op}">{inner}</g>' if gid else inner
+
+
+def wiggle(sel, t0, n=14):
+    tw(f'tl.fromTo("{sel}",{{rotation:-8,transformOrigin:"50% 50%"}},{{rotation:8,duration:.25,yoyo:true,repeat:{n},ease:"sine.inOut"}},{t0:.3f});')
+
+
+def hand2(x, y, s=1.0, rot=0, bitten=True):
+    """Handrücken, Finger nach oben, mit Knöcheln, Nagelhaut und (abgekauten) Nägeln."""
+    o = f'<g transform="translate({x},{y}) rotate({rot}) scale({s})">'
+    o += f'<rect x="-70" y="120" width="140" height="110" rx="30" fill="{SKIN}" stroke="{INK}" stroke-width="7"/>'
+    o += f'<g transform="rotate(-38 -95 70)"><rect x="-120" y="-60" width="58" height="150" rx="29" fill="{SKIN}" stroke="{INK}" stroke-width="7"/>'
+    o += f'<rect x="-108" y="-46" width="34" height="{24 if bitten else 40}" rx="12" fill="{NAIL}" stroke="{NAIL_S}" stroke-width="3"/></g>'
+    o += f'<rect x="-105" y="-40" width="210" height="190" rx="60" fill="{SKIN}" stroke="{INK}" stroke-width="7"/>'
+    for fx, fh in ((-72, 150), (-24, 185), (24, 175), (72, 135)):
+        ty = -30 - fh
+        o += f'<rect x="{fx - 23}" y="{ty}" width="46" height="{fh + 40}" rx="23" fill="{SKIN}" stroke="{INK}" stroke-width="7"/>'
+        o += "".join(f'<path d="M {fx - 12} {ty + fh * f_} Q {fx} {ty + fh * f_ + 6} {fx + 12} {ty + fh * f_}" stroke="{KNUCK}" stroke-width="4" fill="none" stroke-linecap="round"/>' for f_ in (.48, .78))
         if bitten:
-            out += f'<path d="M {fx - 16} {ty + 30} L {fx - 10} {ty + 22} L {fx - 4} {ty + 30} L {fx + 2} {ty + 21} L {fx + 8} {ty + 30} L {fx + 16} {ty + 23} L {fx + 16} {ty + 40} L {fx - 16} {ty + 40} Z" fill="#F7E3D3" stroke="{INK}" stroke-width="3"/>'
-            if red_tip:
-                out += f'<path d="M {fx - 22} {ty + 44} Q {fx} {ty + 58} {fx + 22} {ty + 44}" stroke="{RED}" stroke-width="7" fill="none" opacity=".8"/>'
+            o += f'<path d="M {fx - 15} {ty + 48} L {fx - 15} {ty + 26} L {fx + 15} {ty + 26} L {fx + 15} {ty + 48} Q {fx} {ty + 54} {fx - 15} {ty + 48} Z" fill="{NAIL}" stroke="{NAIL_S}" stroke-width="3"/>'
+            o += f'<polyline points="{jag(fx - 15, fx + 15, ty + 26, 4, 4)}" stroke="{INK}" stroke-width="3" fill="none"/>'
+            o += f'<path d="M {fx - 16} {ty + 22} Q {fx} {ty + 8} {fx + 16} {ty + 22}" fill="{TIP}"/>'
         else:
-            out += f'<rect x="{fx - 17}" y="{ty + 6}" width="34" height="40" rx="14" fill="#F7E3D3" stroke="{INK}" stroke-width="3"/>'
-    out += f'<rect x="96" y="20" width="110" height="46" rx="23" fill="{SKIN}" stroke="{INK}" stroke-width="6" transform="rotate(-35 96 40)"/></g>'
-    return f'<g id="{gid}" opacity="{op}">{out}</g>' if gid else out
+            o += f'<rect x="{fx - 15}" y="{ty + 6}" width="30" height="44" rx="13" fill="{NAIL}" stroke="{NAIL_S}" stroke-width="3"/>'
+    o += '</g>'
+    return o
 
 
-def plate(x, y, r=170, gid=None, op=1, inner=""):
-    out = (f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .45}" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
-           f'<ellipse cx="{x}" cy="{y}" rx="{r * .68}" ry="{r * .3}" fill="none" stroke="#CFC7BC" stroke-width="4"/>' + inner)
-    return f'<g id="{gid}" opacity="{op}">{out}</g>' if gid else out
+def mouth_bite(x, y, gid):
+    """Großer Mund von vorn mit Ober-/Unterzähnen (getrennt animierbar)."""
+    up = "".join(f'<rect x="{x - 150 + k * 50}" y="{y - 70}" width="46" height="56" rx="10" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' for k in range(6))
+    lo = "".join(f'<rect x="{x - 150 + k * 50}" y="{y + 14}" width="46" height="52" rx="10" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' for k in range(6))
+    return (f'<path d="M {x - 230} {y} Q {x} {y - 190} {x + 230} {y} Q {x} {y + 190} {x - 230} {y} Z" fill="#5A1E24" stroke="{INK}" stroke-width="8"/>'
+            f'<path d="M {x - 230} {y} Q {x} {y - 190} {x + 230} {y} Q {x} {y - 120} {x - 230} {y} Z" fill="#E77A86" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M {x - 230} {y} Q {x} {y + 190} {x + 230} {y} Q {x} {y + 120} {x - 230} {y} Z" fill="#E77A86" stroke="{INK}" stroke-width="6"/>'
+            + g(f"{gid}-up", up, 1) + g(f"{gid}-lo", lo, 1))
 
 
-def clips(x, y):
-    return "".join(f'<path d="M {x + dx - 16} {y + dy} Q {x + dx} {y + dy - 12} {x + dx + 16} {y + dy}" stroke="#E8D3C0" stroke-width="7" fill="none" stroke-linecap="round"/>'
-                   f'<path d="M {x + dx - 16} {y + dy} Q {x + dx} {y + dy - 12} {x + dx + 16} {y + dy}" stroke="{INK}" stroke-width="2" fill="none"/>'
-                   for dx, dy in ((-40, 0), (10, -14), (46, 6), (-6, 14)))
+def bits(x, y, gid, n=3):
+    return "".join(g(f"{gid}{k}", f'<path d="M {x - 14} {y} Q {x} {y - 12} {x + 14} {y}" stroke="{NAIL_S}" stroke-width="7" fill="none" stroke-linecap="round"/>', 0) for k in range(n))
 
 
-def stomach(x, y, s=1.0):
-    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -40 -110 Q -40 -40 -90 -10 Q -140 40 -90 100 Q -20 160 80 100 Q 140 60 110 -10 Q 90 -60 40 -40 Q 10 -30 10 -110 Z" fill="#F1A1B4" stroke="{INK}" stroke-width="7"/>'
-            + face("shock", 10, 40, INK, 1.0) + '</g>')
-
-
-def tooth(x, y, s=1.0, crack=True):
-    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -70 -80 Q -90 -10 -60 40 Q -50 110 -30 120 Q -10 120 -5 60 Q 0 40 5 60 Q 10 120 30 120 Q 50 110 60 40 Q 90 -10 70 -80 Q 0 -110 -70 -80 Z" fill="#ffffff" stroke="{INK}" stroke-width="7"/>'
-            + (f'<path d="M 30 -92 L 10 -50 L 28 -30 L 5 10" stroke="{RED}" stroke-width="6" fill="none"/>' if crack else "") + '</g>')
+def fly_bits(gid, t0, n=3, dirs=((-120, -90), (110, -110), (-40, -150))):
+    for k in range(n):
+        dx, dy = dirs[k % len(dirs)]
+        tw(f'tl.fromTo("#{gid}{k}",{{opacity:1,x:0,y:0,rotation:0}},{{opacity:0,x:{dx},y:{dy},rotation:{180 + k * 60},duration:.6,ease:"power2.out"}},{t0 + k * .05:.3f});')
 
 
 def door_handle(x, y):
@@ -732,42 +779,56 @@ def cart(x, y):
             + f'<circle cx="{x - 20}" cy="{y + 58}" r="14" fill="{INK}"/><circle cx="{x + 64}" cy="{y + 58}" r="14" fill="{INK}"/>')
 
 
-def ruler(x, y, w=560):
-    ticks_ = "".join(f'<line x1="{x - w / 2 + 20 + k * (w - 40) / 20}" y1="{y - 50}" x2="{x - w / 2 + 20 + k * (w - 40) / 20}" y2="{y - (20 if k % 5 else 0)}" stroke="{INK}" stroke-width="3"/>' for k in range(21))
-    return f'<rect x="{x - w / 2}" y="{y - 60}" width="{w}" height="90" rx="10" fill="#F7E7A8" stroke="{INK}" stroke-width="5"/>' + ticks_
+def mini_phone(x, y):
+    return (f'<rect x="{x - 50}" y="{y - 90}" width="100" height="180" rx="18" fill="#3A3A44" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="{x - 40}" y="{y - 78}" width="80" height="156" rx="10" fill="#BFE3F5"/>')
 
+
+def tooth(x, y, s=1.0, crack=True):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -70 -80 Q -90 -10 -60 40 Q -50 110 -30 120 Q -10 120 -5 60 Q 0 40 5 60 Q 10 120 30 120 Q 50 110 60 40 Q 90 -10 70 -80 Q 0 -110 -70 -80 Z" fill="#ffffff" stroke="{INK}" stroke-width="7"/>'
+            + (f'<path d="M 30 -92 L 10 -50 L 28 -30 L 5 10" stroke="{RED}" stroke-width="6" fill="none"/>' if crack else "") + '</g>')
+
+
+import math
 
 # ================= CUES =================
-t_knabb = ws("knabberst"); t_geld = ws("Geld"); t_essen0 = ws("Essen"); t_digga0 = ws("Digga"); t_satt = ws("satt"); t_idiot = ws("Vollidiot")
+t_knabb = ws("knabberst"); t_geld = ws("Geld"); t_digga0 = ws("Digga"); t_keime0 = ws("Keime"); t_denkst = ws("denkst"); t_idiot = ws("Vollidiot")
 t_das = ws("Das", t_idiot); t_tiefer = ws("tiefer")
-t_e1 = ws("Ebene"); t_kera = ws("Keratin"); t_haare = ws("Haare"); t_magen = ws("Magen"); t_verd = ws("verdauen"); t_waechst = ws("wächst"); t_mm = ws("Millimeter"); t_kein = ws("kein", t_mm); t_diaet = ws("Diät")
-t_e2 = ws("Ebene", t_diaet); t_keime = ws("Keime"); t_handy = ws("Handy"); t_tuer = ws("Türklinke"); t_wagen = ws("Einkaufswagen"); t_mund = ws("Mund")
-t_digga1 = ws("Digga", t_mund); t_entz = ws("Entzündungen"); t_zahn = ws("Zahnärzte"); t_split = ws("abgesplitterten")
-t_ehrlich = ws("Ehrlich"); t_fuenf = ws("Fünfte"); t_dritte = ws("Dritte"); t_mittag = ws("Mittagessen"); t_clown = ws("Clown")
-t_so = ws("So", t_clown); t_schneiden = ws("schneiden"); t_bitter = ws("Bitteren"); t_haende = ws("Hände")
-t_und_tr = ws("Und", t_haende); t_pleite = ws("pleite"); t_dann1 = ws("Dann", t_pleite)
+t_e1 = ws("Ebene"); t_bakt = ws("Bakterien", t_e1); t_alles = ws("alles", t_bakt); t_angef = ws("angefasst"); t_handy = ws("Handy"); t_tuer = ws("Türklinke"); t_wagen = ws("Einkaufswagen")
+t_biss = ws("Biss"); t_mund = ws("Mund"); t_abgek = ws("abgekauter"); t_vier = ws("vier", t_mund); t_sechs = ws("sechs"); t_nachgew = ws("nachgewachsen")
+t_e2 = ws("Ebene", t_nachgew); t_bett = ws("Nagelbett", t_e2); t_digga1 = ws("Digga", t_e2); t_wunden = ws("Wunden"); t_haut = ws("Haut", t_wunden)
+t_rot = ws("rot", t_haut); t_dick = ws("dick", t_rot); t_weh = ws("weh", t_rot); t_aerzte = ws("Ärzte"); t_entz = ws("Nagelbettentzündung")
+t_noch = ws("Und", t_entz); t_zaehne0 = ws("Zähne", t_noch); t_zahnaerzte = ws("Zahnärzte"); t_absplit = ws("absplittern"); t_kiefer = ws("Kiefer")
+t_ehrlich = ws("Ehrlich"); t_fuenf = ws("Fünfte"); t_dritte = ws("Dritte"); t_keinerso = ws("keiner", t_dritte); t_clown = ws("Clown")
+t_so = ws("So", t_clown); t_schneiden = ws("schneiden"); t_bitter = ws("Bitteren"); t_haende = ws("Hände", t_bitter)
+t_und_tr = ws("Und", t_haende); t_schoene = ws("schöne"); t_dann1 = ws("Dann", t_schoene)
 _b2 = ws("Bastard", t_dann1); t_andir0 = [W[i + 1]["s"] for i, w in enumerate(W) if w["s"] == _b2][0]; t_dir = ws("dir", _b2)
-t_dunkel = ws("Und", t_dir); t_e3 = ws("Ebene", t_dunkel); t_haut = ws("Haut", t_e3); t_e4 = ws("Ebene", t_haut); t_fuss = ws("Fußnägel")
+t_dunkel = ws("Und", t_dir); t_e3 = ws("Ebene", t_dunkel); t_haut3 = ws("Haut", t_e3); t_e4 = ws("Ebene", t_haut3); t_fuss = ws("Fußnägel")
 t_digga3 = ws("Digga", t_fuss); t_unten = ws("unten", t_digga3); t_teil2 = ws("Teil", t_digga3)
 
 # ================= SZENEN =================
-# A1 Hook: Figur kaut Nägel, leerer Geldbeutel, leerer Teller
-A1 = (ground(1240) + stick("a1", 360, 1240, 1.0, "smug", "down")
-      + f'<path d="M 362 905 L 470 960 L 495 905" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-      + f'<g transform="rotate(-55 475 875)">' + hand(475, 875, .4) + '</g>' + g("a1-k", text(200, 760, "knabber", 40, RED, 900) + text(190, 815, "knabber", 30, RED, 900), 0)
-      + g("a1-w", wallet(780, 600) + pill("a1-wp", 780, 700, "0,00 €", "red", 40, 1) + f'<path d="M 840 540 q 20 -30 40 0 q 20 -30 40 0" stroke="{INK}" stroke-width="4" fill="none"/>', 0)
-      + g("a1-p", plate(780, 960, 150) + text(780, 1080, "leer", 36, "#7A8090", 900), 0))
+# A1 Hook: Figur kaut, Nagelsplitter fliegen; Geldbeutel nur als Gag zur Beleidigung
+A1 = (ground(1240) + stick("a1", 400, 1240, 1.0, "smug", "down")
+      + f'<path d="M 402 905 L 520 965 L 520 900" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+      + hand2(508, 860, .34, -58) + bits(445, 840, "a1-b", 6)
+      + g("a1-k", text(230, 720, "knack", 46, RED, 900), 0)
+      + g("a1-w", wallet(820, 620) + pill("a1-wp", 820, 720, "0,00 €", "red", 40, 1), 0))
 scene("a1", 0, t_digga0, A1)
-pop("#a1-k", t_knabb, .6, .2); tw(f'tl.to("#a1-k",{{y:-8,duration:.12,yoyo:true,repeat:9}},{t_knabb + .2:.3f});')
-pop("#a1-w", t_geld - .1); pop("#a1-p", t_essen0 - .1)
+for k in range(4):
+    fly_bits("a1-b", t_knabb + .1 + k * .9, 3)
+pop("#a1-k", t_knabb + .1, .5, .2); tw(f'tl.to("#a1-k",{{scale:1.15,transformOrigin:"50% 50%",duration:.15,yoyo:true,repeat:7}},{t_knabb + .3:.3f});')
+pop("#a1-w", t_geld - .1)
 
-# B „Digga, davon wirst du nicht mal satt, du Vollidiot.“ – Teller mit Nagelstückchen
-B = (plate(540, 860, 260, None, 1, clips(540, 860)) + f'<rect x="830" y="700" width="18" height="320" rx="8" fill="#9AA3B5" stroke="{INK}" stroke-width="4"/>'
-     + text(540, 600, "Mittagessen", 56, INK, 900)
-     + g("b-s", pill("b-sp", 540, 1120, "satt? nein.", "red", 54, 1), 0)
-     + g("b-ha", text(160, 760, "HA", 100, RED, 900) + text(240, 660, "HA", 66, RED, 900), 0))
+# B „Digga, unter deinen Nägeln wohnen mehr Keime, als du denkst, du Vollidiot.“ – Nahaufnahme Finger, Keime krabbeln
+bcols = ("#7BD88F", "#B07ACF", "#F4C23E", "#7BD88F", "#F1A1A4", "#B07ACF")
+B = (finger_big(540, 980, 1.0, .85, True, gid="b-f")
+     + "".join(bac(470 + k * 28, 690 - (k % 2) * 22, bcols[k], f"b-c{k}", 0, .6) for k in range(6))
+     + g("b-p", pill("b-pp", 540, 330, "mehr als du denkst", "red", 50, 1), 0)
+     + g("b-ha", text(140, 760, "HA", 100, RED, 900) + text(220, 660, "HA", 66, RED, 900), 0))
 scene("b", t_digga0, t_das, B)
-pop("#b-s", t_satt - .2, .5, .2); pop("#b-ha", t_idiot + .3, .5, .2)
+for k in range(6):
+    pop(f"#b-c{k}", t_keime0 - .1 + k * .08, .3, .2); wiggle(f"#b-c{k}", t_keime0 + .2 + k * .05, 12)
+pop("#b-p", t_denkst - .3); pop("#b-ha", t_idiot + .3, .5, .2)
 
 # C Eisberg-Titel
 C = ice("c-i", 0, (), "NÄGELKAUEN-EISBERG")
@@ -775,64 +836,86 @@ scene("c", t_das, t_e1, C)
 tw(f'tl.to("#c-i",{{y:-520,duration:{max(.4, t_e1 - t_tiefer):.2f},ease:"power1.inOut"}},{t_tiefer - .1:.3f});')
 
 # D Ebene 1 Badge
-D = ice("d-i", 0, ((1, "Keratin"),))
-scene("d", t_e1, t_kera + .4, D, dark=True)
+D = ice("d-i", 0, ((1, "Bakterien"),))
+scene("d", t_e1, t_bakt + .5, D, dark=True)
 pop("#d-i-b1", t_e1 + .1, .8, .2)
 
-# E1a Nagel = Haar (Keratin), Magen kann's kaum verdauen
-hair = "".join(f'<path d="M {700 + k * 22} 820 Q {690 + k * 22} 700 {720 + k * 22} 600" stroke="#3D2922" stroke-width="9" fill="none" stroke-linecap="round"/>' for k in range(6))
-E1a = (mini_ice(1) + pill("e1a-k", 540, 420, "Keratin", "lila", 56, 1)
-       + f'<rect x="250" y="620" width="190" height="200" rx="60" fill="#F7E3D3" stroke="{INK}" stroke-width="6"/>' + text(345, 880, "Nagel", 36, INK, 900)
-       + g("e1a-eq", text(540, 760, "=", 110, INK, 900) + hair + text(760, 880, "Haare", 36, INK, 900), 0)
-       + g("e1a-m", stomach(540, 1100, .8) + pill("e1a-mp", 800, 1100, "kaum verdaubar", "red", 34, 1), 0))
-scene("e1a", t_kera + .4, t_waechst - .5, E1a, bg=BG)
-pop("#e1a-eq", t_haare - .4); pop("#e1a-m", t_magen - .1, .7, .2)
+# E1a alles, was du angefasst hast → unter den Nagel
+E1a = (mini_ice(1) + finger_big(360, 1000, 1.0, .85, True)
+       + "".join(bac(300 + k * 40, 708 - (k % 2) * 14, bcols[k], f"e1a-c{k}", 0, .6) for k in range(4))
+       + g("e1a-i1", mini_phone(830, 470) + text(830, 600, "Handy", 30, INK, 900), 0)
+       + g("e1a-i2", door_handle(810, 760) + text(830, 880, "Türklinke", 30, INK, 900), 0)
+       + g("e1a-i3", cart(820, 1030) + text(840, 1150, "Einkaufswagen", 30, INK, 900), 0)
+       + "".join(g(f"e1a-a{k}", f'<path d="M 700 {470 + k * 280} Q 560 {560 + k * 120} 450 705" stroke="{LILA}" stroke-width="6" fill="none" stroke-dasharray="14 10"/>', 0) for k in range(3))
+       + pill("e1a-p", 540, 330, "alles, was du angefasst hast", "lila", 38, 0))
+scene("e1a", t_bakt + .5, t_biss - .3, E1a, bg=BG)
+pop("#e1a-p", t_alles - .2)
+for k, tk in enumerate((t_handy, t_tuer, t_wagen)):
+    pop(f"#e1a-i{k + 1}", tk - .15, .6, .2); pop(f"#e1a-a{k}", tk); pop(f"#e1a-c{k}", tk + .25, .3, .2); wiggle(f"#e1a-c{k}", tk + .5, 10)
+pop("#e1a-c3", t_wagen + .5, .3, .2)
 
-# E1b 3,5 mm pro Monat – kein Essen, Diät
-E1b = (mini_ice(1) + text(540, 440, "Wachstum pro Monat", 44, INK, 900) + ruler(540, 700)
-       + g("e1b-f", f'<rect x="270" y="640" width="{(520) * 3.5 / 20:.0f}" height="30" rx="8" fill="{RED}" opacity=".85"/>', 0)
-       + g("e1b-v", pill("e1b-vp", 540, 830, "ca. 3,5 mm", "red", 50, 1), 0)
-       + g("e1b-k", plate(540, 1100, 180) + text(540, 1115, "Diät", 60, RED, 900), 0)
-       + text(540, 1250, "Quelle: Yaemsiri u. a., 2010", 26, "#7A8090", 800))
-scene("e1b", t_waechst - .5, t_e2, E1b, bg=BG)
-tw(f'tl.fromTo("#e1b-f",{{opacity:1,scaleX:0,transformOrigin:"0% 50%"}},{{scaleX:1,duration:.6}},{t_waechst:.3f});')
-pop("#e1b-v", t_mm - .2); pop("#e1b-k", t_diaet - .3, .7, .2)
+# E1b Biss: Finger fährt in den Mund, Zähne schließen, Keime → Mund
+E1b = (mini_ice(1) + mouth_bite(540, 560, "e1b-m")
+       + g("e1b-f", finger_big(540, 980, 1.0, .85, True) + "".join(bac(490 + k * 50, 690, bcols[k], f"e1b-c{k}", 1, .6) for k in range(3)), 1)
+       + bits(540, 600, "e1b-b", 5)
+       + g("e1b-p", pill("e1b-pp", 540, 330, "direkt in den Mund", "red", 42, 1), 0))
+scene("e1b", t_biss - .3, t_abgek - .2, E1b, bg=BG)
+tw(f'tl.fromTo("#e1b-f",{{y:700}},{{y:0,duration:.45,ease:"power2.out"}},{t_biss - .25:.3f});')
+tw(f'tl.to("#e1b-m-up",{{y:40,duration:.12,yoyo:true,repeat:3}},{t_biss + .2:.3f});')
+tw(f'tl.to("#e1b-m-lo",{{y:-40,duration:.12,yoyo:true,repeat:3}},{t_biss + .2:.3f});')
+fly_bits("e1b-b", t_biss + .3, 5, ((-200, -120), (190, -100), (-120, -200), (150, -220), (0, -250)))
+pop("#e1b-p", t_mund - .2)
+
+# E1c Nachwachsen: 4–6 Monate
+E1c = (mini_ice(1) + text(540, 440, "Nagel wächst nach", 50, INK, 900)
+       + finger_big(240, 1050, .6, .25) + finger_big(540, 1050, .6, .6) + finger_big(840, 1050, .6, 1.0)
+       + g("e1c-l0", text(240, 790, "heute", 32, INK, 900), 1) + g("e1c-l1", text(540, 790, "2 Monate", 32, INK, 900), 0) + g("e1c-l2", text(840, 790, "5 Monate", 32, INK, 900), 0)
+       + g("e1c-p", pill("e1c-pp", 540, 560, "4 bis 6 Monate", "red", 52, 1), 0))
+scene("e1c", t_abgek - .2, t_e2, E1c, bg=BG)
+pop("#e1c-l1", t_vier - .3); pop("#e1c-l2", t_sechs - .2); pop("#e1c-p", t_sechs - .1)
 
 # E2a Ebene 2 Badge
-E2a = ice("e2a-i", LV[2] - 900, ((1, "Keratin"), (2, "Keime")))
-scene("e2a", t_e2, t_keime, E2a, dark=True)
+E2a = ice("e2a-i", LV[2] - 900, ((1, "Bakterien"), (2, "Nagelbett")))
+scene("e2a", t_e2, t_digga1, E2a, dark=True)
 pop("#e2a-i-b2", t_e2 + .1, .8, .2)
 
-# E2b Keime: Handy, Türklinke, Einkaufswagen → in den Mund
-E2b = (mini_ice(2) + hand(540, 900, 1.0)
-       + "".join(bug(470 + k * 52, 640 + (k % 2) * 30, f"e2b-g{k}") for k in range(4))
-       + g("e2b-i1", app_phone(200, 520, 150, 260), 0) + g("e2b-i2", door_handle(860, 520), 0) + g("e2b-i3", cart(540, 400), 0)
-       + g("e2b-l1", text(200, 690, "Handy", 30, INK, 900), 0) + g("e2b-l2", text(880, 690, "Türklinke", 30, INK, 900), 0) + g("e2b-l3", text(540, 510, "Einkaufswagen", 30, INK, 900), 0)
-       + g("e2b-m", pill("e2b-mp", 540, 1260, "direkt in den Mund", "red", 40, 1), 0))
-scene("e2b", t_keime, t_digga1, E2b, bg="#E1E7EE")
+# E2b Bakterien durch Wunden → Nagelbett rot, dick, tut weh
+E2b = (mini_ice(2) + finger_big(540, 960, 1.15, .25, False, True, "e2b-f")
+       + "".join(bac(230 + (k % 2) * 620, 520 + k * 50, bcols[k], f"e2b-c{k}", 0, .8) for k in range(4))
+       + g("e2b-r", pill("e2b-rp", 230, 900, "rot", "red", 44, 1), 0) + g("e2b-d", pill("e2b-dp", 850, 900, "dick", "red", 44, 1), 0)
+       + g("e2b-w", text(860, 640, "AUA", 80, RED, 900) + f'<path d="M 760 590 l -40 -30 M 760 650 l -50 0 M 770 700 l -40 30" stroke="{RED}" stroke-width="7" stroke-linecap="round"/>', 0)
+       + g("e2b-p", pill("e2b-pp", 540, 330, "Nagelbettentzündung", "red", 46, 1), 0))
+scene("e2b", t_digga1, t_noch, E2b, bg="#E1E7EE")
 for k in range(4):
-    pop(f"#e2b-g{k}", t_keime + .15 + k * .1, .3, .2)
-for k, tk in enumerate((t_handy, t_tuer, t_wagen), 1):
-    pop(f"#e2b-i{k}", tk - .1, .6, .2); pop(f"#e2b-l{k}", tk - .1)
-pop("#e2b-m", t_mund - .3)
+    pop(f"#e2b-c{k}", t_wunden - .2 + k * .1, .3, .2)
+    tw(f'tl.to("#e2b-c{k}",{{x:{(300 if k % 2 == 0 else -300)},y:{170 - k * 40},opacity:.0,duration:.9,ease:"power1.in"}},{t_haut - .2 + k * .08:.3f});')
+show("#e2b-f-inf", t_rot - .05); tw(f'tl.fromTo("#e2b-f-inf",{{opacity:0}},{{opacity:1,duration:.3}},{t_rot - .1:.3f});')
+pop("#e2b-r", t_rot - .1); pop("#e2b-d", t_dick - .1)
+tw(f'tl.fromTo("#e2b-f-inf",{{scale:1,transformOrigin:"50% 50%"}},{{scale:1.12,duration:.3}},{t_dick:.3f});')
+pop("#e2b-w", t_weh - .2, .5, .2); pop("#e2b-p", t_entz - .3)
 
-# E2c Nagelbett-Entzündung + abgesplitterter Zahn
-E2c = (mini_ice(2) + hand(330, 960, .9, True, True)
-       + g("e2c-e", pill("e2c-ep", 330, 440, "Nagelbett-Entzündung", "red", 34, 1), 0)
-       + g("e2c-t", tooth(790, 820, 1.4) + pill("e2c-tp", 790, 1080, "abgesplittert", "red", 38, 1), 0)
-       + g("e2c-z", text(790, 560, "Zahnärzte warnen", 34, "#7A8090", 900), 0))
-scene("e2c", t_digga1, t_ehrlich, E2c, bg="#E1E7EE")
-pop("#e2c-e", t_entz - .1); pop("#e2c-z", t_zahn - .1); pop("#e2c-t", t_split - .2, .6, .2)
+# E2c Zähne + Kiefer
+E2c = (mini_ice(2) + text(540, 440, "deine Zähne", 56, INK, 900)
+       + g("e2c-t0", tooth(380, 820, 1.4, False), 1) + g("e2c-t1", tooth(380, 820, 1.4, True), 0)
+       + g("e2c-a", pill("e2c-ap", 380, 1080, "absplittern", "red", 40, 1), 0)
+       + f'<circle cx="790" cy="800" r="140" fill="#ffffff" stroke="{INK}" stroke-width="8"/>' + face("shock", 790, 790, INK, 1.6)
+       + g("e2c-j", f'<path d="M 660 860 Q 700 960 790 970 Q 880 960 920 860" stroke="{RED}" stroke-width="10" fill="none"/>'
+           + f'<path d="M 650 930 l -30 20 M 930 930 l 30 20" stroke="{RED}" stroke-width="7" stroke-linecap="round"/>' + pill("e2c-jp", 790, 1080, "Kiefer belastet", "red", 40, 1), 0)
+       + g("e2c-z", text(540, 520, "Zahnärzte warnen", 34, "#7A8090", 900), 0))
+scene("e2c", t_noch, t_ehrlich, E2c, bg="#E1E7EE")
+pop("#e2c-z", t_zahnaerzte - .1); hide("#e2c-t0", t_absplit); show("#e2c-t1", t_absplit); pop("#e2c-a", t_absplit)
+tw(f'tl.fromTo("#e2c-t1",{{x:-6}},{{x:6,duration:.05,yoyo:true,repeat:5}},{t_absplit:.3f});'); pop("#e2c-j", t_kiefer - .1)
 
-# E2d Ehrlich gesagt: jeder 5. bis 3. – Clown mit Teller „Mittagessen“
+# E2d Ehrlich gesagt
 people = "".join(f'<g transform="translate({140 + k * 115},1000) scale(.36)">' + stick(f"e2d-p{k}", 0, 0, 1.0, "smile", "down") + '</g>' for k in range(5))
 hl = "".join(g(f"e2d-h{k}", f'<circle cx="{140 + k * 115}" cy="855" r="44" fill="{RED}" opacity=".25"/>', 0) for k in (0, 3))
 E2d = (mini_ice(2) + pill("e2d-p0", 540, 420, "Ehrlich gesagt:", "lila", 50, 1) + text(540, 520, "du bist nicht allein", 38, "#7A8090", 800)
        + hl + people + g("e2d-q", pill("e2d-qp", 360, 1110, "jeder 5. bis jeder 3.", "lila", 36, 1), 0)
-       + ground(1240, 700, 1040) + f'<g transform="translate(880,1240) scale(.55)">' + stick("e2d", 0, 0, 1.0, "smug", "shrug", extra=g("e2d-n", f'<circle cx="0" cy="-406" r="16" fill="{RED}" stroke="{INK}" stroke-width="4"/>', 0)) + '</g>'
-       + g("e2d-m", plate(880, 640, 110, None, 1, clips(880, 640)) + text(880, 560, "Mittagessen", 30, RED, 900), 0))
+       + ground(1240, 700, 1040) + f'<g transform="translate(880,1240) scale(.55)">' + stick("e2d", 0, 0, 1.0, "smug", "down", extra=g("e2d-n", f'<circle cx="0" cy="-406" r="16" fill="{RED}" stroke="{INK}" stroke-width="4"/>', 0)) + '</g>'
+       + f'<path d="M 882 1050 L 940 1020 L 925 990" stroke="{INK}" stroke-width="7" fill="none" stroke-linecap="round"/>' + hand2(917, 975, .19, -60)
+       + g("e2d-k", text(880, 860, "knabber", 30, RED, 900), 0))
 scene("e2d", t_ehrlich, t_so, E2d, bg="#E1E7EE")
-pop("#e2d-h0", t_fuenf - .2); pop("#e2d-h3", t_dritte - .2); pop("#e2d-q", t_dritte); pop("#e2d-m", t_mittag - .2, .6, .2); pop("#e2d-n", t_clown, .3, .2)
+pop("#e2d-h0", t_fuenf - .2); pop("#e2d-h3", t_dritte - .2); pop("#e2d-q", t_dritte); pop("#e2d-k", t_keinerso - .1); pop("#e2d-n", t_clown, .3, .2)
 
 # E2e So hörst du auf
 E2e = (mini_ice(2) + text(540, 450, "So hörst du auf:", 60, INK, 900)
@@ -841,9 +924,13 @@ E2e = (mini_ice(2) + text(540, 450, "So hörst du auf:", 60, INK, 900)
 scene("e2e", t_so, t_und_tr, E2e, bg="#E1E7EE")
 pop("#e2e-r0", t_schneiden - .4, .85); pop("#e2e-r1", t_bitter - .1, .85); pop("#e2e-r2", t_haende - .2, .85)
 
-# K1 „Und trotzdem bist du immer noch pleite?“
-K1 = wallet(540, 820) + pill("k1-p", 540, 960, "0,00 €", "red", 56, 1) + qmark(860, 600, 160)
+# K1 „Und trotzdem sagt keiner, dass du schöne Hände hast?“
+K1 = (hand2(470, 960, 1.05, 0, True)
+      + f'<rect x="600" y="400" width="360" height="130" rx="40" fill="#ffffff" stroke="{INK}" stroke-width="6"/><path d="M 680 528 L 650 590 L 720 528 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+      + text(780, 482, "Schöne Hände!", 40, INK, 900) + g("k1-x", f'<path d="M 620 420 L 940 510 M 940 420 L 620 510" stroke="{RED}" stroke-width="10" stroke-linecap="round"/>', 0)
+      + qmark(200, 520, 150))
 scene("k1", t_und_tr, t_dann1, K1, bg="#E1E7EE")
+pop("#k1-x", t_schoene, .6, .2)
 
 # K2 Flüster-Twist
 K2 = f'<rect width="1080" height="1920" fill="#E9E3DA"/>' + text(540, 420, "*flüster*", 46, "#9A9088", 800) + lips(540, 820, 1.6)
@@ -857,7 +944,7 @@ scene("k3", t_andir0, t_dunkel, K3, dark=True)
 tw(f'tl.fromTo("#k3-s",{{opacity:0,scale:2.2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_dir - .15:.3f});')
 
 # I Ebene 3 / 4
-I3 = ice("i3-i", LV[2] - 900, ((1, "Keratin"), (2, "Keime"), (3, "Haut abknibbeln")))
+I3 = ice("i3-i", LV[2] - 900, ((1, "Bakterien"), (2, "Nagelbett"), (3, "Haut abknibbeln")))
 scene("i3", t_dunkel, t_e4, I3, dark=True)
 tw(f'tl.to("#i3-i",{{y:{-(LV[3] - 900)},duration:{t_e3 - t_dunkel:.2f},ease:"power1.inOut"}},{t_dunkel:.3f});')
 pop("#i3-i-b3", t_e3 + .1, .8, .2)
@@ -876,7 +963,7 @@ pop("#l-t2", t_teil2, .5, .25)
 
 # ================= UNTERTITEL =================
 REPL = [("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
-        ("dreieinhalb Millimeter", "3,5 Millimeter"), ("jeder Fünfte", "jeder 5."), ("jeder Dritte", "jeder 3."), ("Teil zwei", "Teil 2")]
+        ("vier bis sechs Monate", "4 bis 6 Monate"), ("jeder Fünfte", "jeder 5."), ("jeder Dritte", "jeder 3."), ("Teil zwei", "Teil 2")]
 SW = []   # Schimpfwörter nur hörbar: auf Wortebene entfernen
 for i, w in enumerate(W):
     c = re.sub(r"\W", "", w["t"])
