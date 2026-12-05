@@ -19,7 +19,7 @@ def splash(t0):
     noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
     for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
-for k in ("t_geld", "t_keime0", "t_denkst", "t_alles", "t_handy", "t_tuer", "t_wagen", "t_mund", "t_vier", "t_sechs", "t_wunden", "t_rot", "t_dick", "t_entz", "t_zahnaerzte", "t_kiefer", "t_fuenf", "t_dritte", "t_keinerso", "t_schneiden", "t_bitter", "t_haende", "t_bah", "t_schoene"):
+for k in ("t_geld", "t_keime0", "t_denkst", "t_alles", "t_handy", "t_tuer", "t_wagen", "t_mund", "t_vier", "t_sechs", "t_wunden", "t_rot", "t_dick", "t_entz", "t_zahnaerzte", "t_kiefer", "t_fuenf", "t_dritte", "t_keinerso", "t_schneiden", "t_bitter", "t_haende", "t_schoene"):
     pop(C[k], 880)
 for k in range(4):
     for j in range(2): tap(C["t_knabb"] + .1 + k * .9 + j * .12)

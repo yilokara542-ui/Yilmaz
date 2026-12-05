@@ -1,11 +1,10 @@
-# 50 – Skript: „Nägelkauen-Eisberg“ (Teil 1) – v3
+# 50 – Skript: „Nägelkauen-Eisberg“ (Teil 1) – v4
 
-Wunschthema des Users. **v2 (Feedback 05.12.):** komplett neu – der Essens-/Geld-Satz ist **nur Beleidigung im Hook**, kein Argument; direkt danach startet das echte Argument **Bakterien**. Hand/Finger/Nägel neu und detailliert gezeichnet (Knöchel, Nagelhaut, Lunula, gezackte Kante, Keime wackeln, Zähne beißen, Splitter fliegen, Entzündung schwillt an). Format E Eisberg, Stimme Vali, „Bastard“ nur hörbar, Untertitel top 1330 px, 88,5 s. **v3:** nach dem Hook „Bahhh, junge.“ (Ekel-Ausruf, grünes Gesicht „BÄÄÄH“); Tipp „Bitterlack“ → „Kaugummi kauen, damit dein Mund beschäftigt ist“.
+Wunschthema des Users. **v2 (Feedback 05.12.):** komplett neu – der Essens-/Geld-Satz ist **nur Beleidigung im Hook**, kein Argument; direkt danach startet das echte Argument **Bakterien**. Hand/Finger/Nägel neu und detailliert gezeichnet (Knöchel, Nagelhaut, Lunula, gezackte Kante, Keime wackeln, Zähne beißen, Splitter fliegen, Entzündung schwillt an). Format E Eisberg, Stimme Vali, „Bastard“ nur hörbar, Untertitel top 1330 px, 87 s. **v4:** „Bahhh, junge.“ wieder entfernt (v3); Tipp „Bitterlack“ → „Kaugummi kauen, damit dein Mund beschäftigt ist“.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
 | 0–4,7 s | Du *Bastard* knabberst deine Fingernägel ab, weil du kein Geld mehr für normales Essen hast? *(lacht)* | Strichmännchen kaut, Nagelsplitter fliegen („knack“), Geldbeutel „0,00 €“ (nur Gag) |
-| 5,5–7 s | Bahhh, junge. *(angeekelt)* | grünes angeekeltes Gesicht, „BÄÄÄH“ |
 | 7,3–11,4 s | Digga, unter deinen Nägeln wohnen mehr Keime, als du denkst, du Vollidiot. | Finger-Nahaufnahme, Keime krabbeln unter der Nagelkante, „mehr als du denkst“, „HA HA“ |
 | 10,1–14,4 s | Das ist der Nägelkauen-Eisberg. Je tiefer, desto ekliger. | Eisberg |
 | 14,5–23,1 s | Ebene eins: Bakterien. Unter deinen Nägeln sitzt alles, was du heute angefasst hast. Handy. Türklinke. Einkaufswagen. | Finger + Handy/Türklinke/Einkaufswagen, gestrichelte Wege, je ein neuer Keim unterm Nagel |

@@ -792,7 +792,7 @@ def tooth(x, y, s=1.0, crack=True):
 import math
 
 # ================= CUES =================
-t_knabb = ws("knabberst"); t_geld = ws("Geld"); t_bah = ws("Bah"); t_junge = ws("junge"); t_digga0 = ws("Digga"); t_keime0 = ws("Keime"); t_denkst = ws("denkst"); t_idiot = ws("Vollidiot")
+t_knabb = ws("knabberst"); t_geld = ws("Geld"); t_digga0 = ws("Digga"); t_keime0 = ws("Keime"); t_denkst = ws("denkst"); t_idiot = ws("Vollidiot")
 t_das = ws("Das", t_idiot); t_tiefer = ws("tiefer")
 t_e1 = ws("Ebene"); t_bakt = ws("Bakterien", t_e1); t_alles = ws("alles", t_bakt); t_angef = ws("angefasst"); t_handy = ws("Handy"); t_tuer = ws("Türklinke"); t_wagen = ws("Einkaufswagen")
 t_biss = ws("Biss"); t_mund = ws("Mund"); t_abgek = ws("abgekauter"); t_vier = ws("vier", t_mund); t_sechs = ws("sechs"); t_nachgew = ws("nachgewachsen")
@@ -813,23 +813,12 @@ A1 = (ground(1240) + stick("a1", 400, 1240, 1.0, "smug", "down")
       + hand2(508, 860, .34, -58) + bits(445, 840, "a1-b", 6)
       + g("a1-k", text(230, 720, "knack", 46, RED, 900), 0)
       + g("a1-w", wallet(820, 620) + pill("a1-wp", 820, 720, "0,00 €", "red", 40, 1), 0))
-scene("a1", 0, t_bah - .1, A1)
+scene("a1", 0, t_digga0, A1)
 for k in range(4):
     fly_bits("a1-b", t_knabb + .1 + k * .9, 3)
 pop("#a1-k", t_knabb + .1, .5, .2); tw(f'tl.to("#a1-k",{{scale:1.15,transformOrigin:"50% 50%",duration:.15,yoyo:true,repeat:7}},{t_knabb + .3:.3f});')
 pop("#a1-w", t_geld - .1)
 
-
-# A2 „Bahhh, junge.“ – angeekeltes Gesicht
-A2 = (f'<circle cx="540" cy="820" r="230" fill="#CFE8B4" stroke="{INK}" stroke-width="10"/>'
-      + f'<path d="M 440 760 l 50 20 M 640 760 l -50 20" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
-      + f'<circle cx="470" cy="800" r="12" fill="{INK}"/><circle cx="610" cy="800" r="12" fill="{INK}"/>'
-      + f'<path d="M 440 920 Q 470 890 500 920 Q 530 950 560 920 Q 590 890 620 920 Q 640 940 650 925" stroke="{INK}" stroke-width="10" fill="none" stroke-linecap="round"/>'
-      + f'<path d="M 520 930 Q 545 1000 575 930" fill="#E77A86" stroke="{INK}" stroke-width="6"/>'
-      + "".join(f'<path d="M {x} {y} q 20 -30 40 0" stroke="#7BBE5A" stroke-width="8" fill="none" stroke-linecap="round"/>' for x, y in ((250, 600), (790, 620), (230, 980), (810, 1000)))
-      + g("a2-t", text(540, 470, "BÄÄÄH", 110, "#4E9A3A", 900), 0))
-scene("a2", t_bah - .1, t_digga0, A2)
-pop("#a2-t", t_bah, .5, .2)
 
 # B „Digga, unter deinen Nägeln wohnen mehr Keime, als du denkst, du Vollidiot.“ – Nahaufnahme Finger, Keime krabbeln
 bcols = ("#7BD88F", "#B07ACF", "#F4C23E", "#7BD88F", "#F1A1A4", "#B07ACF")
