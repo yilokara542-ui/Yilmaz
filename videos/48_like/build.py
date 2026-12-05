@@ -840,7 +840,7 @@ SW = []   # Schimpfwörter nur hörbar: auf Wortebene entfernen
 for i, w in enumerate(W):
     c = re.sub(r"\W", "", w["t"])
     if c in ("Opfer", "Bastard", "Clown", "Vollidiot"):
-        if c != "Opfer":
+        if c != "Opfer" and re.search(r"[.,?!]$", w["t"]):   # „Du Bastard likest …“ → nur „Bastard“ raus, „Du“ bleibt
             SW.pop()   # „du“ davor
             if SW and not re.search(r"[.?!]$", SW[-1]["t"]):   # „Du Bastard.“ als eigener Satz am Anfang → ganz weg
                 SW[-1] = dict(SW[-1], t=re.sub(r"[,]$", "", SW[-1]["t"]) + w["t"][-1])

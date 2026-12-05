@@ -1,10 +1,10 @@
 # 48 – Skript: „Like-Eisberg“ (Teil 1)
 
-Wunschthema des Users („Du likest aus Versehen ein Video und machst den Like sofort wieder weg, damit es die Person nicht sieht“). Format E Eisberg, Stimme Vali, **Start mit „Du Bastard.“** (Regel 05.12., nur hörbar), geschlechtsneutral („dein Crush“), Untertitel top 1330 px, 79,4 s.
+Wunschthema des Users („Du likest aus Versehen ein Video und machst den Like sofort wieder weg, damit es die Person nicht sieht“). Format E Eisberg, Stimme Vali, **v2: Start „Du Bastard likest …“ als ein Satz** (Feedback 05.12., „Bastard“ nur hörbar), geschlechtsneutral („dein Crush“), Untertitel top 1330 px, 77,5 s.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
-| 0–7 s | *Du Bastard.* (nur hörbar) Du likest aus Versehen ein altes Video von deinem Crush und nimmst den Like sofort wieder weg, damit es keiner merkt? *(lacht)* | Handy „@dein_crush“, Video „vor 3 Jahren“, Daumen tippt → Herz rot → wieder weiß; „keiner merkt's … oder?“ |
+| 0–6,6 s | Du *Bastard* (nur hörbar) likest aus Versehen ein altes Video von deinem Crush und nimmst den Like sofort wieder weg, damit es keiner merkt? *(lacht)* | Handy „@dein_crush“, Video „vor 3 Jahren“, Daumen tippt → Herz rot → wieder weiß; „keiner merkt's … oder?“ |
 | 8–11,4 s | Zu spät, du Vollidiot. Die Nachricht ist schon raus. | Sperrbildschirm 23:47, Mitteilung „Du gefällt dein Video“, „ZU SPÄT“, „HA HA“ |
 | 11,6–15,5 s | Das ist der Like-Eisberg. Je tiefer, desto peinlicher. | Eisberg „LIKE-EISBERG“, Kamerafahrt |
 | 15,6–24,6 s | Ebene eins: Du drückst aufs Herz. In der gleichen Sekunde schickt die App eine Push-Nachricht los. Direkt auf den Sperrbildschirm. Mit deinem Namen. | Badge; DU-Handy mit Herz → „1 s“ → Sperrbildschirm mit Mitteilung, „Push-Nachricht“, „mit deinem Namen“ |
