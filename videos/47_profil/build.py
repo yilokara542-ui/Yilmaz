@@ -788,7 +788,8 @@ for i, w in enumerate(W):
     if c in ("Opfer", "Bastard", "Clown", "Vollidiot"):
         if c != "Opfer":
             SW.pop()   # „du“ davor
-            SW[-1] = dict(SW[-1], t=re.sub(r"[,]$", "", SW[-1]["t"]) + w["t"][-1])
+            if SW and not re.search(r"[.?!]$", SW[-1]["t"]):   # „Du Bastard.“ als eigener Satz am Anfang → ganz weg
+                SW[-1] = dict(SW[-1], t=re.sub(r"[,]$", "", SW[-1]["t"]) + w["t"][-1])
         continue
     SW.append(dict(w))
 sents = []; cur = []
