@@ -1,0 +1,882 @@
+#!/usr/bin/env python3
+"""Video 47 „Profil-Stalker-Eisberg (Teil 1)“ – Hook ohne Schimpfwort, Untertitel höher – Format E Eisberg, aufgebaut wie das virale Schlaf-Eisberg-Video (Viral-Learnings 11d, DiMario) – Format D „Strichmännchen-Mythos“ (Skill 11c).
+
+Zeiten aus assets/words.json (wortgenau, inkl. eingefügter Gag-Pausen). Aufruf: python3 build.py
+"""
+import json, re, html, os, sys, random
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "../../branding/strich"))
+from strich import *  # noqa
+
+W = json.load(open(os.path.join(HERE, "assets/words.json"), encoding="utf-8"))
+VO_END = W[-1]["e"]
+TOTAL = round(max(VO_END + 1.5, 61.0), 2)   # Nachlauf, mind. > 60 s (Skill 11c)
+T = []
+SCENES = []
+
+
+def tw(c):
+    T.append(c)
+
+
+def ws(prefix, after=0.0):
+    for w in W:
+        if w["s"] >= after - 1e-6 and re.sub(r"[^\wäöüÄÖÜß]", "", w["t"]).lower().startswith(prefix.lower()):
+            return w["s"]
+    raise KeyError(prefix)
+
+
+def pop(sel, t, frm=0.8, dur=0.16):
+    tw(f'tl.fromTo("{sel}",{{opacity:0,scale:{frm},transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:{dur},ease:"back.out(2)"}},{t:.3f});')
+
+
+def show(sel, t):
+    tw(f'tl.set("{sel}",{{opacity:1}},{t:.3f});')
+
+
+def hide(sel, t):
+    tw(f'tl.set("{sel}",{{opacity:0}},{t:.3f});')
+
+
+def mood(fid, t, frm, to):
+    hide(f"#{fid}-f-{frm}", t); show(f"#{fid}-f-{to}", t)
+
+
+def g(gid, inner, op=0):
+    return f'<g id="{gid}" opacity="{op}">{inner}</g>'
+
+
+DARK_SCENES = []
+
+
+def scene(sid, t0, t1, inner, dark=False):
+    SCENES.append((sid, t0, t1, inner, dark))
+    if dark:
+        DARK_SCENES.append((t0, t1))
+
+def heart(x, y, r=40, col=RED):
+    return f'<path d="M {x} {y + r * 0.9} C {x - r * 1.6} {y - r * 0.2} {x - r * 0.8} {y - r * 1.3} {x} {y - r * 0.45} C {x + r * 0.8} {y - r * 1.3} {x + r * 1.6} {y - r * 0.2} {x} {y + r * 0.9} Z" fill="{col}" stroke="{INK}" stroke-width="4"/>'
+
+
+
+def title_bar(main, tag="Mythos #32"):
+    """Großer Titel oben ab Sekunde 0 (Viral-Feedback 01.12.)."""
+    return (f'<rect x="60" y="150" width="960" height="170" rx="36" fill="#ffffff" stroke="{INK}" stroke-width="7"/>'
+            + text(540, 270, main, 84, INK, 900) + pill("tb-tag", 540, 150, tag, "red", 34, 1))
+
+def clock(x, y, r=150, hh=2, mm=0, col="#ffffff", ink=INK):
+    import math
+    ah = math.radians((hh % 12) * 30 + mm * .5 - 90); am = math.radians(mm * 6 - 90)
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}" stroke="{ink}" stroke-width="8"/>'
+            + "".join(f'<line x1="{x + (r - 22) * math.cos(math.radians(k * 30)):.0f}" y1="{y + (r - 22) * math.sin(math.radians(k * 30)):.0f}" x2="{x + (r - 8) * math.cos(math.radians(k * 30)):.0f}" y2="{y + (r - 8) * math.sin(math.radians(k * 30)):.0f}" stroke="{ink}" stroke-width="6"/>' for k in range(12))
+            + f'<line x1="{x}" y1="{y}" x2="{x + r * .5 * math.cos(ah):.0f}" y2="{y + r * .5 * math.sin(ah):.0f}" stroke="{ink}" stroke-width="12" stroke-linecap="round"/>'
+            + f'<line x1="{x}" y1="{y}" x2="{x + r * .75 * math.cos(am):.0f}" y2="{y + r * .75 * math.sin(am):.0f}" stroke="{ink}" stroke-width="7" stroke-linecap="round"/><circle cx="{x}" cy="{y}" r="10" fill="{ink}"/>')
+
+
+def eyebags(k=1.0, col="#6E5A8A"):
+    return "".join(f'<path d="M {sx * 19 - 11} -418 Q {sx * 19} -411 {sx * 19 + 11} -418" stroke="{col}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M {sx * 19 - 12} -414 Q {sx * 19} -405 {sx * 19 + 12} -414" stroke="{col}" stroke-width="3" fill="none" stroke-linecap="round"/>' for sx in (-1, 1))
+
+
+
+def bubble(x, y, t, me=True, size=34, gid=None, op=0):
+    w = len(t) * size * .58 + 50; h = size * 1.9
+    col = BLUEB if me else GREYB; tc = "#ffffff" if me else INK
+    x0 = x - w if me else x
+    inner = (f'<rect x="{x0}" y="{y - h / 2}" width="{w}" height="{h}" rx="{h / 2}" fill="{col}"/>'
+             + text(x0 + w / 2, y + size * .36, t, size, tc, 800))
+    return f'<g id="{gid}" opacity="{op}">{inner}</g>' if gid else inner
+
+
+def big_phone(x, y, w=560, h=900, title="Sie", extra=""):
+    return (f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="60" fill="#3A3A44" stroke="{INK}" stroke-width="8"/>'
+            f'<rect x="{x - w / 2 + 22}" y="{y - h / 2 + 22}" width="{w - 44}" height="{h - 44}" rx="44" fill="#ffffff"/>'
+            f'<rect x="{x - w / 2 + 22}" y="{y - h / 2 + 22}" width="{w - 44}" height="96" rx="44" fill="#F3F1EE"/>'
+            f'<circle cx="{x - w / 2 + 84}" cy="{y - h / 2 + 70}" r="26" fill="{PINK}" stroke="{INK}" stroke-width="3"/>'
+            + text(x - w / 2 + 126, y - h / 2 + 82, title, 34, INK, 900, "start") + extra)
+
+
+def radio2(x, y):
+    return (f'<g transform="translate({x},{y})"><rect x="-240" y="-140" width="480" height="280" rx="30" fill="#C89A5E" stroke="{INK}" stroke-width="7"/>'
+            f'<circle cx="-110" cy="10" r="90" fill="#3A3A44" stroke="{INK}" stroke-width="6"/>'
+            + "".join(f'<circle cx="{-150 + i * 26}" cy="{-20 + j * 26}" r="5" fill="#9AA3B5"/>' for i in range(4) for j in range(3))
+            + f'<rect x="20" y="-90" width="190" height="70" rx="10" fill="#F7E7A8" stroke="{INK}" stroke-width="4"/>' + text(115, -45, "PLATZ 1", 30, INK, 900)
+            + f'<circle cx="70" cy="60" r="26" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="160" cy="60" r="26" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+            + f'<line x1="170" y1="-140" x2="240" y2="-320" stroke="{INK}" stroke-width="8" stroke-linecap="round"/></g>')
+
+
+def profile_card(x, y, label, kind, s=1.0):
+    col = {"ok": LILA, "q": RED}[kind]
+    return (f'<g transform="translate({x},{y}) scale({s})"><rect x="-130" y="-200" width="260" height="400" rx="26" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+            f'<circle cx="0" cy="-90" r="62" fill="#ffffff" stroke="{INK}" stroke-width="7"/>' + face("smile", 0, -90, INK, 1.0)
+            + f'<rect x="-100" y="10" width="200" height="14" rx="7" fill="#CFC7BC"/><rect x="-80" y="40" width="160" height="14" rx="7" fill="#CFC7BC"/>'
+            + f'<rect x="-110" y="100" width="220" height="64" rx="20" fill="{LILA_BG if kind == "ok" else RED_BG}" stroke="{col}" stroke-width="4"/>'
+            + text(0, 144, label, 34, col, 900) + '</g>')
+
+
+def lips(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -220 0 Q -110 -90 0 -50 Q 110 -90 220 0 Q 110 60 0 70 Q -110 60 -220 0 Z" fill="#E77A86" stroke="{INK}" stroke-width="8"/>'
+            f'<path d="M -200 0 Q 0 30 200 0 Q 0 10 -200 0 Z" fill="#5A1E24"/><path d="M -120 -46 Q -60 -60 -20 -40" stroke="#ffffff" stroke-width="6" fill="none" opacity=".6"/></g>')
+
+
+def spotlight(x):
+    return (f'<polygon points="{x - 70},0 {x + 70},0 {x + 260},1290 {x - 260},1290" fill="#F7E7A8" opacity=".9"/>'
+            f'<ellipse cx="{x}" cy="1290" rx="260" ry="40" fill="#F7E7A8"/>')
+
+
+
+BLUEB = "#3B82F6"; GREYB = "#E4E1DC"
+TAG = "Hacker #40 · Teil 1"
+TITLE = "Passwort sicher?"
+BG1, BG3, BG5, BG6 = BG, "#E1E7EE", "#C7D1DE", "#A7B4C7"   # je später, desto dunkler (11d.5)
+BGS = {}
+
+
+def scene(sid, t0, t1, inner, dark=False, bg=None):  # noqa: F811 – mit eigener Hintergrundfarbe
+    SCENES.append((sid, t0, t1, inner, dark))
+    BGS[sid] = bg or (DARK if dark else BG)
+    if dark:
+        DARK_SCENES.append((t0, t1))
+
+
+# ================= BAUSTEINE =================
+def school(x, y):
+    win = "".join(f'<rect x="{x - 170 + i * 92}" y="{y - 430 + j * 120}" width="62" height="74" rx="8" fill="#BFE3F5" stroke="{INK}" stroke-width="5"/>' for i in range(4) for j in range(2) if not (j == 1 and i in (1, 2)))
+    return (f'<rect x="{x - 200}" y="{y - 480}" width="400" height="480" fill="#E9C9A0" stroke="{INK}" stroke-width="7"/>'
+            f'<polygon points="{x - 230},{y - 480} {x},{y - 610} {x + 230},{y - 480}" fill="{RED}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+            + clock(x, y - 530, 38) + win
+            + f'<rect x="{x - 60}" y="{y - 160}" width="120" height="160" rx="10" fill="#8E6BC9" stroke="{INK}" stroke-width="6"/>'
+            + f'<rect x="{x - 120}" y="{y - 250}" width="240" height="64" rx="12" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(x, y - 204, "SCHULE", 40, INK, 900))
+
+
+def backpack(col="#4F9D69"):
+    return f'<rect x="-78" y="-350" width="156" height="190" rx="34" fill="{col}" stroke="{INK}" stroke-width="7"/>'
+
+
+def straps():
+    return "".join(f'<path d="M {sx * 28} -340 Q {sx * 40} -290 {sx * 30} -230" stroke="#2F6B45" stroke-width="10" fill="none" stroke-linecap="round"/>' for sx in (-1, 1))
+
+
+def zombie(fid, x, y, s=1.0):
+    head = (f'<circle cx="0" cy="-418" r="58" fill="#BFDDA8" stroke="{INK}" stroke-width="7"/>' + face("dumb", 0, -418, INK) + eyebags()
+            + f'<path d="M -30 -470 l 10 -14 l 8 12 l 10 -16 l 8 14" stroke="{INK}" stroke-width="4" fill="none"/>')
+    return f'<g transform="translate({x},{y}) scale({s})">{backpack()}{stick(fid, 0, 0, 1.0, "neutral", "both", extra=head + straps())}</g>'
+
+
+def sleepface(gid, op=0):
+    return g(gid, f'<circle cx="0" cy="-418" r="52" fill="#ffffff"/>'
+             + "".join(f'<path d="M {sx * 19 - 11} -424 Q {sx * 19} -416 {sx * 19 + 11} -424" stroke="{INK}" stroke-width="5" fill="none" stroke-linecap="round"/>' for sx in (-1, 1))
+             + f'<ellipse cx="0" cy="-394" rx="7" ry="5" fill="{INK}"/>' + eyebags(), op)
+
+
+def desk(x, y, w=460):
+    return (f'<rect x="{x - w / 2}" y="{y - 210}" width="{w}" height="30" rx="8" fill="#C89A5E" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="{x - w / 2 + 20}" y="{y - 180}" width="{w - 40}" height="180" fill="#B5844A" stroke="{INK}" stroke-width="6"/>')
+
+
+def progress(cur, dark=False):
+    """Kleines Fortschritts-Symbol oben links: Stundenplan mit rotem Punkt (11d.4)."""
+    rows = ""
+    for k in range(1, 7):
+        y = 150 + k * 38
+        if k == cur:
+            rows += f'<rect x="56" y="{y - 26}" width="138" height="34" rx="10" fill="{RED_BG}" stroke="{RED}" stroke-width="3"/><circle cx="176" cy="{y - 9}" r="9" fill="{RED}"/>'
+        rows += text(70, y, f"{k}.", 24, RED if k == cur else ("#9A9088" if k > cur else INK), 900, "start")
+        rows += f'<rect x="104" y="{y - 15}" width="{50 if k != cur else 50}" height="10" rx="5" fill="{"#CFC7BC" if k > cur else "#9A9088"}"/>'
+    return (f'<rect x="44" y="110" width="162" height="290" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+            + text(125, 156, "STUNDE", 24, INK, 900) + rows)
+
+
+def badge(k, time):
+    return pill(f"bd{k}", 610, 200, f"{k}. STUNDE · {time}", "red", 46, 1)
+
+
+def board(x, y, w=760, h=380, lines=()):
+    return (f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="14" fill="#2F4A3A" stroke="#8B5E34" stroke-width="16"/>'
+            + "".join(text(x - w / 2 + 40, y - h / 2 + 70 + k * 64, t, 46, "#EDEDE2", 700, "start") for k, t in enumerate(lines)))
+
+
+def beer(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -70 -120 L 70 -120 L 60 120 L -60 120 Z" fill="{YEL}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M -80 -120 Q -60 -170 -20 -150 Q 0 -185 30 -150 Q 70 -170 80 -120 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M 70 -70 Q 130 -60 120 10 Q 112 60 64 50" stroke="{INK}" stroke-width="10" fill="none"/></g>')
+
+
+def bar(gid, x, y, w, frac, col, label, val):
+    return (text(x, y - 26, label, 38, INK, 900, "start")
+            + f'<rect x="{x}" y="{y}" width="{w}" height="70" rx="18" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+            + f'<g id="{gid}"><rect x="{x + 8}" y="{y + 8}" width="{(w - 16) * frac}" height="54" rx="12" fill="{col}"/></g>'
+            + text(x + w + 20, y + 50, val, 40, INK, 900, "start"))
+
+
+def candy(x, y, col=PINK):
+    return (f'<polygon points="{x - 90},{y - 34} {x - 50},{y} {x - 90},{y + 34}" fill="{col}" stroke="{INK}" stroke-width="5"/>'
+            f'<polygon points="{x + 90},{y - 34} {x + 50},{y} {x + 90},{y + 34}" fill="{col}" stroke="{INK}" stroke-width="5"/>'
+            f'<ellipse cx="{x}" cy="{y}" rx="56" ry="40" fill="{col}" stroke="{INK}" stroke-width="6"/><path d="M {x - 24} {y - 30} Q {x} {y} {x - 20} {y + 30}" stroke="#ffffff" stroke-width="6" fill="none"/>')
+
+
+def lolli(x, y, r=52):
+    return (f'<line x1="{x}" y1="{y + r}" x2="{x}" y2="{y + r + 70}" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/><line x1="{x}" y1="{y + r}" x2="{x}" y2="{y + r + 70}" stroke="{INK}" stroke-width="3" opacity=".4"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{PINK}" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M {x} {y} m -6 0 a 6 6 0 1 1 12 0 a 14 14 0 1 1 -26 0 a 24 24 0 1 1 44 0 a 34 34 0 1 1 -62 0" stroke="#ffffff" stroke-width="6" fill="none"/>')
+
+
+def donut(x, y, r=70):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#C89A5E" stroke="{INK}" stroke-width="6"/><circle cx="{x}" cy="{y}" r="{r * .8}" fill="{PINK}"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r * .3}" fill="#E1E7EE" stroke="{INK}" stroke-width="6"/>'
+            + "".join(f'<rect x="{x + dx}" y="{y + dy}" width="14" height="5" rx="2" fill="{c}" transform="rotate({rot} {x + dx} {y + dy})"/>' for dx, dy, c, rot in ((-30, -40, YEL, 20), (25, -35, LILA, -30), (-45, 10, "#7BD88F", 60), (35, 20, BLUEB, 10), (0, 40, "#ffffff", -20))))
+
+
+def angry(gid, op=0):
+    return g(gid, f'<circle cx="0" cy="-418" r="52" fill="#F28A8A"/>'
+             + f'<path d="M -34 -446 L -8 -432 M 34 -446 L 8 -432" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+             + f'<circle cx="-19" cy="-424" r="6" fill="{INK}"/><circle cx="19" cy="-424" r="6" fill="{INK}"/>'
+             + f'<path d="M -20 -388 Q 0 -402 20 -388" stroke="{INK}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+             + "".join(f'<path d="M {dx} -490 q -14 -20 0 -40 q 14 -20 0 -40" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round"/>' for dx in (-40, 0, 40)), op)
+
+
+def paper6(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s}) rotate(-6)"><rect x="-170" y="-220" width="340" height="440" rx="12" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+            + text(-140, -160, "Mathe-Test", 34, INK, 900, "start") + "".join(f'<rect x="-140" y="{-110 + k * 44}" width="{200 + (k % 2) * 60}" height="12" rx="6" fill="#CFC7BC"/>' for k in range(5))
+            + f'<circle cx="60" cy="140" r="78" fill="none" stroke="{RED}" stroke-width="9"/>' + text(60, 180, "6", 120, RED, 900) + '</g>')
+
+
+def monitor(x, y):
+    return (f'<rect x="{x - 210}" y="{y - 300}" width="420" height="270" rx="16" fill="#3A3A44" stroke="{INK}" stroke-width="7"/>'
+            f'<rect x="{x - 190}" y="{y - 280}" width="380" height="230" rx="8" fill="#5BA8F5"/>'
+            f'<polygon points="{x - 60},{y - 120} {x},{y - 220} {x + 60},{y - 120}" fill="#7BD88F"/><circle cx="{x + 110}" cy="{y - 220}" r="20" fill="{YEL}"/>'
+            f'<rect x="{x - 20}" y="{y - 30}" width="40" height="60" fill="#3A3A44"/>')
+
+
+def controller(x, y):
+    return (f'<path d="M {x - 80} {y - 30} Q {x} {y - 50} {x + 80} {y - 30} Q {x + 110} {y + 40} {x + 70} {y + 40} Q {x} {y + 10} {x - 70} {y + 40} Q {x - 110} {y + 40} {x - 80} {y - 30} Z" fill="#3A3A44" stroke="{INK}" stroke-width="5"/>'
+            f'<circle cx="{x + 40}" cy="{y - 10}" r="8" fill="{RED}"/><circle cx="{x - 40}" cy="{y - 10}" r="8" fill="#9AA3B5"/>')
+
+
+def zzz(gid, x, y, op=0, col=LILA):
+    return g(gid, text(x, y, "z", 46, col, 900) + text(x + 40, y - 46, "z", 60, col, 900) + text(x + 90, y - 104, "Z", 78, col, 900), op)
+
+
+# ================= BAUSTEINE (37) =================
+BELT = {"w": "#ffffff", "y": YEL, "b": "#1E1B1A"}
+
+
+def gi(fid, x, y, s=1.0, belt="w", mood="smile", pose="down", moods=(), extra=""):
+    """Strichmännchen im Kampfsportanzug mit Gürtel."""
+    jacket = (f'<path d="M -52 -346 L 52 -346 L 46 -186 L -46 -186 Z" fill="#ffffff" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+              f'<path d="M -30 -346 L 10 -250 M 30 -346 L -10 -250" stroke="{INK}" stroke-width="5" fill="none"/>'
+              f'<rect x="-50" y="-222" width="100" height="22" rx="6" fill="{BELT[belt]}" stroke="{INK}" stroke-width="5"/>'
+              f'<path d="M 10 -202 L 0 -160 M 22 -202 L 30 -162" stroke="{BELT[belt] if belt != "w" else "#DDD"}" stroke-width="10" stroke-linecap="round"/>'
+              f'<path d="M 10 -202 L 0 -160 M 22 -202 L 30 -162" stroke="{INK}" stroke-width="2" fill="none" opacity=".5"/>')
+    return stick(fid, x, y, s, mood, pose, moods, extra=jacket + extra)
+
+
+def knife(x, y, s=1.0, rot=0, blade="#C9CED6", handle="#5A3A28", label=""):
+    return (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})">'
+            f'<path d="M 0 -22 L 230 -22 Q 290 -20 320 10 L 0 22 Z" fill="{blade}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<path d="M 20 -10 L 220 -10" stroke="#ffffff" stroke-width="5" opacity=".7"/>'
+            f'<rect x="-24" y="-40" width="24" height="80" rx="8" fill="#3A3A44" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="-150" y="-24" width="128" height="48" rx="20" fill="{handle}" stroke="{INK}" stroke-width="6"/>'
+            + (text(150, 12, label, 30, "#ffffff", 900) if label else "") + '</g>')
+
+
+def pad(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><ellipse cx="0" cy="0" rx="70" ry="90" fill="{RED}" stroke="{INK}" stroke-width="7"/>'
+            f'<circle cx="0" cy="0" r="34" fill="#ffffff" stroke="{INK}" stroke-width="5"/></g>')
+
+
+def shadow_guy(fid, x, y, s=1.0):
+    """Unheimlicher Angreifer: dunkle Silhouette mit Glutaugen (kein Blut, keine Details)."""
+    return (f'<g id="{fid}"><g transform="translate({x},{y}) scale({s})">'
+            f'<path d="M -34 0 L -16 -100 L 0 -200 L 16 -100 L 34 0" stroke="#0E0D12" stroke-width="16" fill="none" stroke-linecap="round"/>'
+            f'<line x1="0" y1="-200" x2="0" y2="-358" stroke="#0E0D12" stroke-width="16" stroke-linecap="round"/>'
+            f'<path d="M -56 -170 L -36 -262 L 0 -340 L 60 -290 L 120 -300" stroke="#0E0D12" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M -70 -390 Q -70 -490 0 -492 Q 70 -490 70 -390 L 60 -350 L -60 -350 Z" fill="#0E0D12"/>'
+            f'<path d="M -30 -424 L -10 -418 M 30 -424 L 10 -418" stroke="#FF5A4F" stroke-width="7" stroke-linecap="round"/></g></g>')
+
+
+def snail(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -90 40 L 90 40 Q 110 40 110 20 L 110 -10" stroke="{INK}" stroke-width="6" fill="#E9C9A0"/>'
+            f'<circle cx="0" cy="-10" r="56" fill="#C89A5E" stroke="{INK}" stroke-width="6"/><path d="M 0 -10 m -8 0 a 8 8 0 1 1 16 0 a 20 20 0 1 1 -36 0 a 32 32 0 1 1 58 0" stroke="{INK}" stroke-width="5" fill="none"/>'
+            f'<line x1="100" y1="-10" x2="90" y2="-50" stroke="{INK}" stroke-width="5"/><line x1="110" y1="-10" x2="124" y2="-48" stroke="{INK}" stroke-width="5"/><circle cx="90" cy="-54" r="7" fill="{INK}"/><circle cx="124" cy="-52" r="7" fill="{INK}"/></g>')
+
+
+def stopwatch(x, y, r=110, label="1,5 s"):
+    return (f'<rect x="{x - 22}" y="{y - r - 40}" width="44" height="34" rx="8" fill="#9AA3B5" stroke="{INK}" stroke-width="5"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffffff" stroke="{INK}" stroke-width="8"/>'
+            f'<path d="M {x} {y} L {x} {y - r * .8} A {r * .8} {r * .8} 0 0 1 {x + r * .8 * .866} {y - r * .8 * .5} Z" fill="{RED_BG}" stroke="{RED}" stroke-width="4"/>'
+            + text(x, y + r * .55, label, r * .36, RED, 900))
+
+
+def progress_belt(cur):
+    """Fortschritts-Symbol oben links: drei Gürtel, roter Punkt = aktuelle Stufe (11d.4)."""
+    out = f'<rect x="44" y="110" width="170" height="230" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(129, 156, "GÜRTEL", 24, INK, 900)
+    for k, b in enumerate(("w", "y", "b")):
+        y = 190 + k * 50
+        if k == cur:
+            out += f'<rect x="56" y="{y - 6}" width="146" height="44" rx="12" fill="{RED_BG}" stroke="{RED}" stroke-width="3"/><circle cx="186" cy="{y + 16}" r="9" fill="{RED}"/>'
+        out += f'<rect x="70" y="{y + 6}" width="92" height="20" rx="6" fill="{BELT[b]}" stroke="{INK}" stroke-width="4" opacity="{1 if k <= cur else .35}"/>'
+    return out
+
+
+def belt_badge(gid, t, col):
+    return pill(gid, 610, 200, t, col, 46, 1)
+
+
+def lamp(x, y):
+    return (f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y - 700}" stroke="#3A3A44" stroke-width="16"/><path d="M {x} {y - 700} Q {x + 60} {y - 740} {x + 120} {y - 700}" stroke="#3A3A44" stroke-width="12" fill="none"/>'
+            f'<polygon points="{x + 90},{y - 696} {x + 150},{y - 696} {x + 330},{y} {x - 90},{y}" fill="#F7E7A8" opacity=".22"/><ellipse cx="{x + 120}" cy="{y - 690}" rx="30" ry="12" fill="#F7E7A8"/>')
+
+
+def mat(y=1290):
+    return f'<rect x="60" y="{y - 10}" width="960" height="40" rx="10" fill="#7BA7D9" stroke="{INK}" stroke-width="5"/>'
+
+
+def fighter(fid, x, y, s=1.0, kind="box", mood="smile", pose="both", moods=(), extra=""):
+    """Kämpfer: Shorts + Boxhandschuhe (box) bzw. offene MMA-Handschuhe (mma)."""
+    lh, le, re_, rh = ARMS[pose]
+    col = RED if kind == "box" else "#2B2B33"
+    shorts = (f'<path d="M -40 -214 L 40 -214 L 46 -120 L 6 -120 L 0 -160 L -6 -120 L -46 -120 Z" fill="{col if kind == "box" else "#3B82F6"}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+              f'<rect x="-42" y="-220" width="84" height="16" rx="5" fill="#ffffff" stroke="{INK}" stroke-width="4"/>')
+    r = 30 if kind == "box" else 20
+    gloves = "".join(f'<circle cx="{px}" cy="{py}" r="{r}" fill="{col}" stroke="{INK}" stroke-width="5"/>' + (f'<path d="M {px - r + 6} {py + 8} L {px + r - 6} {py + 8}" stroke="#ffffff" stroke-width="4"/>' if kind == "box" else f'<rect x="{px - 14}" y="{py - 4}" width="28" height="8" fill="#ffffff"/>') for px, py in (lh, rh))
+    return stick(fid, x, y, s, mood, pose, moods, extra=shorts + gloves + extra)
+
+
+def sandbag(x, y):
+    return (f'<line x1="{x}" y1="{y - 380}" x2="{x}" y2="{y - 300}" stroke="#3A3A44" stroke-width="8"/>'
+            f'<rect x="{x - 70}" y="{y - 300}" width="140" height="300" rx="40" fill="#8E2F34" stroke="{INK}" stroke-width="7"/>'
+            f'<rect x="{x - 70}" y="{y - 250}" width="140" height="18" fill="#2B2B33"/><rect x="{x - 70}" y="{y - 60}" width="140" height="18" fill="#2B2B33"/>')
+
+
+def octagon_bg():
+    import math
+    pts = " ".join(f"{540 + 520 * math.cos(math.radians(22.5 + k * 45)):.0f},{900 + 420 * math.sin(math.radians(22.5 + k * 45)):.0f}" for k in range(8))
+    return (f'<polygon points="{pts}" fill="#EEF1F5" stroke="#9AA3B5" stroke-width="10"/>'
+            + "".join(f'<line x1="{60 + k * 60}" y1="560" x2="{60 + k * 60}" y2="1300" stroke="#9AA3B5" stroke-width="2" opacity=".5"/>' for k in range(17)))
+
+
+def progress_stage(cur):
+    """Fortschritts-Symbol oben links: Boxen → MMA → Straße, roter Punkt = aktuelle Stufe (11d.4)."""
+    out = f'<rect x="44" y="110" width="190" height="240" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(139, 156, "STUFE", 24, INK, 900)
+    for k, t in enumerate(("Boxen", "MMA", "Straße")):
+        y = 196 + k * 50
+        if k == cur:
+            out += f'<rect x="56" y="{y - 26}" width="166" height="40" rx="12" fill="{RED_BG}" stroke="{RED}" stroke-width="3"/><circle cx="206" cy="{y - 6}" r="9" fill="{RED}"/>'
+        out += text(72, y + 4, t, 26, RED if k == cur else (INK if k < cur else "#9A9088"), 900, "start")
+    return out
+
+
+def pistol(x, y, s=1.0, flip=True):
+    """Cartoon-Pistole (flach, grau) – zeigt nur, schießt nie."""
+    sx = -s if flip else s
+    return (f'<g transform="translate({x},{y}) scale({sx},{s})">'
+            f'<rect x="0" y="-30" width="150" height="40" rx="8" fill="#5A5F6B" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M 10 10 L 60 10 L 48 90 L 0 90 Z" fill="#3A3A44" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<path d="M 60 10 Q 80 40 58 46" stroke="{INK}" stroke-width="5" fill="none"/>'
+            f'<line x1="20" y1="-18" x2="130" y2="-18" stroke="#ffffff" stroke-width="4" opacity=".5"/></g>')
+
+
+def robber(fid, x, y, s=1.0):
+    """Schattengestalt mit Pistole in der vorgestreckten Hand (zeigt nach links)."""
+    return shadow_guy(fid, x, y, s).replace('</g></g>', f'{pistol(118, -300, .6)}</g></g>', 1)
+
+
+def police_badge(x, y, s=1.0):
+    import math
+    pts = " ".join(f"{x + (90 if i % 2 == 0 else 50) * s * math.cos(math.radians(-90 + i * 36)):.0f},{y + (90 if i % 2 == 0 else 50) * s * math.sin(math.radians(-90 + i * 36)):.0f}" for i in range(10))
+    return f'<polygon points="{pts}" fill="{YEL}" stroke="{INK}" stroke-width="6"/>' + f'<circle cx="{x}" cy="{y}" r="{30 * s}" fill="#3B82F6" stroke="{INK}" stroke-width="5"/>'
+
+
+def wallet(x, y):
+    return (f'<rect x="{x - 80}" y="{y - 55}" width="160" height="110" rx="14" fill="#8B5E34" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="{x - 20}" y="{y - 25}" width="100" height="50" rx="10" fill="#A9774A" stroke="{INK}" stroke-width="5"/><circle cx="{x + 50}" cy="{y}" r="8" fill="{YEL}"/>')
+
+
+def oldphone(x, y, s=1.0, tc=INK):
+    return (f'<g transform="translate({x},{y}) scale({s})">{phone(0, 0, 200, 360, "#BFE3F5")}'
+            f'<path d="M -60 -120 L -10 -40 L -50 20 L 10 100" stroke="#ffffff" stroke-width="5" fill="none"/><path d="M -10 -40 L 50 -60" stroke="#ffffff" stroke-width="4" fill="none"/>'
+            + text(0, 220, "Modell 2025", 34, tc, 900) + '</g>')
+
+
+def progress4(cur):
+    """Fortschritts-Symbol oben links: 4 Stufen, roter Punkt = aktuelle (11d.4)."""
+    out = f'<rect x="44" y="110" width="200" height="290" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(144, 156, "STUFE", 24, INK, 900)
+    for k, t in enumerate(("Regeln", "Freunde", "Beton", "Gesetz")):
+        y = 196 + k * 50
+        if k == cur:
+            out += f'<rect x="56" y="{y - 26}" width="176" height="40" rx="12" fill="{RED_BG}" stroke="{RED}" stroke-width="3"/><circle cx="216" cy="{y - 6}" r="9" fill="{RED}"/>'
+        out += text(72, y + 4, f"{k + 1}. {t}", 24, RED if k == cur else (INK if k < cur else "#9A9088"), 900, "start")
+    return out
+
+
+def ring(y=1290):
+    return ("".join(f'<line x1="60" y1="{y - 160 - k * 110}" x2="1020" y2="{y - 160 - k * 110}" stroke="{RED}" stroke-width="10"/>' for k in range(3))
+            + f'<rect x="40" y="{y - 520}" width="30" height="520" fill="#3A3A44"/><rect x="1010" y="{y - 520}" width="30" height="520" fill="#3A3A44"/>'
+            + f'<rect x="40" y="{y - 10}" width="1000" height="40" fill="#7BA7D9" stroke="{INK}" stroke-width="5"/>')
+
+
+def referee(fid, x, y, s=1.0):
+    stripes = "".join(f'<rect x="{-48 + k * 24}" y="-346" width="12" height="150" fill="{INK}"/>' for k in range(5))
+    shirt = f'<path d="M -50 -346 L 50 -346 L 46 -196 L -46 -196 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>' + stripes
+    return stick(fid, x, y, s, "neutral", "up", extra=shirt)
+
+
+def concrete(y=1290):
+    return (f'<rect x="40" y="{y - 10}" width="1000" height="120" fill="#A7A39C" stroke="{INK}" stroke-width="6"/>'
+            + "".join(f'<circle cx="{80 + (k * 97) % 940}" cy="{y + 20 + (k * 37) % 70}" r="{3 + k % 4}" fill="#8A867F"/>' for k in range(30)))
+
+
+def handcuffs(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><circle cx="-60" cy="0" r="46" fill="none" stroke="#F3F4F6" stroke-width="16"/><circle cx="60" cy="0" r="46" fill="none" stroke="#F3F4F6" stroke-width="16"/>'
+            f'<circle cx="-60" cy="0" r="46" fill="none" stroke="{INK}" stroke-width="3"/><circle cx="60" cy="0" r="46" fill="none" stroke="{INK}" stroke-width="3"/>'
+            f'<path d="M -14 0 L 14 0" stroke="#F3F4F6" stroke-width="12"/><circle cx="-60" cy="0" r="54" fill="none" stroke="{INK}" stroke-width="3"/><circle cx="60" cy="0" r="54" fill="none" stroke="{INK}" stroke-width="3"/></g>')
+
+
+def balloon(x, y, r=120, label="EGO"):
+    return (f'<path d="M {x} {y + r} Q {x - 40} {y + r + 120} {x - 160} {y + r + 260}" stroke="{INK}" stroke-width="4" fill="none"/>'
+            f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * 1.15}" fill="{RED}" stroke="{INK}" stroke-width="7"/><polygon points="{x - 16},{y + r * 1.15 + 18} {x + 16},{y + r * 1.15 + 18} {x},{y + r * 1.15}" fill="{RED}" stroke="{INK}" stroke-width="5"/>'
+            f'<ellipse cx="{x - r * .4}" cy="{y - r * .5}" rx="{r * .18}" ry="{r * .3}" fill="#ffffff" opacity=".6"/>' + text(x, y + 24, label, r * .55, "#ffffff", 900))
+
+
+def progress3(cur, labels=("123456", "Name+Jahr", "Überall gleich")):
+    out = f'<rect x="44" y="110" width="260" height="240" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(174, 156, "STUFE", 24, INK, 900)
+    for k, t in enumerate(labels):
+        y = 196 + k * 50
+        if k == cur:
+            out += f'<rect x="56" y="{y - 26}" width="236" height="40" rx="12" fill="{RED_BG}" stroke="{RED}" stroke-width="3"/><circle cx="276" cy="{y - 6}" r="9" fill="{RED}"/>'
+        out += text(70, y + 4, f"{k + 1}. {t}", 24, RED if k == cur else (INK if k < cur else "#9A9088"), 900, "start")
+    return out
+
+
+def lockphone(x, y, w=440, h=820, screen="", scr="#1F2433"):
+    """Handy (Sperrbildschirm), (x,y) = Mitte."""
+    return (f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="60" fill="#3A3A44" stroke="{INK}" stroke-width="8"/>'
+            f'<rect x="{x - w / 2 + 20}" y="{y - h / 2 + 20}" width="{w - 40}" height="{h - 40}" rx="44" fill="{scr}"/>'
+            f'<rect x="{x - 50}" y="{y - h / 2 + 34}" width="100" height="22" rx="11" fill="#0E0D12"/>' + screen)
+
+
+def laptop(x, y, w=520, screen=""):
+    h = w * .62
+    return (f'<rect x="{x - w / 2}" y="{y - h}" width="{w}" height="{h}" rx="22" fill="#3A3A44" stroke="{INK}" stroke-width="7"/>'
+            f'<rect x="{x - w / 2 + 20}" y="{y - h + 20}" width="{w - 40}" height="{h - 40}" rx="10" fill="#ffffff"/>'
+            f'<path d="M {x - w / 2 - 50} {y} L {x + w / 2 + 50} {y} L {x + w / 2 + 20} {y + 36} L {x - w / 2 - 20} {y + 36} Z" fill="#9AA3B5" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>' + screen)
+
+
+def pwfield(x, y, w, val, gid=None, col=INK, size=48, op=1):
+    inner = (f'<rect x="{x - w / 2}" y="{y - 46}" width="{w}" height="92" rx="16" fill="#F3F1EE" stroke="{INK}" stroke-width="5"/>'
+             + text(x, y + size * .36, val, size, col, 900))
+    return f'<g id="{gid}" opacity="{op}">{inner}</g>' if gid else inner
+
+
+def padlock(x, y, s=1.0, col="#C89A5E"):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -60 0 L -60 -70 Q -60 -140 0 -140 Q 60 -140 60 -70 L 60 0" stroke="#B5844A" stroke-width="26" fill="none"/>'
+            f'<path d="M -60 0 L -60 -70 Q -60 -140 0 -140 Q 60 -140 60 -70 L 60 0" stroke="{INK}" stroke-width="4" fill="none"/>'
+            f'<rect x="-100" y="-10" width="200" height="170" rx="20" fill="{col}" stroke="{INK}" stroke-width="7"/>'
+            + "".join(f'<path d="M {-80 + k * 40} 10 L {-70 + k * 40} 140" stroke="#A9774A" stroke-width="4"/>' for k in range(5))
+            + text(0, 100, "PAPPE", 40, INK, 900) + '</g>')
+
+
+def tile(x, y, label, col):
+    return (f'<rect x="{x - 90}" y="{y - 90}" width="180" height="180" rx="36" fill="{col}" stroke="{INK}" stroke-width="6"/>'
+            + text(x, y - 8, label, 36, "#ffffff", 900))
+
+
+def trophy(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -80 -120 L 80 -120 L 70 -20 Q 0 40 -70 -20 Z" fill="{YEL}" stroke="{INK}" stroke-width="7"/>'
+            f'<path d="M -80 -100 Q -140 -100 -120 -50 Q -100 -20 -66 -30 M 80 -100 Q 140 -100 120 -50 Q 100 -20 66 -30" stroke="{INK}" stroke-width="7" fill="none"/>'
+            f'<rect x="-14" y="10" width="28" height="50" fill="{YEL}" stroke="{INK}" stroke-width="6"/><rect x="-60" y="60" width="120" height="30" rx="8" fill="#8B5E34" stroke="{INK}" stroke-width="6"/>'
+            + text(0, -50, "1", 70, INK, 900) + '</g>')
+
+
+LV = {1: 760, 2: 1320, 3: 1900, 4: 2480}   # Tiefe der Ebenen im Eisberg
+
+
+def ice(gid, shift=0, badges=(), title=""):
+    """Eisberg-Ansicht (Himmel, Wasser, Spitze, großer Unterwasser-Teil). shift = wie weit die Kamera nach unten fährt."""
+    defs = (f'<defs><linearGradient id="{gid}-sea" x1="0" y1="520" x2="0" y2="3300" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="#5FA8D8"/><stop offset=".35" stop-color="#2C6B9E"/><stop offset=".7" stop-color="#13324F"/><stop offset="1" stop-color="#050B14"/></linearGradient></defs>')
+    tip = "540,250 600,320 640,360 700,440 760,520 320,520 370,460 430,380 480,320"
+    under = "300,520 780,520 860,820 900,1250 850,1750 770,2300 650,2900 540,3250 430,2900 310,2300 230,1750 180,1250 220,820"
+    facets = "".join(f'<path d="M {a} L {b_}" stroke="#ffffff" stroke-width="3" opacity=".25"/>' for a, b_ in
+                     (("540 520", "620 900"), ("620 900", "540 1400"), ("540 1400", "700 1900"), ("700 1900", "540 2500"), ("400 800", "300 1300"), ("300 1300", "420 1900"), ("420 1900", "540 2500")))
+    bd = ""
+    for k, val in badges:
+        y = LV[k]
+        bd += (f'<g id="{gid}-b{k}"><rect x="330" y="{y - 70}" width="420" height="140" rx="18" fill="#ffffff" stroke="{INK if k < 3 else RED}" stroke-width="6"/>'
+               + text(540, y - 22, f"EBENE {k}", 28, "#7A8090" if k < 3 else RED, 900) + text(540, y + 40, val, 52 if len(val) < 13 else 40, INK if k < 3 else RED, 900) + '</g>')
+    inner = (f'<rect x="0" y="0" width="1080" height="520" fill="#DCEBF5"/><rect x="0" y="520" width="1080" height="2900" fill="url(#{gid}-sea)"/>'
+             f'<polygon points="{under}" fill="#BFE0F5" opacity=".45" stroke="#8FC3E6" stroke-width="5"/>' + facets
+             + f'<polygon points="{tip}" fill="#F4F8FB" stroke="#9DB4C8" stroke-width="5"/><path d="M 540 250 L 560 520 M 480 320 L 450 520" stroke="#C9D8E4" stroke-width="4"/>'
+             + f'<path d="M 0 520 Q 135 505 270 520 T 540 520 T 810 520 T 1080 520" stroke="#ffffff" stroke-width="6" fill="none"/>' + bd)
+    return defs + f'<rect width="1080" height="1920" fill="#050B14"/><g id="{gid}" transform="translate(0,{-shift})">{inner}</g>' + (text(540, 170, title, 72, INK, 900) if title else "")
+
+
+def mini_ice(level):
+    """Fortschritts-Symbol oben links: Mini-Eisberg mit rotem Punkt = aktuelle Tiefe (11d.4)."""
+    y = {1: 210, 2: 250, 3: 290, 4: 325}[level]
+    return (f'<rect x="44" y="100" width="130" height="250" rx="16" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="54" y="160" width="110" height="180" rx="8" fill="#5FA8D8"/><polygon points="109,120 130,160 88,160" fill="#F4F8FB" stroke="#9DB4C8" stroke-width="3"/>'
+            f'<polygon points="88,160 130,160 142,230 128,300 109,335 90,300 76,230" fill="#BFE0F5" opacity=".7"/>'
+            f'<circle cx="109" cy="{y}" r="11" fill="{RED}" stroke="#ffffff" stroke-width="3"/>')
+
+
+def mug(x, y, s=1.0, fill=1.0, col="#7A4A2A", steam=True):
+    h = 120
+    return (f'<g transform="translate({x},{y}) scale({s})"><rect x="-60" y="-{h}" width="120" height="{h}" rx="16" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="-52" y="{-h + 8 + (h - 16) * (1 - fill)}" width="104" height="{(h - 16) * fill}" rx="10" fill="{col}"/>'
+            f'<path d="M 60 -95 Q 105 -95 100 -60 Q 96 -30 60 -32" stroke="{INK}" stroke-width="8" fill="none"/>'
+            + ("".join(f'<path d="M {dx} -135 q -14 -20 0 -40 q 14 -20 0 -40" stroke="#C9CED6" stroke-width="6" fill="none" stroke-linecap="round"/>' for dx in (-25, 10)) if steam else "") + '</g>')
+
+
+def tired(gid=None, op=1):
+    inner = (f'<circle cx="0" cy="-418" r="52" fill="#ffffff"/>'
+             + "".join(f'<path d="M {sx * 19 - 12} -424 L {sx * 19 + 12} -424" stroke="{INK}" stroke-width="6" stroke-linecap="round"/><path d="M {sx * 19 - 12} -414 Q {sx * 19} -406 {sx * 19 + 12} -414" stroke="#6E5A8A" stroke-width="4" fill="none"/>' for sx in (-1, 1))
+             + f'<path d="M -14 -390 L 14 -390" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>')
+    return f'<g id="{gid}" opacity="{op}">{inner}</g>' if gid else inner
+
+
+def brain(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -150 20 Q -170 -90 -80 -120 Q -40 -170 20 -140 Q 90 -170 130 -100 Q 190 -60 160 20 Q 170 90 90 100 Q 30 130 -30 105 Q -110 120 -140 70 Q -170 50 -150 20 Z" fill="#F1A1B4" stroke="{INK}" stroke-width="7"/>'
+            f'<path d="M -90 -60 Q -40 -30 -80 20 M 0 -120 Q 20 -60 -10 0 Q -30 50 10 90 M 80 -80 Q 60 -20 110 20" stroke="#C9708A" stroke-width="6" fill="none"/></g>')
+
+
+def bed2(x, y, w=620):
+    return (f'<rect x="{x - w / 2}" y="{y - 60}" width="{w}" height="70" rx="16" fill="#C9B8F0" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="{x - w / 2}" y="{y + 10}" width="24" height="80" fill="#8E6BC9" stroke="{INK}" stroke-width="5"/><rect x="{x + w / 2 - 24}" y="{y + 10}" width="24" height="80" fill="#8E6BC9" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="{x - w / 2 - 20}" y="{y - 180}" width="30" height="270" rx="8" fill="#8E6BC9" stroke="{INK}" stroke-width="5"/>')
+
+
+def can(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><rect x="-50" y="-150" width="100" height="200" rx="16" fill="#2B2B33" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M -30 -100 L 10 -60 L -10 -60 L 30 -10" stroke="#7BD88F" stroke-width="10" fill="none" stroke-linejoin="round"/><rect x="-46" y="-150" width="92" height="16" fill="#9AA3B5"/></g>')
+
+
+def pills_ic(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><rect x="-80" y="-30" width="160" height="60" rx="30" fill="#ffffff" stroke="{INK}" stroke-width="6" transform="rotate(-25)"/>'
+            f'<path d="M 0 -30 L 0 30" stroke="{INK}" stroke-width="5" transform="rotate(-25)"/><rect x="-80" y="-30" width="80" height="60" rx="30" fill="{RED}" stroke="{INK}" stroke-width="6" transform="rotate(-25)"/></g>')
+
+
+def ecan(x, y, s=1.0, zero=False, gid=None, op=1):
+    """Eigene, neutrale Energydrink-Dose (keine Marke)."""
+    inner = (f'<g transform="translate({x},{y}) scale({s})"><rect x="-55" y="-190" width="110" height="200" rx="16" fill="#C9CED6" stroke="{INK}" stroke-width="6"/>'
+             f'<rect x="-55" y="-150" width="110" height="120" fill="{"#E8F3E0" if zero else "#2E4F99"}"/>'
+             f'<path d="M -10 -140 L -30 -85 L 0 -85 L -15 -40 L 30 -100 L 2 -100 L 18 -140 Z" fill="{YEL}" stroke="{INK}" stroke-width="3"/>'
+             f'<rect x="-46" y="-190" width="92" height="14" rx="5" fill="#9AA3B5"/>'
+             + text(0, -8, "ZERO" if zero else "ENERGY", 22, "#2E8B57" if zero else INK, 900) + '</g>')
+    return f'<g id="{gid}" opacity="{op}">{inner}</g>' if gid else inner
+
+
+def cube(x, y, gid=None, op=0):
+    inner = f'<rect x="{x - 22}" y="{y - 22}" width="44" height="44" rx="6" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
+    return f'<g id="{gid}" opacity="{op}">{inner}</g>' if gid else inner
+
+
+def shower(x, y, s=1.0, hot=True, gid_steam=None, gid_drops=None):
+    """Duschkabine mit Brausekopf, (x,y) = Bodenmitte."""
+    out = (f'<g transform="translate({x},{y}) scale({s})">'
+           f'<rect x="-230" y="-760" width="460" height="760" rx="16" fill="#E6F2F8" opacity=".55" stroke="#9DB4C8" stroke-width="6"/>'
+           f'<path d="M 150 -760 L 150 -700 Q 150 -660 110 -660 L 60 -660" stroke="#9AA3B5" stroke-width="12" fill="none"/>'
+           f'<path d="M 10 -665 L 110 -665 L 90 -630 L 30 -630 Z" fill="#9AA3B5" stroke="{INK}" stroke-width="5"/>')
+    drops = "".join(f'<line x1="{30 + k * 15}" y1="{-610 + (k % 3) * 40}" x2="{24 + k * 15}" y2="{-570 + (k % 3) * 40}" stroke="{WATER}" stroke-width="5" stroke-linecap="round"/>' for k in range(5))
+    out += f'<g id="{gid_drops}">{drops}</g>' if gid_drops else drops
+    if hot:
+        steam = "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" opacity=".75"/>' for cx, cy, r in ((-120, -560, 70), (-40, -640, 60), (80, -560, 80), (-150, -420, 60), (140, -440, 55)))
+        out += f'<g id="{gid_steam}" opacity="0">{steam}</g>' if gid_steam else steam
+    return out + '</g>'
+
+
+def thermo(x, y, val, col=RED, s=1.0, gid=None):
+    h = {"heiß": 220, "lau": 120, "kalt": 40}[val]
+    inner = (f'<g transform="translate({x},{y}) scale({s})"><rect x="-26" y="-300" width="52" height="300" rx="26" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+             f'<circle cx="0" cy="20" r="44" fill="{col}" stroke="{INK}" stroke-width="6"/><rect x="-12" y="{-h}" width="24" height="{h + 10}" rx="10" fill="{col}"/></g>')
+    return f'<g id="{gid}">{inner}</g>' if gid else inner
+
+
+def skin(x, y, gid_fat):
+    """Hautschnitt: Hautschicht mit Fett-Tröpfchen."""
+    fat = "".join(f'<ellipse cx="{x - 300 + k * 75}" cy="{y - 18}" rx="26" ry="14" fill="{YEL}" stroke="{INK}" stroke-width="3"/>' for k in range(9))
+    return (f'<rect x="{x - 340}" y="{y - 40}" width="680" height="200" rx="16" fill="#F4C8A8" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="{x - 340}" y="{y + 60}" width="680" height="100" fill="#E8A98A" opacity=".6"/>' + f'<g id="{gid_fat}">{fat}</g>')
+
+
+def soap(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><rect x="-90" y="-50" width="180" height="100" rx="40" fill="#BFE3F5" stroke="{INK}" stroke-width="6"/>'
+            + text(0, 12, "SEIFE", 30, INK, 900) + "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" stroke="#9DB4C8" stroke-width="3"/>' for cx, cy, r in ((-70, -70, 16), (-30, -90, 12), (20, -76, 18), (70, -95, 10))) + '</g>')
+
+
+def bug(x, y, gid=None, good=True):
+    col = "#7BD88F" if good else "#B07ACF"
+    inner = (f'<ellipse cx="{x}" cy="{y}" rx="26" ry="18" fill="{col}" stroke="{INK}" stroke-width="4"/>'
+             f'<circle cx="{x - 8}" cy="{y - 4}" r="3" fill="{INK}"/><circle cx="{x + 8}" cy="{y - 4}" r="3" fill="{INK}"/><path d="M {x - 7} {y + 5} Q {x} {y + 10} {x + 7} {y + 5}" stroke="{INK}" stroke-width="3" fill="none"/>')
+    return f'<g id="{gid}">{inner}</g>' if gid else inner
+
+
+def lotion(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -50 -120 L 50 -120 L 60 60 Q 60 80 40 80 L -40 80 Q -60 80 -60 60 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="-22" y="-160" width="44" height="40" rx="6" fill="{PINK}" stroke="{INK}" stroke-width="5"/>' + text(0, -10, "CREME", 24, INK, 900) + '</g>')
+
+
+def runner(fid, x, y, s=1.0):
+    return f'<g transform="translate({x},{y}) scale({s})">{stick(fid, 0, 0, 1.0, "smile", "both", extra=f"<rect x='-46' y='-220' width='92' height='60' rx='8' fill='{BLUEB}' stroke='{INK}' stroke-width='5'/>")}</g>'
+
+
+def app_phone(x, y, w=440, h=800, inner="", gid=None):
+    """Handy mit hellem App-Screen; inner in absoluten Koordinaten."""
+    out = (f'<rect x="{x - w / 2}" y="{y - h / 2}" width="{w}" height="{h}" rx="56" fill="#3A3A44" stroke="{INK}" stroke-width="8"/>'
+           f'<rect x="{x - w / 2 + 18}" y="{y - h / 2 + 18}" width="{w - 36}" height="{h - 36}" rx="42" fill="#ffffff"/>'
+           f'<rect x="{x - 45}" y="{y - h / 2 + 28}" width="90" height="20" rx="10" fill="#0E0D12"/>' + inner)
+    return f'<g id="{gid}">{out}</g>' if gid else out
+
+
+def avatar(x, y, r=46, col=PINK, mood="smile"):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}" stroke="{INK}" stroke-width="5"/>' + face(mood, x, y, INK, r / 58)
+
+
+def toggle(x, y, on=True, gid=None):
+    inner = (f'<rect x="{x - 50}" y="{y - 28}" width="100" height="56" rx="28" fill="{"#7BD88F" if on else "#CFC7BC"}" stroke="{INK}" stroke-width="4"/>'
+             f'<circle cx="{x + (22 if on else -22)}" cy="{y}" r="22" fill="#ffffff" stroke="{INK}" stroke-width="3"/>')
+    return f'<g id="{gid}">{inner}</g>' if gid else inner
+
+
+def visit_row(x, y, w, name, when, col=PINK, hl=False, gid=None, op=1):
+    inner = ((f'<rect x="{x}" y="{y - 46}" width="{w}" height="92" rx="16" fill="{RED_BG}" stroke="{RED}" stroke-width="4"/>' if hl else "")
+             + avatar(x + 50, y, 30, col) + text(x + 100, y - 4, name, 32, INK, 900, "start") + text(x + 100, y + 30, when, 22, "#7A8090", 800, "start"))
+    return f'<g id="{gid}" opacity="{op}">{inner}</g>' if gid else inner
+
+
+def calendar30(x, y, gid_fill=None):
+    cells = "".join(f'<rect x="{x - 210 + (k % 6) * 72}" y="{y - 150 + (k // 6) * 62}" width="60" height="50" rx="8" fill="#ffffff" stroke="{INK}" stroke-width="3"/>' for k in range(30))
+    fill = "".join(f'<rect id="{gid_fill}{k}" x="{x - 210 + (k % 6) * 72}" y="{y - 150 + (k // 6) * 62}" width="60" height="50" rx="8" fill="{RED}" opacity="0"/>' for k in range(30)) if gid_fill else ""
+    return cells + fill + text(x, y - 175, "30 TAGE", 40, INK, 900)
+
+
+# ================= CUES =================
+t_stalkst = ws("stalkst"); t_profil0 = ws("Profil"); t_ex = ws("Ex"); t_aus0 = ws("aus"); t_keiner = ws("keiner")
+t_zu = ws("Zu", t_keiner); t_idiot = ws("Vollidiot"); t_name0 = ws("Name", t_idiot)
+t_das = ws("Das", t_name0); t_tiefer = ws("tiefer")
+t_e1 = ws("Ebene"); t_sieht = ws("sieht", t_e1); t_warst = ws("warst"); t_bild = ws("Bild")
+t_e2 = ws("Ebene", t_bild); t_aus2 = ws("aus", t_e2); t_digga1 = ws("Digga"); t_bleibt = ws("bleibt"); t_30 = ws("dreißig")
+t_ehrlich = ws("Ehrlich"); t_anleit = ws("Anleitungen"); t_stueck = ws("Stück")
+t_noch = ws("Und", t_stueck); t_5000 = ws("fünftausend"); t_clown = ws("Clown"); t_betrifft = ws("betrifft")
+t_so = ws("So", t_betrifft); t_bevor = ws("bevor"); t_danach2 = ws("danach", t_bevor)
+t_und_tr = ws("Und", t_danach2); t_zurueck = ws("zurück", t_und_tr); t_dann1 = ws("Dann", t_zurueck)
+_b2 = ws("Bastard", t_dann1); t_egal0 = [W[i + 1]["s"] for i, w in enumerate(W) if w["s"] == _b2][0]; t_egal = ws("egal")
+t_dunkel = ws("Und", t_egal); t_e3 = ws("Ebene", t_dunkel); t_geliked = ws("geliked"); t_e4 = ws("Ebene", t_geliked); t_zweit = ws("Zweitaccount")
+t_digga3 = ws("Digga", t_zweit); t_unten = ws("unten", t_digga3); t_teil2 = ws("Teil", t_digga3)
+
+# ================= SZENEN =================
+# A1 Hook (Sek. 0, reines Bild, KEINE Beleidigung): du auf dem Profil vom Ex → Profilaufrufe schnell AUS
+grid = "".join(f'<rect x="{360 + (k % 3) * 122}" y="{760 + (k // 3) * 150}" width="112" height="140" rx="8" fill="{c}"/>' for k, c in enumerate(("#F1A1A4", "#BFE3F5", "#F4C23E", "#C9B8F0", "#7BD88F", "#F1A1A4")))
+prof = (avatar(540, 560, 70, "#9AA3B5", "smug") + text(540, 680, "@dein_ex", 40, INK, 900) + grid)
+setting = g("a1-set", f'<rect x="340" y="980" width="400" height="200" rx="24" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+            + text(370, 1050, "Profilaufrufe", 34, INK, 900, "start") + g("a1-on", toggle(660, 1110, True), 1) + g("a1-off", toggle(660, 1110, False), 0)
+            + text(370, 1122, "Verlauf", 26, "#7A8090", 800, "start"), 0)
+A1 = (app_phone(540, 860, 440, 860, prof + setting)
+      + g("a1-th", f'<g transform="translate(820,1100)"><rect x="-40" y="-20" width="80" height="170" rx="40" fill="{SKIN}" stroke="{INK}" stroke-width="6"/></g>', 0)
+      + g("a1-ok", pill("a1-okp", 540, 300, "keiner sieht's … oder?", "lila", 44, 1), 0))
+scene("a1", 0, t_zu, A1)
+tw(f'tl.fromTo("#a1-th",{{opacity:1,y:60}},{{y:0,duration:.3}},{t_stalkst:.3f});')
+pop("#a1-set", t_aus0 - .6, .8, .2)
+tw(f'tl.to("#a1-th",{{x:-150,y:-0,duration:.3}},{t_aus0 - .3:.3f});'); hide("#a1-on", t_aus0); show("#a1-off", t_aus0)
+pop("#a1-ok", t_keiner - .2)
+
+# B „Zu spät, du Vollidiot. Dein Name steht da trotzdem.“ – Handy vom Ex: DU in der Liste
+lst = (text(540, 520, "Profilaufrufe", 40, INK, 900) + visit_row(350, 640, 380, "Du", "vor 2 Min.", PINK, True, "b-you", 0)
+       + visit_row(350, 760, 380, "Mila", "vor 3 Std.", "#BFE3F5") + visit_row(350, 860, 380, "Tom", "gestern", "#F4C23E"))
+B = (app_phone(540, 860, 440, 860, lst) + g("b-zs", pill("b-zsp", 540, 300, "ZU SPÄT", "red", 60, 1), 0)
+     + g("b-ha", text(170, 640, "HA", 100, RED, 900) + text(270, 560, "HA", 66, RED, 900), 0))
+scene("b", t_zu, t_das, B)
+pop("#b-zs", t_zu, .5, .2); pop("#b-you", t_name0 - .2, .6, .25); pop("#b-ha", t_idiot + .3, .5, .2)
+
+# C Eisberg-Titel
+C = ice("c-i", 0, (), "STALKER-EISBERG")
+scene("c", t_das, t_e1, C)
+tw(f'tl.to("#c-i",{{y:-520,duration:{max(.4, t_e1 - t_tiefer):.2f},ease:"power1.inOut"}},{t_tiefer - .1:.3f});')
+
+# D Ebene 1 Badge
+D = ice("d-i", 0, ((1, "Funktion an"),))
+scene("d", t_e1, t_sieht - .4, D, dark=True)
+pop("#d-i-b1", t_e1 + .1, .8, .2)
+
+# E1 beide haben's an → sieht dich – mit Name und Bild
+E1 = (mini_ice(1) + app_phone(280, 820, 360, 640, text(280, 640, "DU", 40, INK, 900) + toggle(280, 720, True) + avatar(280, 860, 60, PINK))
+      + app_phone(800, 820, 360, 640, text(800, 640, "EX", 40, INK, 900) + toggle(800, 720, True) + visit_row(660, 900, 280, "Du", "gerade eben", PINK, True, "e1-v", 0))
+      + g("e1-a", f'<path d="M 470 820 L 610 820" stroke="{RED}" stroke-width="10"/><polygon points="630,820 600,800 600,840" fill="{RED}"/>', 0)
+      + pill("e1-p", 540, 400, "beide an = du wirst gesehen", "lila", 40, 0)
+      + g("e1-n", pill("e1-np", 800, 1080, "Name + Bild", "red", 38, 1), 0))
+scene("e1", t_sieht - .4, t_e2, E1, bg=BG)
+pop("#e1-p", t_sieht - .2); pop("#e1-a", t_warst - .3); pop("#e1-v", t_warst, .6, .2); pop("#e1-n", t_bild - .3)
+
+# E2a Ebene 2 Badge
+E2a = ice("e2a-i", LV[2] - 900, ((1, "Funktion an"), (2, "danach aus")))
+scene("e2a", t_e2, t_aus2 + .2, E2a, dark=True)
+pop("#e2a-i-b2", t_e2 + .1, .8, .2)
+
+# E2b danach aus → bringt nichts, bleibt bis zu 30 Tage
+E2b = (mini_ice(2) + app_phone(280, 820, 360, 640, text(280, 640, "DU", 40, INK, 900) + toggle(280, 720, False) + avatar(280, 860, 60, PINK, "smug"))
+       + app_phone(800, 820, 360, 640, text(800, 640, "EX", 40, INK, 900) + visit_row(660, 760, 280, "Du", "vor 3 Tagen", PINK, True))
+       + g("e2b-x", pill("e2b-xp", 540, 400, "bringt nichts", "red", 50, 1), 0)
+       + g("e2b-c", pill("e2b-cp", 540, 1200, "bleibt bis zu 30 Tage stehen", "red", 40, 1), 0))
+scene("e2b", t_aus2 + .2, t_ehrlich, E2b, bg="#E1E7EE")
+pop("#e2b-x", t_digga1 + .2); pop("#e2b-c", t_30 - .3)
+
+# E2c Ehrlicher Zusatz: laut Anleitungen – erst nach 30 Tagen am Stück aus
+E2c = (mini_ice(2) + pill("e2c-p0", 540, 400, "Ehrlich gesagt:", "lila", 50, 1) + text(540, 490, "TikTok erklärt's nicht genau", 38, "#7A8090", 800)
+       + calendar30(540, 840, "e2c-f") + g("e2c-p", pill("e2c-pp", 540, 1160, "30 Tage am Stück aus → weg", "lila", 40, 1), 0))
+scene("e2c", t_ehrlich, t_noch, E2c, bg="#E1E7EE")
+for k in range(30):
+    tw(f'tl.set("#e2c-f{k}",{{opacity:.85}},{t_anleit + k * .07:.3f});')
+pop("#e2c-p", t_stueck - .3)
+
+# E2d ab 5.000 Followern gibt's die Funktion nicht – „betrifft dich nicht“ (Clownsnase)
+E2d = (mini_ice(2) + f'<rect x="200" y="420" width="680" height="200" rx="30" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+       + text(540, 510, "ab 5.000 Followern", 52, INK, 900) + text(540, 580, "Funktion weg", 40, RED, 900)
+       + ground(1240) + stick("e2d", 540, 1240, .9, "smug", "shrug", extra=g("e2d-n", f'<circle cx="0" cy="-406" r="16" fill="{RED}" stroke="{INK}" stroke-width="4"/>', 0))
+       + g("e2d-f", pill("e2d-fp", 820, 780, "du: 47 Follower", "red", 38, 1), 0))
+scene("e2d", t_noch, t_so, E2d, bg="#E1E7EE")
+pop("#e2d-n", t_clown, .3, .2); pop("#e2d-f", t_betrifft - .3)
+
+# E2e So geht's richtig
+E2e = (mini_ice(2) + text(540, 450, "So geht's richtig:", 60, INK, 900)
+       + listrow("e2e-r0", 120, 640, 840, "1. Funktion AUS", "check", 46) + listrow("e2e-r1", 120, 800, 840, "2. dann schauen", "check", 46)
+       + listrow("e2e-r2", 120, 960, 840, "danach ausmachen", "x", 46))
+scene("e2e", t_so, t_und_tr, E2e, bg="#E1E7EE")
+pop("#e2e-r0", t_so + .3, .85); pop("#e2e-r1", t_bevor, .85); pop("#e2e-r2", t_danach2 - .1, .85)
+
+# K1 „Und trotzdem hat dein Ex dich nie zurück gestalkt?“ – deine Liste leer
+K1 = (app_phone(540, 820, 440, 800, text(540, 520, "Profilaufrufe", 40, INK, 900) + text(540, 820, "Noch keine", 36, "#9A9088", 800) + text(540, 870, "Profilaufrufe", 36, "#9A9088", 800)
+                + f'<circle cx="540" cy="700" r="50" fill="none" stroke="#CFC7BC" stroke-width="8"/>')
+      + qmark(880, 520, 160))
+scene("k1", t_und_tr, t_dann1, K1, bg="#E1E7EE")
+
+# K2 Flüster-Twist
+K2 = f'<rect width="1080" height="1920" fill="#E9E3DA"/>' + text(540, 420, "*flüster*", 46, "#9A9088", 800) + lips(540, 820, 1.6)
+scene("k2", t_dann1, t_egal0, K2)
+
+# K3 Spotlight-Roast: „Dann bist du einfach egal!“ – Stempel EGAL
+K3 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(420)
+      + stick("k3", 420, 1240, 1.15, "shock", "shrug", extra=f'<circle cx="0" cy="-418" r="54" fill="{PINK}" opacity=".85"/>' + face("shock", 0, -418, INK))
+      + g("k3-s", f'<g transform="rotate(-14 820 700)"><rect x="660" y="620" width="320" height="150" rx="16" fill="none" stroke="{RED}" stroke-width="12"/>' + text(820, 730, "EGAL", 100, RED, 900) + '</g>', 0))
+scene("k3", t_egal0, t_dunkel, K3, dark=True)
+tw(f'tl.fromTo("#k3-s",{{opacity:0,scale:2.2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_egal - .15:.3f});')
+
+# I Ebene 3 (Like um 3 Uhr), Ebene 4 (Zweitaccount)
+I3 = ice("i3-i", LV[2] - 900, ((1, "Funktion an"), (2, "danach aus"), (3, "Like um 3 Uhr")))
+scene("i3", t_dunkel, t_e4, I3, dark=True)
+tw(f'tl.to("#i3-i",{{y:{-(LV[3] - 900)},duration:{t_e3 - t_dunkel:.2f},ease:"power1.inOut"}},{t_dunkel:.3f});')
+pop("#i3-i-b3", t_e3 + .1, .8, .2)
+I4 = ice("i4-i", LV[4] - 900, ((3, "Like um 3 Uhr"), (4, "Zweitaccount"))) + f'<rect width="1080" height="1920" fill="#000000" opacity=".2"/>'
+scene("i4", t_e4, t_digga3, I4, dark=True)
+pop("#i4-i-b4", t_e4 + .1, .8, .2)
+
+# L Cliffhanger
+L = (f'<rect width="1080" height="1920" fill="#020407"/>'
+     + g("l-e", f'<ellipse cx="470" cy="820" rx="34" ry="16" fill="#F4C23E"/><ellipse cx="610" cy="820" rx="34" ry="16" fill="#F4C23E"/><ellipse cx="470" cy="820" rx="8" ry="14" fill="#020407"/><ellipse cx="610" cy="820" rx="8" ry="14" fill="#020407"/>', 0)
+     + g("l-t2", text(540, 1120, "TEIL 2", 140, RED, 900), 0))
+scene("l", t_digga3, TOTAL, L, dark=True)
+tw(f'tl.fromTo("#l-e",{{opacity:0}},{{opacity:1,duration:.8}},{t_digga3 + .2:.3f});')
+tw(f'tl.to("#l-e",{{scaleY:.1,transformOrigin:"50% 50%",duration:.08,yoyo:true,repeat:1}},{t_unten:.3f});')
+pop("#l-t2", t_teil2, .5, .25)
+
+# ================= UNTERTITEL =================
+REPL = [("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
+        ("dreißig Tage", "30 Tage"), ("fünftausend", "5.000"), ("um drei", "um 3"), ("Teil zwei", "Teil 2")]
+SW = []   # Schimpfwörter nur hörbar: auf Wortebene entfernen
+for i, w in enumerate(W):
+    c = re.sub(r"\W", "", w["t"])
+    if c in ("Opfer", "Bastard", "Clown", "Vollidiot"):
+        if c != "Opfer":
+            SW.pop()   # „du“ davor
+            SW[-1] = dict(SW[-1], t=re.sub(r"[,]$", "", SW[-1]["t"]) + w["t"][-1])
+        continue
+    SW.append(dict(w))
+sents = []; cur = []
+for w in SW:
+    cur.append(w)
+    if re.search(r"[.?!]$", w["t"]):
+        sents.append(cur); cur = []
+if cur:
+    sents.append(cur)
+NOSPLIT = {("heiß,", "lang"), ("ab", "und"), ("und", "zu"), *[(p.split()[k], p.split()[k + 1]) for p, _ in REPL for k in range(len(p.split()) - 1)], ("Teil", "zwei."), ("drei", "Freunde"), ("drei", "Bier"), ("zwanzig", "Meter,"), ("dreihundert", "Meter"), ("Teil", "zwei."), ("Teil", "eins"), ("eine", "Waffe."), ("sechs", "Meter"), ("anderthalb", "Sekunden"), ("zwei", "Kilometer!"), ("drei", "Probetrainings"), ("ein", "Messer"), ("ein", "Messer."), ("null", "Komma"), ("Komma", "fünf"), ("fünf", "Promille."), ("vierzig", "Prozent"), ("sechzig", "Prozent"), ("zwei", "Stunden"), ("siebzehn", "Stunden"), ("bis", "vier."), ("die", "Schule"), ("in", "die")}
+
+
+def split(ws_):
+    def L(a):
+        tx = " ".join(x["t"] for x in a)
+        for r1, r2 in REPL:
+            tx = tx.replace(r1, r2)
+        return len(tx)
+    if L(ws_) <= 46:
+        return [ws_]
+    best = None
+    for i in range(2, len(ws_) - 1):
+        if (ws_[i - 1]["t"], ws_[i]["t"]) in NOSPLIT:
+            continue
+        sc = abs(L(ws_[:i]) - L(ws_[i:])) - (20 if re.search(r"[:,]$", ws_[i - 1]["t"]) else 0) - (6 if ws_[i]["t"] in ("und", "so", "der", "dein", "Und") else 0)
+        if best is None or sc < best[0]:
+            best = (sc, i)
+    i = best[1]
+    return split(ws_[:i]) + split(ws_[i:])
+
+
+sents = [p_ for s_ in sents for p_ in split(s_)]
+blocks = []
+for s_ in sents:
+    txt = " ".join(w["t"] for w in s_)
+    for a, b in REPL:
+        txt = txt.replace(a, b)
+    if False:
+        blocks[-1]["txt"] += " " + txt; blocks[-1]["e"] = s_[-1]["e"]
+    else:
+        blocks.append({"txt": txt, "s": s_[0]["s"], "e": s_[-1]["e"]})
+subs = []
+for k, b in enumerate(blocks):
+    assert not re.search(r"Opfer|Bastard|Clown", b["txt"]), b
+    nxt = blocks[k + 1]["s"] if k + 1 < len(blocks) else TOTAL
+    end = nxt if (nxt - b["e"] < 0.8 or k + 1 == len(blocks)) else b["e"] + 0.25
+    subs.append(f'<div id="sub{k}" class="clip sub" data-start="{b["s"]:.3f}" data-duration="{end-b["s"]:.3f}" data-track-index="9">{html.escape(b["txt"])}</div>')
+# ================= HTML =================
+scene_html = []
+for sid, t0, t1, inner, dark in SCENES:
+    scene_html.append(f'<div id="sc-{sid}" class="clip scene" data-start="{t0:.3f}" data-duration="{max(0.05, min(t1, TOTAL)-t0):.3f}" data-track-index="1">'
+                      f'<svg viewBox="0 0 1080 1920" width="1080" height="1920"><rect width="1080" height="1920" fill="{BGS[sid]}"/>{inner}</svg></div>')
+doc_ = f'''<!doctype html>
+<html lang="de" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Profil-Stalker-Eisberg</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+      html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: {BG}; }}
+      #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Nunito, sans-serif; }}
+      .scene {{ position: absolute; inset: 0; }}
+      .scene svg {{ display: block; }}
+      .sub {{ position: absolute; left: 90px; width: 820px; top: 1330px; text-align: center; z-index: 20; font-family: Nunito, sans-serif;
+        font-weight: 900; font-size: 60px; line-height: 1.22; color: #ffffff; text-shadow: 4px 0px 0 #140F0C, -4px 0px 0 #140F0C, 0px 4px 0 #140F0C, 0px -4px 0 #140F0C, 3px 3px 0 #140F0C, -3px 3px 0 #140F0C, 3px -3px 0 #140F0C, -3px -3px 0 #140F0C, 0 6px 10px rgba(0,0,0,.35); }}
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
+      <audio id="vo" class="clip" data-start="0" data-duration="{VO_END:.2f}" data-volume="1" src="assets/voiceover.mp3"></audio>
+      <audio id="sfx" class="clip" data-start="0" data-duration="{TOTAL}" data-volume="0.5" src="assets/sfx_bed.wav"></audio>
+      {"".join(scene_html)}
+      {"".join(subs)}
+    </div>
+    <script>
+      const tl = gsap.timeline({{ paused: true }});
+      {chr(10).join("      " + x for x in T)}
+      window.__timelines = window.__timelines || {{}};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
+'''
+open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(doc_)
+cues = {k: v for k, v in globals().items() if k.startswith("t_") and isinstance(v, (int, float))}
+cues["TOTAL"] = TOTAL
+json.dump(cues, open(os.path.join(HERE, "assets/cues.json"), "w"), indent=1)
+print(f"Szenen: {len(SCENES)}, Untertitel: {len(subs)}, Tweens: {len(T)}, Länge: {TOTAL}s")
