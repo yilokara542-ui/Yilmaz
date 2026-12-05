@@ -792,7 +792,7 @@ def tooth(x, y, s=1.0, crack=True):
 import math
 
 # ================= CUES =================
-t_knabb = ws("knabberst"); t_geld = ws("Geld"); t_digga0 = ws("Digga"); t_keime0 = ws("Keime"); t_denkst = ws("denkst"); t_idiot = ws("Vollidiot")
+t_knabb = ws("knabberst"); t_geld = ws("Geld"); t_bah = ws("Bah"); t_junge = ws("junge"); t_digga0 = ws("Digga"); t_keime0 = ws("Keime"); t_denkst = ws("denkst"); t_idiot = ws("Vollidiot")
 t_das = ws("Das", t_idiot); t_tiefer = ws("tiefer")
 t_e1 = ws("Ebene"); t_bakt = ws("Bakterien", t_e1); t_alles = ws("alles", t_bakt); t_angef = ws("angefasst"); t_handy = ws("Handy"); t_tuer = ws("Türklinke"); t_wagen = ws("Einkaufswagen")
 t_biss = ws("Biss"); t_mund = ws("Mund"); t_abgek = ws("abgekauter"); t_vier = ws("vier", t_mund); t_sechs = ws("sechs"); t_nachgew = ws("nachgewachsen")
@@ -800,7 +800,7 @@ t_e2 = ws("Ebene", t_nachgew); t_bett = ws("Nagelbett", t_e2); t_digga1 = ws("Di
 t_rot = ws("rot", t_haut); t_dick = ws("dick", t_rot); t_weh = ws("weh", t_rot); t_aerzte = ws("Ärzte"); t_entz = ws("Nagelbettentzündung")
 t_noch = ws("Und", t_entz); t_zaehne0 = ws("Zähne", t_noch); t_zahnaerzte = ws("Zahnärzte"); t_absplit = ws("absplittern"); t_kiefer = ws("Kiefer")
 t_ehrlich = ws("Ehrlich"); t_fuenf = ws("Fünfte"); t_dritte = ws("Dritte"); t_keinerso = ws("keiner", t_dritte); t_clown = ws("Clown")
-t_so = ws("So", t_clown); t_schneiden = ws("schneiden"); t_bitter = ws("Bitteren"); t_haende = ws("Hände", t_bitter)
+t_so = ws("So", t_clown); t_schneiden = ws("schneiden"); t_bitter = ws("Kaugummi"); t_mund2 = ws("Mund", t_bitter); t_haende = ws("Hände", t_mund2)
 t_und_tr = ws("Und", t_haende); t_schoene = ws("schöne"); t_dann1 = ws("Dann", t_schoene)
 _b2 = ws("Bastard", t_dann1); t_andir0 = [W[i + 1]["s"] for i, w in enumerate(W) if w["s"] == _b2][0]; t_dir = ws("dir", _b2)
 t_dunkel = ws("Und", t_dir); t_e3 = ws("Ebene", t_dunkel); t_haut3 = ws("Haut", t_e3); t_e4 = ws("Ebene", t_haut3); t_fuss = ws("Fußnägel")
@@ -813,11 +813,23 @@ A1 = (ground(1240) + stick("a1", 400, 1240, 1.0, "smug", "down")
       + hand2(508, 860, .34, -58) + bits(445, 840, "a1-b", 6)
       + g("a1-k", text(230, 720, "knack", 46, RED, 900), 0)
       + g("a1-w", wallet(820, 620) + pill("a1-wp", 820, 720, "0,00 €", "red", 40, 1), 0))
-scene("a1", 0, t_digga0, A1)
+scene("a1", 0, t_bah - .1, A1)
 for k in range(4):
     fly_bits("a1-b", t_knabb + .1 + k * .9, 3)
 pop("#a1-k", t_knabb + .1, .5, .2); tw(f'tl.to("#a1-k",{{scale:1.15,transformOrigin:"50% 50%",duration:.15,yoyo:true,repeat:7}},{t_knabb + .3:.3f});')
 pop("#a1-w", t_geld - .1)
+
+
+# A2 „Bahhh, junge.“ – angeekeltes Gesicht
+A2 = (f'<circle cx="540" cy="820" r="230" fill="#CFE8B4" stroke="{INK}" stroke-width="10"/>'
+      + f'<path d="M 440 760 l 50 20 M 640 760 l -50 20" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>'
+      + f'<circle cx="470" cy="800" r="12" fill="{INK}"/><circle cx="610" cy="800" r="12" fill="{INK}"/>'
+      + f'<path d="M 440 920 Q 470 890 500 920 Q 530 950 560 920 Q 590 890 620 920 Q 640 940 650 925" stroke="{INK}" stroke-width="10" fill="none" stroke-linecap="round"/>'
+      + f'<path d="M 520 930 Q 545 1000 575 930" fill="#E77A86" stroke="{INK}" stroke-width="6"/>'
+      + "".join(f'<path d="M {x} {y} q 20 -30 40 0" stroke="#7BBE5A" stroke-width="8" fill="none" stroke-linecap="round"/>' for x, y in ((250, 600), (790, 620), (230, 980), (810, 1000)))
+      + g("a2-t", text(540, 470, "BÄÄÄH", 110, "#4E9A3A", 900), 0))
+scene("a2", t_bah - .1, t_digga0, A2)
+pop("#a2-t", t_bah, .5, .2)
 
 # B „Digga, unter deinen Nägeln wohnen mehr Keime, als du denkst, du Vollidiot.“ – Nahaufnahme Finger, Keime krabbeln
 bcols = ("#7BD88F", "#B07ACF", "#F4C23E", "#7BD88F", "#F1A1A4", "#B07ACF")
@@ -919,7 +931,7 @@ pop("#e2d-h0", t_fuenf - .2); pop("#e2d-h3", t_dritte - .2); pop("#e2d-q", t_dri
 
 # E2e So hörst du auf
 E2e = (mini_ice(2) + text(540, 450, "So hörst du auf:", 60, INK, 900)
-       + listrow("e2e-r0", 120, 640, 840, "Nägel kurz schneiden", "check", 46) + listrow("e2e-r1", 120, 800, 840, "Bitterlack drauf", "check", 46)
+       + listrow("e2e-r0", 120, 640, 840, "Nägel kurz schneiden", "check", 46) + listrow("e2e-r1", 120, 800, 840, "Kaugummi kauen", "check", 46)
        + listrow("e2e-r2", 120, 960, 840, "Hände beschäftigen", "check", 46))
 scene("e2e", t_so, t_und_tr, E2e, bg="#E1E7EE")
 pop("#e2e-r0", t_schneiden - .4, .85); pop("#e2e-r1", t_bitter - .1, .85); pop("#e2e-r2", t_haende - .2, .85)
