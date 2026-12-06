@@ -28,7 +28,7 @@ tone(C["t_wb2"], 300, 200, .3, .15, .15); tone(C["t_ferkel"], 500, 350, .25, .12
 whoosh(C["t_ekliger"], 1.6, .2)
 for k in ("t_e1", "t_e2", "t_e3", "t_e4"): tone(C[k], 300, 200, .6, .12, .4)
 tone(C["t_teil"], 200, 120, 1.0, .15, .6)
-noise(C["t_gesicht"] - 2.4, .25, .05, 3, .4); tone(C["t_gesicht"] - 2.35, 140, 70, .6, .3, .25)
+noise(C["t_laut"] + .1, .25, .05, 3, .4); tone(C["t_laut"] + .15, 140, 70, .6, .3, .25)
 whoosh(C["t_dunkel"], 1.0, .25); tone(C["t_teil2"], 200, 100, .8, .25, .4)
 # sehr leiser Klangteppich (Viral-Learning 11d.12, Test)
 import numpy as _np

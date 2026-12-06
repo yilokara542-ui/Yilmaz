@@ -1,6 +1,6 @@
 # 51 – Skript: „Hände-Eisberg“ (Teil 1)
 
-Thema Nr. 30 (06.12.). **Erstes Video im neuen Format F „Eisberg-Zweiteiler“** (Skill 11e, nach den Klo-Eisberg-Referenzen), **Stimme Holden** (`oXpouBLuKFVTJwcJO3YL`). Hook-Frage mit „, du Bastard?“, Fake-Lob + Schock-Satz, offene Schleife, Teilen-Aufruf, STUDIE-Karten, Flüster-Auflösung, Spotlight-Roast. Beleidigungen stehen im Untertitel („gef*ckt“ zensiert). Länge 87,6 s.
+Thema Nr. 30 (06.12.). **Erstes Video im neuen Format F „Eisberg-Zweiteiler“** (Skill 11e, nach den Klo-Eisberg-Referenzen), **Stimme Rob** (`5euSC8RarC3AHrZ242sr`, v2 – erst Holden, nach Stimmtest 3 neu vertont). Hook-Frage mit „, du Bastard?“, Fake-Lob + Schock-Satz, offene Schleife, Teilen-Aufruf, STUDIE-Karten, Flüster-Auflösung, Spotlight-Roast. Beleidigungen stehen im Untertitel („gef*ckt“ zensiert). Länge 87,6 s.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|

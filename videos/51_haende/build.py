@@ -906,7 +906,7 @@ t_schick = ws("Schick"); t_kabine = ws("Klokabine"); t_tuer = ws("Tür"); t_hand
 t_e2 = ws("Ebene", t_hand2); t_nur = ws("nur", t_e2); t_aerzte = ws("Ärzte"); t_ohne = ws("Ohne"); t_keime = ws("Keime"); t_nass = ws("nass"); t_ferkel = ws("Ferkel")
 t_teil = ws("Teil", t_ferkel); t_forscher = ws("Forscher"); t_4000 = ws("viertausend"); t_drittel = ws("Drittel"); t_prozent = ws("Prozent"); t_genug = ws("genug")
 t_sechsten = ws("sechsten"); t_kacke1 = ws("Kacke"); t_penner = ws("Penner")
-t_hose = ws("Hose"); t_ohr = ws("Ohr"); t_weisst = ws("Weißt"); t_klebt2 = ws("klebt", t_weisst); t_deine = ws("Deine", t_klebt2); t_gesicht = ws("Gesicht")
+t_hose = ws("Hose"); t_ohr = ws("Ohr"); t_weisst = ws("Weißt"); t_klebt2 = ws("klebt", t_weisst); t_deine = ws("Deine", t_klebt2); t_laut = ws("Und", t_deine); t_gesicht = ws("Gesicht")
 t_dunkel = ws("Und", t_gesicht); t_e3 = ws("Ebene", t_gesicht); t_e4 = ws("Ebene", t_e3 + .5); t_chips = ws("Chipstüte")
 t_unten3 = ws("unten", t_chips); t_teil2 = ws("Teil", t_chips)
 BADGES = ((1, "20 Sek. + Seife"), (2, "5 Sek. Wasser"), (3, "gar nicht"), (4, "Chipstüte"))
@@ -1052,7 +1052,7 @@ pop("#q-q", t_klebt2 - .2, .5, .2)
 
 # K2 Flüstern = Auflösung
 K2 = f'<rect width="1080" height="1920" fill="#E9E3DA"/>' + text(540, 420, "*flüster*", 46, "#9A9088", 800) + lips(540, 820, 1.6)
-scene("k2", t_deine - .05, t_gesicht - 2.6, K2)
+scene("k2", t_deine - .05, t_laut - .05, K2)
 
 # K3 Spotlight-Roast: Handy ans Gesicht
 K3 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(440)
@@ -1060,8 +1060,8 @@ K3 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(440)
       + f'<rect x="490" y="690" width="60" height="110" rx="10" fill="#F1A1A4" stroke="{INK}" stroke-width="5" transform="rotate(10 520 745)"/>'
       + g("k3-g", poop(500, 760, .45) + bac(470, 700, "#7BD88F", None, 1, .5) + bac(410, 740, "#B07ACF", None, 1, .45), 0)
       + poke("k3-fi"))
-scene("k3", t_gesicht - 2.6, t_dunkel - .05, K3, dark=True)
-tw(f'tl.fromTo("#k3-fi",{{x:400}},{{x:-40,duration:.2}},{t_gesicht - 2.4:.3f});'); pop("#k3-g", t_gesicht - .4, .4, .2)
+scene("k3", t_laut - .05, t_dunkel - .05, K3, dark=True)
+tw(f'tl.fromTo("#k3-fi",{{x:400}},{{x:-40,duration:.2}},{t_laut + .1:.3f});'); pop("#k3-g", t_gesicht - .4, .4, .2)
 
 # I Ebene 3 / 4 dunkel
 I3 = ice("i3-i", LV[2] - 900, BADGES[:3])
