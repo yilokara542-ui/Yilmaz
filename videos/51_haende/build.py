@@ -913,11 +913,11 @@ BADGES = ((1, "20 Sek. + Seife"), (2, "5 Sek. Wasser"), (3, "gar nicht"), (4, "C
 
 # ================= SZENEN =================
 # A1 Hook: Klo → am Waschbecken vorbei → Tür
-A1 = (ground(1240) + toilet(190, 1240, .95) + sink(540, 1240, "a1-x") + door(890, 1240)
-      + g("a1-f", stick("a1", 300, 1240, .62, "smug", "down"), 1)
+A1 = (ground(1240) + toilet(170, 1240, .75) + '<g transform="translate(540,1240) scale(.72) translate(-540,-1240)">' + sink(540, 1240, "a1-x") + '</g>' + door(890, 1240)
+      + g("a1-f", stick("a1", 320, 1240, 1.05, "smug", "down"), 1)
       + g("a1-p", pill("a1-pp", 540, 380, "Waschbecken? Nö.", "red", 46, 1), 0))
 scene("a1", 0, t_glueck - .1, A1)
-tw(f'tl.to("#a1-f",{{x:560,duration:{max(.6, t_haende0 - t_waeschst):.2f},ease:"none"}},{t_waeschst:.3f});')
+tw(f'tl.to("#a1-f",{{x:530,duration:{max(.6, t_haende0 - t_waeschst):.2f},ease:"none"}},{t_waeschst:.3f});')
 pop("#a1-x", t_haende0, .5, .2); pop("#a1-p", t_haende0 + .2)
 tw(f'tl.to("#a1-f",{{y:-14,duration:.15,yoyo:true,repeat:5}},{t_waeschst:.3f});')
 
