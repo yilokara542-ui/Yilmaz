@@ -290,7 +290,7 @@ User-Wunsch: „mache es eins zu eins in deinen Skill, sodass du die nächsten V
 - Sprecher **ruhig, trocken, sarkastisch** (nicht hyperenergetisch), deutliches normales Tempo ≈ **2,4 Wörter/s**, kurze Pausen 0,25–0,5 s zwischen Sätzen; Roast-Zeilen mit leicht abfälligem Unterton.
 - **Keine Hintergrundmusik** (Pausen fast still), höchstens sehr dezente Effekte (Pop, Wisch, „Ha“). Lautheit ≈ −16 bis −14 LUFS.
 - ElevenLabs-Tags z. B. `[dry, sarcastic, calm]`, bei Pointen `[deadpan]`.
-- **Stimme (ab 05.12., User-Wunsch):** ElevenLabs-Bibliotheksstimme **„Vali – Young man with a bass-heavy voice“** (voice_id `nkayp4imdkkDpvsEklDB`), Modell `eleven_v4`, 1 Take. Davor (01.–04.12.): „DiMario – Moderator“ (`DQ4rTqXxHr077oQgsA9D`). Noch früher: „Voice Commander Xtreme“ (`Tsns2HvNFKfGiNjllgqo`, 30.11.–01.12., zu werbig/überdreht, dehnt die Länge) und „Mark – Natural Conversations“ (`UgBBYS2sOqTuMpoF3BR0`). Keine Stimmen anderer Creator klonen – nur Bibliotheksstimmen oder die eigene Stimme des Users.
+- **Stimme (ab 06.12., User-Wunsch):** ElevenLabs-Bibliotheksstimme **„Holden – Warm Midwest Narrator“** (voice_id `oXpouBLuKFVTJwcJO3YL`), Modell `eleven_v4`, 1 Take, Deutsch per Text (die Stimme ist im Original amerikanisch – bei hörbarem Akzent Alternative „Holden Pro Voice“ `UudLhsL2DlHkDK0vGwl3` testen). Davor (05.12.): „Vali“ (`nkayp4imdkkDpvsEklDB`), (01.–04.12.): „DiMario – Moderator“ (`DQ4rTqXxHr077oQgsA9D`). Noch früher: „Voice Commander Xtreme“ (`Tsns2HvNFKfGiNjllgqo`) und „Mark – Natural Conversations“ (`UgBBYS2sOqTuMpoF3BR0`). Keine Stimmen anderer Creator klonen – nur Bibliotheksstimmen oder die eigene Stimme des Users.
 
 ### Checkliste Format D
 - [ ] Mythos-Frage als Hook, rotes „HA“/Gag in den ersten 5 s
@@ -338,6 +338,53 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 - [ ] Ende: „Teil 2“-Cliffhanger (mehrteilig) oder Loop (einteilig)
 
 **Umsetzungs-Notizen (Video 36, 02.12.):** „Ebenen“ funktionieren auch als **Zeitabschnitte** (z. B. Schulstunden 1. → 6. mit Badge „n. STUNDE · Uhrzeit“ + Mini-Stundenplan oben links). Untertitel: Sätze über ca. 46 Zeichen in zwei Blöcke teilen (bevorzugt nach Komma/Doppelpunkt, Zahl + Einheit nie trennen), max. 2 Zeilen; Schimpfwörter auf Wortebene entfernen. Technik: Szenen-Container-IDs mit Präfix `sc-`, damit sie nie mit Figuren-IDs kollidieren (sonst bewegt/dreht GSAP die ganze Szene).
+
+## 11e. Format F – „Eisberg-Zweiteiler“ (Referenz: Klo-Eisberg Teil 1 + 2, hochgeladen 06.12.) – STANDARD AB 06.12.
+User: „Analysiere diese zwei Videos und mache die nächsten genauso. Erwähne im Script selbständig passende schlimme Beleidigungen, so wie im Video gezeigt. Stimme ab sofort Holden.“ Referenzbilder (1 Bild/Sek.): `referenz/format_f_klo_teil1_1-3.jpg`, `referenz/format_f_klo_teil2_1-3.jpg`. **Wo diese Regeln den älteren Abschnitten (11c, 11d, Feedback-Log) widersprechen, gilt 11e.**
+
+### Ablauf Teil 1 (≈ 70 s) – Ebene 1 + 2
+| Zeit | Inhalt (Original) | Bild |
+|---|---|---|
+| 0–2 s | **Kurze Hook-Frage ohne Schimpfwort**: „Du nimmst dein Handy mit aufs Klo?“ | Strichmännchen in der Situation (Klo + Handy), drehende Uhr oben rechts |
+| 2–5 s | **Fake-Lob + Schock-Satz mit Kraftausdruck**: „Glückwunsch! Du hast gerade dein Leben gef*ckt.“ | Konfetti bei „Glückwunsch“, dann Riesen-Zeigefinger stupst, Figur schockiert (harter Schnitt, Figur größer) |
+| 5–9 s | „Je länger du sitzt, desto schlimmer wird's.“ + Titel „[THEMA]-EISBERG“ | Eisberg, Kamera taucht ab, **alle 4 Ebenen-Badges sind kurz sichtbar** (Ebene 3/4 rot) |
+| 9–11 s | **Teaser auf das Ende**: „Und ganz unten wartet etwas, das du nicht sehen willst.“ | leuchtende Augen ganz unten |
+| 11–14 s | **Offene Schleife**: „Aber vorher sag ich dir, was du gerade in der Hand hältst.“ | Hand mit Handy, Bildschirm wird zu „?“, lila Label „am Ende“ |
+| 14–21 s | Ebene 1 (harmlos): Zeit-Badge „2–5 Min.“ – „Rein, fertig, raus.“ + **witziger Tier-/Alltagsvergleich** („Ein Elefant braucht übrigens 12 Sekunden. … Ein Elefant!“) | Stoppuhr, Elefant wird bei der Wiederholung größer |
+| 21–26 s | **Teilen-Aufruf mit Insider-Zitat**: „Schick das an den Freund, der sagt: ‚Bin kurz aufm Klo.‘ Und dann ist der 40 Minuten weg.“ | Gruppenchat „Squad · 4 online“, Nachrichten tippen rein („40 Min. später“, „???“, „lebst du noch“), gelber Teilen-Pfeil |
+| 26–38 s | Ebene 2: „Ärzte sagen: 5 sind gesund, 10 sind die Grenze.“ + Roast („Du kackst nicht mehr, du scrollst.“) + Körperfolge in 3 Bildern (Blut sackt ab ↓, Beine schlafen ein „z z“, „Du stehst auf wie ein neugeborenes Reh.“) | Arzt-Figur mit Skala grün/gelb/rot + Stempel „GRENZE“, Mini-Eisberg oben links |
+| 38–41 s | **„Und jetzt kommt der Teil, der dir nicht gefallen wird.“** | Hintergrund wird grau → dunkelgrau |
+| 41–48 s | **STUDIE-Karte**: „Forscher haben's getestet. Mit Handy sitzt du fünfmal so oft zu lange auf dem Klo.“ | Label „STUDIE“, Balken ohne/mit Handy, rotes „5x“ |
+| 48–52 s | **Ekel-Fakt + Beleidigung (mit Untertitel)**: „Auf manchen Handys wurden schon mehr Bakterien gefunden als auf der Klobrille, du ekelhafter Penner.“ | Handy füllt sich mit Keimen, „MEHR“, Klobrille |
+| 52–58 s | Setup → Payoff: „Aber hey, danach wäschst du dir brav die Hände. Und nimmst dein Handy wieder in die Hand. Weißt du jetzt, was du gerade in der Hand hältst?“ | Waschbecken, Hand + Handy voller Keime, „?“ |
+| 58–61 s | **Flüstern = Auflösung der offenen Schleife**: „Deine eigene Klospülung.“ | Lippen „*flüster*“ |
+| 61–65 s | **Spotlight-Roast laut**: „Und die hältst du dir ans Gesicht! Genau deswegen hast du so viele Pickel!“ | Spotlight, Finger drückt Handy ins Gesicht, Pickel ploppen auf |
+| 65–71 s | Ebene 3/4 nur anteasern, „TEIL 2“ | dunkler Eisberg, rote Badges, Augen, rotes „TEIL 2“ |
+
+### Ablauf Teil 2 (≈ 69 s) – Ebene 3 + 4
+- **Callback-Hook**: „Du sitzt immer noch auf dem Klo? … Teil 1 ist längst vorbei!“ (Spinnennetz + Spinne als Zeit-Gag, Finger-Stupser, Badge „TEIL 1“ + Stempel „VORBEI“). „Jetzt geht's runter!“ → Abtauchen zu „Ebene 3 und 4.“
+- **Zensierte offene Schleife**: „Und am Ende sag ich dir, was dir nach 30 Minuten aus dem Arsch kommt. Und nein, keine Kacke!“ → schwarzer Balken „ZENSIERT · Auflösung am Ende“, durchgestrichenes Emoji.
+- **Teilen-Aufruf**: „Schick das an den, der auf dem Klo eine ganze Netflix-Folge guckt.“ (Video-Player „Staffel 1 · Folge 1 → Folge 3“, eigene neutrale Gestaltung, kein Logo).
+- Ebene 3 mit Körper-Mechanik in Mini-Schritten (Druck-Pfeile ↓ → Venen schwellen an → Diagnose-Stempel „HÄMORRHOIDEN“ → Symptome als Wörter „juckt / brennt / blutet“).
+- **STUDIE**: „Eine Studie sagt: Wer am Handy auf dem Klo hängt, hat ein fast 50 % höheres Risiko.“ (Balken + Stempel „+46 %“). „Und Ärzte sehen immer jüngere Patienten. Leute wie dich.“ (Finger zeigt auf jüngste Figur).
+- **Ehrlicher Gegen-Fakt / Mythos-Twist**: „Und weißt du was? Hämorrhoiden hast du sowieso. Jeder hat die. Das sind kleine Polster … Das Problem ist nicht, dass du welche hast. Das Problem ist, dass du sie aufpumpst wie Luftballons. Und das ist noch harmlos.“ (Luftpumpe, Ballons, Bild wird dunkel).
+- Ebene 4: „30 Minuten und mehr. Jeden Tag.“ (Wochenkalender mit 30+ ✕) → schlimmste Folge → **Auflösung der Zensur** (Stempel „ENDDARM“).
+- Flüstern: „Dein eigener Darm will nicht mehr bei dir sein.“ → Spotlight laut: „So wie alle anderen auch!“ (Darm-Figur mit Bündel geht weg).
+- **Konkreter Rat + Loop-Gag**: „Also leg das Handy weg.“ → „Warte mal, du guckst das gerade auf dem Klo?“ (Spinnennetz wieder da, „?“).
+
+### Regeln Format F (gelten ab 06.12. für alle neuen Videos)
+1. **Hook = kurze Situations-Frage ohne Schimpfwort (≤ 7 Wörter)**, danach **Fake-Lob + Schock-Satz mit Kraftausdruck** („Glückwunsch! Du hast gerade dein Leben gef*ckt.“). Ersetzt den „Du Bastard …“-Einstieg vom 05.12.
+2. **Beleidigungen selbst wählen, hart und passend zum Thema**, 2–4 pro Video, über das Video verteilt: im Schock-Satz (Kraftausdruck), als Anhängsel an einen Ekel-Fakt („…, du ekelhafter Penner.“), als Fingerzeig („Leute wie dich.“) und im Spotlight-Roast („So wie alle anderen auch!“). **Beleidigungen stehen jetzt mit im Untertitel** (wie im Original); vulgäre Wörter im Untertitel mit Stern zensiert („gef*ckt“), im Ton ausgesprochen. Nie gegen Herkunft, Religion, Behinderung, Sexualität, Geschlecht – nur gegen das Verhalten im Video.
+3. **Offene Schleife(n)** in den ersten 15 s („Aber vorher/am Ende sag ich dir, was …“), sichtbar als „?“-Bildschirm oder schwarzer „ZENSIERT · Auflösung am Ende“-Balken – **Auflösung erst im Flüster-Satz**. Ersetzt das Teaser-Verbot vom 03.12.
+4. **Teilen-Aufruf ist wieder Pflicht** (ersetzt 03.12.): nach Ebene 1, mit Insider-Zitat eines typischen Freundes + Gruppenchat-Animation („Squad · 4 online“) oder Player-Animation, gelber Pfeil.
+5. **Eisberg-Ebenen als Zeit-/Dosis-Stufen** („2–5 Min.“, „10–15 Min.“, „20 Min.“, „30+ Min.“). Am Anfang Abtauchen mit allen 4 Badges sichtbar; Teil 1 = Ebene 1–2, Teil 2 = Ebene 3–4 (immer als Zweiteiler planen).
+6. Pro Video **1 lustiger Vergleich** (Tier/Alltag), **1 „Ärzte sagen“-Skala** (grün/gelb/rot + Stempel), **1–2 STUDIE-Karten** (Balken ohne/mit + rote Zahl „5x“/„+46 %“), **1 ehrlicher Gegen-Fakt/Mythos-Twist**.
+7. **Übergangssatz vor dem Härtesten**: „Und jetzt kommt der Teil, der dir nicht gefallen wird.“ + Hintergrund wird grau/dunkel.
+8. **Flüster-Satz = Auflösung der offenen Schleife** (kein „du Bastard“ mehr im Flüstern), danach **lauter Spotlight-Roast** mit sichtbarer Folge (Pickel, Darm geht weg).
+9. Ende Teil 1: Ebene 3/4 dunkel anteasern + „TEIL 2“. Ende Teil 2: **konkreter Rat** („Also leg das Handy weg.“) + **Loop-Gag**, der den Zuschauer ertappt („Warte mal, du guckst das gerade auf dem Klo?“).
+10. Sprache: kurze Sätze, Umgangssprache („aufm Klo“, „Arsch“, „kacken“) erlaubt, „Digga“ optional (max. 1×). Wiederkehrende Requisiten als Zeit-Gag (Spinnennetz = „sitzt schon ewig“).
+11. Look wie bisher (Creme-Hintergrund, Strichmännchen, Mini-Eisberg oben links, weiße Untertitel mit schwarzer Kontur, exakt mittig). Reaktions-Shots per hartem Schnitt größer, Riesen-Zeigefinger von rechts als Wiederholungs-Gag. Neues Bild alle ~1–1,5 s.
+12. Fakten bleiben ehrlich: Studienzahlen nur mit Quelle (klein im Bild oder im Skript-Dokument), Gegen-Fakt einbauen.
 
 ## 12. Feedback-Log (wird laufend erweitert)
 
@@ -417,3 +464,4 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 | 2026-12-05 | Feedback zu Video 50: „Füge nach dem Einleitungssatz ‚Bahhh, junge‘ ein, um zu zeigen, wie eklig das ist. Statt ‚bitterer Nagellack‘ (trägt nicht jeder) Kaugummi kauen als Lösung.“ | ~~Ekel-Ausruf nach dem Hook~~ (ersetzt, siehe nächste Zeile): Bei ekligen Themen direkt nach Hook + Lacher ein kurzer Ekel-Ausruf `[disgusted] Bahhh, junge.` (wird untertitelt, eigenes Bild: grünes angeekeltes Gesicht + „BÄÄÄH“). **Lösungen/Tipps müssen für alle alltagstauglich sein** (nichts, was nur ein Teil des Publikums nutzt, z. B. Nagellack) – lieber Alltags-Tricks wie Kaugummi kauen, Hände beschäftigen. |
 | 2026-12-05 | Feedback zu Video 50: „Entferne das ‚Bahhh, junge‘ wieder“ | **Ersetzt den Ekel-Ausruf von oben: kein „Bahhh, junge.“ nach dem Hook** – nach Hook + Lacher geht es direkt mit dem Argument weiter. Die Regel „Tipps für alle alltagstauglich (Kaugummi statt Nagellack)“ bleibt. Umsetzung: Wort-Ausschnitt in einer Atempause sauber herausgeschnitten (Pause vorher/nachher ≥ 0,1 s, 10-ms-Blenden) statt neuer Aufnahme – nur beim **Entfernen** eines ganzen Satzes an einer Pause erlaubt, Einfügen/Ändern weiterhin nur per kompletter Neuaufnahme. |
 | 2026-12-06 | Feedback zu Video 50: „Der Untertitel ist nicht in der Mitte, sondern etwas mehr links – korrigiere das“ | **Untertitel exakt mittig:** `.sub { left: 130px; width: 820px; top: 1330px; text-align: center }` → Mitte bei x = 540 (vorher left 90 = Mitte 500). Gilt für alle neuen Videos (Vorlage `videos/50_naegel/build.py`). |
+| 2026-12-06 | Zwei Referenzvideos (Klo-Eisberg Teil 1 + 2): „Analysiere diese zwei Videos und mache die nächsten genauso. Erwähne im Script selbständig passende schlimme Beleidigungen, so wie im Video gezeigt. Benutze ab sofort die Stimme Holden von ElevenLabs.“ | Neuer Abschnitt **11e Format F „Eisberg-Zweiteiler“ = Standard**; **Stimme Holden** (`oXpouBLuKFVTJwcJO3YL`). Ersetzt: „Du Bastard“-Einstieg (05.12.) → Hook-Frage + „Glückwunsch! Du hast gerade dein Leben gef*ckt.“; Teaser-/Teilen-Verbot (03.12.) → offene Schleife + Teilen-Aufruf wieder Pflicht; „Beleidigungen nie untertiteln“ → Beleidigungen im Untertitel (vulgäre Wörter mit *); Flüster-Satz = Auflösung statt „…, du Bastard“. |
