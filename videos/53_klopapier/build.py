@@ -11,7 +11,7 @@ from strich import *  # noqa
 
 W = json.load(open(os.path.join(HERE, "assets/words.json"), encoding="utf-8"))
 VO_END = W[-1]["e"]
-TOTAL = round(max(VO_END + 1.5, 61.0), 2)   # Nachlauf, mind. > 60 s (Skill 11c)
+TOTAL = round(max(VO_END + 1.0, 61.0), 2)   # Nachlauf, mind. > 60 s (Skill 11c)
 T = []
 SCENES = []
 
