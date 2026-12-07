@@ -1112,7 +1112,22 @@ pop("#f2-q", t_chips_end - .2, .5, .2)
 # ================= UNTERTITEL =================
 REPL = [("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
         ("Zwanzig Sekunden", "20 Sekunden"), ("dreiundzwanzig", "23"), ("vierzig Prozent", "40 %"), ("achtzehn", "18"), ("zwei Wochen", "2 Wochen"), ("Teil eins", "Teil 1"), ("Ebene drei und vier", "Ebene 3 und 4"), ("jeder Fünfte", "jeder 5."), ("jeder Dritte", "jeder 3."), ("Teil zwei", "Teil 2")]
-SW = [dict(w, t=w["t"].replace("gefickt", "gef*ckt")) for w in W]   # Format F: Beleidigungen im Untertitel, vulgär mit *
+INSULTS = ("bastard", "penner", "lappen", "ferkel", "gefickt", "vollidiot", "idiot", "opfer", "hurensohn", "wichser", "clown", "ekelhafter", "dreckiger")
+
+
+def censor_word(t):
+    m = re.match(r"^(\W*)(\w+)(\W*)$", t)
+    if not m or m.group(2).lower() not in INSULTS:
+        return t
+    w = m.group(2)
+    for i in range(1, len(w)):
+        if w[i].lower() in "aeiouäöü":
+            w = w[:i] + "*" + w[i + 1:]
+            break
+    return m.group(1) + w + m.group(3)
+
+
+SW = [dict(w, t=censor_word(w["t"])) for w in W]   # Format F: Beleidigungen im Untertitel, mit * zensiert (Feedback 07.12.)
 sents = []; cur = []
 for w in SW:
     cur.append(w)
