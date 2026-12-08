@@ -1070,7 +1070,8 @@ t_e2 = ws("Ebene", t_bett); t_neustart = ws("Neustart"); t_montage = ws("Montage
 t_teil = ws("Teil", t_sack); t_studie = ws("Studie"); t_vorsatz = ws("Vorsatz"); t_zehnmal = ws("zehnmal"); t_zehnmal2 = ws("Zehnmal", t_zehnmal + .5); t_gewohn = ws("Gewohnheit"); t_66 = ws("sechsundsechzig")
 t_jeder = ws("Jeder", t_66); t_hinten = ws("hinten"); t_penner = ws("Penner")
 t_hey = ws("hey"); t_tag2 = ws("Tag", t_hey); t_ueber = ws("übermorgen"); t_weisst = ws("Weißt"); t_nie = ws("Nie", t_weisst); t_und_l = ws("Und", t_nie); t_sofa = ws("Sofa")
-t_dunkel = ws("Und", t_sofa); t_e3 = ws("Ebene", t_sofa); t_monat3 = ws("Monat", t_e3); t_e4 = ws("Ebene", t_monat3); t_jahr4 = ws("Jahr", t_e4)
+t_wie = ws("Wie", t_sofa); t_handy = ws("Handy", t_wie); t_nacht = ws("Nacht", t_wie); t_redest = ws("redest", t_wie); t_aendern = ws("ändern", t_wie)
+t_dunkel = ws("Und", t_aendern); t_e3 = ws("Ebene", t_sofa); t_monat3 = ws("Monat", t_e3); t_e4 = ws("Ebene", t_monat3); t_jahr4 = ws("Jahr", t_e4)
 t_unten3 = ws("unten", t_jahr4); t_teil2 = ws("Teil", t_jahr4)
 BADGES = ((1, "1 Tag"), (2, "1 Woche"), (3, "1 Monat"), (4, "1 Jahr"))
 DAYS = ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag")
@@ -1198,7 +1199,25 @@ scene("k2", t_nie - .1, t_und_l - .05, K2)
 # K3 Spotlight: „Und heute liegst du schon wieder auf dem Sofa!“
 K3 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(480) + sofa_fig("k3", 480, 1240, .9, "shock", True)
       + g("k3-s", f'<g transform="rotate(-12 780 560)"><rect x="590" y="500" width="380" height="120" rx="14" fill="none" stroke="{RED}" stroke-width="10"/>' + text(780, 585, "HEUTE", 76, RED, 900) + '</g>', 0))
-scene("k3", t_und_l - .05, t_dunkel - .05, K3, dark=True)
+scene("k3", t_und_l - .05, t_wie - .05, K3, dark=True)
+
+# K4 „Wie jetzt gerade: Handy bis in die Nacht … ab morgen“
+NIGHT = "#1B2240"
+glow = f'<polygon points="555,1015 470,900 600,860" fill="#BFE3F5" opacity=".35"/>'
+K4 = (f'<rect width="1080" height="1920" fill="{NIGHT}"/>'
+      + f'<rect x="90" y="330" width="300" height="360" rx="14" fill="#0E1430" stroke="#4A5580" stroke-width="10"/><line x1="240" y1="330" x2="240" y2="690" stroke="#4A5580" stroke-width="8"/><line x1="90" y1="510" x2="390" y2="510" stroke="#4A5580" stroke-width="8"/>'
+      + f'<circle cx="300" cy="420" r="48" fill="#F4E6A8"/><circle cx="322" cy="404" r="44" fill="#0E1430"/>'
+      + "".join(g(f"k4-c{k}", clock(830, 470, 110, hh, mm, "#E9E3DA"), 1 if k == 0 else 0) for k, (hh, mm) in enumerate(((11, 50), (1, 15), (2, 40), (3, 55))))
+      + g("k4-t", "".join(g(f"k4-tt{k}", text(830, 640, tt, 52, "#F4E6A8", 900), 1 if k == 0 else 0) for k, tt in enumerate(("23:50", "01:15", "02:40", "03:55"))), 1)
+      + f'<rect x="0" y="1240" width="1080" height="680" fill="#141A33"/>' + sofa_fig("k4", 540, 1240, .95, "smug", True) + glow
+      + g("k4-j", pill("k4-jp", 540, 230, "JETZT GERADE", "red", 54, 1) + f'<path d="M 540 290 L 540 360" stroke="{RED}" stroke-width="10" stroke-linecap="round"/><polygon points="515,350 565,350 540,390" fill="{RED}"/>', 0)
+      + g("k4-b", f'<ellipse cx="800" cy="790" rx="215" ry="90" fill="#ffffff" stroke="{INK}" stroke-width="6"/><circle cx="660" cy="890" r="18" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="620" cy="925" r="10" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(800, 775, "ab morgen", 50, INK, 900) + text(800, 830, "änder ich was!", 40, LILA, 900), 0))
+scene("k4", t_wie - .05, t_dunkel - .05, K4, dark=True)
+pop("#k4-j", t_wie, .6, .2)
+for k in range(1, 4):
+    tt = t_handy + (k - 1) * .45
+    hide(f"#k4-c{k - 1}", tt); show(f"#k4-c{k}", tt); hide(f"#k4-tt{k - 1}", tt); show(f"#k4-tt{k}", tt)
+pop("#k4-b", t_redest - .1, .6, .2)
 tw(f'tl.fromTo("#k3-s",{{opacity:0,scale:2.2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_sofa - .2:.3f});')
 
 # I Ebene 3/4
@@ -1308,6 +1327,10 @@ creep(t_nie - .1, t_und_l - .1, 1.35, "50% 43%")
 # laut: Rot-Blitz, Schütteln, Zoom
 flash(t_und_l - .05, "#E04646", .55); shake(t_und_l, 20)
 punch(t_sofa - .2, 1.2, "60% 45%", 0); shake(t_sofa - .1, 22)
+# Handy bis in die Nacht
+punch(t_wie, 1.15, "50% 20%", .7, sound=False)
+creep(t_handy, t_redest - .2, 1.18, "50% 50%")
+punch(t_redest - .1, 1.12, "62% 42%", 0, sound=False)
 # Ende
 creep(t_unten3 - .6, t_teil2, 1.3, "50% 43%")
 flash(t_teil2, "#E04646", .45); shake(t_teil2, 20)

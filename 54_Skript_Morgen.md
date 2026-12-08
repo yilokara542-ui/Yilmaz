@@ -1,6 +1,6 @@
 # 54 – Skript: „Ab-morgen-Eisberg“ (Teil 1)
 
-Wunschthema des Users („Du sagst die ganze Zeit, ab morgen fang ich an“), motivierend. Format F „Eisberg-Zweiteiler“, Stimme Rob, Hook in Originaltempo, ab „Glückwunsch“ Pausen ≤ 0,24 s + Tempo 1,17. Beleidigungen im Untertitel zensiert („B*stard“, „v*rkackt“, „S*ck“, „P*nner“). Länge 87,1 s.
+Wunschthema des Users („Du sagst die ganze Zeit, ab morgen fang ich an“), motivierend. Format F „Eisberg-Zweiteiler“, Stimme Rob, Hook in Originaltempo, ab „Glückwunsch“ Pausen ≤ 0,24 s + Tempo 1,17. Beleidigungen im Untertitel zensiert („B*stard“, „v*rkackt“, „S*ck“, „P*nner“). Länge 93,6 s (nach Einfügen des Handy-Satzes; „Montag“ als „Mohntag“ neu eingesprochen).
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
@@ -17,6 +17,7 @@ Wunschthema des Users („Du sagst die ganze Zeit, ab morgen fang ich an“), mo
 | 68,0–73,1 s | Aber hey, morgen ist ja auch noch ein Tag. Und übermorgen auch. Weißt du jetzt, wann dein Morgen kommt? | Kalender „MORGEN – später“, „ÜBERMORGEN – später“, „?“ |
 | 73,2–75,2 s | Nie. Es ist immer heute. *(flüstert)* | Lippen |
 | 75,2–77,7 s | Und heute liegst du schon wieder auf dem Sofa! *(laut)* | Spotlight, Figur auf dem Sofa, Stempel „HEUTE“ |
+| 78,4–84,0 s | Wie jetzt gerade. Du guckst Handy bis in die Nacht und redest dir selber ein, dass du ab morgen was ändern wirst. *(trocken, spöttisch – nachträglich eingefügt)* | Nacht-Szene: „JETZT GERADE“ ↓, Figur mit leuchtendem Handy auf dem Sofa, Mond im Fenster, Uhr springt 23:50 → 03:55, Denkblase „ab morgen änder ich was!“ |
 | 77,7–83,5 s | Und jetzt wird's dunkel. Ebene drei: ein Monat. Ebene vier: ein ganzes Jahr. | rote Badges |
 | 83,5–87,1 s | Was da ganz unten passiert, kommt in Teil zwei. | Augen, „TEIL 2“ |
 
