@@ -809,18 +809,27 @@ def door(x, y):
             f'<circle cx="{x + 66}" cy="{y - 270}" r="12" fill="{YEL}" stroke="{INK}" stroke-width="4"/>')
 
 
-def sitter(fid, x, y, s=1.0, mood="smile", phone=True):
-    """Figur auf Klo sitzend (Klo-Tank links), Blick nach rechts. (x,y) = Boden-Mitte vom Klo."""
-    o = f'<g transform="translate({2 * x},0) scale(-1,1)">' + toilet(x, y, s) + '</g>'
-    hx, hy = x, y - 180 * s
-    nx, ny = x + 10 * s, y - 380 * s
-    o += (f'<path d="M {hx} {hy} L {nx} {ny} M {hx} {hy} L {x + 140 * s} {hy} L {x + 150 * s} {y - 8 * s} L {x + 185 * s} {y - 8 * s}" stroke="{INK}" stroke-width="{11 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-          f'<path d="M {nx} {ny + 30 * s} L {x + 95 * s} {y - 290 * s} L {x + 125 * s} {y - 365 * s}" stroke="{INK}" stroke-width="{11 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-          f'<circle cx="{x + 18 * s}" cy="{y - 440 * s}" r="{58 * s}" fill="#ffffff" stroke="{INK}" stroke-width="{8 * s}"/>' + face(mood, x + 18 * s, y - 440 * s, INK, s))
-    if phone:
-        o += f'<rect x="{x + 108 * s}" y="{y - 455 * s}" width="{62 * s}" height="{110 * s}" rx="{10 * s}" fill="#F1A1A4" stroke="{INK}" stroke-width="{6 * s}" transform="rotate(15 {x + 139 * s} {y - 400 * s})"/>'
-    return o
+def toilet_side(x, y, s=1.0):
+    """Klo in echter Seitenansicht (Spülkasten links, Sitz als Balken, kein Wasser sichtbar). (x,y) = Boden-Mitte Schüssel."""
+    return (f'<g transform="translate({x},{y}) scale({s})">'
+            f'<rect x="-175" y="-400" width="95" height="200" rx="14" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="-160" y="-418" width="65" height="22" rx="8" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M -95 -195 L 125 -195 Q 125 -110 50 -80 L 40 0 L -55 0 L -60 -80 Q -95 -110 -95 -195 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="-105" y="-222" width="245" height="30" rx="15" fill="#F3F1EE" stroke="{INK}" stroke-width="6"/></g>')
 
+
+def sitter(fid, x, y, s=1.0, mood="smile", phone=True):
+    """Figur sitzt AUF dem Klo (Seitenansicht, Spülkasten links), Blick nach rechts. (x,y) = Boden-Mitte vom Klo."""
+    o = toilet_side(x, y, s)
+    hx, hy = x - 15 * s, y - 232 * s
+    nx, ny = x - 5 * s, y - 425 * s
+    o += (f'<ellipse cx="{hx}" cy="{hy + 4 * s}" rx="{34 * s}" ry="{16 * s}" fill="{INK}"/>'
+          f'<path d="M {hx} {hy} L {nx} {ny} M {hx} {hy} L {x + 165 * s} {hy - 4 * s} L {x + 175 * s} {y - 8 * s} L {x + 212 * s} {y - 8 * s}" stroke="{INK}" stroke-width="{11 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+          f'<path d="M {nx} {ny + 30 * s} L {x + 80 * s} {y - 315 * s} L {x + 115 * s} {y - 390 * s}" stroke="{INK}" stroke-width="{11 * s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+          f'<circle cx="{x + 5 * s}" cy="{y - 485 * s}" r="{58 * s}" fill="#ffffff" stroke="{INK}" stroke-width="{8 * s}"/>' + face(mood, x + 5 * s, y - 485 * s, INK, s))
+    if phone:
+        o += f'<rect x="{x + 98 * s}" y="{y - 470 * s}" width="{62 * s}" height="{110 * s}" rx="{10 * s}" fill="#F1A1A4" stroke="{INK}" stroke-width="{6 * s}" transform="rotate(15 {x + 129 * s} {y - 415 * s})"/>'
+    return o
 
 def confetti(x, y, gid, n=14):
     cols = ("#F1A1A4", "#7BD88F", "#6A4BD0", "#F4C23E", "#3B82F6")
@@ -981,14 +990,13 @@ def chicken(x, y, s=1.0):
 
 
 def hover_fig(x, y, s=1.0):
-    """Figur schwebt halb gebückt über dem Klo (Knie gebeugt)."""
+    """Figur schwebt über dem Klo: Hintern über dem Sitz, Füße vor dem Klo, Knie gebeugt."""
     return (f'<g transform="translate({x},{y}) scale({s})">'
-            f'<path d="M -20 -230 L 40 -130 L 0 0 M -20 -230 L 80 -150 L 50 0" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<path d="M -20 -230 L 30 -420" stroke="{INK}" stroke-width="11" stroke-linecap="round"/>'
-            f'<path d="M 25 -390 L 120 -330 L 170 -380 M 25 -390 L 110 -300 L 160 -320" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<circle cx="45" cy="-475" r="58" fill="#ffffff" stroke="{INK}" stroke-width="8"/>' + face("shock", 45, -475, INK, 1.0)
-            + "".join(f'<path d="M {-60 + k * 10} {-300 + k * 30} l -20 -6" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>' for k in range(3)) + '</g>')
-
+            f'<path d="M -60 -260 L 60 -190 L 110 0 L 140 0 M -60 -260 L 90 -210 L 150 0 L 180 0" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<path d="M -60 -260 L -15 -445" stroke="{INK}" stroke-width="11" stroke-linecap="round"/>'
+            f'<path d="M -20 -420 L 80 -360 L 150 -400 M -20 -420 L 70 -330 L 140 -345" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="0" cy="-500" r="58" fill="#ffffff" stroke="{INK}" stroke-width="8"/>' + face("shock", 0, -500, INK, 1.0)
+            + "".join(f'<path d="M {-110 + k * 6} {-250 + k * 22} l -24 -4" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>' for k in range(3)) + '</g>')
 
 def bladder(x, y, fill=.4):
     h = 220
@@ -1094,7 +1102,7 @@ scene("d2", t_e2, t_setzt - .1, D2, dark=True)
 pop("#d2-i-b2", t_e2 + .1, .8, .2)
 
 # E2a Schweben: Beckenboden spannt, Blase nicht leer
-E2a = (tiles(300, 1240) + mini_ice(2) + ground(1240) + '<g transform="translate(660,0) scale(-1,1)">' + toilet(330, 1240, .85) + '</g>' + hover_fig(300, 1240, .95)
+E2a = (tiles(300, 1240) + mini_ice(2) + ground(1240) + toilet_side(330, 1240, .85) + hover_fig(405, 1240, .95)
        + g("e2a-b", pill("e2a-bp", 330, 560, "Beckenboden spannt an", "red", 32, 1), 0)
        + g("e2a-bl", bladder(800, 760, .45) + text(800, 960, "nicht leer", 38, RED, 900), 0)
        + g("e2a-e", pill("e2a-ep", 780, 1100, "Blasenentzündung", "red", 34, 1), 0)
