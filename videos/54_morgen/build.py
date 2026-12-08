@@ -1218,6 +1218,101 @@ scene("l", t_unten3 - .8, TOTAL, L, dark=True)
 tw(f'tl.fromTo("#l-e",{{opacity:0}},{{opacity:1,duration:.8}},{t_unten3 - .6:.3f});')
 pop("#l-t2", t_teil2, .5, .25)
 
+# ================= KAMERA / EFFEKTE (Feedback Video 54: Zooms + Effekte) =================
+FX = {"hit": [], "whoosh": [], "riser": []}
+ORIGIN = {}
+
+
+def sc_at(t):
+    for sid, t0, t1, *_ in SCENES:
+        if t0 - 1e-6 <= t < t1:
+            return sid
+    return SCENES[-1][0]
+
+
+def punch(t, s=1.15, origin="50% 45%", hold=.6, sid=None, sound=True):
+    """Schneller Zoom auf eine Stelle (Punch-in), danach zurück."""
+    sid = sid or sc_at(t)
+    tw(f'tl.to("#pz-{sid}",{{scale:{s},transformOrigin:"{origin}",duration:.14,ease:"power3.out"}},{t:.3f});')
+    if hold:
+        tw(f'tl.to("#pz-{sid}",{{scale:1,duration:.4,ease:"power2.inOut"}},{t + hold:.3f});')
+    if sound: FX["hit"].append(round(t, 3))
+
+
+def creep(t0, t1, s=1.25, origin="50% 50%", sid=None):
+    """Langsamer Spannungs-Zoom."""
+    sid = sid or sc_at(t0)
+    tw(f'tl.to("#pz-{sid}",{{scale:{s},transformOrigin:"{origin}",duration:{max(.3, t1 - t0):.2f},ease:"power1.in"}},{t0:.3f});')
+    FX["riser"].append((round(t0, 3), round(t1 - t0, 3)))
+
+
+def shake(t, a=18, sid=None):
+    sid = sid or sc_at(t)
+    seq = ((-a, a * .5), (a * .9, -a * .6), (-a * .6, a * .4), (a * .35, -a * .2), (0, 0))
+    for k, (x, y) in enumerate(seq):
+        tw(f'tl.to("#sh-{sid}",{{x:{x:.0f},y:{y:.0f},duration:.05,ease:"none"}},{t + k * .05:.3f});')
+    FX["hit"].append(round(t, 3))
+
+
+def flash(t, col="#ffffff", a=.75):
+    tw(f'tl.set("#flash",{{backgroundColor:"{col}"}},{t:.3f});tl.fromTo("#flash",{{opacity:{a}}},{{opacity:0,duration:.28,ease:"power2.out",immediateRender:false}},{t:.3f});')
+
+
+tw('tl.set("#flash",{opacity:0},0);')
+# Grundbewegung: jede Szene leichter Ken-Burns-Push + Zoom-Übergang beim Szenenwechsel
+_orig = ("50% 40%", "50% 60%", "40% 50%", "60% 45%")
+for k, (sid, t0, t1, *_r) in enumerate(SCENES):
+    d = max(.3, min(t1, TOTAL) - t0)
+    tw(f'tl.fromTo("#cam-{sid}",{{scale:1}},{{scale:1.07,transformOrigin:"{_orig[k % 4]}",duration:{d:.2f},ease:"none"}},{t0:.3f});')
+    if k:
+        frm = 1.12 if k % 2 else .93
+        tw(f'tl.fromTo("#pz-{sid}",{{scale:{frm},transformOrigin:"50% 50%"}},{{scale:1,duration:.32,ease:"power3.out"}},{t0:.3f});')
+        FX["whoosh"].append(round(t0 - .08, 3))
+
+# Hook
+punch(t_morgen0 - .05, 1.12, "25% 25%", .9)
+punch(t_bastard, 1.2, "33% 55%", .7); shake(t_bastard + .05, 10)
+# Glückwunsch / verkackt
+flash(t_glueck - .05); shake(t_glueck, 14)
+punch(t_verk - .1, 1.22, "78% 32%", .9); shake(t_verk, 16)
+# Eisberg: Kamera fährt auf die Augen
+creep(t_unten0 - .2, t_aber - .1, 1.35, "50% 60%")
+# offene Schleife
+creep(t_aber, t_e1 - .1, 1.2, "50% 42%")
+# Ebenen-Badges
+punch(t_e1 + .1, 1.25, "50% 40%", .9)
+punch(t_e2 + .1, 1.2, "50% 50%", .9)
+punch(t_e3 + .1, 1.2, "50% 55%", .9)
+punch(t_e4 + .1, 1.25, "50% 55%", 0)
+# Ebene 1
+punch(t_gehirn, 1.15, "50% 40%", .8)
+punch(t_arbeit - .3, 1.15, "50% 64%", .9)
+punch(t_unterschr - .1, 1.12, "72% 42%", .6)
+flash(t_vertrag2 - .1); shake(t_vertrag2 - .05, 16)
+# Squad
+punch(t_bett - .5, 1.15, "50% 42%", 1.0)
+# Ebene 2
+punch(t_neustart, 1.15, "50% 22%", .8)
+flash(t_gar - .3, a=.5); punch(t_sack - .1, 1.25, "50% 30%", .8); shake(t_sack, 14)
+# dunkler Übergang: langsam ran an die Figur
+creep(t_teil, t_studie - .25, 1.3, "50% 52%")
+# Studie
+punch(t_zehnmal - .3, 1.15, "67% 40%", .8)
+flash(t_zehnmal2 - .1, "#E04646", .35); punch(t_zehnmal2 - .1, 1.3, "50% 40%", .9, sound=False); shake(t_zehnmal2, 18)
+punch(t_66 - .2, 1.2, "72% 35%", .9)
+punch(t_penner - .5, 1.2, "50% 35%", .8); shake(t_penner, 14)
+# Morgen/Übermorgen → Frage
+punch(t_weisst, 1.2, "50% 57%", 0)
+# Flüstern: langsamer Zoom auf die Lippen (Spannung)
+creep(t_nie - .1, t_und_l - .1, 1.35, "50% 43%")
+# laut: Rot-Blitz, Schütteln, Zoom
+flash(t_und_l - .05, "#E04646", .55); shake(t_und_l, 20)
+punch(t_sofa - .2, 1.2, "60% 45%", 0); shake(t_sofa - .1, 22)
+# Ende
+creep(t_unten3 - .6, t_teil2, 1.3, "50% 43%")
+flash(t_teil2, "#E04646", .45); shake(t_teil2, 20)
+json.dump(FX, open(os.path.join(HERE, "assets/fx.json"), "w"))
+
 # ================= UNTERTITEL =================
 REPL = [("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
         ("sechsundsechzig Tage", "66 Tage"), ("jeder Fünfte", "jeder 5."), ("jeder Dritte", "jeder 3."), ("Teil zwei", "Teil 2")]
@@ -1286,20 +1381,23 @@ for k, b in enumerate(blocks):
 scene_html = []
 for sid, t0, t1, inner, dark in SCENES:
     scene_html.append(f'<div id="sc-{sid}" class="clip scene" data-start="{t0:.3f}" data-duration="{max(0.05, min(t1, TOTAL)-t0):.3f}" data-track-index="1">'
-                      f'<svg viewBox="0 0 1080 1920" width="1080" height="1920"><rect width="1080" height="1920" fill="{BGS[sid]}"/>{inner}</svg></div>')
+                      f'<div class="cam" id="cam-{sid}"><div class="cam" id="pz-{sid}"><div class="cam" id="sh-{sid}"><svg viewBox="-60 -60 1200 2040" width="1200" height="2040" style="margin:-60px 0 0 -60px"><rect x="-60" y="-60" width="1200" height="2040" fill="{BGS[sid]}"/>{inner}</svg></div></div></div></div>')
 doc_ = f'''<!doctype html>
 <html lang="de" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Profil-Stalker-Eisberg</title>
+    <title>Ab-morgen-Eisberg</title>
     <script src="assets/gsap.min.js"></script>
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: {BG}; }}
       #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Nunito, sans-serif; }}
       .scene {{ position: absolute; inset: 0; }}
+      .scene {{ overflow: hidden; }}
       .scene svg {{ display: block; }}
+      .cam {{ position: absolute; inset: 0; will-change: transform; }}
+      #flash {{ position: absolute; inset: 0; z-index: 15; opacity: 0; pointer-events: none; background: #fff; }}
       .sub {{ position: absolute; left: 130px; width: 820px; top: 1330px; text-align: center; z-index: 20; font-family: Nunito, sans-serif;
         font-weight: 900; font-size: 60px; line-height: 1.22; color: #ffffff; text-shadow: 4px 0px 0 #140F0C, -4px 0px 0 #140F0C, 0px 4px 0 #140F0C, 0px -4px 0 #140F0C, 3px 3px 0 #140F0C, -3px 3px 0 #140F0C, 3px -3px 0 #140F0C, -3px -3px 0 #140F0C, 0 6px 10px rgba(0,0,0,.35); }}
     </style>
@@ -1309,6 +1407,7 @@ doc_ = f'''<!doctype html>
       <audio id="vo" class="clip" data-start="0" data-duration="{VO_END:.2f}" data-volume="1" src="assets/voiceover.mp3"></audio>
       <audio id="sfx" class="clip" data-start="0" data-duration="{TOTAL}" data-volume="0.5" src="assets/sfx_bed.wav"></audio>
       {"".join(scene_html)}
+      <div id="flash"></div>
       {"".join(subs)}
     </div>
     <script>

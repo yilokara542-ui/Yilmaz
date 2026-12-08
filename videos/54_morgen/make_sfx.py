@@ -31,6 +31,12 @@ tone(C["t_teil"], 200, 120, 1.0, .15, .6)
 noise(C["t_zehnmal2"] - .1, .25, .05, 3, .35); tap(C["t_penner"] - .5)
 noise(C["t_sofa"] - .2, .25, .05, 3, .4); tone(C["t_sofa"] - .15, 140, 70, .6, .3, .25)
 whoosh(C["t_dunkel"], 1.0, .25); tone(C["t_teil2"], 200, 100, .8, .25, .4)
+FXE = json.load(open(os.path.join(HERE, "assets/fx.json")))
+for t in FXE["whoosh"]: whoosh(t, .3, .1)
+for t in FXE["hit"]: tone(t, 120, 55, .35, .3, .2); noise(t, .12, .04, 3, .12)
+for t, d in FXE["riser"]:
+    L = int(d * SR); x = np.arange(L) / L
+    add(t, .07 * x ** 2 * np.sin(2 * np.pi * np.cumsum(180 + 260 * x) / SR))
 # sehr leiser Klangteppich (Viral-Learning 11d.12, Test)
 import numpy as _np
 _x = _np.arange(n)/SR
