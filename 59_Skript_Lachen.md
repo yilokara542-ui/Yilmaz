@@ -1,11 +1,11 @@
 # 59 – Skript: „Lach-Eisberg“ (Teil 1)
 
-Thema Nr. 14 aus der Themenliste („Du lachst über Witze, die du gar nicht verstanden hast“). Format F „Eisberg-Zweiteiler“, Stimme Rob. Tempo pro Abschnitt (`tools/speedseg.py`): Hook + Fake-Lob + Eisberg 1,0 (ruhig, ohne Zooms/Wackeln) · Hauptteil 1,17 · Ende 1,0. Kein Flüstern mehr. Weiche Kamera-Effekte ohne Zoom-Geräusche, „Wie jetzt gerade“-Moment. Beleidigungen nur gegen das Verhalten, im Untertitel zensiert („B*stard“, „D*pp“, „Cl*wn“, „L*ppen“). Ebenen: ab und zu / in der Gruppe / vor dem Chef / immer. Länge 89 s.
+Thema Nr. 14 aus der Themenliste („Du lachst über Witze, die du gar nicht verstanden hast“). Format F „Eisberg-Zweiteiler“, Stimme Rob. Tempo pro Abschnitt (`tools/speedseg.py`): Hook + Fake-Lob + Eisberg 1,0 (ruhig, ohne Zooms/Wackeln) · Hauptteil 1,17 · Ende 1,0. Kein Flüstern mehr. Weiche Kamera-Effekte ohne Zoom-Geräusche, „Wie jetzt gerade“-Moment. Beleidigungen nur gegen das Verhalten, im Untertitel zensiert („B*stard“, „V*llidiot“, „Cl*wn“, „L*ppen“). Ebenen: ab und zu / in der Gruppe / vor dem Chef / immer. Länge 89 s.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
 | 0–4,5 s | Du lachst über Witze, die du gar nicht verstanden hast, du Bastard? *(lacht)* | Gruppe: einer erzählt „Laufen 2 durch die Stadt, sagt der eine: Ich will auch mal in die Mitte!“, alle „HAHA“, du lachst mit, „?“ über dir |
-| 4,5–7,6 s | Glückwunsch! Du bist gerade der Depp der ganzen Runde. | Konfetti; Figur mit Spitzhut „D*PP“, „D*pp der ganzen Runde“, Finger-Stupser |
+| 4,5–7,6 s | Glückwunsch! Du bist gerade der Vollidiot der ganzen Runde. | Konfetti; Figur mit Spitzhut, „V*llidiot der ganzen Runde“, Finger-Stupser |
 | 7,6–14,4 s | Je öfter du mitlachst, desto peinlicher wird's. Und ganz unten wartet etwas, das du nicht sehen willst. | „LACH-EISBERG“, ruhiges Abtauchen mit allen 4 Ebenen, Augen |
 | 14,4–17,8 s | Aber vorher sag ich dir, wer dein Lachen gerade durchschaut hat. | drei Silhouetten mit Augen, „?“, „am Ende“ |
 | 17,8–29,9 s | Ebene eins: ab und zu. Forscher haben Leute beim Lachen beobachtet. Nur etwa jeder fünfte Lacher kam nach etwas, das überhaupt lustig war. Lachen heißt nicht: Das war witzig. Lachen heißt: Ich gehör dazu. | Badge; STUDIE: 5 Lach-Gesichter, nur eins „lustig ✓“, Stempel „1 von 5“, Quelle; dann Gruppe Arm in Arm, „nicht: das war witzig – sondern: ich gehör dazu“ |

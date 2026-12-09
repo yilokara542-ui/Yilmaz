@@ -1095,11 +1095,11 @@ def wave(x, y, w, amp, rough, col):
 
 
 def dunce(x, y, s=1.0):
-    return f'<g transform="translate({x},{y}) scale({s})"><polygon points="-50,0 50,0 0,-170" fill="#F4E6A8" stroke="{INK}" stroke-width="6"/>' + text(0, -30, "D*PP", 22, RED, 900) + '</g>'
+    return f'<g transform="translate({x},{y}) scale({s})"><polygon points="-50,0 50,0 0,-170" fill="#F4E6A8" stroke="{INK}" stroke-width="6"/>' + text(0, -40, "!!!", 34, RED, 900) + '</g>'
 
 
 # ================= CUES =================
-t_lachst0 = ws("lachst"); t_witze = ws("Witze"); t_verstanden = ws("verstanden"); t_bastard = ws("Bastard"); t_glueck = ws("Glückwunsch"); t_depp = ws("Depp")
+t_lachst0 = ws("lachst"); t_witze = ws("Witze"); t_verstanden = ws("verstanden"); t_bastard = ws("Bastard"); t_glueck = ws("Glückwunsch"); t_depp = ws("Vollidiot")
 t_je = ws("Je"); t_peinlicher = ws("peinlicher"); t_unten0 = ws("unten"); t_aber1 = ws("Aber", t_unten0); t_durch1 = ws("durchschaut", t_aber1)
 t_e1 = ws("Ebene"); t_forscher = ws("Forscher"); t_fuenfte = ws("fünfte"); t_lustig = ws("lustig", t_fuenfte); t_witzig = ws("witzig"); t_dazu = ws("dazu")
 t_papagei = ws("Papagei"); t_nachpl = ws("nachplappert"); t_papagei2 = ws("Papagei", t_nachpl + .5)
@@ -1127,7 +1127,7 @@ mood("a1c", t_lachst0, "smile", "laugh"); pop("#a1-h2", t_lachst0 + .1); pop("#a
 # A2 Glückwunsch: Depp der Runde
 A2 = (ground(1240) + confetti(540, 480, "a2-c") + stick("a2s", 330, 1240, 1.0, "laugh", "up")
       + g("a2-v", f'<rect width="1080" height="1920" fill="{BG}"/>' + ground(1240) + stick("a2v", 540, 1240, 1.15, "laugh", "down") + dunce(540, 1240 - 476 * 1.15, 1.0)
-          + haha(300, 760, "a2-h", 44, 1) + pill("a2-vp", 540, 330, "D*pp der ganzen Runde", "red", 44, 1) + poke("a2-fi"), 0))
+          + haha(300, 760, "a2-h", 44, 1) + pill("a2-vp", 540, 330, "V*llidiot der ganzen Runde", "red", 44, 1) + poke("a2-fi"), 0))
 scene("a2", t_glueck - .1, t_je - .15, A2)
 for k in range(14):
     tw(f'tl.fromTo("#a2-c{k}",{{opacity:1,y:-60}},{{y:{220 + k * 12},rotation:{90 + k * 20},duration:1.4,ease:"power1.in"}},{t_glueck + k * .02:.3f});')
