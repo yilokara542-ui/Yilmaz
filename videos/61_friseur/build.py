@@ -1151,7 +1151,7 @@ show("#a1-w", t_waschen - .3)
 # A2 „Bro, lass los“: Schere = kann nicht schneiden ODER Spiegel = h*sslich
 A2 = (ground(1240) + stick("a2", 540, 1240, 1.15, "sad", "down") + badhair(540, 1240, 1.15)
       + g("a2-i", pill("a2-ip", 540, 380, "das sagst du jedes Mal", "white", 42, 1), 0)
-      + g("a2-x", f'<rect width="1080" height="1920" fill="{BG}"/>' + scissors(230, 640, 1.0, 0) + text(300, 800, "kann nicht", 40, INK, 900) + text(300, 850, "schneiden", 40, INK, 900)
+      + g("a2-x", f'<rect width="1080" height="1920" fill="{BG}"/>' + scissors(230, 640, 1.0, 0) + text(300, 790, "B*stard-Friseur", 34, RED, 900) + text(300, 840, "kann nicht", 40, INK, 900) + text(300, 890, "schneiden", 40, INK, 900)
           + text(540, 700, "ODER", 54, RED, 900)
           + mirror(800, 680, 240, 320, f'<circle cx="800" cy="680" r="70" fill="#ffffff" stroke="{INK}" stroke-width="8"/>' + face("shock", 800, 680, INK, 1.2) + badhair(800, 680 + 418 * .9 - 0, .9))
           + g("a2-h", pill("a2-hp", 800, 920, "h*sslich", "red", 48, 1), 0), 0))

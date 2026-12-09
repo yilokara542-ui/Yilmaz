@@ -13,7 +13,7 @@ Stimme Rob. Tempo: Hook und „Bro, lass los“ 1,0 (ruhig, nur leichte Zooms), 
 | Zeit | Voiceover | Bild |
 |---|---|---|
 | 0–7,0 s | Dein Friseur hat schon wieder deine Haare verkackt, und du denkst, nach dem Haare waschen wird's besser, du Bastard? *(lacht)* | Salon: Figur mit verkackter Stachel-Frisur vorm Spiegel, Schere; dann Dusche, Denkblase „wird schon besser …“ |
-| 7,0–15,8 s | Bro, lass los. Das sagst du immer, und jedes Mal bist du unzufrieden. Dein Friseur kann entweder nicht schneiden, oder du bist einfach nur hässlich. | traurige Figur, „das sagst du jedes Mal“; Schere „kann nicht schneiden“ ODER Spiegel „h*sslich“ |
+| 7,0–15,8 s | Bro, lass los. Das sagst du immer, und jedes Mal bist du unzufrieden. Dein Bastard-Friseur kann entweder nicht schneiden, oder du Bastard bist einfach zu hässlich. | traurige Figur, „das sagst du jedes Mal“; Schere „kann nicht schneiden“ ODER Spiegel „h*sslich“ |
 | 15,8–21,2 s | Schick es deinem Freund, der nach jedem Friseurtermin seinen Friseur beleidigt, aber beim nächsten Mal wieder hingeht. | Squad-Chat: „Max: mein Friseur ist ein Verbrecher 😡“ · „4 Wochen später“ · „Max: bin wieder beim Friseur 💇“ · „beim selben??“ |
 | 21,2–24,6 s | Und am Ende sag ich dir, wie du nie wieder so aus dem Laden kommst. | Ladentür „FRISEUR“, Figur mit guter Frisur, „?“, „am Ende“ |
 | 24,6–31,7 s | Erstens: Frisch geschnitten sieht's oft am schlimmsten aus. Viele Friseure sagen: Nach ein, zwei Wochen sitzt ein Schnitt erst richtig. | ERSTENS, TIPPS 1; „Tag 1“ (Stachel-Frisur) → „nach 1–2 Wochen ✓“ (gute Frisur) |
