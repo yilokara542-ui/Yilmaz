@@ -9,7 +9,7 @@ INK = "#140F0C"; BG = "#F3ECE5"; SKIN = "#F4D5B6"; UNDER = "#F2C8C9"; HAIR = "#3
 YEL = "#F4C23E"; PINK = "#F1A1A4"; RED = "#E3454C"; RED_BG = "#FDE3E2"; LILA = "#6A4BD0"; LILA_BG = "#ECE6FF"
 GROUND = "#D8CFC2"; BLUE = "#3B82F6"; WATER = "#5BA8F5"; DARK = "#22212A"; CURTAIN = "#5C396F"; SEPIA = "#E6D9C2"
 FONT = "Nunito, 'Nunito Black', Poppins, sans-serif"
-LW = 12  # Linienstärke Körper
+LW = 19  # Linienstärke Körper (Feedback 09.12., Video 59: dicker)
 
 _R = _random.Random(4)
 
@@ -62,7 +62,7 @@ def stick(fid, x, y, s=1.0, mood="smile", pose="down", moods=(), white=False, st
             f'<line x1="0" y1="-200" x2="0" y2="-358" stroke="{col}" stroke-width="{LW}" stroke-linecap="round"/>'
             f'<path d="M {lh[0]} {lh[1]} L {le[0]} {le[1]} L 0 -340 L {re[0]} {re[1]} L {rh[0]} {rh[1]}" stroke="{col}" stroke-width="{LW}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
             + "".join(f'<circle cx="{px}" cy="{py}" r="7" fill="{col}"/>' for px, py in (lh, rh, (-34, 0), (34, 0))))
-    head = f'<circle cx="0" cy="-418" r="58" fill="{head_fill}" stroke="{col}" stroke-width="7"/>'
+    head = f'<circle cx="0" cy="-418" r="58" fill="{head_fill}" stroke="{col}" stroke-width="11"/>'
     if stubble:
         head += "".join(f'<circle cx="{_R.uniform(-40,40):.0f}" cy="{_R.uniform(-392,-368):.0f}" r="2.6" fill="{INK}"/>' for _ in range(14))
     allm = [mood] + [m for m in moods if m != mood]

@@ -8,6 +8,15 @@ import json, re, html, os, sys, random
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../../branding/strich"))
 from strich import *  # noqa
+import strich as _st
+_st.LW = 19  # Feedback Video 59: dickere Striche bei den Figuren
+_stick_orig = _st.stick
+
+
+def stick(*a, **k):
+    return re.sub(r'(<circle cx="0" cy="-418" r="58"[^>]*?)stroke-width="7"', r'\1stroke-width="11"', _stick_orig(*a, **k))
+
+
 
 W = json.load(open(os.path.join(HERE, "assets/words.json"), encoding="utf-8"))
 VO_END = W[-1]["e"]
@@ -1107,7 +1116,8 @@ BADGES = ((1, "ab und zu"), (2, "in der Gruppe"), (3, "vor dem Chef"), (4, "imme
 # ================= SZENEN =================
 # A1 Hook: Fachwitz, alle lachen, du lachst mit „?“
 A1 = (ground(1240) + stick("a1a", 200, 1240, .9, "smug", "shrug") + stick("a1b", 480, 1240, .9, "laugh", "down") + stick("a1c", 800, 1240, 1.0, "smile", "down", moods=("laugh", "dumb"))
-      + g("a1-w", sbubble_c(260, 600, "…Steuer-Witz…", 380, 38), 0)
+      + g("a1-w", f'<rect x="40" y="470" width="470" height="190" rx="40" fill="#ffffff" stroke="{INK}" stroke-width="6"/><path d="M 180 658 L 200 715 L 230 658 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+          + text(275, 545, "Was ist grün und klopft?", 32, INK, 900) + text(275, 615, "Ein Klopfsalat! 🥬", 38, RED, 900), 0)
       + haha(480, 720, "a1-h1") + haha(800, 650, "a1-h2", 46)
       + g("a1-q", qmark(900, 560, 90), 0) + g("a1-du", pill("a1-dup", 660, 1000, "du →", "white", 34, 1), 0))
 scene("a1", 0, t_glueck - .1, A1)

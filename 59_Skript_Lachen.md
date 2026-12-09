@@ -4,7 +4,7 @@ Thema Nr. 14 aus der Themenliste („Du lachst über Witze, die du gar nicht ver
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
-| 0–4,5 s | Du lachst über Witze, die du gar nicht verstanden hast, du Bastard? *(lacht)* | Gruppe: einer erzählt „…Steuer-Witz…“, alle „HAHA“, du lachst mit, „?“ über dir |
+| 0–4,5 s | Du lachst über Witze, die du gar nicht verstanden hast, du Bastard? *(lacht)* | Gruppe: einer erzählt „Was ist grün und klopft? – Ein Klopfsalat! 🥬“, alle „HAHA“, du lachst mit, „?“ über dir |
 | 4,5–7,6 s | Glückwunsch! Du bist gerade der Depp der ganzen Runde. | Konfetti; Figur mit Spitzhut „D*PP“, „D*pp der ganzen Runde“, Finger-Stupser |
 | 7,6–14,4 s | Je öfter du mitlachst, desto peinlicher wird's. Und ganz unten wartet etwas, das du nicht sehen willst. | „LACH-EISBERG“, ruhiges Abtauchen mit allen 4 Ebenen, Augen |
 | 14,4–17,8 s | Aber vorher sag ich dir, wer dein Lachen gerade durchschaut hat. | drei Silhouetten mit Augen, „?“, „am Ende“ |
