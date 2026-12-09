@@ -6,7 +6,10 @@ r = subprocess.run(["ffmpeg", "-i", "assets/voiceover.mp3", "-af", f"silencedete
 st = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", r)]; en = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", r)]
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", "assets/voiceover.mp3"], capture_output=True, text=True).stdout)
 words = json.load(open("assets/words.json"))
-cuts = [(a + KEEP / 2, b - KEEP / 2) for a, b in zip(st, en) if b - a > MIN and a > .05 and b < words[-1]["e"]]
+# Optional: Schutzbereiche als JSON [[erstes_wort, letztes_wort], …] (Wortindex in words.json) – dort bleiben die Pausen (z. B. bewusst langsame Stellen)
+PROT = json.loads(sys.argv[2]) if len(sys.argv) > 2 else []
+prot = [(words[i]["s"] - .3, words[j]["e"] + .3) for i, j in PROT]
+cuts = [(a + KEEP / 2, b - KEEP / 2) for a, b in zip(st, en) if b - a > MIN and a > .05 and b < words[-1]["e"] and not any(p0 < b and a < p1 for p0, p1 in prot)]
 def mp(t):
     sh = 0
     for a, b in cuts:

@@ -101,3 +101,9 @@ Drittens: Haare wachsen nur etwa einen Zentimeter im Monat. Zwei Zentimeter zu v
 Forscher aus Yale haben gezeigt: An einem Bad Hair Day fühlen sich Leute unsicherer und halten sich sogar für weniger schlau. Vielleicht ist gar nicht dein Friseur schuld. Du weißt einfach nicht, welche Frisur zu dir passt.
 Und trotzdem gehst du wieder hin und sagst: Passt schon, danke.
 [whispers] Bring ein Foto mit. Von vorne, von der Seite, von hinten. [shouting] Und sag nie wieder: Nur die Spitzen, du Bastard! [normal] Sonst denkst du nächsten Monat wieder:
+
+
+---
+
+## Version 5 (09.12.)
+Anfang schlicht im Strichmännchen-Look: großes Männchen, Schere schnippt, dann Duschkopf, Tropfen und Schaum mit „wird schon besser …“. Loop-Bild = Bild 0. „Bro, lass los“ ist neu, langsam und deutlich eingesprochen (2,9 s, Pausen bleiben). Länge 65,7 s. Big Question jetzt bei 16,1 s (vorher 13,3 s), weil „Bro, lass los“ langsamer ist.
