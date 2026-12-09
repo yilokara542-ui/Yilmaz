@@ -1117,8 +1117,7 @@ t_e2 = ws("Ebene", t_bist); t_lernt = ws("lernt"); t_bett2 = ws("Bett", t_lernt)
 t_teil = ws("Teil", t_langw); t_forscher = ws("Forscher"); t_schlaft = ws("Schlaft"); t_laenger = ws("länger", t_schlaft); t_mehr = ws("mehr", t_laenger); t_penner = ws("Penner")
 t_ehrlich = ws("Ehrlich"); t_nacht2 = ws("Nacht", t_ehrlich); t_tief = ws("Tiefschlaf")
 t_hey = ws("hey"); t_weisst = ws("Weißt"); t_selbst = ws("selbst", t_weisst); t_und_l = ws("Und", t_selbst); t_uhr = ws("Uhr", t_und_l); t_vollidiot = ws("Vollidiot")
-t_wie = ws("Wie", t_vollidiot); t_video = ws("Video"); t_bett3 = ws("Bett", t_video)
-t_dunkel = ws("Und", t_bett3); t_e3 = ws("Ebene", t_bett3); t_stunden3 = ws("Stunden", t_e3); t_e4 = ws("Ebene", t_stunden3); t_nacht4 = ws("Nacht", t_e4)
+t_dunkel = ws("Und", t_vollidiot); t_e3 = ws("Ebene", t_vollidiot); t_stunden3 = ws("Stunden", t_e3); t_e4 = ws("Ebene", t_stunden3); t_nacht4 = ws("Nacht", t_e4)
 t_unten3 = ws("unten", t_nacht4); t_teil2 = ws("Teil", t_nacht4)
 BADGES = ((1, "15 Min."), (2, "1 Std."), (3, "3 Std."), (4, "ganze Nacht"))
 NIGHT = "#1B2240"
@@ -1240,16 +1239,8 @@ pop("#k2-a", t_selbst, .5, .2)
 K3 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(440) + ground(1240) + bed(440, 1240, 700, "shock")
       + g("k3-c", clock(860, 560, 110, 3, 10, "#E9E3DA") + text(860, 720, "03:10", 46, "#F4E6A8", 900), 1)
       + g("k3-s", f'<g transform="rotate(-12 440 460)"><rect x="140" y="400" width="600" height="120" rx="14" fill="none" stroke="{RED}" stroke-width="10"/>' + text(440, 485, "ALLE 10 MIN.", 72, RED, 900) + '</g>', 0))
-scene("k3", t_und_l - .05, t_wie - .05, K3, dark=True)
+scene("k3", t_und_l - .05, t_dunkel - .05, K3, dark=True)
 tw(f'tl.fromTo("#k3-s",{{opacity:0,scale:2.2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_vollidiot - .5:.3f});')
-
-# K4 „Wie jetzt gerade: mitten in der Nacht, du guckst das im Bett“
-K4 = (f'<rect width="1080" height="1920" fill="{NIGHT}"/>' + win + g("k4-j", pill("k4-jp", 540, 240, "JETZT GERADE", "red", 54, 1), 0)
-      + f'<rect x="0" y="1240" width="1080" height="680" fill="#141A33"/>' + bed(540, 1240, 820, "dumb")
-      + f'<rect x="470" y="900" width="70" height="120" rx="12" fill="#F1A1A4" stroke="{INK}" stroke-width="5"/><polygon points="505,900 420,1000 590,1000" fill="#BFE3F5" opacity=".35"/>'
-      + g("k4-t", text(820, 520, "02:47", 70, "#F4E6A8", 900), 0))
-scene("k4", t_wie - .05, t_dunkel - .05, K4, dark=True)
-pop("#k4-j", t_wie, .6, .2); pop("#k4-t", t_video - .4, .6, .2)
 
 # I Ebene 3/4 (ruhig)
 I3 = ice("i3-i", LV[2] - 900, BADGES[:3])
@@ -1347,9 +1338,6 @@ punch(t_weisst, 1.1, "50% 40%", 0, sound=False)
 creep(t_selbst - .1, t_und_l - .1, 1.12, "50% 40%")
 flash(t_und_l - .05, "#E04646", .45); shake(t_und_l, 16)
 punch(t_vollidiot - .5, 1.1, "55% 40%", 0, sound=False); shake(t_vollidiot - .4, 16)
-# Jetzt gerade
-punch(t_wie, 1.1, "50% 12%", .7, sound=False)
-creep(t_video - .4, t_dunkel - .1, 1.15, "50% 50%")
 # Ende
 creep(t_unten3 - .6, t_teil2, 1.25, "50% 43%")
 flash(t_teil2, "#E04646", .4); shake(t_teil2, 16)

@@ -26,7 +26,6 @@ Ebenen: 15 Min. / 1 Std. / 3 Std. / ganze Nacht. Länge 77,9 s (Glückwunsch-Tei
 | 59,2–62,3 s | Aber hey, dreh dich noch mal um. Weißt du jetzt, wer dich wach hält? | Figur dreht sich im Bett, „?“ |
 | 62,3–63,1 s | Du selbst. *(normal gesprochen)* | Figur, „DU SELBST“ |
 | 63,1–66,2 s | Und dann guckst du auch noch alle zehn Minuten auf die Uhr, du Vollidiot! *(laut)* | Spotlight, Figur im Bett, Uhr 03:10, Stempel „ALLE 10 MIN.“ |
-| 66,2–70,6 s | Wie jetzt gerade. Es ist mitten in der Nacht, und du guckst dieses Video im Bett. | „JETZT GERADE“, Figur im Bett mit leuchtendem Handy, „02:47“ |
 | 70,6–77,6 s | Und jetzt wird's dunkel. Ebene drei: drei Stunden. Ebene vier: die ganze Nacht. | ruhige Fahrt, rote Badges |
 | 77,6–81,5 s | Was da ganz unten passiert, kommt in Teil zwei. | Augen, „TEIL 2“ |
 
