@@ -1083,22 +1083,42 @@ t_unten3 = ws("unten", t_jahrelang); t_teil2 = ws("Teil", t_jahrelang)
 BADGES = ((1, "1 Spruch"), (2, "jeden Tag"), (3, "vor allen"), (4, "jahrelang"))
 GRAWLIX = "#@!*%"
 
+SAD = "#BFC5CF"
+
+
+def rain(gid, n=26):
+    return g(gid, "".join(f'<line x1="{(k * 83) % 1080}" y1="{(k * 137) % 1900 - 200}" x2="{(k * 83) % 1080 - 14}" y2="{(k * 137) % 1900 - 140}" stroke="#7F93B0" stroke-width="4" stroke-linecap="round" opacity=".55"/>' for k in range(n)), 1)
+
+
+def rain_anim(gid, t0, t1):
+    tw(f'tl.fromTo("#{gid}",{{y:-200}},{{y:200,duration:.5,ease:"none",repeat:{max(1, int((t1 - t0) / .5))}}},{t0:.3f});')
+
+
+def tear(x, y, gid):
+    return g(gid, f'<path d="M {x} {y} q -12 22 0 30 q 12 -8 0 -30 z" fill="#7FB3E0" stroke="#4F7FB8" stroke-width="2"/>', 0)
+
+
 # ================= SZENEN =================
 # A1 Hook: Spruch → anderer getroffen, „nicht so schlimm“
-A1 = (ground(1240) + stick("a1s", 300, 1240, 1.0, "laugh", "shrug", moods=("smug",)) + stick("a1v", 790, 1240, 1.0, "smile", "down", moods=("sad",))
+A1 = (rain("a1-r") + ground(1240) + stick("a1s", 300, 1240, 1.0, "laugh", "shrug", moods=("smug",)) + stick("a1v", 790, 1240, 1.0, "smile", "down", moods=("sad",))
       + sbubble(330, 560, 360, GRAWLIX, "a1-b", 64, RED)
       + g("a1-h", f'<path d="M 690 700 l 40 30 l -30 20 l 50 35" stroke="{RED}" stroke-width="10" fill="none" stroke-linecap="round"/>', 0)
-      + g("a1-t", f'<ellipse cx="300" cy="420" rx="250" ry="80" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="330" cy="520" r="14" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(300, 435, "ist doch nicht schlimm", 34, INK, 900), 0))
-scene("a1", 0, t_glueck - .1, A1)
+      + g("a1-t", f'<ellipse cx="300" cy="420" rx="250" ry="80" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="330" cy="520" r="14" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(300, 435, "ist doch nicht schlimm", 34, INK, 900), 0)
+      + tear(812, 826, "a1-tr"))
+scene("a1", 0, t_glueck - .1, A1, bg=SAD)
+rain_anim("a1-r", 0, t_glueck)
+tw(f'tl.fromTo("#a1-tr",{{opacity:0,y:0}},{{opacity:1,y:60,duration:1.6,ease:"power1.in"}},{t_fieses + .8:.3f});')
 pop("#a1-b", t_fieses - .3, .5, .2); pop("#a1-h", t_fieses + .2); mood("a1v", t_fieses + .2, "smile", "sad")
 hide("#a1-b", t_schlimm - .6); pop("#a1-t", t_schlimm - .5); mood("a1s", t_schlimm - .5, "laugh", "smug")
 
 # A2 Glückwunsch → Tag kaputt
-A2 = (ground(1240) + confetti(540, 480, "a2-c") + stick("a2s", 330, 1240, 1.0, "laugh", "up")
-      + g("a2-v", f'<rect width="1080" height="1920" fill="{BG}"/>' + ground(1240) + stick("a2v", 540, 1240, 1.15, "sad", "down")
+A2 = (rain("a2-r") + ground(1240) + g("a2-cc", confetti(540, 480, "a2-c"), .45) + stick("a2s", 330, 1240, 1.0, "laugh", "up")
+      + g("a2-v", f'<rect width="1080" height="1920" fill="{SAD}"/>' + ground(1240) + stick("a2v", 540, 1240, 1.15, "sad", "down") + tear(562, 760, "a2-tr")
           + cloud(540, 520, 1.0, "#4A4F63", "") + "".join(f'<line x1="{x}" y1="580" x2="{x - 20}" y2="660" stroke="#7FB3E0" stroke-width="6" stroke-linecap="round"/>' for x in (440, 500, 560, 620))
           + pill("a2-vp", 540, 330, "ganzer Tag: kaputt", "red", 46, 1) + poke("a2-fi"), 0))
-scene("a2", t_glueck - .1, t_oefter - .3, A2)
+scene("a2", t_glueck - .1, t_oefter - .3, A2, bg=SAD)
+rain_anim("a2-r", t_glueck - .1, t_oefter)
+tw(f'tl.fromTo("#a2-tr",{{opacity:0,y:0}},{{opacity:1,y:70,duration:1.4,ease:"power1.in"}},{t_tag0:.3f});')
 for k in range(14):
     tw(f'tl.fromTo("#a2-c{k}",{{opacity:1,y:-60}},{{y:{220 + k * 12},rotation:{90 + k * 20},duration:1.4,ease:"power1.in"}},{t_glueck + k * .02:.3f});')
 show("#a2-v", t_tag0 - .5); tw(f'tl.fromTo("#a2-fi",{{x:400}},{{x:-60,duration:.18,ease:"power2.out"}},{t_gefickt - .3:.3f});')
@@ -1110,8 +1130,10 @@ tw(f'tl.to("#c-i",{{y:{-(LV[4] - 700)},duration:{max(1.0, t_unten0 - t_tiefer):.
 tw(f'tl.fromTo("#c-e",{{opacity:0}},{{opacity:1,duration:.6}},{t_unten0:.3f});')
 
 # T1 offene Schleife: Kopf des anderen mit „?“
-T1 = (head_big(540, 780, 280, face("sad", 540, 900, INK, 2.2)) + g("t1-q", sbubble(540, 640, 300, "?", "t1-qb", 90, LILA), 1) + g("t1-l", text(540, 360, "am Ende", 52, LILA, 900), 0))
-scene("t1", t_aber1 - .1, t_e1, T1, bg="#EAE3D9")
+T1 = (rain("t1-r") + head_big(540, 780, 280, face("sad", 540, 900, INK, 2.2)) + tear(590, 900, "t1-tr") + g("t1-q", sbubble(540, 640, 300, "?", "t1-qb", 90, LILA), 1) + g("t1-l", text(540, 360, "am Ende", 52, LILA, 900), 0))
+scene("t1", t_aber1 - .1, t_e1, T1, bg=SAD)
+rain_anim("t1-r", t_aber1 - .1, t_e1)
+tw(f'tl.fromTo("#t1-tr",{{opacity:0,y:0}},{{opacity:1,y:90,duration:2,ease:"power1.in"}},{t_aber1 + .3:.3f});')
 pop("#t1-qb", t_satz0 - .1, .5, .2); pop("#t1-l", t_kopf0)
 
 # D Ebene 1
@@ -1290,11 +1312,9 @@ for k, (sid, t0, t1, *_r) in enumerate(SCENES):
         FX["whoosh"].append(round(t0 - .08, 3))
 
 # Hook
-punch(t_fieses, 1.15, "50% 45%", .8, sound=False)
-punch(t_bastard - .1, 1.2, "28% 40%", .7, sound=False); shake(t_bastard + .05, 10)
+creep(t_fieses + .2, t_glueck - .15, 1.3, "73% 45%")
 # Glückwunsch
-flash(t_glueck - .05); shake(t_glueck, 14)
-punch(t_gefickt - .3, 1.22, "50% 30%", .8, sound=False); shake(t_gefickt, 16)
+creep(t_tag0 - .4, t_oefter - .35, 1.25, "50% 38%")
 # Eisberg → Augen
 creep(t_unten0 - .2, t_aber1 - .1, 1.35, "50% 60%")
 creep(t_aber1, t_e1 - .1, 1.2, "50% 38%")

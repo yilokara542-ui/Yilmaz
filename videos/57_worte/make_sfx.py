@@ -21,9 +21,19 @@ def splash(t0):
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
 for k in ("t_satz0", "t_kopf0", "t_ausgegrenzt", "t_gehirn", "t_schmerz", "t_rein", "t_raus", "t_spass2", "t_wundert", "t_redet", "t_lob", "t_lachen", "t_hey", "t_weisst", "t_wie", "t_spruch_j", "t_wen"):
     pop(C[k], 880)
-noise(C["t_fieses"] - .2, .2, .05, 3, .3); tone(C["t_fieses"] + .2, 300, 150, .3, .15, .15)
-for k in range(6): tone(C["t_glueck"] + k * .05, 1200 + k * 150, 1600 + k * 150, .08, .06, .04)
-tap(C["t_gefickt"] - .3); tone(C["t_gefickt"], 400, 200, .5, .2, .2)
+# trauriger Klavier-Anfang (Feedback: Anfang trauriger)
+def piano(t0, f, dur=2.4, g=.09):
+    L = int(dur * SR); x = np.arange(L) / SR
+    add(t0, g * (np.sin(2 * np.pi * f * x) + .4 * np.sin(4 * np.pi * f * x) + .15 * np.sin(6 * np.pi * f * x)) * np.exp(-x * 1.6) * np.minimum(1, x * 200))
+CH = ((220.0, 261.6, 329.6), (174.6, 220.0, 261.6), (261.6, 329.6, 392.0), (196.0, 246.9, 293.7))
+t, k = 0.15, 0
+while t < C["t_e1"] - 1.0:
+    ch = CH[k % 4]
+    piano(t, ch[0] / 2, 3.0, .07)
+    for j, f in enumerate(ch): piano(t + j * .28, f, 2.6, .055)
+    t += 2.2; k += 1
+tone(C["t_fieses"] + .2, 160, 90, .6, .18, .4)
+tone(C["t_gefickt"], 180, 90, .8, .15, .5)
 whoosh(C["t_tiefer"] - .2, 1.6, .2)
 for k in ("t_e1", "t_e2", "t_e3", "t_e4"): tone(C[k], 300, 200, .6, .12, .4)
 tone(C["t_kaugummi2"], 300, 200, .3, .15, .15)
