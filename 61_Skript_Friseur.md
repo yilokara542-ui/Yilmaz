@@ -35,3 +35,41 @@ Stimme Rob. Tempo: Hook und „Bro, lass los“ 1,0 (ruhig, nur leichte Zooms), 
 **Angepinnter Kommentar:** Wie oft hast du deinen Friseur schon gewechselt? Ehrlich 👇 Markier den Freund, der immer wieder zum selben geht 😂
 
 **Beim Hochladen:** „KI-generierte Inhalte“ einschalten.
+
+
+---
+
+## Version 3: angepasst an den Leitfaden „Video-Gehirn“ (09.12.)
+
+**Länge:** 69.8 s (TikTok 62–70 s). Pausen sind auf 0,1 s gekürzt, das Tempo ist +10 %. **Wörter:** 230.
+
+**Aufbau (Modern Story Arc):**
+| Zeit | Phase | Inhalt |
+|---|---|---|
+| 0–5 s | Hook + 1. Beleidigung | Friseurstuhl, Schere schnippt ab Bild 0 → Dusche „wird schon besser …“, „du B*stard?“ |
+| 5–13 s | Roast | „Bro, lass los …“, „B*stard-Friseur kann nicht schneiden ODER h*sslich“ |
+| 13.7 s | Big Question (vor 15 s) | „Und am Ende sag ich dir, wie du nie wieder so aus dem Laden kommst.“ (Ladenfassade, „?“) |
+| 17.1 s | Share-Zeile (1. Drittel) | „Schick es deinem Freund, der …“ (Chat) |
+| 22.9–44.8 s | Eskalation / Re-Hooks | Erstens / Zweitens / Drittens (der Satz „Aber abgeschnitten ist abgeschnitten.“ ist raus) |
+| 44.8–57.0 s | Head Fake (~70 %) | Yale-„Bad Hair Day“-Studie → „Du weißt einfach nicht, welche Frisur zu dir passt.“ |
+| 57.0 s | normal | „Und trotzdem gehst du wieder hin und sagst: Passt schon, danke.“ (Stempel WIEDER HIN) |
+| 60.0 s | Payoff geflüstert | „Bring ein Foto mit. Von vorne, von der Seite, von hinten.“ (Mund-Zoom, „psst …“, 3 Fotos) |
+| 62.9 s | Payoff geschrien | „Und sag nie wieder: Nur die Spitzen, du B*stard!“ (dunkel, Scheinwerfer, rotes Gesicht, Schweiß, Finger, Wackeln) |
+| 65.6 s | Loop | „Sonst denkst du nächsten Monat wieder: Nach dem Haare waschen wird's besser.“ → Salon-Spiegel wie im ersten Bild |
+
+**Ton:** eigene ruhige Musik (Am–F–C–G), 9 LU unter der Stimme, beim Flüstern leiser, am Ende ausgeblendet. Effekte nur bei Ereignissen (Ding, Wah, Boom, Stempel, Finger-Whoosh). Gesamt −14 LUFS.
+**Untertitel:** TikTok Sans (OFL, `branding/fonts`), weiß mit schwarzem Rand, Beleidigungen mit * zensiert.
+
+**Skript:**
+Dein Friseur hat schon wieder deine Haare verkackt, und du denkst, nach dem Haare waschen wird's besser, du Bastard? Bro, lass los. Das sagst du immer, und jedes Mal bist du unzufrieden. Dein Bastard-Friseur kann entweder nicht schneiden, oder du Bastard bist einfach zu hässlich. Und am Ende sag ich dir, wie du nie wieder so aus dem Laden kommst.
+Schick es deinem Freund, der nach jedem Friseurtermin seinen Friseur beleidigt, aber beim nächsten Mal wieder hingeht.
+Erstens: Frisch geschnitten sieht's oft am schlimmsten aus. Viele Friseure sagen: Nach ein, zwei Wochen sitzt ein Schnitt erst richtig.
+Zweitens: Mit dem Waschen hast du manchmal sogar recht. Beim Friseur wird geföhnt und gestylt. Zu Hause fallen die Haare natürlicher.
+Drittens: Haare wachsen nur etwa einen Zentimeter im Monat. Zwei Zentimeter zu viel heißt: zwei Monate Mütze, du Lappen.
+Und jetzt kommt der Teil, der dir nicht gefallen wird. Forscher aus Yale haben gezeigt: An einem Bad Hair Day fühlen sich Leute unsicherer und halten sich sogar für weniger schlau. Vielleicht ist gar nicht dein Friseur schuld. Du weißt einfach nicht, welche Frisur zu dir passt.
+Und trotzdem gehst du wieder hin und sagst: Passt schon, danke.
+[whispers] Bring ein Foto mit. Von vorne, von der Seite, von hinten. [shouting] Und sag nie wieder: Nur die Spitzen, du Bastard! [normal] Sonst denkst du nächsten Monat wieder: Nach dem Haare waschen wird's besser.
+
+**Caption:** Schick das dem Freund, der seinen Friseur jedes Mal beleidigt und trotzdem wieder hingeht 💇‍♂️💀 #friseur #haare #badhairday #fürdich #lustig
+**Angepinnter Kommentar:** Wie oft hast du deinen Friseur schon gewechselt? 👇
+**YouTube-Titel:** Dein Friseur ist nicht schuld, du B*stard 💇‍♂️

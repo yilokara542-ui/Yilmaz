@@ -19,25 +19,22 @@ def splash(t0):
     noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
     for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
-for k in ("t_waschen", "t_immer", "t_entweder", "t_beleidigt", "t_hingeht", "t_ende", "t_laden", "t_wochen", "t_gefoehnt", "t_hause", "t_zenti", "t_zwei", "t_yale", "t_bad", "t_weisst", "t_passt", "t_vorne", "t_seite", "t_hinten", "t_komm"):
-    pop(C[k], 880)
-for k in range(4): noise(C["t_verk"] - .6 + k * .12, .05, .02, 6, .12)   # Schnipp-schnapp
-tone(C["t_haesslich"], 300, 150, .5, .15, .2)
-for k in ("t_e1", "t_e2", "t_e3"): tone(C[k], 600, 900, .25, .12, .15)
-tap(C["t_lappen"] - .5); tone(C["t_teil"], 200, 120, 1.0, .15, .6)
-noise(C["t_schlau"] - .1, .2, .05, 3, .25); tone(C["t_unsicher"], 500, 380, .3, .1, .15); tone(C["t_frisur"], 700, 1000, .25, .1, .15)
-_i0 = int((C["t_waschen"] - .3) * SR); _L = int((C["t_bro"] - C["t_waschen"] + .2) * SR); _f = np.minimum(1, np.minimum(np.arange(_L), _L - np.arange(_L)) / (.25 * SR))
-out[_i0:_i0 + _L] += .05 * _f * lp(rng.standard_normal(_L), 2)   # Dusche rauscht leise
-noise(C["t_und_l"] - .05, .25, .05, 3, .35); tone(C["t_und_l"], 140, 70, .6, .3, .25)
-tone(C["t_spitzen"], 400, 200, .4, .15, .2)
-# Kamera-Zooms/Wackeln/Blitze bewusst OHNE eigene Geräusche (Feedback Video 54)
-# sehr leiser Klangteppich (Viral-Learning 11d.12, Test)
-import numpy as _np
-_x = _np.arange(n)/SR
-out += .012*(_np.sin(2*_np.pi*110*_x) + .6*_np.sin(2*_np.pi*164.8*_x) + .4*_np.sin(2*_np.pi*220*_x))*(.6+.4*_np.sin(2*_np.pi*.1*_x))
 def sting(t0, g=.35):
     L = int(1.2*SR); x = np.arange(L)/SR
     add(t0, g*(np.sin(2*np.pi*55*x) + .5*np.sin(2*np.pi*82*x))*np.exp(-x*2.5)); noise(t0, .2, .05, 4, g*.6)
+# Leitfaden 9: Effekte nur bei bestimmten Ereignissen, nie rhythmisch
+_i0 = int((C["t_waschen"] - .3) * SR); _L = int((C["t_bro"] - C["t_waschen"] + .2) * SR); _f = np.minimum(1, np.minimum(np.arange(_L), _L - np.arange(_L)) / (.25 * SR))
+out[_i0:_i0 + _L] += .05 * _f * lp(rng.standard_normal(_L), 2)   # Dusche rauscht leise
+for k in range(4): noise(C["t_verk"] - .6 + k * .12, .05, .02, 6, .12)   # Schnipp-schnapp
+tone(C["t_haesslich"], 300, 150, .5, .15, .2)                    # Wah
+for k in ("t_e1", "t_e2", "t_e3"): tone(C[k], 600, 900, .25, .12, .15)   # Ding
+whoosh(C["t_lappen"] - .55); tap(C["t_lappen"] - .2)              # Finger
+tone(C["t_teil"], 200, 120, 1.0, .15, .6)                         # Boom
+noise(C["t_schlau"] - .1, .2, .05, 3, .25)                        # Stempel
+noise(C["t_passt"] + .6, .2, .05, 3, .25)                         # Stempel WIEDER HIN
+sting(C["t_shout"] - .05, .4)                                     # Schrei-Boom
+whoosh(C["t_bastard2"] - .4); tap(C["t_bastard2"] - .1)           # Finger
+# Kamera-Zooms/Wackeln/Blitze bewusst OHNE eigene Geräusche (Feedback Video 54)
 out = out/max(1e-6, np.max(np.abs(out)))*.5
 with wave.open(os.path.join(HERE, "assets/sfx_bed.wav"), "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((out*32767).astype(np.int16).tobytes())

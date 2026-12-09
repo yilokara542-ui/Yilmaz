@@ -36,8 +36,14 @@ def ws(prefix, after=0.0):
     raise KeyError(prefix)
 
 
-def pop(sel, t, frm=0.8, dur=0.16):
-    tw(f'tl.fromTo("{sel}",{{opacity:0,scale:{frm},transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:{dur},ease:"back.out(2)"}},{t:.3f});')
+KEY_POPS = {"#a2-h", "#p3-r", "#k4-bb"}   # nur diese Selektoren bekommen den Pop-Effekt (Leitfaden: Pop nur bei Schlüsselmomenten)
+
+
+def pop(sel, t, frm=0.8, dur=0.16, key=False):
+    if key or sel in KEY_POPS:
+        tw(f'tl.fromTo("{sel}",{{opacity:0,scale:{frm},transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:{dur},ease:"back.out(2)"}},{t:.3f});')
+    else:
+        tw(f'tl.fromTo("{sel}",{{opacity:0}},{{opacity:1,duration:.22,ease:"power1.out"}},{t:.3f});')
 
 
 def show(sel, t):
@@ -1209,14 +1215,14 @@ def facade():
 
 # ================= CUES =================
 t_verk = ws("verkackt"); t_waschen = ws("waschen"); t_besser = ws("besser"); t_bastard = ws("Bastard"); t_bro = ws("Bro"); t_immer = ws("immer")
-t_unzufr = ws("unzufrieden"); t_entweder = ws("entweder"); t_schneiden = ws("schneiden", t_entweder); t_haesslich = ws("hässlich")
+t_unzufr = ws("unzufrieden"); t_entweder = ws("entweder"); t_schneiden = ws("schneiden", t_entweder); t_haesslich = ws("hässlich"); t_und_e = ws("Und", t_haesslich)
 t_schick = ws("Schick"); t_termin = ws("Friseurtermin"); t_beleidigt = ws("beleidigt"); t_hingeht = ws("hingeht"); t_ende = ws("Ende"); t_laden = ws("Laden")
 t_e1 = ws("Erstens"); t_frisch = ws("Frisch"); t_wochen = ws("Wochen"); t_e2 = ws("Zweitens"); t_gefoehnt = ws("geföhnt"); t_hause = ws("Hause"); t_natuerlich = ws("natürlicher")
-t_e3 = ws("Drittens"); t_abgeschn = ws("abgeschnitten"); t_zenti = ws("Zentimeter"); t_monat = ws("Monat", t_zenti); t_zwei = ws("Zwei", t_monat); t_muetze = ws("Mütze"); t_lappen = ws("Lappen")
+t_e3 = ws("Drittens"); t_abgeschn = t_e3 + .5; t_zenti = ws("Zentimeter"); t_monat = ws("Monat", t_zenti); t_zwei = ws("Zwei", t_monat); t_muetze = ws("Mütze"); t_lappen = ws("Lappen")
 t_teil = ws("Teil"); t_forscher = ws("Forscher"); t_yale = ws("Yale"); t_bad = ws("Bad", t_yale); t_unsicher = ws("unsicherer"); t_schlau = ws("schlau", t_unsicher)
 t_vielleicht = ws("Vielleicht", t_schlau); t_schuld = ws("schuld", t_vielleicht); t_weisst = ws("weißt", t_schuld); t_frisur = ws("Frisur", t_weisst); t_passt0 = ws("passt", t_frisur)
-t_und_l = ws("Und", t_passt0); t_passt = ws("Passt", t_und_l); t_also = ws("Also", t_passt); t_foto = ws("Foto"); t_vorne = ws("vorne"); t_seite = ws("Seite"); t_hinten = ws("hinten"); t_spitzen = ws("Spitzen")
-t_komm = ws("Kommentare"); t_gewechselt = ws("gewechselt")
+t_und_l = ws("Und", t_passt0); t_passt = ws("Passt", t_und_l); t_also = ws("Bring", t_passt); t_foto = ws("Foto"); t_vorne = ws("vorne"); t_seite = ws("Seite"); t_hinten = ws("hinten")
+t_shout = ws("Und", t_hinten); t_spitzen = ws("Spitzen"); t_bastard2 = ws("Bastard", t_spitzen); t_sonst = ws("Sonst"); t_wasch2 = ws("waschen", t_sonst); t_besser2 = ws("besser", t_wasch2)
 SALON = "#EEF1F4"
 
 # ================= SZENEN =================
@@ -1264,9 +1270,9 @@ A1 = (f'<rect x="0" y="0" width="1080" height="1240" fill="{SALON}"/>' + tiles +
               + g("a1-fo", "".join(f'<circle cx="{540 + dx}" cy="{735 + dy}" r="{r}" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' for dx, dy, r in ((-50, 0, 24), (-22, -20, 30), (14, -26, 28), (46, -8, 24), (-4, 4, 20), (66, 14, 16), (-70, 18, 16))), 1), 1)
           + "".join(g(f"a1-bu{k}", f'<circle cx="{bx}" cy="720" r="{br}" fill="#ffffff" fill-opacity=".5" stroke="{INK}" stroke-width="3"/>', 0) for k, (bx, br) in enumerate(((470, 12), (610, 9), (520, 8), (640, 14), (440, 9))))
           + "".join(g(f"a1-sp{k}", f'<circle cx="{px}" cy="{py}" r="7" fill="#4A9AD8"/>', 0) for k, (px, py) in enumerate(((455, 700), (625, 690), (440, 740), (650, 735))))
-          + g("a1-wb", f'<ellipse cx="830" cy="560" rx="170" ry="80" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="690" cy="660" r="16" fill="#ffffff" stroke="{INK}" stroke-width="4"/><circle cx="665" cy="700" r="10" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(830, 575, "wird schon besser …", 32, INK, 900), 0), 0))
+          + g("a1-wb", f'<ellipse cx="760" cy="540" rx="160" ry="80" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="640" cy="650" r="16" fill="#ffffff" stroke="{INK}" stroke-width="4"/><circle cx="615" cy="690" r="10" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(760, 555, "wird schon besser …", 30, INK, 900), 0), 0))
 scene("a1", 0, t_bro - .1, A1, bg=SALON)
-tw(f'tl.to("#a1-sc",{{rotation:12,transformOrigin:"50% 50%",duration:.15,yoyo:true,repeat:7,ease:"sine.inOut"}},{t_verk - 1.2:.3f});')
+tw(f'tl.to("#a1-sc",{{rotation:12,transformOrigin:"50% 50%",duration:.15,yoyo:true,repeat:{int((t_waschen - .3) / .15)},ease:"sine.inOut"}},0);')
 hide("#a1-mf0", t_verk); show("#a1-mf1", t_verk)
 show("#a1-w", t_waschen - .3)
 _w0 = t_waschen - .3; _wd = (t_bro - .1) - _w0
@@ -1289,8 +1295,8 @@ A2 = (ground(1240) + stick("a2", 540, 1240, 1.15, "sad", "down") + badhair(540, 
       + g("a2-x", f'<rect width="1080" height="1920" fill="{BG}"/>' + scissors(230, 640, 1.0, 0) + text(300, 790, "B*stard-Friseur", 34, RED, 900) + text(300, 840, "kann nicht", 40, INK, 900) + text(300, 890, "schneiden", 40, INK, 900)
           + text(540, 700, "ODER", 54, RED, 900)
           + mirror(800, 680, 240, 320, f'<circle cx="800" cy="680" r="70" fill="#ffffff" stroke="{INK}" stroke-width="8"/>' + face("shock", 800, 680, INK, 1.2) + badhair(800, 680 + 418 * .9 - 0, .9))
-          + g("a2-h", pill("a2-hp", 800, 920, "h*sslich", "red", 48, 1), 0), 0))
-scene("a2", t_bro - .1, t_schick - .1, A2, bg=BG)
+          + g("a2-h", pill("a2-hp", 780, 920, "h*sslich", "red", 48, 1), 0), 0))
+scene("a2", t_bro - .1, t_und_e - .1, A2, bg=BG)
 pop("#a2-i", t_immer - .1); show("#a2-x", t_entweder - .2); pop("#a2-h", t_haesslich - .1, .5, .2)
 
 # S Teilen: Freund beleidigt Friseur, geht wieder hin
@@ -1299,7 +1305,7 @@ S_ = (chat_squad(540, 820, bubble2(355, 630, "mein Friseur ist ein Verbrecher �
                  + bubble2(355, 790, "bin wieder beim Friseur 💇", False, 22, "s-m2", "Max: ")
                  + bubble2(725, 880, "beim selben??", True, 28, "s-m3"))
       + g("s-ar", f'<path d="M 800 470 L 900 430" stroke="{YEL}" stroke-width="26" stroke-linecap="round"/><polygon points="935,415 880,400 905,465" fill="{YEL}" stroke="{INK}" stroke-width="4"/>', 1))
-scene("s", t_schick - .1, t_ende - .6, S_, bg=BG)
+scene("s", t_schick - .1, t_e1 - .1, S_, bg=BG)
 pop("#s-m0", t_beleidigt - .3); pop("#s-d", t_hingeht - .7); pop("#s-m2", t_hingeht - .4); pop("#s-m3", t_hingeht + .3)
 tw(f'tl.to("#s-ar",{{x:10,y:-6,duration:.3,yoyo:true,repeat:9,ease:"sine.inOut"}},{t_schick:.3f});')
 
@@ -1307,13 +1313,13 @@ tw(f'tl.to("#s-ar",{{x:10,y:-6,duration:.3,yoyo:true,repeat:9,ease:"sine.inOut"}
 door = f'<rect x="380" y="560" width="320" height="680" rx="16" fill="#8B5A2B" stroke="{INK}" stroke-width="7"/><rect x="420" y="600" width="240" height="300" rx="10" fill="#DCEEF7" stroke="{INK}" stroke-width="5"/><circle cx="660" cy="920" r="14" fill="{YEL}" stroke="{INK}" stroke-width="4"/><rect x="340" y="450" width="400" height="90" rx="14" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
 T1 = (facade() + ground(1240) + door + text(540, 512, "FRISEUR", 50, INK, 900) + stick("t1", 820, 1240, 1.0, "smile", "down") + nicehair(820, 1240, 1.0)
       + g("t1-q", qmark(820, 640, 100), 0) + g("t1-l", pill("t1-lp", 540, 340, "am Ende", "lila", 48, 1), 0))
-scene("t1", t_ende - .6, t_e1 - .1, T1, bg=BG)
+scene("t1", t_und_e - .1, t_schick - .1, T1, bg=BG)
 pop("#t1-l", t_ende - .3); pop("#t1-q", t_laden - .3, .5, .2)
 
 # P1 Erstens: frisch geschnitten am schlimmsten, nach 1–2 Wochen sitzt's
 P1 = (steps_card(1) + pill("p1-l", 540, 330, "ERSTENS", "red", 52, 1) + ground(1240)
       + stick("p1a", 300, 1240, .95, "shock", "down") + badhair(300, 1240, .95) + pill("p1-t1", 300, 700, "Tag 1", "white", 40, 1)
-      + g("p1-b", stick("p1b", 780, 1240, .95, "smile", "down") + nicehair(780, 1240, .95) + pill("p1-t2", 780, 700, "nach 1–2 Wochen ✓", "lila", 34, 1), 0)
+      + g("p1-b", stick("p1b", 720, 1240, .95, "smile", "down") + nicehair(720, 1240, .95) + pill("p1-t2", 720, 700, "nach 1–2 Wochen ✓", "lila", 34, 1), 0)
       + g("p1-ar", text(540, 900, "→", 110, INK, 900), 0))
 scene("p1", t_e1 - .1, t_e2 - .1, P1, bg=BG)
 pop("#p1-ar", t_wochen - .5); pop("#p1-b", t_wochen - .3, .6, .2)
@@ -1344,18 +1350,18 @@ tw(f'tl.to("#g-bg",{{opacity:.85,duration:{max(.6, t_forscher - t_teil):.2f}}},{
 
 # ST Studie (Feedback 09.12.): Yale „Bad Hair Day“ → unsicherer + fühlt sich weniger schlau → „welche Frisur passt zu dir?“
 ST = (pill("st-l", 540, 330, "STUDIE", "white", 46, 1) + text(540, 410, "Yale-Universität", 32, LILA, 900) + ground(1240)
-      + g("st-a", stick("sta", 290, 1240, 1.0, "smile", "down") + nicehair(290, 1240, 1.0) + pill("st-ap", 290, 640, "guter Haartag ✓", "lila", 36, 1)
-          + "".join(f'<path d="M {sx} {sy - 18} L {sx + 5} {sy - 5} L {sx + 18} {sy} L {sx + 5} {sy + 5} L {sx} {sy + 18} L {sx - 5} {sy + 5} L {sx - 18} {sy} L {sx - 5} {sy - 5} Z" fill="{YEL}" stroke="{INK}" stroke-width="3"/>' for sx, sy in ((200, 760), (380, 730), (395, 830))), 0)
-      + g("st-b", stick("stb", 790, 1240, 1.0, "sad", "down", moods=("shock",)) + badhair(790, 1240, 1.0) + pill("st-bp", 790, 640, "Bad Hair Day", "red", 40, 1), 0)
-      + g("st-u", pill("st-up", 790, 540, "unsicherer", "red", 38, 1) + "".join(f'<path d="M {dx} 790 q 8 16 0 26 q -8 -10 0 -26 Z" fill="#7FB3E0" stroke="{INK}" stroke-width="3"/>' for dx in (870, 885)), 0)
-      + g("st-s", pill("st-sp", 790, 462, "„weniger schlau“", "red", 38, 1), 0)
+      + g("st-a", stick("sta", 250, 1240, 1.0, "smile", "down") + nicehair(250, 1240, 1.0) + pill("st-ap", 250, 640, "guter Haartag ✓", "lila", 36, 1)
+          + "".join(f'<path d="M {sx} {sy - 18} L {sx + 5} {sy - 5} L {sx + 18} {sy} L {sx + 5} {sy + 5} L {sx} {sy + 18} L {sx - 5} {sy + 5} L {sx - 18} {sy} L {sx - 5} {sy - 5} Z" fill="{YEL}" stroke="{INK}" stroke-width="3"/>' for sx, sy in ((160, 760), (340, 730), (355, 830))), 0)
+      + g("st-b", stick("stb", 720, 1240, 1.0, "sad", "down", moods=("shock",)) + badhair(720, 1240, 1.0) + pill("st-bp", 720, 640, "Bad Hair Day", "red", 40, 1), 0)
+      + g("st-u", pill("st-up", 720, 540, "unsicherer", "red", 38, 1) + "".join(f'<path d="M {dx} 790 q 8 16 0 26 q -8 -10 0 -26 Z" fill="#7FB3E0" stroke="{INK}" stroke-width="3"/>' for dx in (800, 815)), 0)
+      + g("st-s", pill("st-sp", 700, 462, "„weniger schlau“", "red", 38, 1), 0)
       + text(540, 1278, "Quelle: LaFrance, Yale-Studie 2000", 26, "#7A8090", 800)
       + g("st-y", BGRECT + ground(1240) + stick("sty", 540, 1240, 1.1, "dumb", "shrug") + badhair(540, 1240, 1.1)
           + g("st-n", pill("st-np", 540, 330, "nicht der Friseur schuld?", "lila", 40, 1), 1)
           + g("st-f", pill("st-fp", 540, 330, "welche Frisur passt zu dir?", "red", 42, 1), 0)
           + "".join(g(f"st-h{k}", f'<circle cx="{hx}" cy="{hy}" r="104" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + mini_head(hx, hy + 10, kind, 52) + text(hx, hy + 140, lab, 30, INK, 900), 0)
-                    for k, (hx, hy, kind, lab) in enumerate(((220, 540, "kurz", "kurz?"), (540, 500, "lang", "lang?"), (860, 540, "locken", "Locken?"))))
-          + g("st-q", qmark(720, 740, 90), 0), 0))
+                    for k, (hx, hy, kind, lab) in enumerate(((180, 540, "kurz", "kurz?"), (455, 500, "lang", "lang?"), (730, 540, "locken", "Locken?"))))
+          + g("st-q", qmark(700, 740, 90), 0), 0))
 scene("st", t_forscher - .2, t_und_l - .05, ST, bg=BG)
 pop("#st-a", t_yale - .1, .6, .2); pop("#st-b", t_bad - .25, .6, .2)
 pop("#st-u", t_unsicher - .15, .5, .2); wiggle("#stb", t_unsicher, 5)
@@ -1367,28 +1373,39 @@ for k in range(3):
 pop("#st-q", t_frisur - .2, .4, .2); hide("#st-n", t_frisur - .15); pop("#st-f", t_frisur - .15, .6, .2)
 tw(f'tl.to("#st-q",{{rotation:12,transformOrigin:"50% 50%",duration:.2,yoyo:true,repeat:5,ease:"sine.inOut"}},{t_frisur + .1:.3f});')
 
-# K3 laut: trotzdem wieder hin, „Passt schon, danke!“
-K3 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(440) + ground(1240) + stick("k3", 440, 1240, 1.1, "smile", "up") + badhair(440, 1240, 1.1)
-      + g("k3-bb", sbubble_c(760, 560, "Passt schon, danke!", 420, 40), 0)
-      + g("k3-s", f'<g transform="rotate(-12 440 400)"><rect x="160" y="340" width="560" height="120" rx="14" fill="none" stroke="{RED}" stroke-width="10"/>' + text(440, 425, "WIEDER HIN", 72, RED, 900) + '</g>', 0))
-scene("k3", t_und_l - .05, t_also - .1, K3, dark=True)
-pop("#k3-bb", t_passt - .2, .5, .2)
-tw(f'tl.fromTo("#k3-s",{{opacity:0,scale:2.2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_und_l + .3:.3f});')
+# K3 (normal): trotzdem wieder hin, „Passt schon, danke.“ + Stempel WIEDER HIN
+K3 = (ground(1240) + stick("k3", 440, 1240, 1.1, "smile", "down") + badhair(440, 1240, 1.1)
+      + g("k3-bb", sbubble_c(640, 600, "Passt schon, danke!", 400, 38), 0)
+      + g("k3-s", f'<g transform="rotate(-12 440 380)"><rect x="180" y="320" width="520" height="120" rx="14" fill="none" stroke="{RED}" stroke-width="10"/>' + text(440, 405, "WIEDER HIN", 68, RED, 900) + '</g>', 0))
+scene("k3", t_und_l - .05, t_also - .1, K3, bg=BG)
+pop("#k3-bb", t_passt - .2)
+tw(f'tl.fromTo("#k3-s",{{opacity:0,scale:2.2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_passt + .6:.3f});')
 
-# M Rat: Foto mitbringen – vorne, Seite, hinten; „Nur die Spitzen“ durchgestrichen
-M = (pill("m-l", 540, 330, "SO GEHT'S", "lila", 50, 1)
-     + photo(220, 760, "vorne", "front", "m-p0") + photo(540, 760, "Seite", "side", "m-p1") + photo(860, 760, "hinten", "back", "m-p2")
-     + g("m-s", sbubble_c(540, 1070, "Nur die Spitzen!", 420, 44) + f'<path d="M 350 1050 L 730 1090" stroke="{RED}" stroke-width="14" stroke-linecap="round"/>', 0))
-scene("m", t_also - .1, t_komm - .8, M, bg=BG)
-pop("#m-p0", t_vorne - .2, .6, .2); pop("#m-p1", t_seite - .2, .6, .2); pop("#m-p2", t_hinten - .2, .6, .2); pop("#m-s", t_spitzen - .4, .6, .2)
+# M (geflüstert): Foto mitbringen – vorne, Seite, hinten; Zoom auf den Mund
+M = (ground(1240) + stick("mw", 540, 1240, 1.1, "smug", "down") + badhair(540, 1240, 1.1)
+     + g("m-ps", text(690, 760, "psst …", 40, "#7A8090", 900), 0)
+     + photo(200, 540, "vorne", "front", "m-p0") + photo(470, 540, "Seite", "side", "m-p1") + photo(740, 540, "hinten", "back", "m-p2"))
+scene("m", t_also - .1, t_shout - .05, M, bg=BG)
+pop("#m-ps", t_also - .05); hide("#m-ps", t_vorne - .2)
+pop("#m-p0", t_vorne - .2); pop("#m-p1", t_seite - .2); pop("#m-p2", t_hinten - .2)
 
-# N Kommentar-Aufruf
-card = lambda y, t, gid: g(gid, f'<rect x="170" y="{y - 50}" width="740" height="100" rx="24" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="230" cy="{y}" r="28" fill="{LILA}"/>' + text(560, y + 14, t, 36, INK, 900), 0)
-N = (pill("n-l", 540, 360, "Wie oft schon gewechselt?", "white", 44, 1)
-     + card(560, "„3× dieses Jahr 💀“", "n-c0") + card(700, "„nie, ich leide still“", "n-c1") + card(840, "„jedes Mal neu“", "n-c2")
-     + f'<path d="M 540 960 L 540 1120" stroke="{RED}" stroke-width="20" stroke-linecap="round"/><polygon points="490,1100 590,1100 540,1170" fill="{RED}"/>')
-scene("n", t_komm - .8, TOTAL, N, bg=BG)
-pop("#n-c0", t_komm - .3); pop("#n-c1", t_komm + .3); pop("#n-c2", t_gewechselt)
+# K4 (geschrien): dunkel + Scheinwerfer, Figur läuft rot an, schwitzt, Finger zeigt auf ihn, Bild wackelt
+_hx, _hy = 440, 1240 - 418 * 1.1
+K4 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(440) + ground(1240) + stick("k4", 440, 1240, 1.1, "shock", "down") + badhair(440, 1240, 1.1)
+      + g("k4-red", f'<circle cx="{_hx}" cy="{_hy}" r="58" fill="#F07C7C"/>' + face("shock", _hx, _hy, INK, 1.1), 0)
+      + g("k4-sw", "".join(f'<path d="M {dx} {dy} q 10 20 0 32 q -10 -12 0 -32 Z" fill="#7FB3E0" stroke="{INK}" stroke-width="3"/>' for dx, dy in ((_hx - 85, _hy - 40), (_hx + 80, _hy - 55), (_hx + 95, _hy + 5))), 0)
+      + g("k4-bb", sbubble_c(640, 480, "„Nur die Spitzen!“", 440, 40) + f'<path d="M 450 430 L 830 530 M 830 430 L 450 530" stroke="{RED}" stroke-width="16" stroke-linecap="round"/>', 0)
+      + poke("k4-fi"))
+scene("k4", t_shout - .05, t_sonst - .1, K4, dark=True)
+pop("#k4-bb", t_shout + .1); tw(f'tl.fromTo("#k4-red",{{opacity:0}},{{opacity:1,duration:.5}},{t_shout:.3f});')
+pop("#k4-sw", t_spitzen); tw(f'tl.to("#k4-sw",{{y:30,duration:.5,yoyo:true,repeat:3}},{t_spitzen + .2:.3f});')
+tw(f'tl.fromTo("#k4-fi",{{x:400}},{{x:-160,duration:.3}},{t_bastard2 - .35:.3f});')
+
+# LP Loop: zurück vor den Salon-Spiegel – „nach dem Haare waschen wird's besser …“ (läuft in den Anfang)
+LP = (f'<rect x="0" y="0" width="1080" height="1240" fill="{SALON}"/>' + tiles + ground(1240) + shelf + lamp + mirror_big + client + barber).replace('id="a1', 'id="lp')
+LP += g("lp-wb", f'<ellipse cx="700" cy="140" rx="230" ry="70" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(700, 153, "wird schon besser …", 34, INK, 900), 0)
+scene("lp", t_sonst - .1, TOTAL, LP, bg=SALON)
+pop("#lp-wb", t_wasch2 - .3)
 
 # ================= KAMERA / EFFEKTE (Feedback Video 54: Zooms + Effekte) =================
 FX = {"hit": [], "whoosh": [], "riser": []}
@@ -1441,31 +1458,30 @@ for k, (sid, t0, t1, *_r) in enumerate(SCENES):
         tw(f'tl.fromTo("#pz-{sid}",{{scale:{frm},transformOrigin:"50% 50%"}},{{scale:1,duration:.55,ease:"power2.out"}},{t0:.3f});')
         FX["whoosh"].append(round(t0 - .08, 3))
 
-# Hook + „Bro, lass los“ ruhig (nur leichte Zooms)
-creep(t_verk - .5, t_bro - .2, 1.08, "40% 50%")
+# Hook ruhig, aber bei Beleidigungen/Pointen zieht die Kamera ans Männchen heran (Leitfaden 7)
+creep(t_verk - .5, t_bastard - .3, 1.06, "50% 50%")
+punch(t_bastard - .1, 1.1, "50% 45%", .7, sound=False)
 creep(t_bro, t_entweder - .3, 1.06, "50% 45%")
-punch(t_haesslich - .1, 1.15, "74% 45%", .8, sound=False)
+punch(t_haesslich - .1, 1.15, "72% 45%", .8, sound=False)
 # Teilen
-punch(t_hingeht - .4, 1.12, "40% 40%", 1.0, sound=False)
-creep(t_ende - .5, t_e1 - .15, 1.12, "60% 45%")
+punch(t_hingeht - .4, 1.1, "40% 40%", 1.0, sound=False)
+creep(t_ende - .3, t_schick - .2, 1.1, "50% 45%")
 # Tipps
-punch(t_e1, 1.12, "50% 18%", .7, sound=False)
-punch(t_wochen - .3, 1.12, "72% 60%", .9, sound=False)
-punch(t_e2, 1.12, "50% 18%", .7, sound=False)
+punch(t_wochen - .3, 1.1, "66% 60%", .9, sound=False)
 punch(t_natuerlich - .3, 1.1, "50% 40%", .9, sound=False)
-punch(t_e3, 1.12, "50% 18%", .7, sound=False)
 punch(t_muetze - .3, 1.15, "50% 30%", .8, sound=False); shake(t_lappen, 10)
-creep(t_teil, t_forscher - .25, 1.25, "50% 52%")
-# Studie
-punch(t_bad - .2, 1.1, "72% 55%", .9, sound=False)
+creep(t_teil, t_forscher - .25, 1.2, "50% 52%")
+# Studie (Head Fake)
+punch(t_bad - .2, 1.1, "66% 55%", .9, sound=False)
 shake(t_schlau, 8)
 punch(t_frisur - .2, 1.1, "50% 30%", .9, sound=False)
-# laut
-flash(t_und_l - .05, "#E04646", .45); shake(t_und_l, 16)
-punch(t_passt - .2, 1.12, "62% 35%", 0, sound=False)
-# Rat + Kommentare
-punch(t_spitzen - .3, 1.12, "50% 56%", .8, sound=False)
-creep(t_komm - .5, TOTAL - .2, 1.1, "50% 45%")
+# Normal → Flüstern (Mund-Zoom) → Schreien
+punch(t_passt - .2, 1.1, "55% 35%", .8, sound=False)
+tw(f'tl.fromTo("#sh-m",{{scale:1}},{{scale:2.3,transformOrigin:"540px 830px",duration:.35,ease:"power2.out"}},{t_also - .05:.3f});tl.to("#sh-m",{{scale:1,duration:.5,ease:"sine.inOut"}},{t_vorne - .45:.3f});')
+flash(t_shout - .05, "#E04646", .45); shake(t_shout, 16); shake(t_bastard2, 14)
+punch(t_spitzen - .2, 1.12, "42% 40%", 0, sound=False)
+# Loop
+creep(t_sonst, TOTAL - .1, 1.08, "50% 30%")
 json.dump(FX, open(os.path.join(HERE, "assets/fx.json"), "w"))
 
 # ================= UNTERTITEL =================
@@ -1548,6 +1564,7 @@ doc_ = f'''<!doctype html>
     <title>Friseur-Frust</title>
     <script src="assets/gsap.min.js"></script>
     <style>
+      @font-face {{ font-family: "TikTok Sans"; src: url("assets/TikTokSans.ttf") format("truetype"); font-weight: 300 900; }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
       html, body {{ margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: {BG}; }}
       #root {{ position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Nunito, sans-serif; }}
@@ -1556,13 +1573,14 @@ doc_ = f'''<!doctype html>
       .scene svg {{ display: block; }}
       .cam {{ position: absolute; inset: 0; will-change: transform; }}
       #flash {{ position: absolute; inset: 0; z-index: 15; opacity: 0; pointer-events: none; background: #fff; }}
-      .sub {{ position: absolute; left: 130px; width: 820px; top: 1330px; text-align: center; z-index: 20; font-family: Nunito, sans-serif;
+      .sub {{ position: absolute; left: 130px; width: 820px; top: 1330px; text-align: center; z-index: 20; font-family: "TikTok Sans", Nunito, sans-serif; letter-spacing: 1px;
         font-weight: 900; font-size: 60px; line-height: 1.22; color: #ffffff; text-shadow: 4px 0px 0 #140F0C, -4px 0px 0 #140F0C, 0px 4px 0 #140F0C, 0px -4px 0 #140F0C, 3px 3px 0 #140F0C, -3px 3px 0 #140F0C, 3px -3px 0 #140F0C, -3px -3px 0 #140F0C, 0 6px 10px rgba(0,0,0,.35); }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
       <audio id="vo" class="clip" data-start="0" data-duration="{VO_END:.2f}" data-volume="1" src="assets/voiceover.mp3"></audio>
+      <audio id="mus" class="clip" data-start="0" data-duration="{TOTAL}" data-volume="1" src="assets/music.wav"></audio>
       <audio id="sfx" class="clip" data-start="0" data-duration="{TOTAL}" data-volume="0.5" src="assets/sfx_bed.wav"></audio>
       {"".join(scene_html)}
       <div id="flash"></div>
