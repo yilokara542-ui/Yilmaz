@@ -1098,8 +1098,8 @@ def pot(x, y, s=1.0, eyes=True):
 
 
 # ================= CUES =================
-t_liegst0 = ws("liegst"); t_stunden = ws("stundenlang"); t_einschlafen0 = ws("einschlafen"); t_bastard = ws("Bastard"); t_glueck = ws("Glückwunsch")
-t_bett1 = ws("Bett", t_glueck); t_verk = ws("verkackt"); t_je = ws("Je"); t_wacher = ws("wacher"); t_unten0 = ws("unten"); t_aber1 = ws("Aber", t_unten0)
+t_liegst0 = ws("liegst"); t_stunden = ws("stundenlang"); t_einschlafen0 = ws("einschlafen"); t_bastard = ws("Bastard")
+t_je = ws("Je"); t_wacher = ws("wacher"); t_unten0 = ws("unten"); t_aber1 = ws("Aber", t_unten0)
 t_wer = ws("wer", t_aber1); t_wach1 = ws("wach", t_wer)
 t_e1 = ws("Ebene"); t_normal = ws("normal"); t_gesunde = ws("Gesunde"); t_zehn = ws("zehn", t_gesunde); t_topf = ws("Topf"); t_kocht = ws("kocht"); t_topf2 = ws("Topf", t_kocht)
 t_schick = ws("Schick"); t_drei = ws("drei", t_schick); t_bist = ws("Bist", t_drei)
@@ -1120,19 +1120,11 @@ times = ("23:00", "00:30", "02:00", "03:30")
 A1 = (f'<rect width="1080" height="1920" fill="{NIGHT}"/>' + win + f'<rect x="0" y="1240" width="1080" height="680" fill="#141A33"/>' + bed(540, 1240, 820, "shock", "a1f", ("dumb", "sad"))
       + "".join(g(f"a1-c{k}", clock(820, 430, 100, (23 + k * 1.5) % 12, 0 if k % 2 == 0 else 30, "#E9E3DA") + text(820, 590, tt, 48, "#F4E6A8", 900), 1 if k == 0 else 0) for k, tt in enumerate(times))
       + g("a1-s", text(540, 760, "347 Schäfchen …", 44, "#BFC5CF", 900), 0))
-scene("a1", 0, t_glueck - .1, A1, dark=True)
+scene("a1", 0, t_je - .15, A1, dark=True)
 for k in range(1, 4):
     tt = t_stunden + (k - 1) * .45
     hide(f"#a1-c{k - 1}", tt); show(f"#a1-c{k}", tt)
 pop("#a1-s", t_einschlafen0 - .2, .6, .2); mood("a1f", t_einschlafen0, "shock", "dumb")
-
-# A2 Glückwunsch: Bett verkackt
-A2 = (ground(1240) + confetti(540, 480, "a2-c") + stick("a2s", 330, 1240, 1.0, "laugh", "up")
-      + g("a2-v", f'<rect width="1080" height="1920" fill="{BG}"/>' + bed(540, 1240, 820, "sad") + pill("a2-vp", 540, 600, "dein Bett: v*rkackt", "red", 50, 1) + poke("a2-fi"), 0))
-scene("a2", t_glueck - .1, t_je - .15, A2)
-for k in range(14):
-    tw(f'tl.fromTo("#a2-c{k}",{{opacity:1,y:-60}},{{y:{220 + k * 12},rotation:{90 + k * 20},duration:1.4,ease:"power1.in"}},{t_glueck + k * .02:.3f});')
-show("#a2-v", t_bett1 - .4); tw(f'tl.fromTo("#a2-fi",{{x:400}},{{x:-60,duration:.35,ease:"power2.out"}},{t_verk - .4:.3f});')
 
 # C Eisberg (ruhig)
 C = ice("c-i", 0, BADGES, "") + g("c-t", text(540, 170, "WACH-EISBERG", 66, INK, 900), 1) + g("c-e", f'<ellipse cx="490" cy="1150" rx="26" ry="12" fill="#F4C23E"/><ellipse cx="590" cy="1150" rx="26" ry="12" fill="#F4C23E"/><ellipse cx="490" cy="1150" rx="6" ry="11" fill="#020407"/><ellipse cx="590" cy="1150" rx="6" ry="11" fill="#020407"/>', 0)
@@ -1315,8 +1307,7 @@ for k, (sid, t0, t1, *_r) in enumerate(SCENES):
         FX["whoosh"].append(round(t0 - .08, 3))
 
 # Hook + Fake-Lob ruhig (Regel 09.12.)
-creep(t_stunden, t_glueck - .2, 1.08, "50% 55%")
-creep(t_bett1 - .4, t_je - .2, 1.08, "50% 45%")
+creep(t_stunden, t_je - .2, 1.08, "50% 55%")
 # Eisberg → Augen (ruhig)
 creep(t_unten0, t_aber1 - .1, 1.2, "50% 60%")
 creep(t_aber1, t_e1 - .1, 1.12, "60% 45%")

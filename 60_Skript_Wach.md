@@ -6,15 +6,14 @@ Neue Regeln vom 09.12. umgesetzt:
 - Anfang bis Eisberg ruhig: Tempo 1,0, keine Zooms, kein Wackeln.
 - Hauptteil gestrafft (1,17), Ende wieder 1,0.
 - Kein Flüstern: Die Auflösung wird normal gesprochen.
-- Kräftige Beleidigungen nur gegen das Verhalten, im Untertitel zensiert („B*stard“, „v*rkackt“, „P*nner“, „V*llidiot“).
+- Kräftige Beleidigungen nur gegen das Verhalten, im Untertitel zensiert („B*stard“, „P*nner“, „V*llidiot“).
 - Dickere Figuren-Striche.
 
-Ebenen: 15 Min. / 1 Std. / 3 Std. / ganze Nacht. Länge 81,5 s.
+Ebenen: 15 Min. / 1 Std. / 3 Std. / ganze Nacht. Länge 77,9 s (Glückwunsch-Teil nach Feedback entfernt).
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
 | 0–5,0 s | Du liegst stundenlang im Bett und kannst trotzdem nicht einschlafen, du Bastard? *(lacht)* | Nacht, Figur liegt mit offenen Augen im Bett, Uhr springt 23:00 → 03:30, „347 Schäfchen …“ |
-| 5,0–8,6 s | Glückwunsch! Du hast gerade dein eigenes Bett verkackt. | Konfetti; Bett, „dein Bett: v*rkackt“, Finger |
 | 8,6–15,4 s | Je länger du da liegst, desto wacher wirst du. Und ganz unten wartet etwas, das du nicht sehen willst. | „WACH-EISBERG“, ruhiges Abtauchen mit allen 4 Ebenen, Augen |
 | 15,4–18,7 s | Aber vorher sag ich dir, wer dich nachts wirklich wach hält. | Nacht, Silhouette neben dem Bett, „?“, „am Ende“ |
 | 18,7–25,5 s | Ebene eins: fünfzehn Minuten. Völlig normal. Gesunde Menschen brauchen zum Einschlafen meistens zehn bis zwanzig Minuten. | Badge; Stoppuhr „10–20 Minuten“, „völlig normal ✓“ |

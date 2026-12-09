@@ -22,8 +22,6 @@ def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
 for k in ("t_einschlafen0", "t_wer", "t_wach1", "t_normal", "t_gesunde", "t_kocht", "t_drei", "t_bist", "t_lernt", "t_bett2", "t_aerzte", "t_langw", "t_schlaft", "t_tief", "t_hey", "t_weisst", "t_selbst", "t_wie", "t_video"):
     pop(C[k], 880)
 for k in range(3): tone(C["t_stunden"] + k * .45, 900, 1200, .05, .05, .03)
-for k in range(6): tone(C["t_glueck"] + k * .05, 1200 + k * 150, 1600 + k * 150, .08, .06, .04)
-tone(C["t_verk"], 400, 200, .5, .15, .2)
 whoosh(C["t_je"] + .6, 2.6, .14)
 for k in ("t_e1", "t_e2", "t_e3", "t_e4"): tone(C[k], 300, 200, .6, .12, .4)
 tone(C["t_topf2"], 300, 200, .3, .15, .15)
