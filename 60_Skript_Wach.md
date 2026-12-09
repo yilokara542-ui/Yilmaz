@@ -17,7 +17,7 @@ Ebenen: 15 Min. / 1 Std. / 3 Std. / ganze Nacht. Länge 77,9 s (Glückwunsch-Tei
 | 8,6–15,4 s | Je länger du da liegst, desto wacher wirst du. Und ganz unten wartet etwas, das du nicht sehen willst. | „WACH-EISBERG“, ruhiges Abtauchen mit allen 4 Ebenen, Augen |
 | 15,4–18,7 s | Aber vorher sag ich dir, wer dich nachts wirklich wach hält. | Nacht, Silhouette neben dem Bett, „?“, „am Ende“ |
 | 18,7–25,5 s | Ebene eins: fünfzehn Minuten. Völlig normal. Gesunde Menschen brauchen zum Einschlafen meistens zehn bis zwanzig Minuten. | Badge; Stoppuhr „10–20 Minuten“, „völlig normal ✓“ |
-| 25,5–29,6 s | Wie bei einem Topf Wasser: Wenn du draufstarrst, kocht er nie. Ein Topf! | Augen starren auf den Topf, „kocht nie“; harter Schnitt größer |
+| 25,5–29,6 s | Schlaf ist wie eine Katze: Je mehr du sie rufst, desto weniger kommt sie. Eine Katze! | Figur ruft „miez miez miez!“, Katze geht weg, „kommt nicht“; harter Schnitt größer |
 | 29,6–32,9 s | Schick das an den Freund, der dir um drei Uhr nachts schreibt: Bist du noch wach? | Squad-Chat: „03:12“ · „Tom: bist du noch wach?“ · „Tom: ich kann nicht pennen“ · „jetzt ich auch nicht“ |
 | 32,9–42,8 s | Ebene zwei: eine Stunde. Jetzt lernt dein Gehirn was Falsches: Bett heißt wach liegen. Ärzte sagen: Wenn du nach zwanzig Minuten nicht schläfst, steh auf und mach was Langweiliges. | Badge; „Gehirn lernt: Bett = wach“ (Bett = Auge); Figur steht auf, Buch, „nach 20 Min.: aufstehen“ |
 | 42,8–45,2 s | Und jetzt kommt der Teil, der dir nicht gefallen wird. | wird dunkel |

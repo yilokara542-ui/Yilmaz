@@ -19,7 +19,7 @@ def splash(t0):
     noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
     for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
-for k in ("t_einschlafen0", "t_wer", "t_wach1", "t_normal", "t_gesunde", "t_kocht", "t_drei", "t_bist", "t_lernt", "t_bett2", "t_aerzte", "t_langw", "t_schlaft", "t_tief", "t_hey", "t_weisst", "t_selbst", "t_wie", "t_video"):
+for k in ("t_einschlafen0", "t_wer", "t_wach1", "t_normal", "t_gesunde", "t_rufst", "t_weniger", "t_drei", "t_bist", "t_lernt", "t_bett2", "t_aerzte", "t_langw", "t_schlaft", "t_tief", "t_hey", "t_weisst", "t_selbst", "t_wie", "t_video"):
     pop(C[k], 880)
 for k in range(3): tone(C["t_stunden"] + k * .45, 900, 1200, .05, .05, .03)
 whoosh(C["t_je"] + .6, 2.6, .14)

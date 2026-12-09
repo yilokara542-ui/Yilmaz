@@ -1097,11 +1097,21 @@ def pot(x, y, s=1.0, eyes=True):
     return o
 
 
+def cat(x, y, s=1.0):
+    return (f'<g transform="translate({x},{y}) scale({s})"><ellipse cx="0" cy="-90" rx="110" ry="70" fill="#F2A65A" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M 100 -100 q 70 -40 40 -120" stroke="{INK}" stroke-width="12" fill="none" stroke-linecap="round"/>'
+            f'<circle cx="-110" cy="-160" r="62" fill="#F2A65A" stroke="{INK}" stroke-width="6"/>'
+            f'<polygon points="-160,-200 -150,-260 -115,-215" fill="#F2A65A" stroke="{INK}" stroke-width="5"/><polygon points="-105,-215 -70,-255 -65,-195" fill="#F2A65A" stroke="{INK}" stroke-width="5"/>'
+            f'<circle cx="-130" cy="-165" r="12" fill="#ffffff" stroke="{INK}" stroke-width="3"/><circle cx="-90" cy="-165" r="12" fill="#ffffff" stroke="{INK}" stroke-width="3"/>'
+            f'<circle cx="-130" cy="-163" r="6" fill="{INK}"/><circle cx="-90" cy="-163" r="6" fill="{INK}"/>'
+            + "".join(f'<rect x="{dx}" y="-40" width="24" height="40" rx="10" fill="#F2A65A" stroke="{INK}" stroke-width="5"/>' for dx in (-80, -40, 40, 70)) + '</g>')
+
+
 # ================= CUES =================
 t_liegst0 = ws("liegst"); t_stunden = ws("stundenlang"); t_einschlafen0 = ws("einschlafen"); t_bastard = ws("Bastard")
 t_je = ws("Je"); t_wacher = ws("wacher"); t_unten0 = ws("unten"); t_aber1 = ws("Aber", t_unten0)
 t_wer = ws("wer", t_aber1); t_wach1 = ws("wach", t_wer)
-t_e1 = ws("Ebene"); t_normal = ws("normal"); t_gesunde = ws("Gesunde"); t_zehn = ws("zehn", t_gesunde); t_topf = ws("Topf"); t_kocht = ws("kocht"); t_topf2 = ws("Topf", t_kocht)
+t_e1 = ws("Ebene"); t_normal = ws("normal"); t_gesunde = ws("Gesunde"); t_zehn = ws("zehn", t_gesunde); t_topf = ws("Schlaf", t_zehn); t_rufst = ws("rufst"); t_weniger = ws("weniger"); t_topf2 = ws("Katze", t_weniger)
 t_schick = ws("Schick"); t_drei = ws("drei", t_schick); t_bist = ws("Bist", t_drei)
 t_e2 = ws("Ebene", t_bist); t_lernt = ws("lernt"); t_bett2 = ws("Bett", t_lernt); t_aerzte = ws("Ärzte"); t_zwanzig2 = ws("zwanzig", t_aerzte); t_steh = ws("steh", t_zwanzig2); t_langw = ws("Langweiliges")
 t_teil = ws("Teil", t_langw); t_forscher = ws("Forscher"); t_schlaft = ws("Schlaft"); t_laenger = ws("länger", t_schlaft); t_mehr = ws("mehr", t_laenger); t_penner = ws("Penner")
@@ -1147,15 +1157,18 @@ pop("#d-i-b1", t_e1 + .1, .8, .2)
 E1a = (mini_ice(1) + g("e1a-n", pill("e1a-np", 540, 380, "völlig normal ✓", "lila", 48, 1), 0)
        + stopwatch(540, 760, 170, "10–20") + text(540, 990, "Minuten", 44, RED, 900) + g("e1a-g", text(540, 1080, "so lange brauchen Gesunde", 40, INK, 900), 0)
        + text(540, 1240, "Quelle: Schlafmedizin (normale Einschlafzeit)", 24, "#7A8090", 800))
-scene("e1a", t_normal - .1, t_topf - .5, E1a, bg=BG)
+scene("e1a", t_normal - .1, t_topf - .4, E1a, bg=BG)
 pop("#e1a-n", t_normal - .1); pop("#e1a-g", t_gesunde - .1)
 
-# E1b Topf Wasser: wenn du draufstarrst, kocht er nie → „Ein Topf!“ größer
-eyes2 = f'<ellipse cx="250" cy="560" rx="60" ry="40" fill="#ffffff" stroke="{INK}" stroke-width="6"/><circle cx="270" cy="565" r="18" fill="{INK}"/><ellipse cx="400" cy="560" rx="60" ry="40" fill="#ffffff" stroke="{INK}" stroke-width="6"/><circle cx="420" cy="565" r="18" fill="{INK}"/>'
-E1b = (mini_ice(1) + g("e1b-p", pot(620, 1240, 1.3), 1) + g("e1b-e", eyes2, 0) + g("e1b-k", pill("e1b-kp", 760, 560, "kocht nie", "red", 40, 1), 0))
-scene("e1b", t_topf - .5, t_schick - .1, E1b, bg=BG)
-pop("#e1b-e", t_topf, .5, .2); pop("#e1b-k", t_kocht - .2)
-tw(f'tl.set("#e1b-p",{{scale:1.3,transformOrigin:"57% 60%"}},{t_topf2 - .1:.3f});')
+# E1b Schlaf ist wie eine Katze: je mehr du rufst, desto weniger kommt sie → „Eine Katze!“ größer
+E1b = (mini_ice(1) + ground(1240) + stick("e1bf", 260, 1240, 1.0, "shock", "both")
+       + g("e1b-r", sbubble_c(300, 600, "miez miez miez!", 360, 40), 0)
+       + g("e1b-c", cat(800, 1240, 1.2), 1)
+       + g("e1b-n", f'<g transform="translate(860,820)"><path d="M -60 -40 L 60 40 M 60 -40 L -60 40" stroke="{RED}" stroke-width="14" stroke-linecap="round"/></g>' + pill("e1b-np", 800, 700, "kommt nicht", "red", 38, 1), 0))
+scene("e1b", t_topf - .4, t_schick - .1, E1b, bg=BG)
+pop("#e1b-r", t_rufst - .3, .5, .2)
+tw(f'tl.to("#e1b-c",{{x:60,duration:.8,ease:"power2.inOut"}},{t_weniger - .3:.3f});'); pop("#e1b-n", t_weniger, .5, .2)
+tw(f'tl.set("#e1b-c",{{scale:1.3,transformOrigin:"80% 60%"}},{t_topf2 - .1:.3f});')
 
 # S Teilen: 3 Uhr nachts
 S_ = (chat_squad(540, 820, g("s-t", f'<rect x="440" y="575" width="200" height="40" rx="20" fill="#2B2B35"/>' + text(540, 603, "03:12", 24, "#ffffff", 900), 0)
