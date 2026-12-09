@@ -1068,12 +1068,12 @@ def head_big(x, y, r=260, inner=""):
 
 
 # ================= CUES =================
-t_fieses = ws("Fieses"); t_schlimm = ws("schlimm"); t_bastard = ws("Bastard"); t_glueck = ws("Glückwunsch"); t_tag0 = ws("Tag", t_glueck); t_gefickt = ws("gefickt")
+t_fieses = ws("beleidigst"); t_schlimm = ws("schlimm"); t_bastard = ws("Bastard"); t_glueck = ws("Glückwunsch"); t_tag0 = ws("Tag", t_glueck); t_gefickt = ws("versaut")
 t_oefter = ws("öfter"); t_tiefer = ws("tiefer"); t_unten0 = ws("unten"); t_aber1 = ws("Aber", t_unten0); t_satz0 = ws("Satz", t_aber1); t_kopf0 = ws("Kopf", t_aber1)
 t_e1 = ws("Ebene"); t_spass = ws("Spaß"); t_forscher = ws("Forscher"); t_ausgegrenzt = ws("ausgegrenzt"); t_gehirn = ws("Gehirn"); t_schmerz = ws("Schmerz")
 t_kaugummi = ws("Kaugummi"); t_rein = ws("Rein"); t_raus = ws("Raus"); t_kaugummi2 = ws("Kaugummi", t_raus)
 t_schick = ws("Schick"); t_spass2 = ws("Spaß", t_schick); t_wundert = ws("wundert"); t_redet = ws("redet")
-t_e2 = ws("Ebene", t_redet); t_psych = ws("Psychologen"); t_schlechtes = ws("Schlechtes"); t_fieser = ws("fieser"); t_lob = ws("Lob")
+t_e2 = ws("Ebene", t_redet); t_psych = ws("Psychologen"); t_schlechtes = ws("Schlechtes"); t_fieser = ws("Beleidigung"); t_lob = ws("Lob")
 t_teil = ws("Teil", t_lob); t_paaren = ws("Paaren"); t_fuenf = ws("fünf"); t_fuenf2 = ws("Fünf", t_fuenf + .3); t_clown = ws("Clown")
 t_ehrlich = ws("Ehrlich"); t_lachen = ws("lachen"); t_aussen = ws("außen"); t_innerlich = ws("innerlich")
 t_hey = ws("hey"); t_gemeint = ws("gemeint"); t_weisst = ws("Weißt"); t_er = ws("Er", t_weisst); t_nacht = ws("Nacht", t_er); t_und_l = ws("Und", t_nacht); t_arsch = ws("Arschloch")
@@ -1159,7 +1159,7 @@ pop("#d2-i-b2", t_e2 + .1, .8, .2)
 E2a = (mini_ice(2) + pill("e2a-l", 540, 380, "Schlechtes wirkt stärker", "lila", 44, 1)
        + f'<polygon points="540,820 490,1240 590,1240" fill="#9AA3B5" stroke="{INK}" stroke-width="6"/>' + ground(1240)
        + f'<g id="e2a-beam"><rect x="180" y="800" width="720" height="24" rx="12" fill="{INK}"/>'
-       + f'<rect x="200" y="660" width="220" height="140" rx="18" fill="#3A3A44" stroke="{INK}" stroke-width="6"/>' + text(310, 745, "fieser Satz", 34, "#ffffff", 900)
+       + f'<rect x="200" y="660" width="220" height="140" rx="18" fill="#3A3A44" stroke="{INK}" stroke-width="6"/>' + text(310, 745, "Beleidigung", 32, "#ffffff", 900)
        + f'<rect x="700" y="740" width="160" height="60" rx="14" fill="#E3F6E8" stroke="#2E9E55" stroke-width="5"/>' + text(780, 782, "Lob", 32, "#2E9E55", 900) + '</g>'
        + text(540, 1300, "Quelle: Baumeister u. a., 2001", 26, "#7A8090", 800))
 scene("e2a", t_psych - .1, t_teil - .3, E2a, bg=BG)
@@ -1178,7 +1178,7 @@ ST = (mini_ice(2) + pill("st-l", 540, 380, "STUDIE", "white", 46, 1) + text(540,
       + text(540, 1240, "Quelle: Gottman, 1994", 26, "#7A8090", 800)
       + g("st-y", f'<rect width="1080" height="1920" fill="{BG}"/>' + ground(1240) + stick("sty", 540, 1240, 1.1, "shock", "down") + pill("st-yp", 540, 420, "deine Quote: 0 : 1", "red", 46, 1) + poke("st-fi"), 0))
 scene("st", t_paaren - .2, t_ehrlich - .1, ST, bg=BG)
-pop("#st-bad", ws("fiesen", t_paaren) - .1, .5, .2)
+pop("#st-bad", ws("schlechten", t_paaren) - .1, .5, .2)
 for k in range(5): pop(f"#st-h{k}", ws("fünf") + k * .1, .5, .15)
 tw(f'tl.fromTo("#st-x",{{opacity:0,scale:2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_fuenf2 - .1:.3f});')
 show("#st-y", t_clown - .9); tw(f'tl.fromTo("#st-fi",{{x:400}},{{x:-60,duration:.18}},{t_clown - .4:.3f});')
