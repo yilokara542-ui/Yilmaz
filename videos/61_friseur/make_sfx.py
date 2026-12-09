@@ -29,7 +29,7 @@ for k in range(4): noise(C["t_verk"] - .6 + k * .12, .05, .02, 6, .12)   # Schni
 tone(C["t_haesslich"], 300, 150, .5, .15, .2)                    # Wah
 for k in ("t_e1", "t_e2", "t_e3"): tone(C[k], 600, 900, .25, .12, .15)   # Ding
 whoosh(C["t_lappen"] - .55); tap(C["t_lappen"] - .2)              # Finger
-tone(C["t_teil"], 200, 120, 1.0, .15, .6)                         # Boom
+tone(C["t_forscher"] - .1, 200, 120, 1.0, .12, .6)               # Boom (Head Fake)
 noise(C["t_schlau"] - .1, .2, .05, 3, .25)                        # Stempel
 noise(C["t_passt"] + .6, .2, .05, 3, .25)                         # Stempel WIEDER HIN
 sting(C["t_shout"] - .05, .4)                                     # Schrei-Boom
