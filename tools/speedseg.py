@@ -17,7 +17,12 @@ for w in raw:
 scr = re.sub(r"\[[^\]]*\]", " ", open("script.txt").read()).replace("...", " ").split()
 assert [w["t"] for w in words] == scr
 json.dump(words, open("assets/words_orig.json", "w"), ensure_ascii=False)
-subprocess.run(["cp", "assets/voiceover.mp3", "assets/voiceover_orig.mp3"], check=True)
+# Quelle = ungestraffte Rohaufnahme. Optional 4. Argument (z. B. nach Teil-Neuaufnahme/Schnitt), sonst assets/voiceover.mp3.
+SRC = sys.argv[4] if len(sys.argv) > 4 else "assets/voiceover.mp3"
+_d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SRC], capture_output=True, text=True).stdout)
+assert _d >= words[-1]["e"] - .05, f"{SRC} ({_d:.2f}s) ist kürzer als die Rohwörter ({words[-1]['e']:.2f}s) – schon gestrafft? Rohaufnahme als 4. Argument angeben!"
+if SRC != "assets/voiceover_orig.mp3":
+    subprocess.run(["cp", SRC, "assets/voiceover_orig.mp3"], check=True)
 END = words[-1]["e"] + .4
 # Segmentgrenzen (Wortindex)
 bounds = []

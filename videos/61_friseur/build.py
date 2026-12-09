@@ -1537,8 +1537,7 @@ for k, b in enumerate(blocks):
 # ================= HTML =================
 scene_html = []
 for sid, t0, t1, inner, dark in SCENES:
-    if BGS[sid] == BG and sid != "t1":
-        inner = BGRECT + deco_bg() + deco_all(inner)
+    # Zimmer-Deko (deco_bg) auf Wunsch des Users wieder entfernt (Feedback 09.12.) – schlichter Hintergrund
     scene_html.append(f'<div id="sc-{sid}" class="clip scene" data-start="{t0:.3f}" data-duration="{max(0.05, min(t1, TOTAL)-t0):.3f}" data-track-index="1">'
                       f'<div class="cam" id="cam-{sid}"><div class="cam" id="pz-{sid}"><div class="cam" id="sh-{sid}"><svg viewBox="-60 -60 1200 2040" width="1200" height="2040" style="margin:-60px 0 0 -60px"><rect x="-60" y="-60" width="1200" height="2040" fill="{BGS[sid]}"/>{inner}</svg></div></div></div></div>')
 doc_ = f'''<!doctype html>
