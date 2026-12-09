@@ -20,13 +20,13 @@ Stimme Rob. Tempo: Hook und „Bro, lass los“ 1,0 (ruhig, nur leichte Zooms), 
 | 31,7–39,1 s | Zweitens: Mit dem Waschen hast du manchmal sogar recht. Beim Friseur wird geföhnt und gestylt. Zu Hause fallen die Haare natürlicher. | ZWEITENS, TIPPS 2; Föhn + Gel „Friseur: geföhnt + gestylt“; Figur „zu Hause: natürlicher ✓“ |
 | 39,1–48,2 s | Drittens: Aber abgeschnitten ist abgeschnitten. Haare wachsen nur etwa einen Zentimeter im Monat. Zwei Zentimeter zu viel heißt: zwei Monate Mütze, du Lappen. | DRITTENS, TIPPS 3; Schere schneidet Strähnen „ab ist ab“, Lineal „nur ~1 cm pro Monat“; Figur mit Mütze, „2 cm zu viel = 2 Monate Mütze“, Finger |
 | 48,2–50,5 s | Und jetzt kommt der Teil, der dir nicht gefallen wird. | wird dunkel |
-| 50,5–61,0 s | Forscher haben gezeigt: Ein Selfie aus dreißig Zentimetern Abstand lässt deine Nase bis zu dreißig Prozent größer wirken. Vielleicht liegt's also gar nicht am Friseur. Sondern an deiner Frontkamera, du Vollidiot. | STUDIE: Gesicht „1,5 m Abstand“ vs. „Selfie: 30 cm“ mit großer Nase, Stempel „+30 % Nase“, Quelle; Handy mit Selfie, „nicht der Friseur – die Frontkamera“, Finger |
+| 50,5–61,7 s | Forscher aus Yale haben gezeigt: An einem Bad Hair Day fühlen sich Leute unsicherer und halten sich sogar für weniger schlau. Vielleicht ist gar nicht dein Friseur schuld. Du weißt einfach nicht, welche Frisur zu dir passt. | STUDIE (Yale): Figur „guter Haartag ✓“ mit Glitzer vs. Figur „Bad Hair Day“, zittert → „unsicherer“, Schock → „weniger schlau“, Quelle; danach Figur zuckt mit den Schultern, drei Frisur-Blasen „kurz? / lang? / Locken?“, „?“ und „welche Frisur passt zu dir?“ |
 | 61,0–64,9 s | Und trotzdem gehst du nächsten Monat wieder hin und sagst: Passt schon, danke! *(laut)* | Spotlight, Figur mit Stachel-Frisur, Daumen hoch, „Passt schon, danke!“, Stempel „WIEDER HIN“ |
 | 64,9–72,6 s | Also: Bring ein Foto mit. Von vorne, von der Seite und von hinten. Und sag nie wieder: Nur die Spitzen. | SO GEHT'S: drei Foto-Karten vorne/Seite/hinten, „Nur die Spitzen!“ durchgestrichen |
 | 72,6–77,1 s | Schreib in die Kommentare, wie oft du deinen Friseur schon gewechselt hast. | Kommentar-Karten „3× dieses Jahr 💀“, „nie, ich leide still“, „jedes Mal neu“, Pfeil nach unten |
 
 **Quellen:**
-- Ward, Paskhover u. a. 2018 (JAMA Facial Plastic Surgery): Ein Selfie aus etwa 30 cm Abstand lässt die Nase bei Männern um rund 30 % und bei Frauen um rund 29 % größer wirken als ein Foto aus 1,5 m.
+- LaFrance, M. (Yale University), 2000, „Bad Hair Day“-Studie (finanziert von Procter & Gamble): Wer sich an einen Tag mit unpassenden Haaren erinnerte, fühlte sich unsicherer und schätzte sich selbst als weniger fähig/schlau ein. Kleine Studie mit Sponsor – im Video deshalb nur „fühlen sich“ und „halten sich für“, keine Aussage über echte Intelligenz.
 - Kopfhaar wächst im Schnitt etwa 1 cm pro Monat (Dermatologie, z. B. American Academy of Dermatology: rund 15 cm pro Jahr).
 - „Nach 1–2 Wochen sitzt ein Schnitt“ ist eine verbreitete Friseur-Erfahrung, keine Studie. Im Video heißt es deshalb „Viele Friseure sagen“.
 

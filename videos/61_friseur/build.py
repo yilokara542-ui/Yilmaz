@@ -1140,14 +1140,82 @@ def photo(x, y, label, face_kind, gid=None):
     return g(gid, inner, 0) if gid else inner
 
 
+# ---- Feedback 09.12.: Hintergründe nicht leer – Raum-Deko für alle hellen Szenen ----
+BGRECT = f'<rect width="1080" height="1920" fill="{BG}"/>'
+
+
+def plant(x, y, s=1.0):
+    o = f'<g transform="translate({x},{y}) scale({s})">'
+    for ang, ln, col in ((-38, 190, "#4F9D69"), (-14, 240, "#5FB07A"), (12, 225, "#4F9D69"), (36, 180, "#5FB07A"), (-60, 140, "#6FBF88"), (58, 130, "#6FBF88")):
+        o += f'<ellipse cx="0" cy="{-ln / 2 - 80}" rx="26" ry="{ln / 2}" fill="{col}" stroke="{INK}" stroke-width="4" transform="rotate({ang} 0 -90)"/>'
+    o += f'<path d="M -60 -100 L 60 -100 L 46 0 L -46 0 Z" fill="#C8734B" stroke="{INK}" stroke-width="5"/><rect x="-68" y="-112" width="136" height="22" rx="6" fill="#B5633D" stroke="{INK}" stroke-width="5"/></g>'
+    return o
+
+
+def deco_bg():
+    o = "".join(f'<rect x="{x}" y="0" width="44" height="1000" fill="#EAE0D4"/>' for x in range(30, 1080, 130))   # Tapete
+    o += "".join(f'<circle cx="{x + 52 + 65}" cy="{y}" r="5" fill="#E2D5C6"/>' for x in range(30, 1000, 130) for y in range(80, 1000, 120))
+    o += f'<rect x="0" y="1000" width="1080" height="240" fill="#E4D6C5"/>' + "".join(f'<rect x="{x}" y="1030" width="150" height="180" rx="8" fill="none" stroke="#D3C2AE" stroke-width="4"/>' for x in range(20, 1080, 180))
+    o += f'<rect x="-20" y="988" width="1120" height="16" rx="4" fill="#D3C0AA" stroke="{INK}" stroke-width="3"/>'
+    o += f'<rect x="0" y="1240" width="1080" height="700" fill="#DCCBB6"/>' + "".join(f'<line x1="0" y1="{y}" x2="1080" y2="{y}" stroke="#CDB9A2" stroke-width="4"/>' for y in range(1300, 1920, 70))
+    o += "".join(f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y + 70}" stroke="#CDB9A2" stroke-width="4"/>' for i, y in enumerate(range(1240, 1920, 70)) for x in range(90 + (i % 2) * 140, 1080, 280))
+    # Regal oben rechts mit Haar-Kram
+    o += f'<rect x="820" y="250" width="220" height="16" rx="6" fill="#B08A5A" stroke="{INK}" stroke-width="4"/>'
+    o += (f'<rect x="840" y="170" width="34" height="80" rx="9" fill="#7FB3E0" stroke="{INK}" stroke-width="4"/><rect x="848" y="156" width="18" height="16" fill="#ffffff" stroke="{INK}" stroke-width="3"/>'
+          f'<rect x="888" y="190" width="40" height="60" rx="10" fill="#F1A1A4" stroke="{INK}" stroke-width="4"/>'
+          f'<path d="M 950 250 L 950 200 Q 975 175 1000 200 L 1000 250 Z" fill="#A9DDB6" stroke="{INK}" stroke-width="4"/>'
+          f'<g transform="translate(1012,214) rotate(90)"><rect x="-30" y="-6" width="60" height="12" rx="6" fill="#2B2B35"/></g>')
+    # Stehlampe rechts + Pflanze links
+    o += (f'<line x1="1030" y1="1240" x2="1030" y2="930" stroke="{INK}" stroke-width="8"/><ellipse cx="1030" cy="1240" rx="40" ry="10" fill="{INK}"/>'
+          f'<path d="M 985 930 L 1075 930 L 1055 860 L 1005 860 Z" fill="#F4E6A8" stroke="{INK}" stroke-width="5"/>')
+    o += plant(95, 1240, .9)
+    return o
+
+
+def deco_all(inner):
+    return inner.replace(BGRECT, BGRECT + deco_bg())
+
+
+def mini_head(x, y, kind, r=62, col="#5A3A22", mood="smile"):
+    o = ""
+    if kind == "lang":
+        o += f'<path d="M {x - r - 14} {y + r + 34} L {x - r - 14} {y - 6} Q {x} {y - r - 44} {x + r + 14} {y - 6} L {x + r + 14} {y + r + 34} L {x + r - 18} {y + r + 34} L {x + r - 18} {y} L {x - r + 18} {y} L {x - r + 18} {y + r + 34} Z" fill="{col}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+    o += f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ffffff" stroke="{INK}" stroke-width="7"/>' + face(mood, x, y + 6, INK, r / 58)
+    if kind == "kurz":
+        o += f'<path d="M {x - r + 2} {y - 14} Q {x} {y - r - 16} {x + r - 2} {y - 14} Q {x} {y - r + 6} {x - r + 2} {y - 14} Z" fill="{col}" stroke="{INK}" stroke-width="4"/>'
+    elif kind == "lang":
+        o += f'<path d="M {x - r - 4} {y - 4} Q {x - r} {y - r - 14} {x} {y - r - 10} Q {x + r} {y - r - 14} {x + r + 4} {y - 4} Q {x + 10} {y - r + 6} {x - r - 4} {y - 4} Z" fill="{col}" stroke="{INK}" stroke-width="4"/>'
+    else:  # Locken
+        for k in range(9):
+            a = math.radians(195 + k * 18.7)
+            o += f'<circle cx="{x + (r + 2) * math.cos(a):.1f}" cy="{y + (r + 2) * math.sin(a):.1f}" r="{r * .3:.1f}" fill="{col}" stroke="{INK}" stroke-width="4"/>'
+    return o
+
+
+def facade():
+    o = f'<rect x="0" y="0" width="1080" height="1240" fill="#E8D7C5"/>'
+    o += "".join(f'<rect x="{x + (i % 2) * 45}" y="{y}" width="86" height="40" rx="3" fill="#D9BFA6" stroke="#C9AA8E" stroke-width="3"/>' for i, y in enumerate(range(0, 440, 48)) for x in range(-40, 1080, 180))
+    for wx in (40, 760):   # Schaufenster mit Frisuren-Postern + Markise
+        o += (f'<rect x="{wx}" y="610" width="280" height="420" rx="10" fill="#CFE6F2" stroke="{INK}" stroke-width="7"/>'
+              f'<path d="M {wx + 30} 640 l 70 -0 M {wx + 30} 665 l 40 0" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".8"/>'
+              f'<rect x="{wx + 50}" y="700" width="180" height="230" rx="8" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
+              + mini_head(wx + 140, 790, "lang" if wx < 500 else "locken", 48, "#5A3A22", "smug") + text(wx + 140, 905, "NEU", 30, RED, 900)
+              + "".join(f'<path d="M {wx - 20 + k * 64} 540 L {wx + 44 + k * 64} 540 L {wx + 44 + k * 64} 600 Q {wx + 12 + k * 64} 625 {wx - 20 + k * 64} 600 Z" fill="{RED if k % 2 == 0 else "#ffffff"}" stroke="{INK}" stroke-width="4"/>' for k in range(5))
+              + f'<rect x="{wx - 30}" y="1030" width="340" height="24" fill="#BFA38A" stroke="{INK}" stroke-width="4"/>')
+    o += "".join(f'<rect x="346" y="{620 + k * 40}" width="22" height="20" fill="{RED if k % 2 else "#ffffff"}"/>' for k in range(7)) + f'<rect x="346" y="620" width="22" height="280" fill="none" stroke="{INK}" stroke-width="4"/><circle cx="357" cy="608" r="14" fill="{YEL}" stroke="{INK}" stroke-width="4"/>'
+    o += f'<rect x="0" y="1240" width="1080" height="700" fill="#C9C6C2"/>' + "".join(f'<line x1="{x}" y1="1240" x2="{x - 60}" y2="1400" stroke="#B5B1AC" stroke-width="4"/>' for x in range(60, 1140, 160)) + f'<rect x="0" y="1400" width="1080" height="20" fill="#A9A49E"/>'
+    return o
+
+
 # ================= CUES =================
 t_verk = ws("verkackt"); t_waschen = ws("waschen"); t_besser = ws("besser"); t_bastard = ws("Bastard"); t_bro = ws("Bro"); t_immer = ws("immer")
 t_unzufr = ws("unzufrieden"); t_entweder = ws("entweder"); t_schneiden = ws("schneiden", t_entweder); t_haesslich = ws("hässlich")
 t_schick = ws("Schick"); t_termin = ws("Friseurtermin"); t_beleidigt = ws("beleidigt"); t_hingeht = ws("hingeht"); t_ende = ws("Ende"); t_laden = ws("Laden")
 t_e1 = ws("Erstens"); t_frisch = ws("Frisch"); t_wochen = ws("Wochen"); t_e2 = ws("Zweitens"); t_gefoehnt = ws("geföhnt"); t_hause = ws("Hause"); t_natuerlich = ws("natürlicher")
 t_e3 = ws("Drittens"); t_abgeschn = ws("abgeschnitten"); t_zenti = ws("Zentimeter"); t_monat = ws("Monat", t_zenti); t_zwei = ws("Zwei", t_monat); t_muetze = ws("Mütze"); t_lappen = ws("Lappen")
-t_teil = ws("Teil"); t_forscher = ws("Forscher"); t_selfie = ws("Selfie"); t_nase = ws("Nase"); t_prozent = ws("Prozent"); t_friseur3 = ws("Friseur", t_prozent); t_front = ws("Frontkamera"); t_vollidiot = ws("Vollidiot")
-t_und_l = ws("Und", t_vollidiot); t_passt = ws("Passt"); t_also = ws("Also", t_passt); t_foto = ws("Foto"); t_vorne = ws("vorne"); t_seite = ws("Seite"); t_hinten = ws("hinten"); t_spitzen = ws("Spitzen")
+t_teil = ws("Teil"); t_forscher = ws("Forscher"); t_yale = ws("Yale"); t_bad = ws("Bad", t_yale); t_unsicher = ws("unsicherer"); t_schlau = ws("schlau", t_unsicher)
+t_vielleicht = ws("Vielleicht", t_schlau); t_schuld = ws("schuld", t_vielleicht); t_weisst = ws("weißt", t_schuld); t_frisur = ws("Frisur", t_weisst); t_passt0 = ws("passt", t_frisur)
+t_und_l = ws("Und", t_passt0); t_passt = ws("Passt", t_und_l); t_also = ws("Also", t_passt); t_foto = ws("Foto"); t_vorne = ws("vorne"); t_seite = ws("Seite"); t_hinten = ws("hinten"); t_spitzen = ws("Spitzen")
 t_komm = ws("Kommentare"); t_gewechselt = ws("gewechselt")
 SALON = "#EEF1F4"
 
@@ -1174,15 +1242,46 @@ client = (f'<rect x="400" y="1080" width="280" height="160" rx="16" fill="#2B2B3
 barber = (stick("a1b", 880, 1240, 1.05, "smug", "hold") + f'<rect x="845" y="{1240 - 330 * 1.05:.0f}" width="70" height="150" rx="14" fill="#2B2B35" opacity=".85"/>'
           + g("a1-sc", scissors(770, 900, .7, 200), 1))
 A1 = (f'<rect x="0" y="0" width="1080" height="1240" fill="{SALON}"/>' + tiles + ground(1240) + shelf + lamp + mirror_big + client + barber
-      + g("a1-w", f'<rect width="1080" height="1920" fill="{SALON}"/>' + ground(1240)
-          + f'<path d="M 700 380 l 0 80 q 0 30 -30 30 l -80 0" stroke="#9AA3B5" stroke-width="14" fill="none"/><circle cx="560" cy="490" r="34" fill="#9AA3B5" stroke="{INK}" stroke-width="5"/>'
-          + "".join(f'<line x1="{x}" y1="540" x2="{x - 10}" y2="640" stroke="#7FB3E0" stroke-width="7" stroke-linecap="round"/>' for x in (530, 560, 590))
-          + stick("a1s", 540, 1240, 1.1, "smug", "up") + badhair(540, 1240, 1.1, "#3E2A18")
-          + f'<ellipse cx="820" cy="560" rx="200" ry="80" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(820, 575, "wird schon besser …", 34, INK, 900), 0))
+      + g("a1-w", f'<rect width="1080" height="1920" fill="#DCEBF2"/>'
+          + "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="1240" stroke="#C3D7E2" stroke-width="4"/>' for x in range(0, 1080, 110))
+          + "".join(f'<line x1="0" y1="{y}" x2="1080" y2="{y}" stroke="#C3D7E2" stroke-width="4"/>' for y in range(60, 1240, 110))
+          + f'<rect x="0" y="1240" width="1080" height="700" fill="#B9CCD8"/>' + "".join(f'<line x1="{x}" y1="1240" x2="{x}" y2="1920" stroke="#A7BCCA" stroke-width="4"/>' for x in range(0, 1080, 120))
+          + f'<line x1="20" y1="200" x2="330" y2="200" stroke="#9AA3B5" stroke-width="12" stroke-linecap="round"/>'
+          + "".join(f'<circle cx="{40 + k * 40}" cy="212" r="12" fill="none" stroke="{INK}" stroke-width="4"/>' for k in range(6))
+          + f'<path d="M 30 222 L 250 222 Q 230 500 270 760 Q 220 1000 260 1240 L 30 1240 Z" fill="#8FC1E8" stroke="{INK}" stroke-width="6" opacity=".95"/>'
+          + "".join(f'<path d="M {70 + k * 45} 230 Q {60 + k * 45} 700 {80 + k * 45} 1230" stroke="#6FA6D4" stroke-width="5" fill="none"/>' for k in range(4))
+          + f'<rect x="800" y="900" width="230" height="20" rx="6" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+          + f'<rect x="825" y="790" width="50" height="110" rx="14" fill="#F1A1A4" stroke="{INK}" stroke-width="5"/><rect x="838" y="770" width="24" height="22" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
+          + f'<rect x="895" y="820" width="56" height="80" rx="14" fill="#CDB6EF" stroke="{INK}" stroke-width="5"/>'
+          + f'<ellipse cx="990" cy="882" rx="34" ry="18" fill="{YEL}" stroke="{INK}" stroke-width="5"/>'
+          + f'<path d="M 720 120 L 720 330 Q 720 360 690 360 L 580 360" stroke="#9AA3B5" stroke-width="18" fill="none" stroke-linecap="round"/>'
+          + f'<ellipse cx="530" cy="392" rx="84" ry="30" fill="#B7BFCC" stroke="{INK}" stroke-width="6"/>'
+          + "".join(f'<circle cx="{485 + k * 22}" cy="402" r="4" fill="{INK}"/>' for k in range(5))
+          + "".join(g(f"a1-st{k}", f'<path d="M {sx} 900 q -30 -50 0 -100 q 30 -50 0 -100" stroke="#ffffff" stroke-width="22" fill="none" stroke-linecap="round" opacity=".75"/>', 0) for k, sx in enumerate((330, 760, 690)))
+          + g("a1-dr1", "".join(f'<line x1="{x}" y1="{y}" x2="{x - 4}" y2="{y + 34}" stroke="#4A9AD8" stroke-width="7" stroke-linecap="round"/>' for x, y in ((470, 430), (500, 470), (530, 440), (560, 480), (590, 430), (480, 560), (515, 600), (550, 550), (585, 590), (610, 520))), 1)
+          + g("a1-dr2", "".join(f'<line x1="{x}" y1="{y}" x2="{x - 4}" y2="{y + 34}" stroke="#4A9AD8" stroke-width="7" stroke-linecap="round"/>' for x, y in ((460, 500), (495, 530), (525, 510), (565, 520), (600, 470), (470, 640), (505, 660), (540, 630), (575, 650), (615, 610))), 1)
+          + g("a1-fig", stick("a1s", 540, 1240, 1.1, "smug", "up") + badhair(540, 1240, 1.1, "#3E2A18")
+              + g("a1-fo", "".join(f'<circle cx="{540 + dx}" cy="{735 + dy}" r="{r}" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' for dx, dy, r in ((-50, 0, 24), (-22, -20, 30), (14, -26, 28), (46, -8, 24), (-4, 4, 20), (66, 14, 16), (-70, 18, 16))), 1), 1)
+          + "".join(g(f"a1-bu{k}", f'<circle cx="{bx}" cy="720" r="{br}" fill="#ffffff" fill-opacity=".5" stroke="{INK}" stroke-width="3"/>', 0) for k, (bx, br) in enumerate(((470, 12), (610, 9), (520, 8), (640, 14), (440, 9))))
+          + "".join(g(f"a1-sp{k}", f'<circle cx="{px}" cy="{py}" r="7" fill="#4A9AD8"/>', 0) for k, (px, py) in enumerate(((455, 700), (625, 690), (440, 740), (650, 735))))
+          + g("a1-wb", f'<ellipse cx="830" cy="560" rx="170" ry="80" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="690" cy="660" r="16" fill="#ffffff" stroke="{INK}" stroke-width="4"/><circle cx="665" cy="700" r="10" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(830, 575, "wird schon besser …", 32, INK, 900), 0), 0))
 scene("a1", 0, t_bro - .1, A1, bg=SALON)
 tw(f'tl.to("#a1-sc",{{rotation:12,transformOrigin:"50% 50%",duration:.15,yoyo:true,repeat:7,ease:"sine.inOut"}},{t_verk - 1.2:.3f});')
 hide("#a1-mf0", t_verk); show("#a1-mf1", t_verk)
 show("#a1-w", t_waschen - .3)
+_w0 = t_waschen - .3; _wd = (t_bro - .1) - _w0
+for k, sel in enumerate(("#a1-dr1", "#a1-dr2")):
+    tw(f'tl.fromTo("{sel}",{{y:-40,opacity:1}},{{y:80,opacity:.35,duration:.32,ease:"none",repeat:{int(_wd / .32) + 1}}},{_w0 + k * .16:.3f});')
+tw(f'tl.to("#a1-fo",{{scale:1.12,transformOrigin:"50% 100%",duration:.22,yoyo:true,repeat:{int(_wd / .22) + 1},ease:"sine.inOut"}},{_w0:.3f});')
+tw(f'tl.to("#a1-fo",{{x:10,duration:.11,yoyo:true,repeat:{int(_wd / .11) + 1},ease:"sine.inOut"}},{_w0:.3f});')
+tw(f'tl.to("#a1-fig",{{rotation:1.6,transformOrigin:"50% 100%",duration:.3,yoyo:true,repeat:{int(_wd / .3) + 1},ease:"sine.inOut"}},{_w0:.3f});')
+for k in range(5):
+    tw(f'tl.fromTo("#a1-bu{k}",{{y:0,opacity:0}},{{keyframes:[{{opacity:1,duration:.15}},{{y:-260,opacity:0,duration:1.1}}],repeat:{int(_wd / 1.25) + 1}}},{_w0 + .2 + k * .23:.3f});')
+for k in range(4):
+    tw(f'tl.fromTo("#a1-sp{k}",{{x:0,y:0,opacity:1}},{{x:{(-1) ** (k + 1) * 50},y:-40,opacity:0,duration:.45,ease:"power1.out",repeat:{int(_wd / .45) + 1}}},{_w0 + k * .11:.3f});')
+for k in range(3):
+    tw(f'tl.fromTo("#a1-st{k}",{{y:60,opacity:0}},{{keyframes:[{{opacity:.8,duration:.5}},{{y:-200,opacity:0,duration:1.3}}],repeat:{int(_wd / 1.8) + 1}}},{_w0 + k * .55:.3f});')
+pop("#a1-wb", t_besser - .5, .6, .2)
 
 # A2 „Bro, lass los“: Schere = kann nicht schneiden ODER Spiegel = h*sslich
 A2 = (ground(1240) + stick("a2", 540, 1240, 1.15, "sad", "down") + badhair(540, 1240, 1.15)
@@ -1206,7 +1305,7 @@ tw(f'tl.to("#s-ar",{{x:10,y:-6,duration:.3,yoyo:true,repeat:9,ease:"sine.inOut"}
 
 # T1 offene Schleife: Ladentür „FRISEUR“, Figur kommt raus, „?“ → „am Ende“
 door = f'<rect x="380" y="560" width="320" height="680" rx="16" fill="#8B5A2B" stroke="{INK}" stroke-width="7"/><rect x="420" y="600" width="240" height="300" rx="10" fill="#DCEEF7" stroke="{INK}" stroke-width="5"/><circle cx="660" cy="920" r="14" fill="{YEL}" stroke="{INK}" stroke-width="4"/><rect x="340" y="450" width="400" height="90" rx="14" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
-T1 = (ground(1240) + door + text(540, 512, "FRISEUR", 50, INK, 900) + stick("t1", 820, 1240, 1.0, "smile", "down") + nicehair(820, 1240, 1.0)
+T1 = (facade() + ground(1240) + door + text(540, 512, "FRISEUR", 50, INK, 900) + stick("t1", 820, 1240, 1.0, "smile", "down") + nicehair(820, 1240, 1.0)
       + g("t1-q", qmark(820, 640, 100), 0) + g("t1-l", pill("t1-lp", 540, 340, "am Ende", "lila", 48, 1), 0))
 scene("t1", t_ende - .6, t_e1 - .1, T1, bg=BG)
 pop("#t1-l", t_ende - .3); pop("#t1-q", t_laden - .3, .5, .2)
@@ -1243,19 +1342,30 @@ G_ = (g("g-bg", f'<rect width="1080" height="1920" fill="#3A3A44"/>', 0) + groun
 scene("g", t_teil - .3, t_forscher - .2, G_, bg="#D2CDC6")
 tw(f'tl.to("#g-bg",{{opacity:.85,duration:{max(.6, t_forscher - t_teil):.2f}}},{t_teil:.3f});')
 
-# ST Selfie aus 30 cm → Nase bis zu 30 % größer
-nose_face = lambda x, y, k: f'<circle cx="{x}" cy="{y}" r="120" fill="#ffffff" stroke="{INK}" stroke-width="9"/><circle cx="{x - 40}" cy="{y - 30}" r="10" fill="{INK}"/><circle cx="{x + 40}" cy="{y - 30}" r="10" fill="{INK}"/><ellipse cx="{x}" cy="{y + 15}" rx="{18 * k}" ry="{28 * k}" fill="#F1D3B6" stroke="{INK}" stroke-width="6"/><path d="M {x - 35} {y + 70} q 35 20 70 0" stroke="{INK}" stroke-width="7" fill="none"/>'
-ST = (pill("st-l", 540, 380, "STUDIE", "white", 46, 1)
-      + g("st-a", nose_face(300, 760, 1.0) + text(300, 940, "1,5 m Abstand", 34, INK, 900), 0)
-      + g("st-b", nose_face(780, 760, 1.7) + text(780, 940, "Selfie: 30 cm", 34, RED, 900), 0)
-      + g("st-x", f'<g transform="rotate(-8 780 560)"><rect x="620" y="500" width="320" height="110" rx="14" fill="{RED_BG}" stroke="{RED}" stroke-width="8"/>' + text(780, 580, "+30 % Nase", 56, RED, 900) + '</g>', 0)
-      + text(540, 1240, "Quelle: Ward u. a., 2018", 26, "#7A8090", 800)
-      + g("st-y", f'<rect width="1080" height="1920" fill="{BG}"/>' + app_phone(540, 760, 420, 760, f'<circle cx="540" cy="760" r="110" fill="#ffffff" stroke="{INK}" stroke-width="8"/>' + face("shock", 540, 760, INK, 1.8) + f'<ellipse cx="540" cy="790" rx="30" ry="46" fill="#F1D3B6" stroke="{INK}" stroke-width="6"/>')
-          + pill("st-yp", 540, 300, "nicht der Friseur – die Frontkamera", "red", 38, 1) + poke("st-fi"), 0))
+# ST Studie (Feedback 09.12.): Yale „Bad Hair Day“ → unsicherer + fühlt sich weniger schlau → „welche Frisur passt zu dir?“
+ST = (pill("st-l", 540, 330, "STUDIE", "white", 46, 1) + text(540, 410, "Yale-Universität", 32, LILA, 900) + ground(1240)
+      + g("st-a", stick("sta", 290, 1240, 1.0, "smile", "down") + nicehair(290, 1240, 1.0) + pill("st-ap", 290, 640, "guter Haartag ✓", "lila", 36, 1)
+          + "".join(f'<path d="M {sx} {sy - 18} L {sx + 5} {sy - 5} L {sx + 18} {sy} L {sx + 5} {sy + 5} L {sx} {sy + 18} L {sx - 5} {sy + 5} L {sx - 18} {sy} L {sx - 5} {sy - 5} Z" fill="{YEL}" stroke="{INK}" stroke-width="3"/>' for sx, sy in ((200, 760), (380, 730), (395, 830))), 0)
+      + g("st-b", stick("stb", 790, 1240, 1.0, "sad", "down", moods=("shock",)) + badhair(790, 1240, 1.0) + pill("st-bp", 790, 640, "Bad Hair Day", "red", 40, 1), 0)
+      + g("st-u", pill("st-up", 790, 540, "unsicherer", "red", 38, 1) + "".join(f'<path d="M {dx} 790 q 8 16 0 26 q -8 -10 0 -26 Z" fill="#7FB3E0" stroke="{INK}" stroke-width="3"/>' for dx in (870, 885)), 0)
+      + g("st-s", pill("st-sp", 790, 462, "„weniger schlau“", "red", 38, 1), 0)
+      + text(540, 1278, "Quelle: LaFrance, Yale-Studie 2000", 26, "#7A8090", 800)
+      + g("st-y", BGRECT + ground(1240) + stick("sty", 540, 1240, 1.1, "dumb", "shrug") + badhair(540, 1240, 1.1)
+          + g("st-n", pill("st-np", 540, 330, "nicht der Friseur schuld?", "lila", 40, 1), 1)
+          + g("st-f", pill("st-fp", 540, 330, "welche Frisur passt zu dir?", "red", 42, 1), 0)
+          + "".join(g(f"st-h{k}", f'<circle cx="{hx}" cy="{hy}" r="104" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + mini_head(hx, hy + 10, kind, 52) + text(hx, hy + 140, lab, 30, INK, 900), 0)
+                    for k, (hx, hy, kind, lab) in enumerate(((220, 540, "kurz", "kurz?"), (540, 500, "lang", "lang?"), (860, 540, "locken", "Locken?"))))
+          + g("st-q", qmark(720, 740, 90), 0), 0))
 scene("st", t_forscher - .2, t_und_l - .05, ST, bg=BG)
-pop("#st-a", t_selfie - .3, .6, .2); pop("#st-b", t_nase - .3, .6, .2)
-tw(f'tl.fromTo("#st-x",{{opacity:0,scale:2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_prozent - .1:.3f});')
-show("#st-y", t_friseur3 - .8); tw(f'tl.fromTo("#st-fi",{{x:400}},{{x:-60,duration:.35}},{t_vollidiot - .5:.3f});')
+pop("#st-a", t_yale - .1, .6, .2); pop("#st-b", t_bad - .25, .6, .2)
+pop("#st-u", t_unsicher - .15, .5, .2); wiggle("#stb", t_unsicher, 5)
+tw(f'tl.set("#stb-f-sad",{{opacity:0}},{t_schlau - .1:.3f});tl.set("#stb-f-shock",{{opacity:1}},{t_schlau - .1:.3f});')
+tw(f'tl.fromTo("#st-s",{{opacity:0,scale:2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_schlau - .15:.3f});')
+show("#st-y", t_vielleicht - .15)
+for k in range(3):
+    pop(f"#st-h{k}", t_weisst + k * .28, .5, .2)
+pop("#st-q", t_frisur - .2, .4, .2); hide("#st-n", t_frisur - .15); pop("#st-f", t_frisur - .15, .6, .2)
+tw(f'tl.to("#st-q",{{rotation:12,transformOrigin:"50% 50%",duration:.2,yoyo:true,repeat:5,ease:"sine.inOut"}},{t_frisur + .1:.3f});')
 
 # K3 laut: trotzdem wieder hin, „Passt schon, danke!“
 K3 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(440) + ground(1240) + stick("k3", 440, 1240, 1.1, "smile", "up") + badhair(440, 1240, 1.1)
@@ -1347,8 +1457,9 @@ punch(t_e3, 1.12, "50% 18%", .7, sound=False)
 punch(t_muetze - .3, 1.15, "50% 30%", .8, sound=False); shake(t_lappen, 10)
 creep(t_teil, t_forscher - .25, 1.25, "50% 52%")
 # Studie
-flash(t_prozent - .1, "#E04646", .3); shake(t_prozent, 12)
-punch(t_vollidiot - .5, 1.12, "50% 40%", .8, sound=False); shake(t_vollidiot, 10)
+punch(t_bad - .2, 1.1, "72% 55%", .9, sound=False)
+shake(t_schlau, 8)
+punch(t_frisur - .2, 1.1, "50% 30%", .9, sound=False)
 # laut
 flash(t_und_l - .05, "#E04646", .45); shake(t_und_l, 16)
 punch(t_passt - .2, 1.12, "62% 35%", 0, sound=False)
@@ -1426,6 +1537,8 @@ for k, b in enumerate(blocks):
 # ================= HTML =================
 scene_html = []
 for sid, t0, t1, inner, dark in SCENES:
+    if BGS[sid] == BG and sid != "t1":
+        inner = BGRECT + deco_bg() + deco_all(inner)
     scene_html.append(f'<div id="sc-{sid}" class="clip scene" data-start="{t0:.3f}" data-duration="{max(0.05, min(t1, TOTAL)-t0):.3f}" data-track-index="1">'
                       f'<div class="cam" id="cam-{sid}"><div class="cam" id="pz-{sid}"><div class="cam" id="sh-{sid}"><svg viewBox="-60 -60 1200 2040" width="1200" height="2040" style="margin:-60px 0 0 -60px"><rect x="-60" y="-60" width="1200" height="2040" fill="{BGS[sid]}"/>{inner}</svg></div></div></div></div>')
 doc_ = f'''<!doctype html>

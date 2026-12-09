@@ -19,13 +19,15 @@ def splash(t0):
     noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
     for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
 def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
-for k in ("t_waschen", "t_immer", "t_entweder", "t_beleidigt", "t_hingeht", "t_ende", "t_laden", "t_wochen", "t_gefoehnt", "t_hause", "t_zenti", "t_zwei", "t_selfie", "t_nase", "t_passt", "t_vorne", "t_seite", "t_hinten", "t_komm"):
+for k in ("t_waschen", "t_immer", "t_entweder", "t_beleidigt", "t_hingeht", "t_ende", "t_laden", "t_wochen", "t_gefoehnt", "t_hause", "t_zenti", "t_zwei", "t_yale", "t_bad", "t_weisst", "t_passt", "t_vorne", "t_seite", "t_hinten", "t_komm"):
     pop(C[k], 880)
 for k in range(4): noise(C["t_verk"] - .6 + k * .12, .05, .02, 6, .12)   # Schnipp-schnapp
 tone(C["t_haesslich"], 300, 150, .5, .15, .2)
 for k in ("t_e1", "t_e2", "t_e3"): tone(C[k], 600, 900, .25, .12, .15)
 tap(C["t_lappen"] - .5); tone(C["t_teil"], 200, 120, 1.0, .15, .6)
-noise(C["t_prozent"] - .1, .2, .05, 3, .25); tap(C["t_vollidiot"] - .5)
+noise(C["t_schlau"] - .1, .2, .05, 3, .25); tone(C["t_unsicher"], 500, 380, .3, .1, .15); tone(C["t_frisur"], 700, 1000, .25, .1, .15)
+_i0 = int((C["t_waschen"] - .3) * SR); _L = int((C["t_bro"] - C["t_waschen"] + .2) * SR); _f = np.minimum(1, np.minimum(np.arange(_L), _L - np.arange(_L)) / (.25 * SR))
+out[_i0:_i0 + _L] += .05 * _f * lp(rng.standard_normal(_L), 2)   # Dusche rauscht leise
 noise(C["t_und_l"] - .05, .25, .05, 3, .35); tone(C["t_und_l"], 140, 70, .6, .3, .25)
 tone(C["t_spitzen"], 400, 200, .4, .15, .2)
 # Kamera-Zooms/Wackeln/Blitze bewusst OHNE eigene Geräusche (Feedback Video 54)
