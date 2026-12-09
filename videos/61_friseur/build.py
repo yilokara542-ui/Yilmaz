@@ -1071,12 +1071,29 @@ def sbubble_c(x, y, txt, w=320, size=44, col=INK):
     return (f'<rect x="{x - w / 2}" y="{y - 60}" width="{w}" height="120" rx="40" fill="#ffffff" stroke="{INK}" stroke-width="6"/><path d="M {x - 20} {y + 58} L {x} {y + 110} L {x + 25} {y + 58} Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>' + text(x, y + 16, txt, size, col, 900))
 
 
-def badhair(x, y, s=1.0, col="#5A3A22"):
-    """Verkackte Frisur auf einem Strichmännchen-Kopf (Füße bei x,y)."""
-    hx, hy = x, y - 418 * s
-    pts = [(-58, -10), (-62, -40), (-40, -80), (-30, -50), (-15, -95), (0, -55), (12, -88), (25, -48), (45, -70), (58, -30), (60, -5)]
-    d = "M " + " L ".join(f"{hx + px * s:.0f} {hy + py * s:.0f}" for px, py in pts) + f" Q {hx:.0f} {hy - 30 * s:.0f} {hx - 58 * s:.0f} {hy - 10 * s:.0f} Z"
-    return f'<path d="{d}" fill="{col}" stroke="{INK}" stroke-width="{5 * s}" stroke-linejoin="round"/>'
+def badhair(x, y, s=1.0, col="#5A3A22", hy=None):
+    """Verkackter Haarschnitt (realistischer): Haarkappe, schiefer Pony (links lang, rechts zu kurz),
+    abstehende Büschel, Stufe an der Seite. Füße bei (x,y) – oder Kopfmitte direkt über hy."""
+    hx = x
+    hy = y - 418 * s if hy is None else hy
+    P = lambda px, py: f"{hx + px * s:.1f} {hy + py * s:.1f}"
+    cap = (f"M {P(-64, 14)} Q {P(-74, -70)} {P(0, -78)} Q {P(72, -74)} {P(64, -2)} "
+           f"L {P(54, -30)} L {P(44, -18)} L {P(36, -36)} L {P(24, -22)} L {P(14, -40)} L {P(2, -18)} "
+           f"L {P(-10, -34)} L {P(-20, -8)} L {P(-30, -26)} L {P(-40, 2)} L {P(-50, -16)} L {P(-58, 22)} Z")
+    o = f'<path d="M {cap[2:]}" fill="{col}" stroke="{INK}" stroke-width="{5 * s:.1f}" stroke-linejoin="round"/>'
+    o += "".join(f'<path d="M {P(a, b)} L {P(a + c, b + d)} L {P(a + e, b + 4)} Z" fill="{col}" stroke="{INK}" stroke-width="{4 * s:.1f}" stroke-linejoin="round"/>'
+                 for a, b, c, d, e in ((-30, -70, -6, -22, 12), (-6, -76, 4, -24, 16), (18, -72, 14, -18, 18)))
+    o += "".join(f'<path d="M {P(a, -60)} q {6 * s:.1f} {18 * s:.1f} {2 * s:.1f} {34 * s:.1f}" stroke="#2E1E12" stroke-width="{2.5 * s:.1f}" fill="none" opacity=".6"/>' for a in (-40, -22, -4, 16, 34))
+    o += f'<path d="M {P(56, -26)} L {P(66, -24)} L {P(66, 8)}" stroke="#8A6A50" stroke-width="{6 * s:.1f}" fill="none" stroke-linecap="round" opacity=".8"/>'
+    return o
+
+
+def backhair(cx, cy, r, col="#5A3A22"):
+    """Hinterkopf von hinten mit ungleichmäßig geschnittenem Nacken."""
+    P = lambda px, py: f"{cx + px * r:.1f} {cy + py * r:.1f}"
+    return (f'<path d="M {P(-1.05, .15)} Q {P(-1.12, -1.15)} {P(0, -1.15)} Q {P(1.12, -1.15)} {P(1.05, .1)} L {P(.85, .55)} L {P(.6, .35)} L {P(.35, .7)} L {P(.1, .45)} '
+            f'L {P(-.15, .78)} L {P(-.4, .5)} L {P(-.62, .72)} L {P(-.85, .42)} Z" fill="{col}" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+            + "".join(f'<path d="M {P(a, -.9)} q {r * .08:.1f} {r * .6:.1f} {r * .02:.1f} {r * 1.2:.1f}" stroke="#2E1E12" stroke-width="3" fill="none" opacity=".5"/>' for a in (-.6, -.3, 0, .3, .6)))
 
 
 def nicehair(x, y, s=1.0, col="#5A3A22"):
@@ -1136,16 +1153,35 @@ SALON = "#EEF1F4"
 
 # ================= SZENEN =================
 # A1 Hook: Friseurstuhl, verkackte Frisur im Spiegel → Haare waschen „wird schon besser“
-A1 = (f'<rect x="0" y="0" width="1080" height="1240" fill="{SALON}"/>' + ground(1240)
-      + mirror(760, 640, 380, 520, stick("a1m", 760, 1060, .9, "shock", "down") + badhair(760, 1060, .9))
-      + stick("a1f", 320, 1240, 1.05, "sad", "down", moods=("shock", "smug")) + g("a1-h", badhair(320, 1240, 1.05), 1)
-      + scissors(560, 330, .8, -20)
+CAPE = "#3A3F4B"
+shelf = (f'<rect x="60" y="250" width="200" height="16" rx="6" fill="#B08A5A" stroke="{INK}" stroke-width="4"/>'
+         + "".join(f'<rect x="{x}" y="{250 - h}" width="30" height="{h}" rx="8" fill="{c}" stroke="{INK}" stroke-width="4"/>' for x, h, c in ((75, 70, "#7FB3E0"), (115, 90, "#F1A1A4"), (155, 60, "#CDB6EF"), (200, 80, "#A9DDB6"))))
+tiles = f'<rect x="0" y="1060" width="1080" height="180" fill="#DDE3E8"/>' + "".join(f'<line x1="{x}" y1="1060" x2="{x}" y2="1240" stroke="#C7CFD6" stroke-width="3"/>' for x in range(0, 1080, 90)) + '<line x1="0" y1="1150" x2="1080" y2="1150" stroke="#C7CFD6" stroke-width="3"/>'
+lamp = f'<rect x="300" y="170" width="480" height="26" rx="13" fill="#F4E6A8" stroke="{INK}" stroke-width="5"/>'
+refl = (f'<rect x="300" y="250" width="480" height="560" fill="#DCEEF7"/>'
+        + f'<path d="M 400 810 Q 400 690 540 680 Q 680 690 680 810 Z" fill="{CAPE}" stroke="{INK}" stroke-width="6"/>'
+        + f'<rect x="522" y="610" width="36" height="80" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+        + f'<circle cx="540" cy="520" r="100" fill="#ffffff" stroke="{INK}" stroke-width="10"/>' + g("a1-mf0", face("sad", 540, 520, INK, 1.7), 1) + g("a1-mf1", face("shock", 540, 520, INK, 1.7), 0)
+        + badhair(540, 0, 100 / 58, hy=520)
+        )
+mirror_big = (f'<rect x="282" y="232" width="516" height="596" rx="24" fill="#C9A86A" stroke="{INK}" stroke-width="7"/>' + refl
+              + f'<path d="M 330 300 l 80 -40 M 330 360 l 130 -70" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity=".7"/>'
+              + f'<rect x="300" y="250" width="480" height="560" fill="none" stroke="{INK}" stroke-width="4"/>')
+client = (f'<rect x="400" y="1080" width="280" height="160" rx="16" fill="#2B2B35" stroke="{INK}" stroke-width="7"/><rect x="525" y="1240" width="30" height="0"/>'
+          + f'<path d="M 360 1240 Q 360 1010 540 990 Q 720 1010 720 1240 Z" fill="{CAPE}" stroke="{INK}" stroke-width="7"/>'
+          + f'<rect x="520" y="900" width="40" height="100" fill="#ffffff" stroke="{INK}" stroke-width="7"/>'
+          + f'<circle cx="540" cy="860" r="90" fill="#ffffff" stroke="{INK}" stroke-width="11"/>' + backhair(540, 860, 90))
+barber = (stick("a1b", 880, 1240, 1.05, "smug", "hold") + f'<rect x="845" y="{1240 - 330 * 1.05:.0f}" width="70" height="150" rx="14" fill="#2B2B35" opacity=".85"/>'
+          + g("a1-sc", scissors(770, 900, .7, 200), 1))
+A1 = (f'<rect x="0" y="0" width="1080" height="1240" fill="{SALON}"/>' + tiles + ground(1240) + shelf + lamp + mirror_big + client + barber
       + g("a1-w", f'<rect width="1080" height="1920" fill="{SALON}"/>' + ground(1240)
           + f'<path d="M 700 380 l 0 80 q 0 30 -30 30 l -80 0" stroke="#9AA3B5" stroke-width="14" fill="none"/><circle cx="560" cy="490" r="34" fill="#9AA3B5" stroke="{INK}" stroke-width="5"/>'
           + "".join(f'<line x1="{x}" y1="540" x2="{x - 10}" y2="640" stroke="#7FB3E0" stroke-width="7" stroke-linecap="round"/>' for x in (530, 560, 590))
           + stick("a1s", 540, 1240, 1.1, "smug", "up") + badhair(540, 1240, 1.1, "#3E2A18")
           + f'<ellipse cx="820" cy="560" rx="200" ry="80" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' + text(820, 575, "wird schon besser …", 34, INK, 900), 0))
 scene("a1", 0, t_bro - .1, A1, bg=SALON)
+tw(f'tl.to("#a1-sc",{{rotation:12,transformOrigin:"50% 50%",duration:.15,yoyo:true,repeat:7,ease:"sine.inOut"}},{t_verk - 1.2:.3f});')
+hide("#a1-mf0", t_verk); show("#a1-mf1", t_verk)
 show("#a1-w", t_waschen - .3)
 
 # A2 „Bro, lass los“: Schere = kann nicht schneiden ODER Spiegel = h*sslich
