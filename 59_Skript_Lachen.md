@@ -1,10 +1,10 @@
 # 59 – Skript: „Lach-Eisberg“ (Teil 1)
 
-Thema Nr. 14 aus der Themenliste („Du lachst über Witze, die du gar nicht verstanden hast“). Format F „Eisberg-Zweiteiler“, Stimme Rob. Tempo pro Abschnitt (`tools/speedseg.py`): Hook 1,0 · Fake-Lob 1,17 · Eisberg-Abtauchen 1,0 · Hauptteil 1,17 · Ende 1,0. Weiche Kamera-Effekte ohne Zoom-Geräusche, „Wie jetzt gerade“-Moment. Beleidigungen nur gegen das Verhalten, im Untertitel zensiert („B*stard“, „D*pp“, „Cl*wn“, „L*ppen“). Ebenen: ab und zu / in der Gruppe / vor dem Chef / immer. Länge 89 s.
+Thema Nr. 14 aus der Themenliste („Du lachst über Witze, die du gar nicht verstanden hast“). Format F „Eisberg-Zweiteiler“, Stimme Rob. Tempo pro Abschnitt (`tools/speedseg.py`): Hook + Fake-Lob + Eisberg 1,0 (ruhig, ohne Zooms/Wackeln) · Hauptteil 1,17 · Ende 1,0. Kein Flüstern mehr. Weiche Kamera-Effekte ohne Zoom-Geräusche, „Wie jetzt gerade“-Moment. Beleidigungen nur gegen das Verhalten, im Untertitel zensiert („B*stard“, „D*pp“, „Cl*wn“, „L*ppen“). Ebenen: ab und zu / in der Gruppe / vor dem Chef / immer. Länge 89 s.
 
 | Zeit | Voiceover | Bild |
 |---|---|---|
-| 0–4,5 s | Du lachst über Witze, die du gar nicht verstanden hast, du Bastard? *(lacht)* | Gruppe: einer erzählt „Was ist grün und klopft? – Ein Klopfsalat! 🥬“, alle „HAHA“, du lachst mit, „?“ über dir |
+| 0–4,5 s | Du lachst über Witze, die du gar nicht verstanden hast, du Bastard? *(lacht)* | Gruppe: einer erzählt „Laufen 2 durch die Stadt, sagt der eine: Ich will auch mal in die Mitte!“, alle „HAHA“, du lachst mit, „?“ über dir |
 | 4,5–7,6 s | Glückwunsch! Du bist gerade der Depp der ganzen Runde. | Konfetti; Figur mit Spitzhut „D*PP“, „D*pp der ganzen Runde“, Finger-Stupser |
 | 7,6–14,4 s | Je öfter du mitlachst, desto peinlicher wird's. Und ganz unten wartet etwas, das du nicht sehen willst. | „LACH-EISBERG“, ruhiges Abtauchen mit allen 4 Ebenen, Augen |
 | 14,4–17,8 s | Aber vorher sag ich dir, wer dein Lachen gerade durchschaut hat. | drei Silhouetten mit Augen, „?“, „am Ende“ |
@@ -16,7 +16,7 @@ Thema Nr. 14 aus der Themenliste („Du lachst über Witze, die du gar nicht ver
 | 50,4–59,5 s | Forscher haben Leuten echtes und gespieltes Lachen vorgespielt. Die konnten in fast zwei von drei Fällen hören, was gespielt war. Dein Fake-Lachen fällt auf, du Clown. | STUDIE: Wellenform „echt“ vs. „gespielt“, Stempel „2 von 3 erkannt“, Quelle; Figur mit roter Nase, „Fake-Lachen fällt auf“, Finger |
 | 59,5–65,9 s | Ehrlich gesagt: Mitlachen ist nicht schlimm. Gemeinsames Lachen verbindet. Dein Körper schüttet dabei sogar Glückshormone aus. | lachende Gruppe, Herzen, „verbindet ✓“, „+ Glückshormone“, Quelle |
 | 65,9–70,9 s | Aber hey, du hast ja so getan, als hättest du's verstanden. Weißt du jetzt, wer dein Lachen durchschaut hat? | „ja klar, hab's verstanden!“, Silhouette mit „?“ |
-| 70,9–72,2 s | Wahrscheinlich alle. *(flüstert)* | Lippen |
+| 70,9–72,2 s | Wahrscheinlich alle. *(normal gesprochen)* | drei Silhouetten mit Augen, „alle 👀“ |
 | 72,2–74,3 s | Und du lachst trotzdem weiter, du Lappen! *(laut)* | Spotlight, du lachst „HAHA“, im Dunkeln leuchten Augen, Stempel „DURCHSCHAUT“ |
 | 74,3–78,6 s | Wie jetzt gerade. Du hast eben kurz gegrinst. Und weißt nicht mal, worüber. | „JETZT GERADE“, großes grinsendes Gesicht, „worüber?“ |
 | 78,6–85,0 s | Und jetzt wird's dunkel. Ebene drei: vor dem Chef. Ebene vier: immer. | ruhige Fahrt, rote Badges |

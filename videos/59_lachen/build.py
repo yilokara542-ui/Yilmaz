@@ -1116,8 +1116,8 @@ BADGES = ((1, "ab und zu"), (2, "in der Gruppe"), (3, "vor dem Chef"), (4, "imme
 # ================= SZENEN =================
 # A1 Hook: Fachwitz, alle lachen, du lachst mit „?“
 A1 = (ground(1240) + stick("a1a", 200, 1240, .9, "smug", "shrug") + stick("a1b", 480, 1240, .9, "laugh", "down") + stick("a1c", 800, 1240, 1.0, "smile", "down", moods=("laugh", "dumb"))
-      + g("a1-w", f'<rect x="40" y="470" width="470" height="190" rx="40" fill="#ffffff" stroke="{INK}" stroke-width="6"/><path d="M 180 658 L 200 715 L 230 658 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
-          + text(275, 545, "Was ist grün und klopft?", 32, INK, 900) + text(275, 615, "Ein Klopfsalat! 🥬", 38, RED, 900), 0)
+      + g("a1-w", f'<rect x="30" y="470" width="490" height="200" rx="40" fill="#ffffff" stroke="{INK}" stroke-width="6"/><path d="M 180 658 L 200 715 L 230 658 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
+          + text(275, 530, "Laufen 2 durch die Stadt,", 30, INK, 900) + text(275, 575, "sagt der eine:", 30, INK, 900) + text(275, 630, "„Ich will auch mal in die Mitte!“", 26, RED, 900), 0)
       + haha(480, 720, "a1-h1") + haha(800, 650, "a1-h2", 46)
       + g("a1-q", qmark(900, 560, 90), 0) + g("a1-du", pill("a1-dup", 660, 1000, "du →", "white", 34, 1), 0))
 scene("a1", 0, t_glueck - .1, A1)
@@ -1229,8 +1229,9 @@ scene("q", t_hey - .3, t_wahrsch - .1, Q, bg="#EAE3D9")
 pop("#q-t", t_hey + .2); tw(f'tl.set("#q-t",{{opacity:0}},{t_weisst - .1:.3f});'); pop("#q-b", t_weisst, .5, .2)
 
 # K2 Flüstern
-K2 = f'<rect width="1080" height="1920" fill="#E9E3DA"/>' + text(540, 420, "*flüster*", 46, "#9A9088", 800) + lips(540, 820, 1.6)
-scene("k2", t_wahrsch - .1, t_und_l - .05, K2)
+K2 = sil(200, 700) + sil(540, 700) + sil(880, 700) + g("k2-a", pill("k2-ap", 540, 420, "alle 👀", "red", 60, 1), 0)
+scene("k2", t_wahrsch - .1, t_und_l - .05, K2, bg="#EAE3D9")
+pop("#k2-a", t_wahrsch + .3, .5, .2)
 
 # K3 Spotlight: du lachst weiter, alle gucken
 eyes = "".join(f'<ellipse cx="{x - 18}" cy="{y}" rx="12" ry="7" fill="#F4C23E"/><ellipse cx="{x + 18}" cy="{y}" rx="12" ry="7" fill="#F4C23E"/>' for x, y in ((140, 700), (930, 640), (860, 980), (180, 1050)))
@@ -1316,12 +1317,9 @@ for k, (sid, t0, t1, *_r) in enumerate(SCENES):
         FX["whoosh"].append(round(t0 - .08, 3))
 
 # Hook
-punch(t_witze, 1.12, "30% 32%", .8, sound=False)
-punch(t_verstanden - .1, 1.18, "78% 40%", .8, sound=False)
-shake(t_bastard + .05, 10)
+creep(t_witze, t_glueck - .2, 1.08, "55% 50%")
 # Glückwunsch
-flash(t_glueck - .05); shake(t_glueck, 14)
-punch(t_depp - .3, 1.18, "50% 35%", .8, sound=False); shake(t_depp, 14)
+creep(t_depp - .6, t_je - .2, 1.08, "50% 45%")
 # Eisberg → Augen (ruhig)
 creep(t_unten0, t_aber1 - .1, 1.2, "50% 60%")
 creep(t_aber1, t_e1 - .1, 1.15, "50% 38%")
@@ -1346,7 +1344,7 @@ punch(t_clown - .4, 1.18, "50% 30%", .8, sound=False); shake(t_clown, 12)
 punch(t_verbindet - .2, 1.12, "50% 30%", .9, sound=False)
 # Frage → Flüstern → laut
 punch(t_weisst, 1.12, "72% 40%", 0, sound=False)
-creep(t_wahrsch - .1, t_und_l - .1, 1.3, "50% 43%")
+creep(t_wahrsch - .1, t_und_l - .1, 1.15, "50% 40%")
 flash(t_und_l - .05, "#E04646", .5); shake(t_und_l, 18)
 punch(t_lappen - .4, 1.12, "50% 40%", 0, sound=False); shake(t_lappen - .3, 20)
 # Jetzt gerade

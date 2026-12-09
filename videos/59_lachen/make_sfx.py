@@ -25,7 +25,7 @@ def chuckle(t0, g=.1, n=4, f=300):
     for k in range(n): tone(t0 + k * .13, f, f * .8, .1, g, .06)
 chuckle(C["t_witze"] + .2); chuckle(C["t_lachst0"] + .1, .12, 5, 360)
 for k in range(6): tone(C["t_glueck"] + k * .05, 1200 + k * 150, 1600 + k * 150, .08, .06, .04)
-tap(C["t_depp"] - .3); tone(C["t_depp"], 400, 200, .5, .2, .2)
+tone(C["t_depp"], 400, 200, .5, .15, .2)
 whoosh(C["t_je"] + .6, 2.6, .14)
 for k in ("t_e1", "t_e2", "t_e3", "t_e4"): tone(C[k], 300, 200, .6, .12, .4)
 for k in range(5): pop(C["t_forscher"] + .3 + k * .15, 800 + k * 50)
