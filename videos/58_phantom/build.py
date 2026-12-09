@@ -1092,7 +1092,7 @@ def sbubble_c(x, y, txt, w=320):
 
 # ================= CUES =================
 t_spuerst = ws("spürst"); t_vibrieren = ws("vibrieren"); t_keiner = ws("keiner"); t_bastard = ws("Bastard"); t_glueck = ws("Glückwunsch")
-t_gehirn0 = ws("Gehirn", t_glueck); t_verarscht = ws("verarscht"); t_checkst = ws("checkst"); t_schlimmer = ws("schlimmer"); t_unten0 = ws("unten")
+t_gehirn0 = ws("Gehirn", t_glueck); t_verarscht = ws("verarscht"); t_checkst = ws("checkst"); t_je = ws("Je"); t_schlimmer = ws("schlimmer"); t_unten0 = ws("unten")
 t_aber1 = ws("Aber", t_unten0); t_wer = ws("wer", t_aber1); t_geschrieben1 = ws("geschrieben", t_aber1)
 t_e1 = ws("Ebene"); t_aerzte = ws("Ärzte"); t_phantom = ws("Phantom"); t_kribbeln = ws("Kribbeln"); t_muskel = ws("Muskelzucken"); t_hose = ws("Hose"); t_egal = ws("Egal")
 t_katze = ws("Katze"); t_rascheln = ws("Rascheln"); t_futter = ws("Futter"); t_katze2 = ws("Katze", t_futter)
@@ -1122,16 +1122,16 @@ A2 = (ground(1240) + confetti(540, 480, "a2-c") + stick("a2s", 330, 1240, 1.0, "
       + g("a2-v", f'<rect width="1080" height="1920" fill="{BG}"/>' + ground(1240) + stick("a2v", 340, 1240, 1.1, "shock", "down")
           + brain(760, 720, .9) + face("laugh", 760, 720, INK, 1.4) + f'<path d="M 690 630 l -20 -60 l 50 35 z M 830 630 l 20 -60 l -50 35 z" fill="{RED}" stroke="{INK}" stroke-width="4"/>'
           + pill("a2-vp", 600, 380, "dein Gehirn v*rarscht dich", "red", 40, 1) + poke("a2-fi"), 0))
-scene("a2", t_glueck - .1, t_checkst - .4, A2)
+scene("a2", t_glueck - .1, t_je - .15, A2)
 for k in range(14):
     tw(f'tl.fromTo("#a2-c{k}",{{opacity:1,y:-60}},{{y:{220 + k * 12},rotation:{90 + k * 20},duration:1.4,ease:"power1.in"}},{t_glueck + k * .02:.3f});')
 show("#a2-v", t_gehirn0 - .2); tw(f'tl.fromTo("#a2-fi",{{x:400}},{{x:-60,duration:.18,ease:"power2.out"}},{t_verarscht - .3:.3f});')
 
 # C Eisberg
 C = ice("c-i", 0, BADGES, "") + g("c-t", text(540, 170, "PHANTOM-EISBERG", 66, INK, 900), 1) + g("c-e", f'<ellipse cx="490" cy="1150" rx="26" ry="12" fill="#F4C23E"/><ellipse cx="590" cy="1150" rx="26" ry="12" fill="#F4C23E"/><ellipse cx="490" cy="1150" rx="6" ry="11" fill="#020407"/><ellipse cx="590" cy="1150" rx="6" ry="11" fill="#020407"/>', 0)
-scene("c", t_checkst - .4, t_aber1 - .1, C, dark=True)
-tw(f'tl.to("#c-i",{{y:{-(LV[4] - 700)},duration:{max(1.0, t_unten0 - t_schlimmer):.2f},ease:"power1.inOut"}},{t_schlimmer - .3:.3f});'); hide("#c-t", t_schlimmer)
-tw(f'tl.fromTo("#c-e",{{opacity:0}},{{opacity:1,duration:.6}},{t_unten0:.3f});')
+scene("c", t_je - .15, t_aber1 - .1, C, dark=True)
+tw(f'tl.to("#c-i",{{y:{-(LV[4] - 700)},duration:{max(2.5, t_unten0 + .3 - (t_checkst + .2)):.2f},ease:"sine.inOut"}},{t_checkst + .2:.3f});'); tw(f'tl.to("#c-t",{{opacity:0,duration:.6}},{t_schlimmer:.3f});')
+tw(f'tl.fromTo("#c-e",{{opacity:0}},{{opacity:1,duration:1.2}},{t_unten0:.3f});')
 
 # T1 offene Schleife: „Neue Nachricht von: ?“
 T1 = phone_screen(540, 860, 480, 860, "Neue Nachricht von:", "", None, 1) + g("t1-q", qmark(540, 620, 120), 0) + g("t1-l", text(540, 330, "am Ende", 52, LILA, 900), 0)
@@ -1243,7 +1243,7 @@ pop("#k4-j", t_wie, .6, .2); pop("#k4-e", t_geguckt - .4, .6, .2); pop("#k4-g", 
 # I Ebene 3/4
 I3 = ice("i3-i", LV[2] - 900, BADGES[:3])
 scene("i3", t_dunkel - .05, t_e4, I3, dark=True)
-tw(f'tl.to("#i3-i",{{y:{-(LV[3] - 900)},duration:{max(.5, t_e3 - t_dunkel):.2f},ease:"power1.inOut"}},{t_dunkel:.3f});')
+tw(f'tl.to("#i3-i",{{y:{-(LV[3] - 900)},duration:{max(1.2, t_e3 + .2 - t_dunkel):.2f},ease:"sine.inOut"}},{t_dunkel:.3f});')
 pop("#i3-i-b3", t_e3 + .1, .8, .2)
 I4 = ice("i4-i", LV[4] - 900, BADGES[2:]) + f'<rect width="1080" height="1920" fill="#000000" opacity=".2"/>'
 scene("i4", t_e4, t_unten3 - .8, I4, dark=True)
@@ -1272,9 +1272,9 @@ def sc_at(t):
 def punch(t, s=1.15, origin="50% 45%", hold=.6, sid=None, sound=True):
     """Schneller Zoom auf eine Stelle (Punch-in), danach zurück."""
     sid = sid or sc_at(t)
-    tw(f'tl.to("#pz-{sid}",{{scale:{s},transformOrigin:"{origin}",duration:.14,ease:"power3.out"}},{t:.3f});')
+    tw(f'tl.to("#pz-{sid}",{{scale:{s},transformOrigin:"{origin}",duration:.28,ease:"power2.out"}},{t:.3f});')
     if hold:
-        tw(f'tl.to("#pz-{sid}",{{scale:1,duration:.4,ease:"power2.inOut"}},{t + hold:.3f});')
+        tw(f'tl.to("#pz-{sid}",{{scale:1,duration:.6,ease:"sine.inOut"}},{t + hold:.3f});')
     if sound: FX["hit"].append(round(t, 3))
 
 
@@ -1304,8 +1304,8 @@ for k, (sid, t0, t1, *_r) in enumerate(SCENES):
     d = max(.3, min(t1, TOTAL) - t0)
     tw(f'tl.fromTo("#cam-{sid}",{{scale:1}},{{scale:1.07,transformOrigin:"{_orig[k % 4]}",duration:{d:.2f},ease:"none"}},{t0:.3f});')
     if k:
-        frm = 1.12 if k % 2 else .93
-        tw(f'tl.fromTo("#pz-{sid}",{{scale:{frm},transformOrigin:"50% 50%"}},{{scale:1,duration:.32,ease:"power3.out"}},{t0:.3f});')
+        frm = 1.06 if k % 2 else .96
+        tw(f'tl.fromTo("#pz-{sid}",{{scale:{frm},transformOrigin:"50% 50%"}},{{scale:1,duration:.55,ease:"power2.out"}},{t0:.3f});')
         FX["whoosh"].append(round(t0 - .08, 3))
 
 # Hook
@@ -1316,13 +1316,13 @@ shake(t_bastard + .05, 10)
 flash(t_glueck - .05); shake(t_glueck, 14)
 punch(t_verarscht - .3, 1.2, "70% 37%", .8, sound=False); shake(t_verarscht, 16)
 # Eisberg → Augen
-creep(t_unten0 - .2, t_aber1 - .1, 1.35, "50% 60%")
+creep(t_unten0, t_aber1 - .1, 1.2, "50% 60%")
 creep(t_aber1, t_e1 - .1, 1.2, "50% 38%")
 # Ebenen
 punch(t_e1 + .1, 1.25, "50% 40%", .9, sound=False)
 punch(t_e2 + .1, 1.2, "50% 50%", .9, sound=False)
-punch(t_e3 + .1, 1.2, "50% 55%", .9, sound=False)
-punch(t_e4 + .1, 1.25, "50% 55%", 0, sound=False)
+creep(t_e3, t_e4 - .1, 1.1, "50% 55%")
+creep(t_e4, t_unten3 - .9, 1.12, "50% 55%")
 # Ebene 1
 punch(t_kribbeln - .2, 1.18, "36% 58%", .9, sound=False); shake(t_kribbeln, 8)
 flash(t_katze2 - .1); shake(t_katze2 - .05, 16)
