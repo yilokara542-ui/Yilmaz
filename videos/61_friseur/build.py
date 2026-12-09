@@ -1235,13 +1235,29 @@ def a1_base(p):
             + g(f"{p}-sc", scissors(650, _HY - 150, .8, 200), 1)
             + "".join(g(f"{p}-hr{k}", f'<path d="M {x} {_HY - 70} q 8 14 0 28" stroke="#5A3A22" stroke-width="7" fill="none" stroke-linecap="round"/>', 0) for k, x in enumerate((600, 625, 585))))
 A1 = (a1_base("a1")
-      + g("a1-w", f'<rect width="1080" height="1920" fill="{BG}"/>' + ground(1240)
-          + f'<path d="M 540 120 L 540 250" stroke="#9AA3B5" stroke-width="16" stroke-linecap="round"/><ellipse cx="540" cy="275" rx="90" ry="28" fill="#B7BFCC" stroke="{INK}" stroke-width="6"/>'
-          + g("a1-dr1", "".join(f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y + 34}" stroke="#4A9AD8" stroke-width="7" stroke-linecap="round"/>' for x, y in ((480, 320), (520, 360), (560, 330), (600, 370), (500, 430), (580, 440))), 1)
-          + g("a1-dr2", "".join(f'<line x1="{x}" y1="{y}" x2="{x}" y2="{y + 34}" stroke="#4A9AD8" stroke-width="7" stroke-linecap="round"/>' for x, y in ((470, 390), (510, 410), (550, 395), (590, 410), (530, 470), (610, 460))), 1)
-          + g("a1-fig", stick("a1s", 540, 1240, _S, "smug", "down") + badhair(540, 1240, _S, "#3E2A18")
-              + g("a1-fo", "".join(f'<circle cx="{540 + dx}" cy="{_HY - 62 + dy}" r="{r}" fill="#ffffff" stroke="{INK}" stroke-width="5"/>' for dx, dy, r in ((-60, 8, 30), (-25, -18, 36), (18, -22, 34), (58, 0, 30), (0, 6, 26))), 1), 1)
-          + g("a1-wb", f'<ellipse cx="770" cy="420" rx="150" ry="62" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="660" cy="500" r="14" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(770, 432, "wird schon besser …", 28, INK, 900), 0), 0))
+      + g("a1-w", f'<rect width="1080" height="1920" fill="#DCEBF2"/>'
+          + "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="1240" stroke="#C3D7E2" stroke-width="4"/>' for x in range(0, 1080, 110))
+          + "".join(f'<line x1="0" y1="{y}" x2="1080" y2="{y}" stroke="#C3D7E2" stroke-width="4"/>' for y in range(60, 1240, 110))
+          + f'<rect x="0" y="1240" width="1080" height="700" fill="#B9CCD8"/>' + "".join(f'<line x1="{x}" y1="1240" x2="{x}" y2="1920" stroke="#A7BCCA" stroke-width="4"/>' for x in range(0, 1080, 120))
+          + f'<line x1="20" y1="200" x2="330" y2="200" stroke="#9AA3B5" stroke-width="12" stroke-linecap="round"/>'
+          + "".join(f'<circle cx="{40 + k * 40}" cy="212" r="12" fill="none" stroke="{INK}" stroke-width="4"/>' for k in range(6))
+          + f'<path d="M 30 222 L 250 222 Q 230 500 270 760 Q 220 1000 260 1240 L 30 1240 Z" fill="#8FC1E8" stroke="{INK}" stroke-width="6" opacity=".95"/>'
+          + "".join(f'<path d="M {70 + k * 45} 230 Q {60 + k * 45} 700 {80 + k * 45} 1230" stroke="#6FA6D4" stroke-width="5" fill="none"/>' for k in range(4))
+          + f'<rect x="800" y="900" width="230" height="20" rx="6" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+          + f'<rect x="825" y="790" width="50" height="110" rx="14" fill="#F1A1A4" stroke="{INK}" stroke-width="5"/><rect x="838" y="770" width="24" height="22" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
+          + f'<rect x="895" y="820" width="56" height="80" rx="14" fill="#CDB6EF" stroke="{INK}" stroke-width="5"/>'
+          + f'<ellipse cx="990" cy="882" rx="34" ry="18" fill="{YEL}" stroke="{INK}" stroke-width="5"/>'
+          + f'<path d="M 720 120 L 720 330 Q 720 360 690 360 L 580 360" stroke="#9AA3B5" stroke-width="18" fill="none" stroke-linecap="round"/>'
+          + f'<ellipse cx="530" cy="392" rx="84" ry="30" fill="#B7BFCC" stroke="{INK}" stroke-width="6"/>'
+          + "".join(f'<circle cx="{485 + k * 22}" cy="402" r="4" fill="{INK}"/>' for k in range(5))
+          + "".join(g(f"a1-st{k}", f'<path d="M {sx} 900 q -30 -50 0 -100 q 30 -50 0 -100" stroke="#ffffff" stroke-width="22" fill="none" stroke-linecap="round" opacity=".75"/>', 0) for k, sx in enumerate((330, 760, 690)))
+          + g("a1-dr1", "".join(f'<line x1="{x}" y1="{y}" x2="{x - 4}" y2="{y + 34}" stroke="#4A9AD8" stroke-width="7" stroke-linecap="round"/>' for x, y in ((470, 430), (500, 470), (530, 440), (560, 480), (590, 430), (480, 560), (515, 600), (550, 550), (585, 590), (610, 520))), 1)
+          + g("a1-dr2", "".join(f'<line x1="{x}" y1="{y}" x2="{x - 4}" y2="{y + 34}" stroke="#4A9AD8" stroke-width="7" stroke-linecap="round"/>' for x, y in ((460, 500), (495, 530), (525, 510), (565, 520), (600, 470), (470, 640), (505, 660), (540, 630), (575, 650), (615, 610))), 1)
+          + g("a1-fig", stick("a1s", 540, 1240, 1.1, "smug", "up") + badhair(540, 1240, 1.1, "#3E2A18")
+              + g("a1-fo", "".join(f'<circle cx="{540 + dx}" cy="{735 + dy}" r="{r}" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' for dx, dy, r in ((-50, 0, 24), (-22, -20, 30), (14, -26, 28), (46, -8, 24), (-4, 4, 20), (66, 14, 16), (-70, 18, 16))), 1), 1)
+          + "".join(g(f"a1-bu{k}", f'<circle cx="{bx}" cy="720" r="{br}" fill="#ffffff" fill-opacity=".5" stroke="{INK}" stroke-width="3"/>', 0) for k, (bx, br) in enumerate(((470, 12), (610, 9), (520, 8), (640, 14), (440, 9))))
+          + "".join(g(f"a1-sp{k}", f'<circle cx="{px}" cy="{py}" r="7" fill="#4A9AD8"/>', 0) for k, (px, py) in enumerate(((455, 700), (625, 690), (440, 740), (650, 735))))
+          + g("a1-wb", f'<ellipse cx="760" cy="540" rx="160" ry="80" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="640" cy="650" r="16" fill="#ffffff" stroke="{INK}" stroke-width="4"/><circle cx="615" cy="690" r="10" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(760, 555, "wird schon besser …", 30, INK, 900), 0), 0))
 scene("a1", 0, t_bro - .1, A1, bg=BG)
 tw(f'tl.to("#a1-sc",{{rotation:14,transformOrigin:"50% 50%",duration:.18,yoyo:true,repeat:{int((t_waschen - .3) / .18)},ease:"sine.inOut"}},0);')
 for k in range(3):
@@ -1250,8 +1266,16 @@ hide("#a1s0-f-sad", t_verk); show("#a1s0-f-shock", t_verk)
 show("#a1-w", t_waschen - .3)
 _w0 = t_waschen - .3; _wd = (t_bro - .1) - _w0
 for k, sel in enumerate(("#a1-dr1", "#a1-dr2")):
-    tw(f'tl.fromTo("{sel}",{{y:-30,opacity:1}},{{y:70,opacity:.3,duration:.34,ease:"none",repeat:{int(_wd / .34) + 1}}},{_w0 + k * .17:.3f});')
-tw(f'tl.to("#a1-fo",{{x:8,duration:.16,yoyo:true,repeat:{int(_wd / .16) + 1},ease:"sine.inOut"}},{_w0:.3f});')
+    tw(f'tl.fromTo("{sel}",{{y:-40,opacity:1}},{{y:80,opacity:.35,duration:.32,ease:"none",repeat:{int(_wd / .32) + 1}}},{_w0 + k * .16:.3f});')
+tw(f'tl.to("#a1-fo",{{scale:1.12,transformOrigin:"50% 100%",duration:.22,yoyo:true,repeat:{int(_wd / .22) + 1},ease:"sine.inOut"}},{_w0:.3f});')
+tw(f'tl.to("#a1-fo",{{x:10,duration:.11,yoyo:true,repeat:{int(_wd / .11) + 1},ease:"sine.inOut"}},{_w0:.3f});')
+tw(f'tl.to("#a1-fig",{{rotation:1.6,transformOrigin:"50% 100%",duration:.3,yoyo:true,repeat:{int(_wd / .3) + 1},ease:"sine.inOut"}},{_w0:.3f});')
+for k in range(5):
+    tw(f'tl.fromTo("#a1-bu{k}",{{y:0,opacity:0}},{{keyframes:[{{opacity:1,duration:.15}},{{y:-260,opacity:0,duration:1.1}}],repeat:{int(_wd / 1.25) + 1}}},{_w0 + .2 + k * .23:.3f});')
+for k in range(4):
+    tw(f'tl.fromTo("#a1-sp{k}",{{x:0,y:0,opacity:1}},{{x:{(-1) ** (k + 1) * 50},y:-40,opacity:0,duration:.45,ease:"power1.out",repeat:{int(_wd / .45) + 1}}},{_w0 + k * .11:.3f});')
+for k in range(3):
+    tw(f'tl.fromTo("#a1-st{k}",{{y:60,opacity:0}},{{keyframes:[{{opacity:.8,duration:.5}},{{y:-200,opacity:0,duration:1.3}}],repeat:{int(_wd / 1.8) + 1}}},{_w0 + k * .55:.3f});')
 pop("#a1-wb", t_besser - .5)
 
 # A2 „Bro, lass los“: Schere = kann nicht schneiden ODER Spiegel = h*sslich
