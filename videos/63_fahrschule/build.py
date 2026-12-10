@@ -1263,8 +1263,8 @@ t_schick = ws("Schick"); t_monaten = ws("Monaten"); t_morgen1 = ws("Morgen", t_m
 t_e1 = ws("Erstens"); t_zweite = ws("Zweite", t_e1); t_fahrpr = ws("Fahrprüfung"); t_prozent = ws("Prozent")
 t_e2 = ws("Zweitens"); t_fuenf = ws("FünfPunkte", t_e2); t_raus = ws("raus"); t_klicks = ws("Klicks"); t_genie = ws("Genie")
 t_e3 = ws("Drittens"); t_geld = ws("Geld"); t_euro = ws("Euro"); t_wochen = ws("Wochen")
-t_unddu = ws("Und", t_wochen); t_drei = ws("drei", t_unddu); t_scrollen = ws("Scrollen"); t_lauch = ws("Lauch"); t_morgen2 = ws("Morgen", t_lauch); t_jeden = ws("jeden", t_morgen2)
-t_teil = ws("Teil", t_jeden); t_geheimnis = ws("Geheimnis"); t_alle = ws("Alle", t_geheimnis); t_zwoelf = ws("zwölfhundert"); t_loesung = ws("Lösung"); t_trotzdem = ws("trotzdem", t_loesung); t_durch = ws("durch", t_trotzdem)
+t_unddu = ws("Und", t_wochen); t_drei = ws("drei", t_unddu); t_scrollen = ws("Scrollen"); t_lauch = ws("Lauch"); t_mach = ws("Mach", t_lauch); t_faul = ws("fauler", t_mach); t_bastard_r = ws("Bastard", t_faul); t_morgen2 = t_mach; t_jeden = t_faul
+t_teil = ws("Teil", t_bastard_r); t_geheimnis = ws("Geheimnis"); t_alle = ws("Alle", t_geheimnis); t_zwoelf = ws("zwölfhundert"); t_loesung = ws("Lösung"); t_trotzdem = ws("trotzdem", t_loesung); t_durch = ws("durch", t_trotzdem)
 t_aber = ws("Aber", t_durch); t_trick = ws("Trick")
 t_also = ws("Jeden", t_trick); t_simul = ws("Prüfungssimulation"); t_melde = ws("Erst", t_simul); t_dreimal = ws("anmelden", t_melde)
 t_shout = ws("Und", t_dreimal); t_abend = ws("Abend", t_shout); t_bastard3 = ws("Bastard", t_shout); t_sonst = ws("Sonst")
@@ -1359,11 +1359,14 @@ scr_app = f'<rect x="{_rh[0] - 55}" y="{_rh[1] - 190}" width="110" height="200" 
 R = (ground(1240) + stick("r", 400, 1240, _S, "smug", "hold", moods=("sad",)) + held_phone(_rh[0] + 40, _rh[1] - 70, 1.1, "r-sc", scr_app)
      + g("r-fd", held_phone(_rh[0] + 40, _rh[1] - 70, 1.1, "r-fd2", feed(_rh[0] + 40, _rh[1] - 190, 1.1, 10)), 0)
      + g("r-tm", pill("r-tmp", 720, 420, "⏱ 2 Std. Scrollen", "red", 40, 1), 0)
-     + g("r-bb", sbubble_c(620, 330, "„morgen mach ich weiter …“", 560, 34), 0) + g("r-inf", pill("r-infp", 620, 470, "jeden Tag 🔁", "white", 38, 1), 0) + poke("r-fi"))
+     + g("r-bb", pill("r-bbp", 540, 330, "MACH ENDLICH DIE APP!", "red", 52, 1), 0) + g("r-ic", app_icon(860, 560, 1.4), 0) + poke("r-fi"))
 scene("r", t_unddu - .1, t_teil - .1, R, bg=BG)
 show("#r-fd", t_scrollen - .4); pop("#r-tm", t_scrollen - .3); tw(f'tl.fromTo("#r-fd2",{{y:0}},{{y:-330,duration:1.2,ease:"none",repeat:4}},{t_scrollen - .4:.3f});')
-tw(f'tl.fromTo("#r-fi",{{x:400}},{{x:-120,duration:.3}},{t_lauch - .35:.3f});tl.to("#r-fi",{{x:400,duration:.3}},{t_morgen2 - .3:.3f});')
-hide("#r-tm", t_morgen2 - .3); pop("#r-bb", t_morgen2 - .2); pop("#r-inf", t_jeden - .1)
+tw(f'tl.fromTo("#r-fi",{{x:400}},{{x:-120,duration:.3}},{t_lauch - .35:.3f});tl.to("#r-fi",{{x:400,duration:.3}},{t_mach - .4:.3f});')
+hide("#r-tm", t_mach - .3); hide("#r-fd", t_mach - .2); pop("#r-bb", t_mach - .2, .6, .2); pop("#r-ic", t_mach + .1)
+tw(f'tl.to("#r-ic",{{rotation:10,transformOrigin:"50% 50%",duration:.08,yoyo:true,repeat:9,ease:"sine.inOut"}},{t_mach + .3:.3f});')
+tw(f'tl.set("#r-f-smug",{{opacity:0}},{t_mach:.3f});tl.set("#r-f-sad",{{opacity:1}},{t_mach:.3f});')
+tw(f'tl.fromTo("#r-fi",{{x:400}},{{x:-120,duration:.3}},{t_bastard_r - .35:.3f});')
 
 # G Head Fake: dunkel → alle 1.197 Fragen vorher in der App, mit Lösung → trotzdem durchgefallen
 qrows = "".join(f'<rect x="400" y="{560 + k * 70}" width="210" height="16" rx="8" fill="#D9D4CC"/><circle cx="660" cy="{568 + k * 70}" r="16" fill="#2E9E55"/><path d="M 652 {568 + k * 70} l 6 6 l 10 -12" stroke="#ffffff" stroke-width="4" fill="none"/>' for k in range(6))
@@ -1468,7 +1471,7 @@ punch(t_raus - .1, 1.12, "50% 42%", .9, sound=False); shake(t_raus, 8)
 punch(t_genie - .3, 1.08, "50% 55%", .8, sound=False)
 punch(t_euro - .5, 1.1, "50% 35%", .9, sound=False)
 # Roast
-shake(t_lauch, 10)
+shake(t_lauch, 10); punch(t_mach - .2, 1.1, "50% 30%", .9, sound=False); shake(t_bastard_r, 12)
 # Head Fake
 punch(t_zwoelf - .2, 1.1, "50% 55%", .9, sound=False)
 shake(t_durch, 12)

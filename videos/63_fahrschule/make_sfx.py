@@ -30,6 +30,7 @@ noise(C["t_raus"] - .15, .2, .05, 3, .25)                         # Stempel
 tone(C["t_raus"], 300, 150, .5, .12, .2)                          # Wah
 for k in range(4): tone(C["t_geld"] - .1 + k * .12, 1600, 2000, .08, .05, .04)   # Geld-Klimpern
 whoosh(C["t_lauch"] - .4); tap(C["t_lauch"] - .1)                 # Finger
+noise(C["t_mach"] - .2, .2, .05, 3, .25); whoosh(C["t_bastard_r"] - .4); tap(C["t_bastard_r"] - .1)   # Stempel + Finger
 tone(C["t_teil"], 200, 120, 1.0, .12, .6)                         # Boom (Head Fake)
 noise(C["t_durch"] - .2, .2, .05, 3, .28)                         # Stempel
 tone(C["t_trick"] - .1, 900, 1400, .3, .1, .2)                    # Ding Glühbirne
