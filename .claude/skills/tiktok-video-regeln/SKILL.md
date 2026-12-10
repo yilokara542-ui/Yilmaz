@@ -1,6 +1,6 @@
 ---
 name: tiktok-video-regeln
-description: Verbindliche Regeln für die faceless TikTok-Videos des Users (Alltagstechnik einfach und animiert erklärt). Nutzen, sobald ein Video-Skript, Hook, Storyboard, Bild-/Animations-Prompt, Untertitel, Caption oder eine Video-Idee für den Account geschrieben, geprüft oder überarbeitet wird. Ebenfalls nutzen, wenn der User Feedback zu einem Video/Skript gibt: dann dieses Regelwerk erweitern. Enthält die Formate D „Strichmännchen-Mythos“ (STANDARD für neue Videos seit 22.11.), E „Eisberg“ + Viral-Learnings (Abschnitt 11d, aus viralem Video 02.12.), A „Erklär-Story“, B „Regel-Serie“ (Nacht-Szenario, mehrteilig) und C „Block-Stadt“.
+description: Verbindliche Regeln für die faceless TikTok-Videos des Users (Alltagstechnik einfach und animiert erklärt). Nutzen, sobald ein Video-Skript, Hook, Storyboard, Bild-/Animations-Prompt, Untertitel, Caption oder eine Video-Idee für den Account geschrieben, geprüft oder überarbeitet wird. Ebenfalls nutzen, wenn der User Feedback zu einem Video/Skript gibt: dann dieses Regelwerk erweitern. Enthält **Format H „Mythos-Roast“ (STANDARD ab 10.12., Abschnitt 11g: Viral-Analyse der 3 viralen Videos; kein Eisberg, kein Flüstern)**, die Formate D „Strichmännchen-Mythos“, E „Eisberg“ + Viral-Learnings (Abschnitt 11d, aus viralem Video 02.12.), A „Erklär-Story“, B „Regel-Serie“ (Nacht-Szenario, mehrteilig) und C „Block-Stadt“.
 ---
 
 # TikTok-Video-Regeln – „Alltagstechnik einfach erklärt“
@@ -339,6 +339,48 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 
 **Umsetzungs-Notizen (Video 36, 02.12.):** „Ebenen“ funktionieren auch als **Zeitabschnitte** (z. B. Schulstunden 1. → 6. mit Badge „n. STUNDE · Uhrzeit“ + Mini-Stundenplan oben links). Untertitel: Sätze über ca. 46 Zeichen in zwei Blöcke teilen (bevorzugt nach Komma/Doppelpunkt, Zahl + Einheit nie trennen), max. 2 Zeilen; Schimpfwörter auf Wortebene entfernen. Technik: Szenen-Container-IDs mit Präfix `sc-`, damit sie nie mit Figuren-IDs kollidieren (sonst bewegt/dreht GSAP die ganze Szene).
 
+
+## 11g. VIRAL-ANALYSE 10.12. (3 virale Videos des Accounts vs. Videos 61–63) – STANDARD AB 10.12. (Format H „Mythos-Roast“)
+User: „Das sind die Videos, die viral gegangen sind. Analysiere sie, schau, was in meinen jetzigen Videos anders ist und weshalb sie nicht viral gehen. Mach die Videos ab jetzt so, dass sie viral gehen, aber lass das Flüstern mit der Lippe und den Eisberg weg.“
+Referenzbilder (1 Bild / 2 s): `referenz/viral_10-12_rasieren_mythos.png` (59 s), `referenz/viral_10-12_schlaf_eisberg_teil1.png` (68 s), `referenz/viral_10-12_schlaf_eisberg_teil2.png` (79 s).
+**Wo diese Regeln älteren Abschnitten (11c–11f, Leitfaden `video-gehirn.md`, Feedback-Log) widersprechen, gilt 11g.** Kein Eisberg, **kein Flüstern, keine Lippen-Nahaufnahme** (Payoff wird normal gesprochen → dann Schrei).
+
+### Was die viralen Videos anders machen (Analyse)
+| Merkmal | Virale Videos (Rasieren, Schlaf 1+2) | Videos 61–63 (Friseur, Nachbar, Fahrschul-App) | Folge / Regel |
+|---|---|---|---|
+| **Thema** | Körper-/Alltags-**Mythos, den fast jeder selbst glaubt** (Rasieren macht Bart dicker, Schlaf) – betrifft ~alle täglich | situative Ärger-Themen, die nur eine Teilgruppe betreffen (Friseur-Termin, bohrender Nachbar, Fahrschüler) | Nur Themen, die **≥ 80 % der Leute selbst tun/glauben** + bei denen ein **Irrglaube** aufgedeckt wird |
+| **Hook** | **Frage nach dem Irrglauben**, Bild zeigt genau die Handlung: „Du rasierst deinen Bart und denkst, er kommt dicker zurück?“ / „Du pennst 12 Stunden und wachst auf, als hätte dich ein LKW überfahren?“ | Beleidigung zuerst („Du Bastard machst …“), keine Frage, kein Irrglaube | Hook = **„Du [Handlung] und denkst, [Irrglaube]?“**; Beleidigung erst im **Antwort-Satz** („Nein, du hirntoter Idiot.“, ~4–8 s) |
+| **Inhalt** | erklärt das **WARUM** (Mechanismus) Schritt für Schritt: Haar unter der Haut, stumpfe Kante, Sonne bleicht → Neugier wird befriedigt | Ratschläge/Tipps (ERSTENS/ZWEITENS/DRITTENS), Preise, Regeln | Kern = **1 Mechanismus in 3–5 Bildschritten** + **1–2 Alltags-Analogien** („Ein Haar ist wie ein Bleistift“, Akku 72 % → 39 %, „wie mit 0,5 Promille“) |
+| **Wissenschaft** | **Studie als Mini-Story** mit Jahr, Personen, Ergebnis („1928 getestet. Vier Männer. Fast 100 Jahre her.“, „zwei Wochen nur 6 Stunden schlafen lassen“) | eher nackte Statistik (45 %) | Pro Video **1 kuriose Studie als Geschichte** (wer, wie lange, was kam raus), wenn möglich mit Bild-Gag |
+| **Wende** | **überraschende wahre Ursache** („Rasieren ändert gar nichts. Dicker wird er durch Hormone, weil du älter wirst.“) | moralischer Head Fake („du bist schuld“, „du machst eh nichts“) | Wende bei ~70 % = **„Das wirklich Wichtige ist …“ / ehrliche Einschränkung**, nicht Moralpredigt |
+| **Roasts** | **abwechslungsreich und inhaltsbezogen**: „du hirntoter Idiot“, „du Vollidiot“, „Hohlbirne“, „Und du wirst hässlicher“, „Genau wie du“ (Zocker im Dunkeln), „deine drei Flaumhaare“ – 3–5 pro Video | 8× „Bastard“ (generisch, nutzt sich ab) | **1–2× „Bastard“ + 2–3 spezifische Beobachtungs-Roasts**, die zum Fakt passen (das sind die Lacher, die geteilt werden) |
+| **Bild** | **1 gezeichnetes Bild + max. 1 kurzes Label pro Satz**, neues Bild alle ~2 s, Mikro-Animationen (Uhr dreht, Akku fällt, Sonne bleicht) | viel Text-UI: TIPPS-Box, ERSTENS-Pills, Stempel, Chat-Fenster, Karten | **Metaphern zeichnen statt Text-Karten**; Pills nur für Zahl/Schlüsselwort; keine Tipps-Box |
+| **Steigerung** | Eisberg-Ebenen + immer dunkler (Schlaf) | 3 gleichwertige Tipps (flach) | Eisberg ist raus → **Steigerung über Hintergrund (hell → dunkler) und Eskalation der Fakten** („und das ist noch harmlos“) |
+| **Ende** | **Callback-Roast auf den Hook** („Also hör auf, jeden Morgen deine fünf Haare zu rasieren.“) bzw. Spotlight-Schrei | Flüstern + Schrei + Loop-Satz | **Schrei im Spotlight (ohne Flüstern) → trockener Callback-Satz als letzter Satz** |
+| **Länge/Ton** | 59–79 s, ruhige trockene Stimme, wenig/keine Musik | 62–69 s, Musik | Länge 60–70 s; Musik sehr leise oder weg |
+
+### Format H „Mythos-Roast“ (Ablauf ≈ 60–70 s)
+1. **0–4 s Hook-Frage** zum Irrglauben, Bild = genau diese Handlung (+ Gedankenblase mit dem Irrglauben).
+2. **4–8 s „Nein, du [Roast].“** + kurzer Bild-Gag (Finger/Stempel „NEIN“) + 1 Satz, wer den Mythos erzählt hat.
+3. **8–12 s Open Loop** mit konkretem Versprechen („Und gleich kommt der Arzt, der 50 Jahre lang nur eine Hand …“) + **Share-Zeile mit Verhalten** („Schick das dem, der neben dir ständig …“) + Chat-Handy.
+4. **12–35 s Mechanismus** in 3–5 Bildschritten, mit 1–2 Alltags-Analogien, dazwischen 1 Beobachtungs-Roast.
+5. **35–48 s Studie als Story** (Jahr/Person/Dauer/Ergebnis, Bild-Gag), ggf. dunkler Cutaway-Roast („Genau wie du.“).
+6. **~70 % Wende**: „Aber jetzt kommt der Teil, der dir nicht gefallen wird: …“ → ehrliche Einschränkung / wahre Ursache.
+7. **letzte 8 s:** Schrei-Roast im Spotlight (rot, Schweiß, Finger) → **trockener Callback als letzter Satz**.
+Untertitel weiß mit Kontur (TikTok Sans), Beleidigungen zensiert. Fakten mit Quellen + ehrliche Einschränkung bleiben Pflicht.
+
+### Checkliste Format H
+- [ ] Thema: Mythos, den ≥ 80 % kennen/glauben, Körper/Alltag, Männer + Frauen
+- [ ] Hook-Frage „Du … und denkst …?“ + Bild der Handlung
+- [ ] „Nein, du …“-Roast bei 4–8 s
+- [ ] Open Loop mit konkretem Versprechen + Share-Zeile mit Verhalten bis ~12 s
+- [ ] Mechanismus in Bildschritten + mind. 1 Alltags-Analogie
+- [ ] 1 Studie als Mini-Story
+- [ ] Wende bei ~70 %
+- [ ] 3–5 Roasts, davon max. 2× „Bastard“, Rest spezifisch
+- [ ] Kein Eisberg, kein Flüstern, keine Lippen, keine Tipps-Box
+- [ ] Schrei im Spotlight → Callback-Satz zum Schluss
+
 ## 11e. Format F – „Eisberg-Zweiteiler“ (Referenz: Klo-Eisberg Teil 1 + 2, hochgeladen 06.12.) – STANDARD AB 06.12.
 User: „Analysiere diese zwei Videos und mache die nächsten genauso. Erwähne im Script selbständig passende schlimme Beleidigungen, so wie im Video gezeigt. Stimme ab sofort Holden.“ (→ nach Stimmtest ersetzt durch Rob, siehe Ton-Abschnitt) Referenzbilder (1 Bild/Sek.): `referenz/format_f_klo_teil1_1-3.jpg`, `referenz/format_f_klo_teil2_1-3.jpg`. **Wo diese Regeln den älteren Abschnitten (11c, 11d, Feedback-Log) widersprechen, gilt 11e.**
 
@@ -503,3 +545,4 @@ User: „Analysiere diese zwei Videos und mache die nächsten genauso. Erwähne 
 | 2026-12-10 | Video 63 „Fahrschul-App“ (Thema vom User) | Learnings: (1) **Geflüsterter Payoff max. ~10 Wörter** (z. B. „Jeden Tag eine Prüfungssimulation. Erst nach dreimal Bestehen anmelden.“), sonst liegt das Flüstern > 8 s vor dem Ende. Am besten schon beim ersten Skript so kurz schreiben. (2) Schnittpunkte nicht nur mit silencedetect suchen. Mit `-ss` vor `-i` meldet es Pausen manchmal nicht, deshalb ein RMS-Profil in 20-ms-Schritten (numpy) nutzen. (3) Wörter, die knapp über einen Schnitt hinausreichen, beim Zusammensetzen der Wortliste nicht verlieren. speedseg bricht sonst mit AssertionError ab. (4) Head Fake „Alle Fragen sind vorher bekannt, und du fällst trotzdem durch“ = starkes Muster: **„Die Lösung liegt offen da, und du nutzt sie nicht.“** |
 | 2026-12-10 | Feedback zu Video 63: „Füge in den Sätzen öfter das Wort Bastard ein. Füge an eine passende Stelle den Satz ‚Mach endlich die App, du fauler Bastard‘ ein.“ | **„Bastard“ deutlich öfter einbauen: ~1× pro Abschnitt** (Hook, Share-Zeile „deinem Bastard-Freund“, in jedem Tipp „du Bastard“ / „dich Bastard“, Head Fake, Schrei). Ziel: ~6–8× pro Video statt 2×. Weiterhin keine Beleidigungen gegen geschützte Merkmale, im Untertitel zensiert (B*stard). Vom User vorgegebene Sätze wortgetreu an die thematisch passende Stelle setzen (hier: direkt nach dem Roast) und **im Bild als großen Schlüsselmoment** zeigen (Pill, Pop, Finger). Bei vielen Einfügungen lieber komplett neu einsprechen als 6+ Einzel-Patches. |
 | 2026-12-10 | Feedback zu Video 63: „Ändere den Satz ‚die Theorie machst du mit links‘ zu ‚Die Theorie mach ich schon noch, ich hab ja noch bisschen Zeit‘ + ‚Und das redest du dir jedes Mal wieder ein, du Opfer‘“ | **Selbstlügen in Ich-Form zitieren** (der Zuschauer erkennt seine eigenen Ausreden wieder: „mach ich schon noch, hab ja noch Zeit“), danach **sofort der Roast mit Beleidigung** („… redest du dir jedes Mal wieder ein, du Opfer“). Bild: Ausrede als Sprechblase + Stempel „JEDES MAL“. Tippfehler des Users still korrigieren („bissien“ → „bisschen“). Wenn ein Wunsch das Video über 70 s bringt, die schwächsten Nebensätze kürzen und dem User sagen, welche. |
+| 2026-12-10 | User: virale Videos analysieren, Unterschiede zu den jetzigen Videos finden, ab jetzt viral machen; Flüstern mit Lippe und Eisberg weglassen | Neuer Abschnitt **11g** (Analyse-Tabelle + **Format H „Mythos-Roast“** als neuer Standard). Kernbefunde: universeller Mythos statt Nischen-Ärger, Hook-Frage zum Irrglauben statt Beleidigung zuerst, WARUM-Mechanismus mit Alltags-Analogien statt Tipps, Studie als Mini-Story, abwechslungsreiche inhaltsbezogene Roasts statt 8× „Bastard“, gezeichnete Metaphern statt Text-UI, Callback-Ende. Kein Eisberg, kein Flüstern, keine Lippen. |
