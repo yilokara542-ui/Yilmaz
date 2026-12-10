@@ -1258,10 +1258,10 @@ def stamp(gid, x, y, txt, size=64, rot=-12, op=0):
 
 
 # ================= CUES =================
-t_app = ws("Fahrschul"); t_couch = ws("Couch"); t_scroll = ws("scrollst"); t_links = ws("links"); t_und_e = ws("Und", t_links); t_ende = ws("Ende", t_und_e); t_packst = ws("packst")
+t_app = ws("Fahrschul"); t_couch = ws("Couch"); t_scroll = ws("scrollst"); t_theorie = ws("Theorie", t_couch); t_zeit = ws("Zeit", t_theorie); t_jedes = ws("jedes", t_zeit); t_opfer = ws("Opfer", t_jedes); t_links = t_opfer; t_und_e = ws("Und", t_opfer); t_ende = ws("Ende", t_und_e); t_packst = ws("packst")
 t_schick = ws("Schick"); t_monaten = ws("Monaten"); t_morgen1 = ws("Morgen", t_monaten)
 t_e1 = ws("Erstens"); t_zweite = ws("Zweite", t_e1); t_fahrpr = ws("Fahrprüfung"); t_prozent = ws("Prozent")
-t_e2 = ws("Zweitens"); t_fuenf = ws("FünfPunkte", t_e2); t_raus = ws("raus"); t_klicks = ws("Klicks"); t_genie = ws("Genie")
+t_e2 = ws("Zweitens"); t_fuenf = ws("FünfPunkte", t_e2); t_raus = ws("raus"); t_klicks = t_raus + .6; t_genie = t_raus + .8
 t_e3 = ws("Drittens"); t_geld = ws("Geld"); t_euro = ws("Euro"); t_wochen = ws("Wochen")
 t_unddu = ws("Und", t_wochen); t_drei = ws("drei", t_unddu); t_scrollen = ws("Scrollen"); t_lauch = ws("Lauch"); t_mach = ws("Mach", t_lauch); t_faul = ws("fauler", t_mach); t_bastard_r = ws("Bastard", t_faul); t_morgen2 = t_mach; t_jeden = t_faul
 t_teil = ws("Teil", t_bastard_r); t_geheimnis = ws("Geheimnis"); t_alle = ws("Alle", t_geheimnis); t_zwoelf = ws("zwölfhundert"); t_loesung = ws("Lösung"); t_trotzdem = ws("trotzdem", t_loesung); t_durch = ws("durch", t_trotzdem)
@@ -1296,11 +1296,12 @@ def a1_anim(p, t0, t1):
 a1_anim("a1", 0, t_couch - .1)
 
 # C Couch: „Du liegst auf der Couch, scrollst stundenlang Videos und denkst, die Theorie machst du mit links“
-C_ = (ground(1240) + sofa_fig("cf", 540, 1240, 1.35, "smug", True) + g("c-l", pill("c-lp", 540, 380, "Theorie? Mach ich mit links 😎", "white", 40, 1), 0)
-      + g("c-cl", clock(860, 470, 90, 2, 40), 0))
+C_ = (ground(1240) + sofa_fig("cf", 540, 1240, 1.35, "smug", True) + g("c-l", sbubble_c(540, 470, "„hab ja noch Zeit 😌“", 560, 42), 0) + stamp("c-st", 540, 300, "JEDES MAL 🔁", 60, -8)
+      + g("c-cl", clock(860, 760, 80, 2, 40), 0))
 scene("c", t_couch - .1, t_und_e - .1, C_, bg=BG)
 pop("#c-cl", t_scroll); tw(f'tl.to("#c-cl",{{rotation:360,transformOrigin:"50% 50%",duration:1.2,ease:"none"}},{t_scroll + .2:.3f});')
-pop("#c-l", t_links - .5)
+pop("#c-l", t_theorie - .3)
+tw(f'tl.fromTo("#c-st",{{opacity:0,scale:2.2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_jedes - .1:.3f});')
 
 # T1 Big Question: „Und am Ende sag ich dir, wie du sie beim ersten Mal packst“
 T1 = (ground(1240) + stick("t1", 380, 1240, _S, "smug", "down") + g("t1-l", pill("t1-lp", 540, 330, "am Ende", "lila", 48, 1), 0)
@@ -1337,11 +1338,10 @@ sheet = (f'<rect x="200" y="470" width="680" height="600" rx="18" fill="#ffffff"
          + "".join(f'<rect x="250" y="{y}" width="{440 - (k % 3) * 60}" height="18" rx="9" fill="#D9D4CC"/><circle cx="790" cy="{y + 9}" r="22" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(790, y + 19, "5" if k in (1, 4) else str(2 + k % 3), 24, INK, 900) for k, y in enumerate(_rows)))
 P2 = (steps_card(2) + pill("p2-l", 540, 330, "ZWEITENS", "red", 52, 1) + sheet
       + "".join(g(f"p2-x{j}", f'<path d="M 690 {_rows[k] - 14} L 740 {_rows[k] + 32} M 740 {_rows[k] - 14} L 690 {_rows[k] + 32}" stroke="{RED}" stroke-width="10" stroke-linecap="round"/><circle cx="790" cy="{_rows[k] + 9}" r="22" fill="none" stroke="{RED}" stroke-width="6"/>', 0) for j, k in enumerate((1, 4)))
-      + stamp("p2-st", 540, 800, "DURCHGEFALLEN", 62) + g("p2-k", pill("p2-kp", 540, 1160, "nur 2 Klicks 🖱️", "white", 44, 1), 0))
+      + stamp("p2-st", 540, 800, "DURCHGEFALLEN", 62))
 scene("p2", t_e2 - .1, t_e3 - .1, P2, bg=BG)
 pop("#p2-x0", t_fuenf + .1, .5, .2); pop("#p2-x1", t_fuenf + .6, .5, .2)
 tw(f'tl.fromTo("#p2-st",{{opacity:0,scale:2.2,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.2,ease:"power4.in"}},{t_raus - .15:.3f});')
-pop("#p2-k", t_klicks - .3)
 
 # P3 Drittens: Geld fliegt aus dem Geldbeutel, 2 Wochen warten
 P3 = (steps_card(3) + pill("p3-l", 540, 330, "DRITTENS", "red", 52, 1)
@@ -1462,13 +1462,12 @@ for k, (sid, t0, t1, *_r) in enumerate(SCENES):
 
 # Leitfaden 7: ruhig, bei Beleidigungen/Pointen zieht die Kamera ans Männchen heran
 creep(.2, t_couch - .3, 1.06, "40% 45%")
-punch(t_links - .4, 1.1, "50% 40%", .9, sound=False)
+punch(t_opfer - .3, 1.12, "50% 40%", .9, sound=False); shake(t_opfer, 10)
 creep(t_und_e, t_schick - .3, 1.06, "55% 45%")
 punch(t_morgen1 - .3, 1.1, "40% 45%", 1.0, sound=False)
 # Tipps
 punch(t_prozent - .5, 1.1, "50% 62%", .9, sound=False)
 punch(t_raus - .1, 1.12, "50% 42%", .9, sound=False); shake(t_raus, 8)
-punch(t_genie - .3, 1.08, "50% 55%", .8, sound=False)
 punch(t_euro - .5, 1.1, "50% 35%", .9, sound=False)
 # Roast
 shake(t_lauch, 10); punch(t_mach - .2, 1.1, "50% 30%", .9, sound=False); shake(t_bastard_r, 12)

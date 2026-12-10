@@ -70,3 +70,24 @@ Und du? Du öffnest die App, machst drei Fragen und belohnst dich mit zwei Stund
 [serious] Und jetzt kommt der Teil, der dir nicht gefallen wird: Die Prüfung ist kein Geheimnis. Alle Fragen stehen vorher in deiner App. Fast zwölfhundert Stück, mit Lösung. Du kannst jede Antwort vorher üben und fällst trotzdem durch, du Bastard.
 Aber es gibt einen Trick.
 [whispers] Jeden Tag eine Prüfungssimulation. Erst nach dreimal Bestehen anmelden. [shouting] Und nicht erst am Abend davor, du Bastard! [normal] Sonst heißt es wieder:
+
+
+---
+
+## Version 3 (10.12.): neuer Couch-Satz
+**Feedback:** Statt „die Theorie machst du mit links“ → „Die Theorie mach ich schon noch, ich hab ja noch bisschen Zeit.“ + „Und das redest du dir jedes Mal wieder ein, du Opfer.“
+- Wortgetreu eingesprochen („bissien“ → „bisschen“). Bild: Sprechblase „hab ja noch Zeit 😌“, Stempel „JEDES MAL 🔁“, Zoom + Wackeln bei „du Opf*r“.
+- Damit die Länge ≤ 70 s bleibt: „stundenlang“ und „Egal, wie gut der Rest war. Das sind zwei Klicks, du Genie.“ entfernt.
+
+**Gemessen:** 68.8 s · 211 Wörter · Big Question 11.3 s · Share 20 % · Head Fake 73 % · Flüstern 8.3 s / Schreien 4.1 s vor Ende · Loop ✅
+
+**Skript:**
+Du Bastard machst deine Fahrschul-App nicht. [laughs] ... [dry] Du liegst auf der Couch, scrollst Videos und denkst: Die Theorie mach ich schon noch, ich hab ja noch bisschen Zeit. Und das redest du dir jedes Mal wieder ein, du Opfer. Und am Ende sag ich dir, wie du sie beim ersten Mal packst.
+Schick das deinem Bastard-Freund, der seit drei Monaten sagt: Morgen fang ich mit der App an.
+Erstens: Fast jeder Zweite fällt durch die Theorie. Nicht die Fahrprüfung, du Bastard. Die Theorie. Beim Auto-Führerschein waren es zuletzt fünfundvierzig Prozent.
+Zweitens: Zwei falsche Fünf-Punkte-Fragen, und du Bastard bist raus.
+Drittens: Jeder neue Versuch kostet dich Bastard wieder Geld. Prüfungsgebühr plus Fahrschule, oft über hundert Euro. Und dazwischen wartest du meistens zwei Wochen.
+Und du? Du öffnest die App, machst drei Fragen und belohnst dich mit zwei Stunden Scrollen, du Lauch. Mach endlich die App, du fauler Bastard.
+[serious] Und jetzt kommt der Teil, der dir nicht gefallen wird: Die Prüfung ist kein Geheimnis. Alle Fragen stehen vorher in deiner App. Fast zwölfhundert Stück, mit Lösung. Du kannst jede Antwort vorher üben und fällst trotzdem durch, du Bastard.
+Aber es gibt einen Trick.
+[whispers] Jeden Tag eine Prüfungssimulation. Erst nach dreimal Bestehen anmelden. [shouting] Und nicht erst am Abend davor, du Bastard! [normal] Sonst heißt es wieder:

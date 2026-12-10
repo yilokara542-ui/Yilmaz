@@ -24,6 +24,7 @@ def sting(t0, g=.35):
     add(t0, g*(np.sin(2*np.pi*55*x) + .5*np.sin(2*np.pi*82*x))*np.exp(-x*2.5)); noise(t0, .2, .05, 4, g*.6)
 # Leitfaden 9: Effekte nur bei bestimmten Ereignissen, nie rhythmisch
 pop(.4, 1200, .07); pop(2.2, 1200, .07)                           # App-Benachrichtigung
+noise(C["t_jedes"] - .1, .2, .05, 3, .25)                         # Stempel JEDES MAL
 for k in ("t_e1", "t_e2", "t_e3"): tone(C[k], 600, 900, .25, .12, .15)   # Ding
 tone(C["t_prozent"] - .5, 300, 700, .4, .1, .2)                   # Riser vor Zahl
 noise(C["t_raus"] - .15, .2, .05, 3, .25)                         # Stempel
