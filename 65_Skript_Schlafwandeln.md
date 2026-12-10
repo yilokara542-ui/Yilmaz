@@ -36,3 +36,9 @@ Zweitausendfünf in London: Feuerwehrleute finden ein fünfzehnjähriges Mädche
 **Caption:** Schick das dem, der nachts durch die Wohnung geistert 😴🚶 #schlafwandeln #mythos #wusstestdu #fürdich #schlaf
 **Angepinnter Kommentar:** Wer von euch schlafwandelt? Was war das Krasseste? 👇
 **YouTube-Titel:** Darf man Schlafwandler wecken? Ein Mädchen wachte auf einem 40-m-Kran auf 😴
+
+
+---
+
+## Version 2 (10.12.)
+**Feedback:** Schlafwandler am Anfang besser erkennbar machen. **Umsetzung:** Arme steif nach vorne, gestreifter Schlafanzug, Schlafmütze mit Bommel, Augen zu, Mund offen, Gang mit wechselnden Beinen, größeres Zzz; Nacht-Raum (bläulich, Fenster mit Mond); Label „schlafwandelt 😴“. Neue Figur auch in „1 von 14“, Treppe und Bett-Szene.

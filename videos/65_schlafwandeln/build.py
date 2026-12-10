@@ -1219,13 +1219,36 @@ def stamp(gid, x, y, txt, size=64, rot=-12, op=0):
     return g(gid, f'<g transform="rotate({rot} {x} {y})"><rect x="{x - w / 2:.0f}" y="{y - size * .9:.0f}" width="{w:.0f}" height="{size * 1.6:.0f}" rx="14" fill="none" stroke="{RED}" stroke-width="10"/>' + text(x, y + size * .3, txt, size, RED, 900) + '</g>', op)
 
 
-def sleepwalker(fid, x, y, s=1.0):
-    """Schlafwandler: Arme nach vorne, Augen zu (Striche), Mund offen."""
-    hx, hy = x, y - 418 * s
-    return (stick(fid, x, y, s, "smile", "both")
-            + f'<circle cx="{hx}" cy="{hy}" r="{50 * s:.0f}" fill="#ffffff"/>'
-            + f'<path d="M {hx - 30 * s:.0f} {hy - 8 * s:.0f} q {10 * s:.0f} {8 * s:.0f} {20 * s:.0f} 0 M {hx + 10 * s:.0f} {hy - 8 * s:.0f} q {10 * s:.0f} {8 * s:.0f} {20 * s:.0f} 0" stroke="{INK}" stroke-width="{5 * s:.1f}" fill="none" stroke-linecap="round"/>'
-            + f'<ellipse cx="{hx}" cy="{hy + 24 * s:.0f}" rx="{9 * s:.0f}" ry="{6 * s:.0f}" fill="{INK}"/>')
+def sleepwalker(fid, x, y, s=1.0, facing=-1, col=None):
+    """Schlafwandler (Feedback 10.12.: sofort erkennbar): Arme STEIF nach vorne ausgestreckt (Laufrichtung),
+    gestreifter Schlafanzug, Schlafmütze mit Bommel, Augen zu, Mund offen. Beine als eigene Gruppen ({fid}-l1/-l2) zum Laufen.
+    facing = -1 läuft nach links, +1 nach rechts. (x,y) = Füße."""
+    c = col or INK
+    P = lambda px, py: f"{x + px * s * (-facing if False else 1):.1f} {y + py * s:.1f}"
+    f = facing
+    sw = 19 * s
+    hip = (x, y - 200 * s); sh = (x, y - 340 * s); hd = (x, y - 418 * s)
+    legs = "".join(f'<g id="{fid}-l{k + 1}"><path d="M {hip[0]:.1f} {hip[1]:.1f} L {x + d * 34 * s:.1f} {y:.1f}" stroke="{c}" stroke-width="{sw:.1f}" stroke-linecap="round"/></g>' for k, d in enumerate((-1, 1)))
+    torso = f'<line x1="{x}" y1="{hip[1]:.1f}" x2="{x}" y2="{sh[1] - 18 * s:.1f}" stroke="{c}" stroke-width="{sw:.1f}" stroke-linecap="round"/>'
+    pj = (f'<path d="M {x - 52 * s:.1f} {y - 352 * s:.1f} L {x + 52 * s:.1f} {y - 352 * s:.1f} L {x + 46 * s:.1f} {y - 190 * s:.1f} L {x - 46 * s:.1f} {y - 190 * s:.1f} Z" fill="#CFE2F7" stroke="{c}" stroke-width="{5 * s:.1f}" stroke-linejoin="round"/>'
+          + "".join(f'<line x1="{x - 50 * s + k * 20 * s:.1f}" y1="{y - 350 * s:.1f}" x2="{x - 44 * s + k * 18 * s:.1f}" y2="{y - 192 * s:.1f}" stroke="#7FA9DA" stroke-width="{6 * s:.1f}"/>' for k in range(1, 5)))
+    arms = "".join(f'<path d="M {x:.1f} {sh[1] + dy * s:.1f} L {x + f * 175 * s:.1f} {sh[1] + dy * s - 6 * s:.1f}" stroke="{c}" stroke-width="{sw:.1f}" stroke-linecap="round"/>'
+                   f'<circle cx="{x + f * 175 * s:.1f}" cy="{sh[1] + dy * s - 6 * s:.1f}" r="{12 * s:.1f}" fill="{c}"/>' for dy in (0, 22))
+    head = f'<circle cx="{hd[0]}" cy="{hd[1]:.1f}" r="{58 * s:.1f}" fill="#ffffff" stroke="{c}" stroke-width="{11 * s:.1f}"/>'
+    eyes = f'<path d="M {x - 30 * s:.1f} {hd[1] - 8 * s:.1f} q {10 * s:.1f} {9 * s:.1f} {20 * s:.1f} 0 M {x + 10 * s:.1f} {hd[1] - 8 * s:.1f} q {10 * s:.1f} {9 * s:.1f} {20 * s:.1f} 0" stroke="{c}" stroke-width="{5 * s:.1f}" fill="none" stroke-linecap="round"/>'
+    mouth = f'<ellipse cx="{x}" cy="{hd[1] + 26 * s:.1f}" rx="{10 * s:.1f}" ry="{8 * s:.1f}" fill="{c}"/>'
+    cap = (f'<path d="M {x - 60 * s:.1f} {hd[1] - 20 * s:.1f} Q {x - 10 * s:.1f} {hd[1] - 110 * s:.1f} {x + 50 * s * -f:.1f} {hd[1] - 120 * s:.1f} Q {x + 30 * s:.1f} {hd[1] - 70 * s:.1f} {x + 60 * s:.1f} {hd[1] - 20 * s:.1f} Z" fill="#7FA9DA" stroke="{c}" stroke-width="{5 * s:.1f}" stroke-linejoin="round"/>'
+           f'<rect x="{x - 64 * s:.1f}" y="{hd[1] - 34 * s:.1f}" width="{128 * s:.1f}" height="{22 * s:.1f}" rx="{10 * s:.1f}" fill="#ffffff" stroke="{c}" stroke-width="{5 * s:.1f}"/>'
+           f'<circle cx="{x + 52 * s * -f:.1f}" cy="{hd[1] - 120 * s:.1f}" r="{16 * s:.1f}" fill="#ffffff" stroke="{c}" stroke-width="{5 * s:.1f}"/>')
+    return f'<g id="{fid}"><g id="{fid}-b">{legs}{torso}{pj}{arms}{head}{eyes}{mouth}{cap}</g></g>'
+
+
+def sw_walk(fid, t0, t1, x, s=1.0, period=.55):
+    """Schlafwandler-Gang: Beine schwingen abwechselnd, Körper wippt leicht."""
+    n = max(1, int((t1 - t0) / period))
+    for k, a in enumerate((14, -14)):
+        tw(f'tl.fromTo("#{fid}-l{k + 1}",{{rotation:{-a}}},{{rotation:{a},svgOrigin:"{x} {1240 - 200 * s:.0f}",duration:{period:.2f},yoyo:true,repeat:{n},ease:"sine.inOut"}},{t0:.3f});')
+    tw(f'tl.to("#{fid}-b",{{y:-8,duration:{period / 2:.2f},yoyo:true,repeat:{n * 2},ease:"sine.inOut"}},{t0:.3f});')
 
 
 def zzz_grp(gid, x, y, s=1.0, col=LILA):
@@ -1296,12 +1319,18 @@ KEY_POPS.update({"#n-st", "#m1-1", "#u-40", "#k4-bb"})
 # ================= SZENEN =================
 _S = 1.45
 # A1 Hook: Schlafwandler läuft durchs Bild, Zuschauer geschockt mit Gedankenblase „Herzinfarkt?“
-A1 = (ground(1240) + stick("a1v", 230, 1240, 1.15, "shock", "down")
-      + g("a1-sw", sleepwalker("a1s", 760, 1240, 1.3) + zzz_grp("a1-z", 840, 600, 1.0), 1)
-      + g("a1-th", f'<ellipse cx="320" cy="360" rx="230" ry="150" fill="#ffffff" stroke="{INK}" stroke-width="6"/><circle cx="260" cy="540" r="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="245" cy="590" r="12" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
-          + heart_ok(250, 360, .8) + f'<path d="M 250 300 l -16 40 l 26 14 l -16 44" stroke="{INK}" stroke-width="7" fill="none"/>' + text(400, 380, "?", 80, LILA, 900) + text(320, 460, "Herzinfarkt?", 36, RED, 900), 0))
-scene("a1", 0, t_nein - .1, A1, bg=BG)
-tw(f'tl.fromTo("#a1-sw",{{x:120}},{{x:-60,duration:{t_nein:.2f},ease:"none"}},0);')
+A1 = (f'<rect x="-60" y="-60" width="1200" height="2040" fill="#D5DCEB"/>' + ground(1240)
+      + f'<rect x="700" y="150" width="260" height="300" rx="10" fill="#2D3550" stroke="{INK}" stroke-width="8"/><line x1="830" y1="150" x2="830" y2="450" stroke="{INK}" stroke-width="6"/><line x1="700" y1="300" x2="960" y2="300" stroke="{INK}" stroke-width="6"/>'
+      + f'<circle cx="890" cy="220" r="36" fill="#F4E6A8"/>' + "".join(f'<circle cx="{cx}" cy="{cy}" r="4" fill="#ffffff"/>' for cx, cy in ((740, 190), (780, 260), (760, 380), (900, 400)))
+      + stick("a1v", 200, 1240, 1.1, "shock", "down")
+      + g("a1-sw", sleepwalker("a1s", 700, 1240, 1.3, -1) + zzz_grp("a1-z", 790, 610, 1.0), 1)
+      + g("a1-lb", pill("a1-lbp", 480, 170, "schlafwandelt 😴", "lila", 36, 1), 0)
+      + g("a1-th", f'<ellipse cx="300" cy="360" rx="230" ry="150" fill="#ffffff" stroke="{INK}" stroke-width="6"/><circle cx="240" cy="540" r="20" fill="#ffffff" stroke="{INK}" stroke-width="5"/><circle cx="225" cy="590" r="12" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
+          + heart_ok(230, 360, .8) + f'<path d="M 230 300 l -16 40 l 26 14 l -16 44" stroke="{INK}" stroke-width="7" fill="none"/>' + text(380, 380, "?", 80, LILA, 900) + text(300, 460, "Herzinfarkt?", 36, RED, 900), 0))
+scene("a1", 0, t_nein - .1, A1, bg="#D5DCEB")
+sw_walk("a1s", 0, t_nein, 700, 1.3)
+pop("#a1-lb", .6)
+tw(f'tl.fromTo("#a1-sw",{{x:160}},{{x:-40,duration:{t_nein:.2f},ease:"none"}},0);')
 tw(f'tl.fromTo("#a1-z",{{opacity:.3,y:10}},{{opacity:1,y:-10,duration:.8,yoyo:true,repeat:{int(t_nein / .8)},ease:"sine.inOut"}},0);')
 pop("#a1-th", t_herz - .6)
 
@@ -1381,14 +1410,14 @@ hide("#u-z", t_sanft - .1); pop("#u-wake", t_sanft, .5, .2)
 
 # G Wende: Gefährlich ist, ihn laufen zu lassen – Treppe, Fenster, Haustür
 G_ = (g("g-bg", f'<rect width="1080" height="1920" fill="#3A3A44"/>', 0) + ground(1240) + stick("g", 540, 1240, _S, "sad", "down")
-      + g("g-c", f'<rect width="1080" height="1920" fill="{BG}"/>' + stairs(470, 840, 5) + g("g-sw", sleepwalker("gsw", 380, 840, .9), 1)
-          + f'<path d="M 430 760 L 560 760" stroke="{RED}" stroke-width="10" stroke-dasharray="20 14"/>'
+      + g("g-c", f'<rect width="1080" height="1920" fill="{BG}"/>' + stairs(470, 840, 5) + g("g-sw", sleepwalker("gsw", 380, 840, .9, 1), 1)
           + g("g-i", f'<rect x="120" y="300" width="200" height="200" rx="10" fill="#DCEEF7" stroke="{INK}" stroke-width="7"/><line x1="220" y1="300" x2="220" y2="500" stroke="{INK}" stroke-width="6"/>' + text(220, 560, "Fenster", 32, RED, 900)
               + f'<rect x="760" y="280" width="180" height="300" rx="10" fill="#8B5A2B" stroke="{INK}" stroke-width="7"/><circle cx="910" cy="440" r="12" fill="{YEL}"/>' + text(850, 640, "Haustür", 32, RED, 900), 0)
           + text(640, 1200, "Treppe", 34, RED, 900), 0))
 scene("g", t_teil - .1, t_shout - .05, G_, bg="#D2CDC6")
 tw(f'tl.to("#g-bg",{{opacity:.85,duration:{max(.6, t_gef2 - t_teil - .3):.2f}}},{t_teil:.3f});')
-show("#g-c", t_gef2 + .6); tw(f'tl.fromTo("#g-sw",{{x:0}},{{x:120,duration:1.6,ease:"none"}},{t_laufen - .3:.3f});'); pop("#g-i", t_treppen + .2)
+show("#g-c", t_gef2 + .6); tw(f'tl.fromTo("#g-sw",{{x:0}},{{x:120,duration:1.6,ease:"none"}},{t_laufen - .3:.3f});')
+sw_walk("gsw", t_laufen - .3, t_laufen + 1.3, 380, .9); pop("#g-i", t_treppen + .2)
 
 # K4 Schrei: Spotlight, rot, Schweiß, Finger
 _K = _S; _hx, _hy = 540, 1240 - 418 * _K
@@ -1402,11 +1431,12 @@ pop("#k4-sw", t_shout + .3); tw(f'tl.to("#k4-sw",{{y:30,duration:.5,yoyo:true,re
 tw(f'tl.fromTo("#k4-fi",{{x:400}},{{x:-60,duration:.3}},{t_bastard3 - .35:.3f});')
 
 # E Callback: sanft ins Bett bringen, morgen früh auslachen
-E_ = (bed2(700, 1160, 520) + g("e-sw", sleepwalker("esw", 330, 1240, 1.1), 1) + stick("ev", 160, 1240, 1.0, "smile", "hold")
+E_ = (bed2(700, 1160, 520) + g("e-sw", sleepwalker("esw", 330, 1240, 1.1, 1), 1) + stick("ev", 160, 1240, 1.0, "smile", "hold")
       + g("e-m", f'<rect width="1080" height="1920" fill="#FFF6DE"/>' + f'<circle cx="880" cy="260" r="90" fill="{YEL}" stroke="{INK}" stroke-width="6"/>' + ground(1240)
           + stick("el", 300, 1240, 1.2, "laugh", "both") + text(300, 640, "HAHA", 56, RED, 900) + stick("ed", 760, 1240, 1.2, "dumb", "shrug") + qmark(900, 640, 80), 0))
 scene("e", t_ruhig - .1, TOTAL, E_, bg=BG)
 tw(f'tl.to("#e-sw",{{x:260,duration:1.4,ease:"power1.inOut"}},{t_ruhig:.3f});')
+sw_walk("esw", t_ruhig, t_ruhig + 1.4, 330, 1.1)
 show("#e-m", t_morgen2 - .2)
 
 
