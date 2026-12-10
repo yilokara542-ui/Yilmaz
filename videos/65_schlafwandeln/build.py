@@ -1243,11 +1243,13 @@ def sleepwalker(fid, x, y, s=1.0, facing=-1, col=None):
     return f'<g id="{fid}"><g id="{fid}-b">{legs}{torso}{pj}{arms}{head}{eyes}{mouth}{cap}</g></g>'
 
 
-def sw_walk(fid, t0, t1, x, s=1.0, period=.55):
-    """Schlafwandler-Gang: Beine schwingen abwechselnd, Körper wippt leicht."""
+def sw_walk(fid, t0, t1, x, s=1.0, period=.55, base_y=1240):
+    """Schlafwandler-Gang: Beine schwingen abwechselnd um die HÜFTE (svgOrigin in Start- UND Zielwert), Körper wippt leicht."""
     n = max(1, int((t1 - t0) / period))
-    for k, a in enumerate((14, -14)):
-        tw(f'tl.fromTo("#{fid}-l{k + 1}",{{rotation:{-a}}},{{rotation:{a},svgOrigin:"{x} {1240 - 200 * s:.0f}",duration:{period:.2f},yoyo:true,repeat:{n},ease:"sine.inOut"}},{t0:.3f});')
+    hip = f"{x} {base_y - 200 * s:.0f}"
+    for k, a in enumerate((10, -10)):
+        tw(f'tl.fromTo("#{fid}-l{k + 1}",{{rotation:{-a},svgOrigin:"{hip}"}},{{rotation:{a},svgOrigin:"{hip}",duration:{period:.2f},yoyo:true,repeat:{n},ease:"sine.inOut",immediateRender:false}},{t0:.3f});')
+    tw(f'tl.to("#{fid}-l1,#{fid}-l2",{{rotation:0,svgOrigin:"{hip}",duration:.2}},{t0 + (n + 1) * period:.3f});')
     tw(f'tl.to("#{fid}-b",{{y:-8,duration:{period / 2:.2f},yoyo:true,repeat:{n * 2},ease:"sine.inOut"}},{t0:.3f});')
 
 
@@ -1401,23 +1403,23 @@ U_ = (f'<rect x="0" y="0" width="1080" height="1240" fill="#2D3550"/>' + "".join
       + f'<circle cx="900" cy="170" r="60" fill="#F4E6A8"/>' + "".join(f'<rect x="{x}" y="{1240 - h}" width="120" height="{h}" fill="#1F2438" stroke="#0E1020" stroke-width="4"/>' for x, h in ((-20, 260), (110, 380), (700, 300), (830, 420), (960, 340)))
       + crane(420, 1240, 1.0) + g("u-g", tiny_sleeper(380, 330, 1.2), 1) + zzz_grp("u-z", 420, 250, .8, "#CDB6EF")
       + g("u-y", pill("u-yp", 760, 520, "London, 2005", "white", 40, 1), 0) + g("u-40", pill("u-40p", 760, 640, "40 m hoch", "red", 48, 1), 0)
-      + g("u-ff", firefighter("uff", 760, 1240, 1.0) + f'<rect x="{hand_pos(760, 1240, 1.0, "hold")[0] - 10}" y="{hand_pos(760, 1240, 1.0, "hold")[1] - 70}" width="44" height="76" rx="8" fill="#2B2B35" stroke="{INK}" stroke-width="4"/>', 0)
-      + g("u-ring", text(880, 760, "📞 Mama", 40, "#ffffff", 900), 0) + g("u-wake", text(470, 300, "!?", 54, YEL, 900), 0))
+      + g("u-ff", firefighter("uff", 560, 310, .3) + f'<rect x="{hand_pos(560, 310, .3, "hold")[0] - 3:.0f}" y="{hand_pos(560, 310, .3, "hold")[1] - 22:.0f}" width="14" height="24" rx="3" fill="#2B2B35" stroke="{INK}" stroke-width="2"/>', 0)
+      + g("u-ring", text(620, 170, "📞 Mama", 34, "#ffffff", 900), 0) + g("u-arr", f'<path d="M 760 400 Q 700 360 640 330" stroke="#ffffff" stroke-width="5" fill="none" stroke-dasharray="10 8"/>' + text(780, 430, "Feuerwehrmann", 30, "#ffffff", 900), 0) + g("u-wake", text(470, 300, "!?", 54, YEL, 900), 0))
 scene("u", t_2005 - .1, t_teil - .1, U_, bg="#2D3550")
-pop("#u-y", t_2005); pop("#u-40", t_vierzig2 - .2, .6, .2); pop("#u-ff", t_feuerw - .3); pop("#u-ring", t_handy)
+pop("#u-y", t_2005); pop("#u-40", t_vierzig2 - .2, .6, .2); pop("#u-ff", t_feuerw - .3); pop("#u-arr", t_feuerw - .2); pop("#u-ring", t_handy)
 tw(f'tl.to("#u-ring",{{x:8,duration:.06,yoyo:true,repeat:15}},{t_handy + .2:.3f});')
 hide("#u-z", t_sanft - .1); pop("#u-wake", t_sanft, .5, .2)
 
 # G Wende: Gefährlich ist, ihn laufen zu lassen – Treppe, Fenster, Haustür
 G_ = (g("g-bg", f'<rect width="1080" height="1920" fill="#3A3A44"/>', 0) + ground(1240) + stick("g", 540, 1240, _S, "sad", "down")
-      + g("g-c", f'<rect width="1080" height="1920" fill="{BG}"/>' + stairs(470, 840, 5) + g("g-sw", sleepwalker("gsw", 380, 840, .9, 1), 1)
+      + g("g-c", f'<rect width="1080" height="1920" fill="{BG}"/>' + f'<rect x="60" y="840" width="420" height="30" fill="#E4D6C5" stroke="{INK}" stroke-width="5"/>' + stairs(470, 840, 5) + g("g-sw", sleepwalker("gsw", 380, 840, .9, 1), 1)
           + g("g-i", f'<rect x="120" y="300" width="200" height="200" rx="10" fill="#DCEEF7" stroke="{INK}" stroke-width="7"/><line x1="220" y1="300" x2="220" y2="500" stroke="{INK}" stroke-width="6"/>' + text(220, 560, "Fenster", 32, RED, 900)
               + f'<rect x="760" y="280" width="180" height="300" rx="10" fill="#8B5A2B" stroke="{INK}" stroke-width="7"/><circle cx="910" cy="440" r="12" fill="{YEL}"/>' + text(850, 640, "Haustür", 32, RED, 900), 0)
           + text(640, 1200, "Treppe", 34, RED, 900), 0))
 scene("g", t_teil - .1, t_shout - .05, G_, bg="#D2CDC6")
 tw(f'tl.to("#g-bg",{{opacity:.85,duration:{max(.6, t_gef2 - t_teil - .3):.2f}}},{t_teil:.3f});')
-show("#g-c", t_gef2 + .6); tw(f'tl.fromTo("#g-sw",{{x:0}},{{x:120,duration:1.6,ease:"none"}},{t_laufen - .3:.3f});')
-sw_walk("gsw", t_laufen - .3, t_laufen + 1.3, 380, .9); pop("#g-i", t_treppen + .2)
+show("#g-c", t_gef2 + .6); tw(f'tl.fromTo("#g-sw",{{x:0}},{{x:80,duration:1.6,ease:"none"}},{t_laufen - .3:.3f});')
+sw_walk("gsw", t_laufen - .3, t_laufen + 1.3, 380, .9, .55, 840); pop("#g-i", t_treppen + .2)
 
 # K4 Schrei: Spotlight, rot, Schweiß, Finger
 _K = _S; _hx, _hy = 540, 1240 - 418 * _K
