@@ -1226,17 +1226,35 @@ def drill(x, y, s=1.0, rot=0, gid_bit=None, flip=False):
             f'<rect x="-6" y="-30" width="16" height="26" rx="4" fill="{RED}" stroke="{INK}" stroke-width="3"/></g>')
 
 
-def belly(x, y, s=1.0):
-    """Bauch über den Strichmännchen-Körper (Füße bei x,y)."""
-    return f'<ellipse cx="{x + 14 * s}" cy="{y - 262 * s}" rx="{68 * s}" ry="{84 * s}" fill="#ffffff" stroke="{INK}" stroke-width="{11 * s:.1f}"/><path d="M {x + 2 * s} {y - 250 * s} q 8 8 0 16" stroke="{INK}" stroke-width="{4 * s:.1f}" fill="none"/>'
+def belly(x, y, s=1.0, gid=None):
+    """Feedback 10.12.: richtiger fetter Bauch – quillt unter einem zu kurzen Unterhemd hervor, Bauchnabel, Hosenbund, Glanz.
+    Eigene Gruppe (gid), damit er wabbeln kann. Füße bei (x,y)."""
+    P = lambda px, py: f"{x + px * s:.1f} {y + py * s:.1f}"
+    o = (f'<path d="M {P(-62, -190)} Q {P(0, -168)} {P(62, -190)}" stroke="#3A3F4B" stroke-width="{18 * s:.1f}" fill="none" stroke-linecap="round"/>'   # Hosenbund
+         f'<ellipse cx="{x}" cy="{y - 250 * s:.1f}" rx="{108 * s:.1f}" ry="{104 * s:.1f}" fill="#ffffff" stroke="{INK}" stroke-width="{11 * s:.1f}"/>'   # Bauch
+         f'<path d="M {P(-66, -168)} Q {P(0, -150)} {P(66, -168)}" stroke="{INK}" stroke-width="{6 * s:.1f}" fill="none" stroke-linecap="round"/>'   # Bauchfalte unten
+         f'<path d="M {P(48, -305)} Q {P(84, -272)} {P(80, -222)}" stroke="#E6E1DA" stroke-width="{9 * s:.1f}" fill="none" stroke-linecap="round"/>'   # Glanz
+         f'<path d="M {P(-60, -346)} L {P(-74, -300)} Q {P(-112, -268)} {P(-100, -244)} Q {P(0, -276)} {P(100, -244)} Q {P(112, -268)} {P(74, -300)} L {P(60, -346)} Q {P(0, -330)} {P(-60, -346)} Z" fill="#DDE3EE" stroke="{INK}" stroke-width="{6 * s:.1f}" stroke-linejoin="round"/>'   # Unterhemd, zu kurz
+         f'<path d="M {P(-7, -206)} Q {P(0, -198)} {P(7, -206)}" stroke="{INK}" stroke-width="{5 * s:.1f}" fill="none" stroke-linecap="round"/>'   # Bauchnabel
+         )
+    return f'<g id="{gid}">{o}</g>' if gid else o
 
 
 def neighbor(fid, x, y, s=1.0, mood="smug", moods=()):
-    """Der Nachbar: Strichmännchen mit Bauch, Unterhemd-Träger und Bohrmaschine in der rechten Hand."""
+    """Der Nachbar: Strichmännchen mit fettem Bauch (eigene Gruppe {fid}-bel zum Wabbeln), Unterhemd und Bohrmaschine rechts."""
     hx, hy = hand_pos(x, y, s, "hold")
-    return (stick(fid, x, y, s, mood, "hold", moods=moods) + belly(x, y, s)
-            + f'<path d="M {x - 28 * s} {y - 340 * s} L {x - 20 * s} {y - 300 * s} M {x + 28 * s} {y - 340 * s} L {x + 34 * s} {y - 300 * s}" stroke="{INK}" stroke-width="{5 * s:.1f}"/>'
-            + drill(hx + 13 * .62 * s, hy - 20 * .62 * s, .62 * s, 0, None, True))
+    larm = f'<path d="M {x - 30 * s:.1f} {y - 336 * s:.1f} L {x - 122 * s:.1f} {y - 282 * s:.1f} L {x - 108 * s:.1f} {y - 214 * s:.1f}" stroke="{INK}" stroke-width="{19 * s:.1f}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    return (stick(fid, x, y, s, mood, "hold", moods=moods) + belly(x, y, s, f"{fid}-bel")
+            + f'<path d="M {x - 30 * s} {y - 346 * s} L {x - 22 * s} {y - 308 * s} M {x + 30 * s} {y - 346 * s} L {x + 36 * s} {y - 308 * s}" stroke="{INK}" stroke-width="{5 * s:.1f}"/>'
+            + larm + drill(hx + 13 * .62 * s, hy - 20 * .62 * s, .62 * s, 0, None, True))
+
+
+def belly_wobble(fid, t0, t1=None, big=True):
+    """Bauch wabbelt: kräftiger Wabbel mit Nachschwingen bei t0, danach leichtes Schwabbeln bis t1 (z. B. beim Bohren)."""
+    if big:
+        tw(f'tl.fromTo("#{fid}-bel",{{scaleX:1.18,scaleY:.84,transformOrigin:"50% 15%"}},{{scaleX:1,scaleY:1,duration:1.1,ease:"elastic.out(1.4,0.25)"}},{t0:.3f});')
+    if t1:
+        tw(f'tl.to("#{fid}-bel",{{scaleY:1.035,scaleX:.985,transformOrigin:"50% 15%",duration:.1,yoyo:true,repeat:{max(1, int((t1 - t0 - (1.1 if big else 0)) / .1))},ease:"sine.inOut"}},{t0 + (1.1 if big else 0):.3f});')
 
 
 def motorbike(x, y, s=1.0):
@@ -1265,16 +1283,16 @@ def wall_v(x0=800, x1=880, y0=180, y1=1240):
 
 
 # ================= CUES =================
-t_bohrt = ws("bohrt"); t_samstag = ws("Samstag"); t_fette = ws("fette"); t_allein = ws("allein"); t_welt = ws("Welt")
+t_bohrt = ws("bohrt"); t_samstag = ws("Sonntag"); t_fette = ws("fette"); t_allein = ws("allein"); t_welt = ws("Welt")
 t_und_e = ws("Und", t_welt); t_ende = ws("Ende"); t_legal = ws("legal"); t_leise = ws("leise", t_legal)
 t_schick = ws("Schick"); t_freund = ws("Freund"); t_geweckt = ws("geweckt")
 t_e1 = ws("Erstens"); t_dezibel = ws("Dezibel"); t_motorrad = ws("Motorrad"); t_gas = ws("Gas")
 t_e2 = ws("Zweitens"); t_wand = ws("Wand", t_e2); t_vibration = ws("Vibration"); t_bett = ws("Bett", t_vibration)
 t_e3 = ws("Drittens"); t_loch = ws("Loch"); t_zwoelf = ws("zwölf"); t_duebel = ws("Dübel"); t_letzte = ws("letzte")
-t_unddu = ws("Und", t_letzte); t_teil = ws("Teil", t_unddu); t_darf = ws("darf", t_teil); t_werktag = ws("Werktag"); t_nachts = ws("nachts"); t_recht = ws("recht", t_nachts)
-t_haus = ws("Hausgruppe"); t_lauch = ws("Lauch"); t_trick = ws("Trick"); t_aber = ws("Aber", t_recht)
-t_also = ws("Schau"); t_hausordnung = ws("Hausordnung"); t_mittag = ws("Mittagsruhe"); t_eins = ws("eins", t_mittag)
-t_shout = ws("Und", t_eins); t_sonntag = ws("Sonntag", t_shout); t_lappen = ws("Lappen"); t_sonst = ws("Sonst")
+t_unddu = ws("Und", t_letzte); t_teil = ws("Teil", t_unddu); t_darf = ws("darf", t_teil); t_verboten = ws("verboten", t_darf); t_eh = ws("eh", t_verboten); t_werktag = t_verboten; t_recht = t_eh
+t_haus = ws("Hausgruppe"); t_lauch = ws("Lauch"); t_trick = ws("Trick"); t_aber = ws("Aber", t_eh)
+t_also = ws("Sprich"); t_hoert = ws("Hört", t_also); t_polizei = ws("Polizei", t_hoert); t_hausordnung = t_hoert
+t_shout = ws("Dann", t_polizei); t_buss = ws("Bußgeld", t_shout); t_bastard3 = ws("Bastard", t_shout); t_sonntag = t_buss; t_lappen = t_bastard3; t_sonst = ws("Sonst")
 KEY_POPS.update({"#p1-db", "#p3-n12", "#g-ok", "#k4-bb"})
 
 # ================= SZENEN =================
@@ -1307,11 +1325,13 @@ tw(f'tl.set("#a1s0-f-sad",{{opacity:0}},{t_samstag:.3f});tl.set("#a1s0-f-shock",
 # N1 „Der fette B*stard denkt, er ist allein auf der Welt“: Nachbar mit Bauch + Bohrer allein auf der Weltkugel
 globe = (f'<circle cx="540" cy="1200" r="250" fill="#7FB3E0" stroke="{INK}" stroke-width="8"/>'
          f'<path d="M 340 1120 q 60 -60 130 -20 q 40 40 -20 80 q -60 20 -110 -60 Z M 560 1010 q 90 -10 120 60 q -40 60 -110 30 Z M 620 1200 q 80 -20 110 60 q -60 70 -130 10 Z" fill="#7BC47F" stroke="{INK}" stroke-width="5"/>')
-N1 = (globe + neighbor("nb1", 540, 955, 1.05, "smug") + g("n1-p", pill("n1-pp", 540, 330, "allein auf der Welt", "white", 42, 1), 0)
+N1 = (globe + neighbor("nb1", 540, 955, 1.05, "smug") + "".join(g(f"n1-w{k}", f'<path d="M {540 + sx * 118} {955 - 300} q {sx * 22} 28 0 56 M {540 + sx * 136} {955 - 290} q {sx * 22} 22 0 40" stroke="{INK}" stroke-width="6" fill="none" stroke-linecap="round"/>', 0) for k, sx in enumerate((-1, 1))) + g("n1-p", pill("n1-pp", 540, 330, "allein auf der Welt", "white", 42, 1), 0)
       + g("n1-st", "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="#C9C2B8"/>' for x, y in ((150, 200), (900, 260), (230, 520), (860, 600), (120, 820), (960, 880))), 1))
 scene("n1", t_fette - .1, t_und_e - .1, N1, bg=BG)
 pop("#n1-p", t_allein - .2)
-tw(f'tl.to("#nb1",{{rotation:3,transformOrigin:"50% 100%",duration:.4,yoyo:true,repeat:5,ease:"sine.inOut"}},{t_fette:.3f});')
+belly_wobble("nb1", t_fette - .05, t_und_e - .1)
+for k in range(2):
+    tw(f'tl.fromTo("#n1-w{k}",{{opacity:1}},{{opacity:0,duration:.9,ease:"power1.in"}},{t_fette:.3f});')
 
 # T1 Big Question: „Und am Ende sag ich dir, wie du ihn legal leise kriegst“
 T1 = (ground(1240) + stick("t1", 400, 1240, _S, "smug", "down") + g("t1-l", pill("t1-lp", 540, 330, "am Ende", "lila", 48, 1), 0)
@@ -1376,16 +1396,16 @@ hide("#p3-n1", t_zwoelf - .15); pop("#p3-n12", t_zwoelf - .1, .6, .2)
 show("#p3-dw", t_duebel - .2); tw(f'tl.fromTo("#p3-dw",{{y:0,rotation:0}},{{y:520,rotation:200,transformOrigin:"50% 50%",duration:.8,ease:"power2.in"}},{t_duebel:.3f});')
 hide("#p3-n12", t_letzte - .9); pop("#p3-th", t_letzte - .9)
 
-# G Head Fake: dunkel → GESETZ: Samstag = Werktag → „Er darf das ✓“, Nachtruhe ab 22 Uhr, Nachbar hat recht
+# G Head Fake (Sonntag): dunkel → GESETZ: Sonntag = Ruhetag, „Bohren verboten ✗“ → Nachbar grinst: „du machst eh nichts 😏“
 G_ = (g("g-bg", f'<rect width="1080" height="1920" fill="#3A3A44"/>', 0) + ground(1240) + stick("g", 540, 1240, _S, "sad", "down")
       + g("g-c", f'<rect width="1080" height="1920" fill="{BG}"/>' + pill("g-l", 540, 300, "GESETZ", "white", 46, 1)
-          + calpage(290, 640, "SAMSTAG", "Werktag", s=.9, col=LILA) + g("g-ok", pill("g-okp", 290, 860, "Bohren erlaubt ✓", "lila", 38, 1), 0)
-          + g("g-n", f'<path d="M 230 1010 a 46 46 0 1 0 60 60 a 36 36 0 1 1 -60 -60 Z" fill="{YEL}" stroke="{INK}" stroke-width="5"/>' + pill("g-np", 390, 1040, "ab 22 Uhr: Ruhe", "white", 32, 1), 0)
-          + g("g-nb", ground(1240, 600, 1020) + neighbor("nb3", 790, 1240, 1.05, "smug") + pill("g-nbp", 790, 640, "hat recht 😏", "red", 36, 1), 0)
-          + text(540, 375, "Nachtruhe 22–6 Uhr · Mittagsruhe nur per Hausordnung/Gemeinde", 22, "#7A8090", 800), 0))
+          + text(540, 375, "Sonn- und Feiertage: ganztägig Ruhe (Feiertagsgesetze der Länder)", 22, "#7A8090", 800)
+          + calpage(290, 640, "SONNTAG", "Ruhetag", s=.9, col=RED) + g("g-ok", pill("g-okp", 290, 860, "Bohren verboten ✗", "red", 36, 1), 0)
+          + g("g-nb", ground(1240, 560, 1020) + neighbor("nb3", 780, 1240, 1.05, "smug") + pill("g-nbp", 760, 560, "du machst eh nichts 😏", "red", 32, 1), 0), 0))
 scene("g", t_teil - .1, t_aber - .1, G_, bg="#D2CDC6")
 tw(f'tl.to("#g-bg",{{opacity:.85,duration:{max(.6, t_darf - t_teil - .3):.2f}}},{t_teil:.3f});')
-show("#g-c", t_darf - .25); pop("#g-ok", t_werktag + .2, .6, .2); pop("#g-n", t_nachts - .2); pop("#g-nb", t_recht - .7)
+show("#g-c", t_darf - .9); pop("#g-ok", t_verboten - .2, .6, .2); pop("#g-nb", t_eh - 1.0)
+belly_wobble("nb3", t_eh - .9, None, True)
 
 # R Roast + Trick: tippt in die Hausgruppe, Finger bei „Lauch“, Glühbirne bei „Trick“
 R = (ground(1240) + stick("r", 420, 1240, _S, "angry" if False else "sad", "hold", moods=("smug",))
@@ -1398,26 +1418,25 @@ TR = ground(1240) + stick("tr", 540, 1240, _S, "smug", "down") + g("tr-bu", bulb
 scene("tr", t_aber - .1, t_also - .1, TR, bg=BG)
 pop("#tr-bu", t_trick, .5, .2)
 
-# M geflüstert: Hausordnung, Mittagsruhe markiert
-paper = (f'<rect x="300" y="180" width="480" height="420" rx="16" fill="#ffffff" stroke="{INK}" stroke-width="7"/>' + text(540, 250, "HAUSORDNUNG", 40, INK, 900)
-         + "".join(f'<rect x="340" y="{290 + k * 50}" width="{400 - (k % 3) * 60}" height="14" rx="7" fill="#D9D4CC"/>' for k in range(6)))
+# M geflüstert: 1. ansprechen  2. Polizei rufen (am Sonntag)
+card2 = (f'<rect x="250" y="170" width="580" height="330" rx="22" fill="#ffffff" stroke="{INK}" stroke-width="7"/>' + text(540, 240, "SO GEHT'S", 38, LILA, 900))
 M = (ground(1240) + stick("mw", 540, 1240, _S, "smug", "down") + g("m-ps", text(700, 600, "psst …", 40, "#7A8090", 900), 0)
-     + g("m-pa", paper, 0) + g("m-hl", f'<rect x="330" y="380" width="420" height="64" rx="12" fill="{YEL}" fill-opacity=".85" stroke="{INK}" stroke-width="4"/>' + text(540, 424, "Mittagsruhe 13–15 Uhr", 34, INK, 900), 0))
+     + g("m-pa", card2, 0) + g("m-s1", text(540, 330, "1. ansprechen 🗣️", 40, INK, 900), 0) + g("m-s2", text(540, 420, "2. Polizei rufen 📞", 40, RED, 900), 0))
 scene("m", t_also - .1, t_shout - .05, M, bg=BG)
-pop("#m-ps", t_also - .05); hide("#m-ps", t_hausordnung + .2); pop("#m-pa", t_hausordnung); pop("#m-hl", t_mittag - .1)
+pop("#m-ps", t_also - .05); hide("#m-ps", t_hoert - .1); pop("#m-pa", t_hoert - .1); pop("#m-s1", t_hoert - .05); pop("#m-s2", t_polizei - .4)
 
-# K4 geschrien: dunkel + Scheinwerfer, rot, Schweiß, Finger, Wackeln – „Sonntag: Bohren verboten“
-_K = _S; _hx, _hy = 440, 1240 - 418 * _K
-K4 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(440) + ground(1240) + stick("k4", 440, 1240, _K, "shock", "down")
+# K4 geschrien: dunkel + Scheinwerfer auf den FETTEN NACHBARN – läuft rot an, schwitzt, Bauch wabbelt, Finger zeigt auf ihn – „BUSSGELD“
+_K = 1.3; _hx, _hy = 440, 1240 - 418 * _K
+K4 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(440) + ground(1240) + neighbor("k4", 440, 1240, _K, "shock")
       + g("k4-red", f'<circle cx="{_hx}" cy="{_hy}" r="{58 * _K}" fill="#F07C7C"/>' + face("shock", _hx, _hy, INK, _K), 0)
       + g("k4-sw", "".join(f'<path d="M {dx} {dy} q 10 20 0 32 q -10 -12 0 -32 Z" fill="#7FB3E0" stroke="{INK}" stroke-width="3"/>' for dx, dy in ((_hx - 110, _hy - 50), (_hx + 100, _hy - 70), (_hx + 120, _hy + 5))), 0)
-      + g("k4-bb", sbubble_c(620, 360, "SONNTAG: Bohren verboten!", 520, 36), 0)
-      + g("k4-x", drill(640, 220, .5, 0) + f'<path d="M 470 130 L 700 280 M 700 130 L 470 280" stroke="{RED}" stroke-width="14" stroke-linecap="round"/>', 0)
+      + g("k4-bb", sbubble_c(620, 300, "BUSSGELD 💸", 420, 52), 0)
       + poke("k4-fi"))
 scene("k4", t_shout - .05, t_sonst - .1, K4, dark=True)
-pop("#k4-bb", t_sonntag - .2, .6, .2); tw(f'tl.fromTo("#k4-red",{{opacity:0}},{{opacity:1,duration:.5}},{t_shout:.3f});')
-pop("#k4-sw", t_sonntag); tw(f'tl.to("#k4-sw",{{y:30,duration:.5,yoyo:true,repeat:3}},{t_sonntag + .2:.3f});')
-pop("#k4-x", t_sonntag + .5); tw(f'tl.fromTo("#k4-fi",{{x:400}},{{x:-160,duration:.3}},{t_lappen - .35:.3f});')
+pop("#k4-bb", t_shout + .2, .6, .2); tw(f'tl.fromTo("#k4-red",{{opacity:0}},{{opacity:1,duration:.5}},{t_shout:.3f});')
+pop("#k4-sw", t_shout + .3); tw(f'tl.to("#k4-sw",{{y:30,duration:.5,yoyo:true,repeat:3}},{t_shout + .5:.3f});')
+tw(f'tl.fromTo("#k4-fi",{{x:400}},{{x:-160,duration:.3}},{t_bastard3 - .35:.3f});')
+belly_wobble("k4", t_bastard3, t_sonst - .1, True)
 
 # LP Loop: gleiches Bild wie Bild 0
 LP = a1_base("lp")
@@ -1488,7 +1507,7 @@ punch(t_bett - .3, 1.12, "62% 60%", .9, sound=False)
 punch(t_zwoelf - .1, 1.1, "50% 45%", .9, sound=False)
 # Head Fake
 punch(t_darf + .1, 1.08, "30% 40%", .8, sound=False)
-punch(t_recht - .5, 1.12, "72% 40%", .9, sound=False)
+punch(t_eh - .4, 1.12, "72% 40%", .9, sound=False)
 # Roast + Trick
 shake(t_lauch, 10)
 # Flüstern (Mund-Zoom) → Schreien

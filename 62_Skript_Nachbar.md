@@ -50,3 +50,29 @@ Aber es gibt einen Trick.
 **Caption:** Schick das dem, der jeden Samstag vom Bohr-Nachbarn geweckt wird 🔨💀 #nachbar #bohren #ruhezeiten #fürdich #lustig
 **Angepinnter Kommentar:** Um wie viel Uhr fängt dein Nachbar samstags an zu bohren? 👇
 **YouTube-Titel:** Dein Nachbar bohrt am Samstag? Er darf das, du Lauch 🔨
+
+
+---
+
+## Version 2 (10.12.): Sonntag statt Samstag + besserer Bauch
+**Feedback:** „Änder Samstag auf Sonntag und mach die Animation bei dem fetten Bauch besser.“
+- **Fakten angepasst:** Am Sonntag ist Bohren durch die Feiertagsgesetze der Länder verboten (Ordnungswidrigkeit, Bußgeld möglich; beim ersten Mal oft nur Verwarnung). Am Wochenende ist die Polizei zuständig. → **Neuer Head Fake:** „Er weiß genau, dass er das nicht darf … Er macht's trotzdem, weil er weiß, dass du eh nichts machst.“ **Neuer Payoff:** geflüstert „Sprich ihn an. Hört er nicht auf, ruf am Sonntag die Polizei.“ → geschrien „Dann droht dem fetten B*stard ein Bußgeld!“ (Nachbar im Scheinwerfer, rot, Schweiß, Bauch wabbelt, Finger, „BUSSGELD 💸“).
+- **Bauch neu:** großer runder Bierbauch quillt unter zu kurzem Unterhemd hervor (Hosenbund, Bauchfalte, Nabel, Glanz). Bei „fette“ kräftiger Wabbel mit Nachschwingen + Wabbel-Linien + tiefer „Wobb“-Sound; danach Schwabbeln beim Bohren.
+- Quellen: [Stuttgarter Zeitung](https://www.stuttgarter-zeitung.de/wissen/sonntags-bohren-mhsd-79226369.html), [bussgeldkatalog.org](https://www.bussgeldkatalog.org/laermbelaestigung/), [web.de](https://web.de/magazine/ratgeber/haus-garten/ruhezeiten-hausregeln-gelten-40140518), [Studyflix](https://studyflix.de/jura-recht/ruhestoerung-5081)
+
+**Gemessen:** Länge 62.1 s · Big Question 5.9 s · Share 15 % · Head Fake „Teil“ 68 % / „nicht darf“ 74 % · Flüstern 7.8 s / Schreien 4.4 s vor Ende ✅ · Loop ✅
+
+**Skript:**
+Dein Bastard-Nachbar bohrt den ganzen Sonntag lang. [laughs] ... [dry] Der fette Bastard denkt, er ist allein auf der Welt. Und am Ende sag ich dir, wie du ihn legal leise kriegst.
+Schick das deinem Freund, der jeden Sonntag von so einem Bohr-Bastard geweckt wird.
+Erstens: Eine Schlagbohrmaschine schafft fast hundert Dezibel. Das ist so laut wie ein Motorrad, das neben deinem Kopf Gas gibt.
+Zweitens: Deine Wand schützt dich nicht. Der Lärm wandert als Vibration durch Beton und Decken. Deshalb klingt's, als würde er direkt in deinem Bett bohren.
+Drittens: Er bohrt nie nur ein Loch. Er bohrt zwölf, weil der Dübel beim ersten Mal nie hält. Und jedes Mal denkst du: Das war jetzt das letzte.
+Und du? Du drehst dich nur um und schreibst in die Hausgruppe, du Lauch.
+[serious] Und jetzt kommt der Teil, der dir nicht gefallen wird: Er weiß genau, dass er das nicht darf. Am Sonntag ist Bohren in Deutschland den ganzen Tag verboten. Er macht's trotzdem, weil er weiß, dass du eh nichts machst.
+Aber es gibt einen Trick.
+[whispers] Sprich ihn an. Hört er nicht auf, ruf am Sonntag die Polizei. [shouting] Dann droht dem fetten Bastard ein Bußgeld! [normal] Sonst denkst du wieder:
+
+**Caption:** Schick das dem, der jeden Sonntag vom Bohr-Nachbarn geweckt wird 🔨💀 #nachbar #bohren #sonntagsruhe #fürdich #lustig
+**Angepinnter Kommentar:** Um wie viel Uhr fängt dein Nachbar sonntags an zu bohren? 👇
+**YouTube-Titel:** Dein Nachbar bohrt am Sonntag? So wird er leise 🔨

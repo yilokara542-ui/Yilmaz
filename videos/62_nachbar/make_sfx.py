@@ -35,11 +35,12 @@ for k in range(3): noise(C["t_loch"] - .1 + k * .02, .04, .01, 2, .15)
 noise(C["t_zwoelf"], .2, .05, 3, .25)                             # Stempel 12
 tap(C["t_duebel"] + .75)                                          # Dübel fällt
 tone(C["t_teil"], 200, 120, 1.0, .12, .6)                         # Boom (Head Fake)
-noise(C["t_werktag"] + .2, .2, .05, 3, .22)                       # Stempel erlaubt
+noise(C["t_verboten"] - .2, .2, .05, 3, .22)                     # Stempel verboten
 whoosh(C["t_lauch"] - .4); tap(C["t_lauch"] - .1)                 # Finger
+tone(C["t_fette"], 160, 90, .45, .12, .2); tone(C["t_fette"] + .12, 140, 100, .3, .08, .15)   # Bauch-Wabbel
 tone(C["t_trick"] - .1, 900, 1400, .3, .1, .2)                    # Ding Glühbirne
 sting(C["t_shout"] - .05, .4)                                     # Schrei-Boom
-whoosh(C["t_lappen"] - .4); tap(C["t_lappen"] - .1)               # Finger
+whoosh(C["t_bastard3"] - .4); tap(C["t_bastard3"] - .1)           # Finger
 brr(C["t_sonst"], C["TOTAL"] - C["t_sonst"] - .1)                 # Loop: Bohrer wie am Anfang
 # Kamera-Zooms/Wackeln/Blitze bewusst OHNE eigene Geräusche (Feedback Video 54)
 out = out/max(1e-6, np.max(np.abs(out)))*.5
