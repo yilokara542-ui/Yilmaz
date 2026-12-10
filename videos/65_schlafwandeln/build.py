@@ -1302,9 +1302,14 @@ def firefighter(fid, x, y, s=1.0):
 
 
 def stairs(x, y, n=5, w=110, h=80):
-    o = ""
+    """Treppe nach unten (von links oben nach rechts unten), Masse UNTER den Stufen. (x,y) = obere linke Kante."""
+    pts = [(x, y)]
     for k in range(n):
-        o += f'<rect x="{x + k * w}" y="{y + k * h}" width="{w * (n - k)}" height="{h}" fill="#E4D6C5" stroke="{INK}" stroke-width="5"/>'
+        pts += [(x + (k + 1) * w, y + k * h), (x + (k + 1) * w, y + (k + 1) * h)]
+    pts += [(x, y + n * h)]
+    o = f'<polygon points="{" ".join(f"{px},{py}" for px, py in pts)}" fill="#E4D6C5" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+    o += "".join(f'<line x1="{x + (k + 1) * w}" y1="{y + k * h}" x2="{x + (k + 1) * w - 18}" y2="{y + k * h}" stroke="#C9B49C" stroke-width="6"/>' for k in range(n))
+    o += f'<line x1="{x + n * w}" y1="{y + n * h}" x2="{x + n * w + 200}" y2="{y + n * h}" stroke="{GROUND}" stroke-width="5" stroke-linecap="round"/>'
     return o
 
 
@@ -1412,7 +1417,7 @@ hide("#u-z", t_sanft - .1); pop("#u-wake", t_sanft, .5, .2)
 
 # G Wende: Gefährlich ist, ihn laufen zu lassen – Treppe, Fenster, Haustür
 G_ = (g("g-bg", f'<rect width="1080" height="1920" fill="#3A3A44"/>', 0) + ground(1240) + stick("g", 540, 1240, _S, "sad", "down")
-      + g("g-c", f'<rect width="1080" height="1920" fill="{BG}"/>' + f'<rect x="60" y="840" width="420" height="30" fill="#E4D6C5" stroke="{INK}" stroke-width="5"/>' + stairs(470, 840, 5) + g("g-sw", sleepwalker("gsw", 380, 840, .9, 1), 1)
+      + g("g-c", f'<rect width="1080" height="1920" fill="{BG}"/>' + f'<rect x="-20" y="840" width="492" height="400" fill="#E4D6C5" stroke="{INK}" stroke-width="5"/>' + stairs(470, 840, 5) + g("g-sw", sleepwalker("gsw", 380, 840, .9, 1), 1)
           + g("g-i", f'<rect x="120" y="300" width="200" height="200" rx="10" fill="#DCEEF7" stroke="{INK}" stroke-width="7"/><line x1="220" y1="300" x2="220" y2="500" stroke="{INK}" stroke-width="6"/>' + text(220, 560, "Fenster", 32, RED, 900)
               + f'<rect x="760" y="280" width="180" height="300" rx="10" fill="#8B5A2B" stroke="{INK}" stroke-width="7"/><circle cx="910" cy="440" r="12" fill="{YEL}"/>' + text(850, 640, "Haustür", 32, RED, 900), 0)
           + text(640, 1200, "Treppe", 34, RED, 900), 0))
