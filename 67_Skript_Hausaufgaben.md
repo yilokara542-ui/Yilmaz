@@ -6,20 +6,20 @@
 ## Aufbau (gemessen)
 | Zeit | Phase | Inhalt |
 |---|---|---|
-| 8.7 s | Hook = Zitat + Widerspruch | Klassenzimmer, Tafel „HAUSAUFGABEN S. 47“, „Kann ich schnell deine Hausaufgaben haben?“, fragst du wie ein Opf*r – „Hab sie selber nicht 😔“ – „5 Minuten später zeigt der B*stard seine Hausaufgaben dem Lehrer.“ → Kumpel hält Heft hoch, Stempel „ER HATTE SIE!“ |
-| 9.8 s | Wiedererkennung | „Jeder kennt so einen.“ – 4 Figuren „hab sie selber nicht“ |
-| 14.3 s | Open Loop | grau, „WARUM?“ + „AUFLÖSUNG AM ENDE“ – „Es ist fieser, als du denkst.“ |
-| 16.9 s | Share | „Schick das an den, der dich genauso verraten hat.“ – Etikett „DER HIER“ |
-| 27.4 s | Story 1 | Uhr 7:50, Spinde-Flur: „Bro, nur ganz kurz!“ – „Sorry, Bruder … hab sie selber nicht 😔“, „🥺 Mitleid-Modus“ |
-| 34.3 s | Story 2 | 8:00, Lehrer „Hausaufgaben auf den Tisch!“, dein Tisch „leer 😶“, „*raschel raschel*“ |
-| 39.3 s | Übertreibungs-Kette | Heft fliegt rein, „3 SEITEN“, Lineal + rote Unterstreichungen, „+ Zusatz ✓“ |
-| 44.2 s | „Und du?“ | grau/Vignette, du mit Händen vorm Mund; „Der B*stard hatte die Hausaufgaben doch.“ – Stempel „ER HATTE SIE DOCH!“, Finger |
-| 47.5 s (68 %) | Bestätigung | Lehrer „Sehr schön! ⭐“ → guckt dich an → Klassenbuch + Stempel „EINTRAG“ |
-| 55.7 s | „Aber jetzt wird’s krank.“ | Pause: Hand auf die Schulter, „Warum hast du nichts gesagt? Ich hätt dir doch geholfen 🥺“ – „Der W*xxer.“ + Stempel „FAKE!“ |
-| 59.3 s | Spotlight-Frage | „Wer ist der Schlimmste? Du.“ → „MORGEN“: du fragst wieder |
-| 64.7 s | Auflösung geflüstert | Lippen, „*flüster*“: „Er braucht jemanden neben sich, der schlechter dasteht als er.“ |
-| 68.0 s | Schrei | „Und dieser Jemand bist jedes Mal du, du B*stard!“ – Spotlight, roter Kopf, „JEDES MAL DU! 😤“ |
-| 65.2 s | Loop | Klassenzimmer vom Hook, „?“ über dir: „Also, wen fragst du morgen?“ |
+| 0.0 s | Hook = Zitat + Widerspruch | Klassenzimmer, Tafel „HAUSAUFGABEN S. 47“, „Kann ich schnell deine Hausaufgaben haben?“, fragst du wie ein Opf*r – „Hab sie selber nicht 😔“ – „5 Minuten später zeigt der B*stard seine Hausaufgaben dem Lehrer.“ → Kumpel hält Heft hoch, Stempel „ER HATTE SIE!“ |
+| 8.7 s | Wiedererkennung | „Jeder kennt so einen.“ – 4 Figuren „hab sie selber nicht“ |
+| 9.8 s | Open Loop | grau, „WARUM?“ + „AUFLÖSUNG AM ENDE“ – „Es ist fieser, als du denkst.“ |
+| 14.3 s | Share | „Schick das an den, der dich genauso verraten hat.“ – Etikett „DER HIER“ |
+| 16.9 s | Story 1 | Uhr 7:50, Spinde-Flur: „Bro, nur ganz kurz!“ – „Sorry, Bruder … hab sie selber nicht 😔“, „🥺 Mitleid-Modus“ |
+| 27.4 s | Story 2 | 8:00, Lehrer „Hausaufgaben auf den Tisch!“, dein Tisch „leer 😶“, „*raschel raschel*“ |
+| 34.3 s | Übertreibungs-Kette | Heft fliegt rein, „3 SEITEN“, Lineal + rote Unterstreichungen, „+ Zusatz ✓“ |
+| 39.3 s | „Und du?“ | grau/Vignette, du mit Händen vorm Mund; „Der B*stard hatte die Hausaufgaben doch.“ – Stempel „ER HATTE SIE DOCH!“, Finger |
+| 44.2 s | Bestätigung | Lehrer „Sehr schön! ⭐“ → guckt dich an → Klassenbuch + Stempel „EINTRAG“ |
+| 47.5 s (68 %) | „Aber jetzt wird’s krank.“ | Pause: Hand auf die Schulter, „Warum hast du nichts gesagt? Ich hätt dir doch geholfen 🥺“ – „Der W*xxer.“ + Stempel „FAKE!“ |
+| 55.7 s | Spotlight-Frage | „Wer ist der Schlimmste? Du.“ → „MORGEN“: du fragst wieder |
+| 59.3 s | Auflösung geflüstert | Lippen, „*flüster*“: „Er braucht jemanden neben sich, der schlechter dasteht als er.“ |
+| 64.7 s | Schrei | „Und dieser Jemand bist jedes Mal du, du B*stard!“ – Spotlight, roter Kopf, „JEDES MAL DU! 😤“ |
+| 68.0 s | Loop | Klassenzimmer vom Hook, „?“ über dir: „Also, wen fragst du morgen?“ |
 
 ## Skript
 „Kann ich schnell deine Hausaufgaben haben?“, fragst du wie ein Opfer. „Ich hab sie selber nicht“, sagt er. Fünf Minuten später zeigt der Bastard seine Hausaufgaben dem Lehrer.
