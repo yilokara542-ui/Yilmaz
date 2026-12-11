@@ -1,25 +1,25 @@
 # Video 66: Schlafparalyse (Format H „Mythos-Roast“)
 
 **Thema (vom User):** „Du wirst wach und hast plötzlich eine Schlafparalyse“
-**Stimme:** Rob (eleven_v4), Tempo +4 % · **Länge:** 66.0 s · **Wörter:** 203 · −14 LUFS · kein Eisberg, kein Flüstern
+**Stimme:** Rob (eleven_v4), Tempo Hook +10 %, Rest +4 % · **Länge:** 66.9 s · **Wörter:** 206 · −14 LUFS · kein Eisberg, kein Flüstern
 
 ## Aufbau (gemessen)
 | Zeit | Phase | Inhalt |
 |---|---|---|
-| 0 s | Hook-Frage | „Du wachst nachts auf, kannst dich nicht bewegen … und du denkst, ein Dämon sitzt auf deiner Brust?“ – dunkles Schlafzimmer, erstarrte Figur im Bett, Schatten mit roten Augen in der Ecke, Dämon landet auf der Brust |
-| 7.0 s | „Nein“-Roast | „Nein, du B*stard. Das ist dein Gehirn, das zu früh aufwacht.“ – NEIN-Stempel, Finger, Gehirn + Wecker |
-| 10.6 s | Open Loop | verhängtes Gemälde im Goldrahmen, „über 200 Jahre alt“ |
-| 15.8 s | Share | „Schick das dem, der schwört, er hätte nachts einen Geist gesehen.“ – Squad-Chat |
-| 19.0 s | Mechanismus + Analogie | Traumschlaf → Schalter „Muskeln: AUS“; Kopf WACH, Körper im „✈️ Flugmodus“; halb träumen → Schatten + DRUCK auf der Brust |
-| 33.0 s | Zahlen | 1 von 13 markiert; Studenten: mehr als 1 von 4 |
-| 38.1 s | Beobachtungs-Roast | „Weil die nie pennen. Genau wie du.“ (dunkel, Figur mit Handy, 03:47) |
-| 39.1 s | Story | 1781, Füssli, „Der Nachtmahr“ (eigene stilisierte Zeichnung) → „= Schlafparalyse ✓“, „kein Google“ |
-| 50.6 s (77 %) | Wende | „Der Dämon kommt von dir“ – Dämon „= DU“, Schlafmangel (Uhr) + Rückenlage ⚠️ |
-| 57.5 s | Schrei | „Also geh endlich früher schlafen, du B*stard!“ – Spotlight, roter Kopf, Schweiß, Finger, Wackeln |
-| 59.9 s | Callback | „Ruhig atmen und mit den Zehen wackeln. Meistens ist es nach Sekunden vorbei.“ – Zehen wackeln, Dämon „PUFF!“, Figur lächelt |
+| 0 s | Hook-Frage | „Du wachst nachts mit einer **Schlafparalyse** auf (Wort bei 1,2 s, Titel-Pille „SCHLAFPARALYSE 😨“ ab 0 s), kannst dich nicht bewegen … und du denkst, ein Dämon sitzt auf deiner Brust?“ – dunkles Schlafzimmer, erstarrte Figur im Bett, Schatten mit roten Augen in der Ecke, Dämon landet auf der Brust |
+| 7.8 s | „Nein“-Roast | „Nein, du B*stard. Das ist dein Gehirn, das zu früh aufwacht.“ – NEIN-Stempel, Finger, Gehirn + Wecker |
+| 11.3 s | Open Loop | verhängtes Gemälde im Goldrahmen, „über 200 Jahre alt“ |
+| 16.4 s | Share | „Schick das dem, der schwört, er hätte nachts einen Geist gesehen.“ – Squad-Chat |
+| 19.5 s | Mechanismus + Analogie | Traumschlaf → Schalter „Muskeln: AUS“; Kopf WACH, Körper im „✈️ Flugmodus“; halb träumen → Schatten + DRUCK auf der Brust |
+| 33.5 s | Zahlen | 1 von 13 markiert; Studenten: mehr als 1 von 4 |
+| 38.6 s | Beobachtungs-Roast | „Weil die nie pennen. Genau wie du.“ (dunkel, Figur mit Handy, 03:47) |
+| 39.7 s | Story | 1781, Füssli, „Der Nachtmahr“ (eigene stilisierte Zeichnung) → „= Schlafparalyse ✓“, „kein Google“ |
+| 51.2 s (76 %) | Wende | „Der Dämon kommt von dir“ – Dämon „= DU“, Schlafmangel (Uhr) + Rückenlage ⚠️ |
+| 58.4 s | Schrei | „Also geh endlich früher schlafen, du B*stard!“ – Spotlight, roter Kopf, Schweiß, Finger, Wackeln |
+| 61.0 s | Callback | „Ruhig atmen und mit den Zehen wackeln. Meistens ist es nach Sekunden vorbei.“ – Zehen wackeln, Dämon „PUFF!“, Figur lächelt |
 
 ## Skript
-Du wachst nachts auf, kannst dich nicht bewegen, in der Ecke steht ein Schatten, und du denkst, ein Dämon sitzt auf deiner Brust? [laughs] ... [dry] Nein, du Bastard. Das ist dein Gehirn, das zu früh aufwacht. Und gleich kommt ein Gemälde, das über zweihundert Jahre alt ist und genau deinen Dämon zeigt.
+Du wachst nachts mit einer Schlafparalyse auf, kannst dich nicht bewegen, in der Ecke steht ein Schatten, und du denkst, ein Dämon sitzt auf deiner Brust? [laughs] ... [dry] Nein, du Bastard. Das ist dein Gehirn, das zu früh aufwacht. Und gleich kommt ein Gemälde, das über zweihundert Jahre alt ist und genau deinen Dämon zeigt.
 Schick das dem, der schwört, er hätte nachts einen Geist gesehen.
 Im Traumschlaf schaltet dein Gehirn deine Muskeln ab, damit du deine Träume nicht nachspielst. Bei der Schlafparalyse wacht dein Kopf auf, aber dein Körper ist noch im Flugmodus. Und weil dein Gehirn noch halb träumt, malt es dir Schatten in die Ecke und Druck auf die Brust.
 Fast jeder Dreizehnte hatte das schon mal. Bei Studenten mehr als jeder Vierte. Weil die nie pennen. Genau wie du.
