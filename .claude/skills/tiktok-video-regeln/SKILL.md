@@ -1,6 +1,6 @@
 ---
 name: tiktok-video-regeln
-description: Verbindliche Regeln für die faceless TikTok-Videos des Users (Alltagstechnik einfach und animiert erklärt). Nutzen, sobald ein Video-Skript, Hook, Storyboard, Bild-/Animations-Prompt, Untertitel, Caption oder eine Video-Idee für den Account geschrieben, geprüft oder überarbeitet wird. Ebenfalls nutzen, wenn der User Feedback zu einem Video/Skript gibt: dann dieses Regelwerk erweitern. Enthält **Format H „Mythos-Roast“ (STANDARD ab 10.12., Abschnitt 11g: Viral-Analyse der 3 viralen Videos; kein Eisberg, kein Flüstern)**, die Formate D „Strichmännchen-Mythos“, E „Eisberg“ + Viral-Learnings (Abschnitt 11d, aus viralem Video 02.12.), A „Erklär-Story“, B „Regel-Serie“ (Nacht-Szenario, mehrteilig) und C „Block-Stadt“.
+description: Verbindliche Regeln für die faceless TikTok-Videos des Users (Alltagstechnik einfach und animiert erklärt). Nutzen, sobald ein Video-Skript, Hook, Storyboard, Bild-/Animations-Prompt, Untertitel, Caption oder eine Video-Idee für den Account geschrieben, geprüft oder überarbeitet wird. Ebenfalls nutzen, wenn der User Feedback zu einem Video/Skript gibt: dann dieses Regelwerk erweitern. Enthält **Format I „Typen-Story“ (Abschnitt 11h, Vorlage 11.12., NUR wenn der User „genauso wie die Vorlage“ verlangt)**, **Format H „Mythos-Roast“ (STANDARD ab 10.12., Abschnitt 11g: Viral-Analyse der 3 viralen Videos; kein Eisberg, kein Flüstern)**, die Formate D „Strichmännchen-Mythos“, E „Eisberg“ + Viral-Learnings (Abschnitt 11d, aus viralem Video 02.12.), A „Erklär-Story“, B „Regel-Serie“ (Nacht-Szenario, mehrteilig) und C „Block-Stadt“.
 ---
 
 # TikTok-Video-Regeln – „Alltagstechnik einfach erklärt“
@@ -340,6 +340,45 @@ Referenzbilder: `referenz/format_e_eisberg_hook.png`, `referenz/format_e_eisberg
 **Umsetzungs-Notizen (Video 36, 02.12.):** „Ebenen“ funktionieren auch als **Zeitabschnitte** (z. B. Schulstunden 1. → 6. mit Badge „n. STUNDE · Uhrzeit“ + Mini-Stundenplan oben links). Untertitel: Sätze über ca. 46 Zeichen in zwei Blöcke teilen (bevorzugt nach Komma/Doppelpunkt, Zahl + Einheit nie trennen), max. 2 Zeilen; Schimpfwörter auf Wortebene entfernen. Technik: Szenen-Container-IDs mit Präfix `sc-`, damit sie nie mit Figuren-IDs kollidieren (sonst bewegt/dreht GSAP die ganze Szene).
 
 
+## 11h. VORLAGE 11.12. – Format I „Typen-Story“ (Referenz-Video „Ich hab nix gelernt“, 68 s) – NUR AUF ABRUF
+
+**Wann:** Wenn der User sagt „mach das nächste Video genauso / wie die Vorlage / Typen-Story“ → dieses Format 1:1 nachbauen (eigene Zeichnungen, neues Thema). Sonst bleibt Format H Standard. Kontaktabzüge: `referenz/vorlage_11-12_typen-story_1-3.jpg`.
+
+**Kern:** Kein Mythos, keine Studie, keine Fakten. Eine **Alltags-Story über einen Typ, den jeder kennt** („der ‚Ich hab nix gelernt‘-Typ“), erzählt in sehr kurzen Sätzen mit schnellen Bildwechseln. Der Zuschauer erkennt sich bzw. seinen Kumpel wieder → teilt es. Die Pointe am Ende ist eine **psychologische Auflösung** („warum er das wirklich sagt“), danach dreht sich der Roast auf den Zuschauer.
+
+**Gemessener Ablauf (68 s, ≈ 190 Wörter, Sätze meist 3–8 Wörter):**
+| Zeit | Phase | Text der Vorlage | Bild der Vorlage |
+|---|---|---|---|
+| 0–5 s | **Hook = Zitat + Widerspruch** | „‚Ich hab gar nix gelernt‘, sagt er. Und dann schreibt er ’ne Eins.“ | Klassenzimmer: Tafel „MATHE-TEST x²+3x=?“, zwei Figuren am Pult, Sprechblase „Hab nix gelernt“, grinsender Typ; Blatt mit roter 1 + Stempel „EINS“, Finger-Stups, Zoom |
+| 5–6.5 s | **Wiedererkennung** | „Jeder kennt so einen.“ | 4 gleiche Figuren nebeneinander, alle mit Mini-Blase „nix gelernt“ |
+| 6.5–11 s | **Open Loop mit Auflösungs-Versprechen** | „Und am Ende sag ich dir, warum er das wirklich sagt. Es ist peinlicher, als du denkst.“ | grauer Hintergrund, große Karte „WARUM?“, Etikett „AUFLÖSUNG AM ENDE“ |
+| 11–13.5 s | **Share** | „Schick das an den, der das vor jeder Arbeit sagt.“ | Klassenzimmer, rotes Etikett „DER HIER“ mit Linie auf den Typ |
+| 13.5–23.5 s | **Beweis-Story 1 (Lüge vorher)** | „7:55 Uhr, kurz vor der Arbeit. ‚Bro, hab nur kurz drübergeguckt.‘ Er hat drei Tage lang Karteikarten geschrieben. In Farbe. Mit Textmarker.“ | große Uhr „7:55“; Spinde-Flur mit Sprechblase; Nacht-Zimmer (Lampe, Mond), Stapel wächst, „3 TAGE“, Stapel wird bunt |
+| 23.5–35 s | **Beweis-Story 2 (Übertreibungs-Kette)** | „8:10 Uhr. Die Arbeit geht los. Und er schreibt, als hätte er einen Wutanfall auf Papier. Drei Seiten. Der Stift glüht. Das Blatt reißt fast. Er meldet sich. ‚Kann ich noch ein Extrablatt haben?‘“ | Typ mit rotem Kopf + Zornstrichen schreibt wild, „3 SEITEN“, Stift glüht orange mit Funken, Blatt wackelt, Arm hoch, Blase „Noch ein Extrablatt?“ |
+| 35–40 s | **Kamera auf den Zuschauer** | „Und du? Du checkst gar nichts. Du starrst ihn mit offenem Mund an.“ | Bild entsättigt/grau mit Vignette, Zuschauer-Figur Hände vorm Mund, „?“, Finger-Stups (Vorlage nutzt Meme-Foto → bei uns **gezeichnetes** Schock-Gesicht) |
+| 40–43.5 s | **Zeitsprung + Bestätigung** | „Eine Woche später. Rückgabe. Eins plus. ‚Hab echt Glück gehabt.‘“ | schwarze Karte „EINE WOCHE SPÄTER“; Stempel „EINS PLUS“, Blase „Hab echt Glück gehabt“ |
+| 43.5–52 s | **Eskalation „Aber jetzt wird’s krank“ (Typ-Variante 2)** | „Aber jetzt wird’s krank. Manche lernen wirklich nicht. Sie zocken mit Absicht die ganze Nacht vor der Arbeit. Und morgens sagen sie: ‚Ich bin so müde.‘“ | dunkelblau, Figur am Bildschirm, Uhr, Stempel „MIT ABSICHT“; dann Tafel „8:00 Uhr“, müde Figur mit Zzz + Blase „Bin so müde“ |
+| 52–55.5 s | **Spotlight-Frage** | „Und weißt du, wer der Schlimmste ist? Du.“ | Spotlight wandert über 3 Figuren, bleibt auf einer stehen |
+| 55.5–58 s | **Roast auf den Zuschauer** | „Du sagst: ‚Ich hab nix gelernt.‘ Und schreibst wirklich ’ne Fünf.“ | Figur mit Blase „Hab nix gelernt“, leeres Blatt fliegt rein |
+| 58–63 s | **Auflösung geflüstert** | „Er lügt nicht nur dich an. Er lügt sich selbst an. Weil er Angst hat, dass er einfach dumm ist.“ | Lippen-Nahaufnahme, beiger Hintergrund, „*flüster*“ oben |
+| 63–65.5 s | **Schrei** | „UND DU HAST NICHT MAL ’NE AUSREDE!“ (Untertitel in Großbuchstaben) | Spotlight, roter Kopf, Schweiß, Finger-Stups |
+| 65.5–68 s | **Loop-Callback** | „Also, was sagst du vor der nächsten Arbeit?“ | zurück ins Klassenzimmer vom Hook, „?“ über dem Zuschauer → Loop |
+
+**Regeln für Format I:**
+1. Hook = **wörtliches Zitat des Typs + sofortiger Widerspruch** („…“, sagt er. Und dann …). Kein Fragesatz nötig.
+2. „Jeder kennt so einen.“ als eigener Mini-Beat (Wiedererkennung).
+3. Open Loop verspricht **den wahren Grund** („warum er das wirklich sagt … peinlicher, als du denkst“), Etikett „AUFLÖSUNG AM ENDE“.
+4. Share-Satz nennt das **Verhalten** („Schick das an den, der das vor jeder Arbeit sagt“) + Etikett „DER HIER“ auf die Figur.
+5. Mittelteil = **2 Beweis-Szenen mit Uhrzeit-Stempeln** (7:55 / 8:10 / „Eine Woche später“), jede mit Übertreibungs-Kette aus 2–4-Wort-Sätzen („Drei Seiten. Der Stift glüht. Das Blatt reißt fast.“) – jeder Satz = ein neues Bild-Detail.
+6. „Und du?“-Wechsel: Bild wird grau/entsättigt, Zuschauer-Figur fassungslos.
+7. Bei ~64 %: **„Aber jetzt wird’s krank.“** + zweite, schlimmere Variante des Typs.
+8. Spotlight-Frage „Und weißt du, wer der Schlimmste ist? Du.“ → Roast auf den Zuschauer.
+9. Auflösung **geflüstert mit Lippen-Nahaufnahme** („*flüster*“) – in diesem Format ausdrücklich erlaubt, weil der User die Vorlage 1:1 haben will (Ausnahme zu 11g).
+10. Schrei im Spotlight (Untertitel in GROSSBUCHSTABEN), dann **Loop-Frage** zurück zum Hook-Bild.
+11. Ton: spöttisch, aber **ohne harte Beleidigungen** (Vorlage: „Du checkst gar nichts“, „dumm“); höchstens 1× „B*stard“, wenn es passt.
+12. Untertitel als ganze Sätze (Satz-Chunks), weiß mit Kontur; auf dunklen Szenen ohne Kontur. Stimme durchgehend, keine Pausen > 0,3 s, Musik leise darunter, −14 LUFS.
+13. Keine echten Fotos/Memes – alles selbst gezeichnet.
+
 ## 11g. VIRAL-ANALYSE 10.12. (3 virale Videos des Accounts vs. Videos 61–63) – STANDARD AB 10.12. (Format H „Mythos-Roast“)
 User: „Das sind die Videos, die viral gegangen sind. Analysiere sie, schau, was in meinen jetzigen Videos anders ist und weshalb sie nicht viral gehen. Mach die Videos ab jetzt so, dass sie viral gehen, aber lass das Flüstern mit der Lippe und den Eisberg weg.“
 Referenzbilder (1 Bild / 2 s): `referenz/viral_10-12_rasieren_mythos.png` (59 s), `referenz/viral_10-12_schlaf_eisberg_teil1.png` (68 s), `referenz/viral_10-12_schlaf_eisberg_teil2.png` (79 s).
@@ -553,3 +592,4 @@ User: „Analysiere diese zwei Videos und mache die nächsten genauso. Erwähne 
 | 2026-12-10 | Feedback zu Video 65: „Die Treppen sind falsch herum.“ | **Alltagsobjekte in korrekter Seitenansicht zeichnen und vor dem Rendern bewusst prüfen** („Würde das in echt so aussehen?“). Treppe nach unten = Stufen von oben links nach unten rechts, **Masse unter den Stufen**, oberer Absatz als fester Block bis zum Boden, unten Boden weiterführen (`stairs()` in `videos/65_schlafwandeln/build.py`). |
 | 2026-12-11 | Auftrag Video 66 „Schlafparalyse“ (Format H) | Bewährt: **altes Kunstwerk als Story-Beweis** (Füssli 1781) immer als eigene stilisierte Zeichnung mit Label „Jahr · Künstler · Titel“, nie das Original. Callback-Ende zeigt die Lösung **im selben Bild wie der Hook** (gleiches Schlafzimmer, Dämon verpufft, Figur lächelt) → Kreis schließt sich. Wenn Rohaufnahme mit Tempo 1.1 + Pausenschnitt unter 62 s fällt: Tempo 1.04 nehmen und die Pause vor dem Beobachtungs-Roast („Genau wie du“) und vor dem Callback mit trimsil-Schutzbereichen erhalten. Chat-Blasen: Text so kurz, dass er bei ≥ 19 px in die Handy-Breite passt. |
 | 2026-12-11 | Feedback zu Video 66: „Erwähne in der Einleitung das Wort Schlafparalyse, damit jeder von Anfang an weiß, um was es geht.“ | **Das Themen-Stichwort (Fachbegriff/Suchwort) muss im ERSTEN Satz der Hook-Frage fallen (≤ 2 s) UND ab Sekunde 0 groß im Bild stehen** (rote Titel-Pille, z. B. „SCHLAFPARALYSE 😨“). Nicht erst in der Erklärung oder beim „Nein“ auflösen – der Zuschauer muss sofort wissen, worum es geht (hilft auch der TikTok-Suche). Hook-Muster: „Du [Situation] mit/bei [STICHWORT] und denkst …?“ |
+| 2026-12-11 | User lädt Vorlage hoch: „Analysiere dieses Video und mache mir das nächste Video genauso, wenn ich dich darum bitte.“ | Analyse als **Format I „Typen-Story“** in Abschnitt 11h festgehalten (Zeitplan, Text, Bild pro Beat, 13 Regeln). Bei „genauso“ → Format I 1:1 (inkl. Flüster-Lippen-Auflösung als ausdrückliche Ausnahme), sonst Format H. |
