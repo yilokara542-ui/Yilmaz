@@ -1278,11 +1278,11 @@ def klassenbuch(x, y, gid=None, op=1):
 
 # ================= CUES =================
 t_ich = ws("Ich", ws("Opfer")); t_fuenf = ws("fünf"); t_zeigt = ws("zeigt"); t_lehrer = ws("Lehrer")
-t_jeder = ws("Jeder"); t_amende = ws("Und", t_jeder); t_es = ws("Es", t_amende); t_schick = ws("Schick"); t_verraten = ws("verraten")
-t_sieben = ws("Sieben"); t_rennst = ws("rennst"); t_bro = ws("Bro"); t_guckt = ws("guckt"); t_sorry = ws("Sorry"); t_mitleid = ws("Mitleid")
-t_acht = ws("Acht"); t_kommt = ws("kommt", t_acht); t_hausa2 = ws("Hausaufgaben", t_kommt); t_sitzt = ws("sitzt"); t_leer = ws("Leerer"); t_raschelt = ws("raschelt")
+t_jeder = ws("Jeder"); t_amende = ws("Und", t_jeder); t_es = ws("Es", t_amende); t_schick = ws("Schick"); t_verraten = ws("Verräter")
+t_sieben = ws("Sieben"); t_rennst = ws("rennst"); t_bro = ws("Bro"); t_guckt = ws("glotzt"); t_sorry = ws("Sorry"); t_mitleid = ws("Mitleid")
+t_acht = ws("Acht"); t_kommt = ws("kommt", t_acht); t_hausa2 = ws("Hausaufgaben", t_kommt); t_sitzt = ws("hockst"); t_leer = ws("Leerer"); t_raschelt = ws("raschelt")
 t_zieht = ws("zieht"); t_drei = ws("Drei"); t_lineal = ws("Lineal"); t_zusatz = ws("Zusatzaufgabe")
-t_unddu = ws("Und", t_zusatz); t_starrst = ws("starrst"); t_bastard = ws("Bastard", t_starrst); t_doch = ws("doch", t_bastard)
+t_unddu = ws("Und", t_zusatz); t_starrst = ws("glotzt", t_unddu); t_bastard = ws("Bastard", t_starrst); t_doch = ws("doch", t_bastard)
 t_lsagt = ws("Der", t_doch); t_schoen = ws("schön"); t_dann = ws("Dann", t_schoen); t_eintrag = ws("Eintrag")
 t_aber = ws("Aber"); t_pause = ws("Pause"); t_hand = ws("Hand"); t_ey = ws("Ey"); t_wixxer = ws("Wixxer")
 t_weisst = ws("Und", t_wixxer); t_schl = ws("Schlimmste"); t_du2 = ws("Du", t_schl + .05); t_morgen = ws("Morgen", t_du2)
@@ -1326,7 +1326,7 @@ U1 = (g("u1-c", clock(540, 640, 220, 7, 50) + text(540, 1010, "7:50", 120, LILA,
           + g("u1-du", stick("u1d", 360, 1240, 1.0, "shock", "both"), 1) + stick("u1k", 760, 1240, 1.0, "smug", "down", moods=("sad",))
           + text(360, 720, "du", 34, "#9A9088", 900) + text(760, 720, "dein Kumpel", 34, "#9A9088", 900)
           + sbox(330, 470, ["Bro, nur ganz kurz! 🙏"], 36, gid="u1-b1", op=0)
-          + sbox(760, 470, ["Sorry, Bruder …", "hab sie selber nicht 😔"], 34, gid="u1-b2", op=0)
+          + sbox(760, 470, ["Sorry, Digga …", "hab sie selber nicht 😔"], 34, gid="u1-b2", op=0)
           + g("u1-ml", pill("u1-mlp", 760, 300, "🥺 Mitleid-Modus", "lila", 40, 1), 0), 0))
 scene("u1", t_sieben - .1, t_acht - .1, U1, bg=BG)
 show("#u1-f", t_rennst - .1); tw(f'tl.fromTo("#u1-du",{{x:-500}},{{x:0,duration:.45,ease:"power2.out"}},{t_rennst - .1:.3f});')
@@ -1484,7 +1484,7 @@ json.dump(FX, open(os.path.join(HERE, "assets/fx.json"), "w"))
 # ================= UNTERTITEL =================
 REPL = [("B*STARD", "B*stard"), ("OPF*R", "Opf*r"), ("W*XXER", "W*xxer"), ("Sieben Uhr fünfzig,", "7:50 Uhr,"), ("Acht Uhr.", "8:00 Uhr."), ("fünf Minuten", "5 Minuten"), ("Drei Seiten.", "3 Seiten."), ("Zweitausendfünf", "2005"), ("vierzig Meter", "40 Meter"), ("Vierzig Meter", "40 Meter"), ("fünfzehnjähriges", "15-jähriges"), ("Vierzehnte", "14."), ("zweitausendfünfzehn", "2015"), ("fünfzig Jahre", "50 Jahre"), ("Fünfzig Jahre,", "50 Jahre,"), ("zwanzig Minuten,", "20 Minuten,"), ("fünfundvierzig Prozent", "45 Prozent"), ("zwölfhundert", "1.200"), ("Fünf-Punkte-Fragen,", "5-Punkte-Fragen,"), ("hundert Euro.", "100 Euro."), ("drei Monaten", "3 Monaten"), ("zwei Stunden", "2 Stunden"), ("zwei Wochen.", "2 Wochen."), ("drei Fragen", "3 Fragen"), ("zwei Klicks,", "2 Klicks,"), ("Zwei falsche", "2 falsche"), ("dreimal", "3-mal"), ("hundert Dezibel", "100 Dezibel"), ("ab zehn", "ab 22 Uhr"), ("von eins bis drei", "von 13 bis 15 Uhr"), ("bohrt zwölf,", "bohrt 12,"), ("dreißig Zentimetern", "30 Zentimetern"), ("dreißig Prozent", "30 Prozent"), ("einen Zentimeter", "1 Zentimeter"), ("Zwei Zentimeter", "2 Zentimeter"), ("zwei Monate", "2 Monate"), ("fünfzehn Minuten", "15 Minuten"), ("zehn bis zwanzig Minuten", "10 bis 20 Minuten"), ("zwanzig Minuten", "20 Minuten"), ("zehn Minuten", "10 Minuten"), ("drei Uhr", "3 Uhr"), ("drei Stunden", "3 Stunden"), ("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
         ("jeder Fünfte", "jeder 5."), ("jeder Dritte", "jeder 3."), ("Teil zwei", "Teil 2")]
-INSULTS = ("hässlich", "depp", "verarscht", "vollidiot", "junkie", "verkackt", "verkackst", "sack", "pisse", "bastard", "penner", "lappen", "ferkel", "gefickt", "vollidiot", "idiot", "opfer", "hurensohn", "wichser", "clown", "ekelhafter", "dreckiger", "wixxer")
+INSULTS = ("hässlich", "depp", "verarscht", "vollidiot", "junkie", "verkackt", "verkackst", "sack", "pisse", "bastard", "penner", "lappen", "ferkel", "gefickt", "vollidiot", "idiot", "opfer", "hurensohn", "wichser", "clown", "ekelhafter", "dreckiger", "wixxer", "verräter", "bettler", "heuchler", "streber")
 
 
 def censor_word(t):

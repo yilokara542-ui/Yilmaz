@@ -3,7 +3,7 @@ der Beleidigungs-Wörter in assets/voiceover.mp3. Läuft NACH speedseg.py + trim
 Aufruf: python3 ../../tools/boostwords.py [dB=4] [wort1,wort2,...]"""
 import json, re, subprocess, sys
 DB = float(sys.argv[1]) if len(sys.argv) > 1 else 4.0
-WORDS = sys.argv[2].split(",") if len(sys.argv) > 2 else ["bastard", "opfer", "wixxer", "wichser", "lappen", "hurensohn", "penner", "idiot", "vollidiot", "schnorrer", "schmarotzer"]
+WORDS = sys.argv[2].split(",") if len(sys.argv) > 2 else ["bastard", "opfer", "wixxer", "wichser", "lappen", "hurensohn", "penner", "idiot", "vollidiot", "schnorrer", "schmarotzer", "verräter", "bettler", "heuchler", "streber"]
 W = json.load(open("assets/words.json"))
 spans = []
 for i, w in enumerate(W):
