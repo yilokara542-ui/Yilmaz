@@ -1284,16 +1284,25 @@ def bill50(x, y, s=1.0, rot=-8, gid=None, op=1):
 
 
 def doener(x, y, s=1.0, rot=0, gid=None, op=1):
+    """Realistischer Döner im Fladenbrot: keilförmige Brottasche (Viertel-Fladenbrot, Spitze unten), oben offen,
+    Füllung quillt raus (Fleischstreifen, Salat, Tomate, Rotkohl, Zwiebelringe, weiße Soße), unten Papier. Ohne Käse."""
     o = (f'<g transform="translate({x},{y}) rotate({rot}) scale({s})">'
-         f'<path d="M -90 -120 Q 0 -170 90 -120 L 40 120 Q 0 135 -40 120 Z" fill="#F2D6A2" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
-         f'<path d="M -78 -118 Q -40 -150 0 -140 Q 40 -150 78 -118 L 60 -60 L -60 -60 Z" fill="#9C5B2E"/>'
-         + "".join(f'<circle cx="{cx}" cy="{cy}" r="12" fill="{c}"/>' for cx, cy, c in ((-40, -120, "#7BD88F"), (10, -128, "#E3454C"), (45, -112, "#7BD88F"), (-10, -100, "#ffffff"), (30, -95, "#F4C23E")))
-         + f'<path d="M -40 120 Q 0 135 40 120 L 30 160 Q 0 170 -30 160 Z" fill="#ffffff" stroke="{INK}" stroke-width="5"/></g>')
+         f'<path d="M -140 -100 Q -150 -140 -110 -150 Q 0 -175 110 -150 Q 150 -140 140 -100 L 22 160 Q 0 175 -22 160 Z" fill="#D9A15E" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+         + "".join(f'<path d="M {-118 + k * 30} {-118 + (k % 3) * 5} q 16 -26 32 -6 l -6 40 q -14 6 -28 -4 Z" fill="{c}" stroke="#5A2E14" stroke-width="2"/>' for k, c in enumerate(("#8B4A22", "#A0582A", "#7A3E1A", "#9C5226", "#86441E", "#A65E2E", "#7F401C", "#94502A", "#8B4A22")))
+         + f'<path d="M -128 -126 q 22 -30 44 -8 q 20 -28 44 -6 q 22 -26 44 -4 q 22 -26 46 -6 q 16 -18 32 2 l -6 24 l -198 4 Z" fill="#7BC96F" stroke="#3E8E3A" stroke-width="3"/>'
+         + "".join(f'<path d="M {cx} {cy} q 13 -11 26 0" stroke="#8E44AD" stroke-width="7" fill="none" stroke-linecap="round"/>' for cx, cy in ((-95, -140), (-15, -150), (55, -144)))
+         + "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="22" ry="10" fill="#E3454C" stroke="#A82E33" stroke-width="2"/>' for cx, cy in ((-55, -154), (25, -160), (95, -140)))
+         + "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="12" ry="6" fill="none" stroke="#ffffff" stroke-width="4"/>' for cx, cy in ((-110, -152), (0, -166), (70, -164)))
+         + f'<path d="M -80 -160 q 22 12 44 0 q 22 14 50 -2 q 22 12 44 0" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round"/>'
+         + f'<path d="M -146 -104 Q 0 -70 146 -104 L 24 158 Q 0 172 -24 158 Z" fill="#E8B46E" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+         + "".join(f'<ellipse cx="{cx}" cy="{cy}" rx="5" ry="3" fill="#FFF3D6" transform="rotate({r} {cx} {cy})"/>' for cx, cy, r in ((-90, -60, 20), (-45, -40, -30), (5, -66, 10), (55, -50, 40), (95, -74, -20), (-20, -10, 0), (30, 0, 30), (-55, 10, -10)))
+         + f'<path d="M -86 40 Q 0 62 86 40 L 24 158 Q 0 172 -24 158 Z" fill="#ffffff" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+         + f'<path d="M -86 40 Q 0 62 86 40" stroke="#E3454C" stroke-width="5" fill="none"/></g>')
     return g(gid, o, op) if gid else o
 
 
 def menuboard(y=300):
-    rows = (("DÖNER", "7,50"), ("DÖNER XXL", "8,50"), ("EXTRA KÄSE", "0,50"), ("COLA", "2,50"))
+    rows = (("DÖNER", "7,50"), ("DÜRÜM", "8,00"), ("EXTRA FLEISCH", "1,50"), ("COLA", "2,50"))
     return (f'<rect x="170" y="{y - 160}" width="740" height="330" rx="16" fill="#2A2A33" stroke="{INK}" stroke-width="8"/>' + text(540, y - 95, "🥙 DÖNERLADEN", 52, YEL, 900)
             + "".join(text(230, y - 20 + k * 52, n, 38, "#ffffff", 800, "start") + text(850, y - 20 + k * 52, p + " €", 38, "#ffffff", 800, "end") for k, (n, p) in enumerate(rows)))
 
@@ -1314,7 +1323,7 @@ def shop(pfx, du_mood="smile", fr_mood="smug", du_x=330, fr_x=650, fr_pose="down
 
 
 def receipt(x, y, gid=None, op=1):
-    rows = (("Döner XXL", "8,50"), ("extra Käse", "0,50"), ("Cola", "2,50"))
+    rows = (("Döner", "7,50"), ("extra Fleisch", "1,50"), ("Cola", "2,50"))
     o = (f'<g transform="translate({x},{y}) rotate(-3)"><path d="M -230 -330 L 230 -330 L 230 300 l -23 20 l -23 -20 l -23 20 l -23 -20 l -23 20 l -23 -20 l -23 20 l -23 -20 l -23 20 l -23 -20 l -23 20 l -23 -20 l -23 20 l -23 -20 l -23 20 l -23 -20 l -23 20 l -23 -20 l -23 20 l -23 -20 Z" fill="#ffffff" stroke="{INK}" stroke-width="6"/>'
          + text(0, -260, "KASSENBON", 44, INK, 900) + f'<line x1="-190" y1="-220" x2="190" y2="-220" stroke="#BDB4A6" stroke-width="4" stroke-dasharray="10 8"/>'
          + "".join(text(-190, -150 + k * 70, n, 38, INK, 800, "start") + text(190, -150 + k * 70, p, 38, INK, 800, "end") for k, (n, p) in enumerate(rows))
@@ -1350,7 +1359,7 @@ t_zahlst2 = ws("zahlst", t_oh); t_elf = ws("Elf"); t_isst = ws("isst"); t_sosse 
 t_kiosk = ws("Tanke"); t_zieht2 = ws("zieht", t_kiosk); t_energy = ws("Energy"); t_chips = ws("Chips");
 t_unddu = ws("Und", t_chips); t_starrst = ws("starrst"); t_bastard = ws("Bastard", t_starrst); t_geld = ws("Geld", t_bastard)
 t_fragst = ws("fragst", t_geld); t_meingeld = ws("mein", t_fragst); t_ersagt = ws("sagt", t_meingeld)
-t_aber = ws("Aber"); t_naechsten = ws("nächsten"); t_story = ws("Story"); t_ehren = ws("Ehrenmann"); t_dem = ws("Döner", t_ehren); t_wixxer = ws("Wixxer")
+t_aber = ws("Aber"); t_naechsten = ws("nächsten"); t_story = ws("Story"); t_freundin = ws("Freundin"); t_dem = ws("essen", t_freundin); t_wixxer = ws("Wixxer")
 t_weisst = ws("Und", t_wixxer); t_schl = ws("Schlimmste"); t_du2 = ws("Du", t_schl + .05); t_morgen = ws("Morgen", t_du2)
 t_also = ws("Er", t_morgen); t_testet = ws("testet", t_also); t_shout = ws("Und", t_testet); t_bastard2 = ws("Bastard", t_shout); t_end = ws("Also", t_bastard2)
 KEY_POPS.update({"#h-st", "#w-ca", "#d-st", "#k-st", "#k4-bb", "#u2-r"})
@@ -1388,7 +1397,7 @@ pop("#s-tg", t_schick + .3, .6, .2); tw(f'tl.to("#s-tg",{{y:-14,duration:.3,yoyo
 # U1 Mittagspause im Dönerladen: Bestellung – Taschen abklopfen – „Hab mein Geld vergessen“
 U1 = (shop("u1", "smile", "smug", moods=("shock",)) + pill("u1-mp", 540, 80, "12:30 · MITTAGSPAUSE", "lila", 36, 1)
       + sbox(330, 600, ["Was willst du?"], 36, gid="u1-b1", op=0)
-      + sbox(690, 560, ["Döner mit allem, extra Fleisch,", "extra Käse. Und ’ne Cola 😋"], 32, gid="u1-b2", op=0)
+      + sbox(690, 560, ["Döner mit allem, extra Fleisch.", "Und ’ne Cola 😋"], 32, gid="u1-b2", op=0)
       + g("u1-kl", text(560, 930, "*klopf*", 34, LILA, 900) + text(760, 890, "*klopf*", 34, LILA, 900), 0)
       + sbox(690, 560, ["Oh, Bro …", "hab mein Geld vergessen 😬"], 34, gid="u1-b3", op=0))
 scene("u1", t_mittag - .1, t_zahlst2 - .1, U1, bg=BG)
@@ -1399,7 +1408,7 @@ tw(f'tl.set("#u1f-f-smug",{{opacity:0}},{t_oh - .1:.3f}); tl.set("#u1f-f-shock",
 # U2 Du zahlst 11,50 € – er isst mit Soße am Kinn, kein Danke
 U2 = (g("u2-r", receipt(540, 760), 0)
       + g("u2-e", f'<rect width="1080" height="1920" fill="{BG}"/>' + ground(1240) + stick("u2f", 540, 1240, 1.3, "laugh", "hold")
-          + doener(*hand_pos(540, 1240, 1.3, "hold"), .8, 15)
+          + doener(hand_pos(540, 1240, 1.3, "hold")[0] + 90, hand_pos(540, 1240, 1.3, "hold")[1] - 40, .9, 18)
           + g("u2-so", f'<path d="M 530 {1240 - 418 * 1.3 + 50} q 10 30 -4 50 q -14 -16 4 -50 Z" fill="#ffffff" stroke="{INK}" stroke-width="3"/><path d="M 556 {1240 - 418 * 1.3 + 46} q 8 22 -3 36 q -11 -12 3 -36 Z" fill="#ffffff" stroke="{INK}" stroke-width="3"/>', 0)
           + text(540, 1240 - 418 * 1.3 - 120, "dein Kumpel", 34, "#9A9088", 900)
           + g("u2-dk", pill("u2-dkp", 540, 330, "„danke“? ❌", "red", 52, 1), 0), 0))
@@ -1431,15 +1440,23 @@ L_ = (ground(1240) + stick("ld", 330, 1240, 1.0, "sad", "down") + stick("lf", 75
 scene("l", t_fragst - .1, t_aber - .1, L_, bg=BG)
 pop("#l-b1", t_meingeld - .3); pop("#l-b2", t_ersagt - .1)
 
-# K „Aber jetzt wird’s krank.“ – Story: „Ehrenmann bleibt Ehrenmann“ mit deinem Döner – „Der W*xxer.“
-story = (f'<rect x="300" y="430" width="480" height="760" rx="30" fill="#2B2236"/>'
+# K „Aber jetzt wird’s krank.“ – Story: er mit seiner Freundin beim Essen – „Der W*xxer.“
+story = (f'<rect x="300" y="430" width="480" height="760" rx="30" fill="#3B2A4A"/>'
          + "".join(f'<rect x="{320 + k * 150}" y="450" width="140" height="8" rx="4" fill="#ffffff" opacity="{1 if k == 0 else .4}"/>' for k in range(3))
-         + doener(540, 820, 1.5, -8) + f'<rect x="330" y="1020" width="420" height="90" rx="20" fill="#ffffff"/>' + text(540, 1078, "Ehrenmann bleibt Ehrenmann 💯", 26, INK, 900))
+         + "".join(f'<circle cx="{cx}" cy="510" r="10" fill="#F4C23E" opacity=".8"/>' for cx in (360, 460, 560, 660, 740))
+         + f'<line x1="300" y1="530" x2="780" y2="530" stroke="#F4C23E" stroke-width="2" opacity=".6"/>'
+         + stick("stf", 420, 1000, .75, "laugh", "down", white=True)
+         + stick("stg", 660, 1000, .75, "smile", "down", white=True, extra=f'<path d="M -66 -440 Q -80 -330 -40 -300 M 66 -440 Q 80 -330 40 -300" stroke="#F1A1A4" stroke-width="18" fill="none" stroke-linecap="round"/>')
+         + f'<rect x="330" y="880" width="420" height="24" rx="8" fill="#F3ECE5" stroke="{INK}" stroke-width="4"/><rect x="350" y="904" width="18" height="96" fill="#C89A5E"/><rect x="712" y="904" width="18" height="96" fill="#C89A5E"/>'
+         + f'<ellipse cx="470" cy="872" rx="50" ry="12" fill="#ffffff" stroke="{INK}" stroke-width="3"/><ellipse cx="610" cy="872" rx="50" ry="12" fill="#ffffff" stroke="{INK}" stroke-width="3"/>'
+         + f'<path d="M 470 864 q 10 -24 24 0 M 600 864 q 10 -24 24 0" stroke="#E3454C" stroke-width="10" fill="none"/>'
+         + text(540, 640, "❤️", 70, RED, 900)
+         + f'<rect x="330" y="1030" width="420" height="80" rx="20" fill="#ffffff"/>' + text(540, 1083, "Date Night mit Babe 🍝❤️", 28, INK, 900))
 K_ = (g("k-dk", f'<rect width="1080" height="1920" fill="{NAVY}"/>' + stick("kd0", 540, 1240, 1.0, "neutral", "down", white=True), 1)
       + g("k-p", f'<rect width="1080" height="1920" fill="{BG}"/>' + pill("k-pp", 540, 200, "AM NÄCHSTEN TAG", "lila", 46, 1)
           + big_phone(540, 830, 560, 900, "dein Kumpel", g("k-st0", story, 0))
-          + g("k-yu", pill("k-yup", 540, 1160, "…bezahlt von DIR 😐", "red", 40, 1), 0)
-          + stamp("k-st", 540, 760, "FAKE!", 100, -12), 0))
+          + g("k-yu", pill("k-yup", 540, 1160, "…aber dir schuldet er 11,50 € 😐", "red", 34, 1), 0)
+          + stamp("k-st", 540, 760, "KEIN GELD?!", 80, -12), 0))
 scene("k", t_aber - .1, t_weisst - .1, K_, bg=NAVY)
 show("#k-p", t_naechsten - .2); pop("#k-st0", t_story - .1); pop("#k-yu", t_dem - .1); pop("#k-st", t_wixxer - .1)
 
