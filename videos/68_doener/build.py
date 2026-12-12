@@ -1352,16 +1352,16 @@ def los(x, y, gid=None, op=1):
 
 
 # ================= CUES =================
-t_sagt = ws("sagt"); t_zahlst = ws("zahlst"); t_opfer = ws("Opfer"); t_zehn = ws("Zehn"); t_zieht = ws("zieht"); t_tasche = ws("Tasche")
+t_sagt = ws("labert"); t_zahlst = ws("zahlst"); t_opfer = ws("Opfer"); t_zehn = ws("Zehn"); t_zieht = ws("zieht"); t_tasche = ws("Tasche")
 t_jeder = ws("Jeder"); t_amende = ws("Und", t_jeder); t_es = ws("Es", t_amende); t_schick = ws("Schick")
 t_mittag = ws("Mittagspause"); t_was = ws("Was", t_mittag); t_karte = ws("Karte"); t_mitallem = ws("Döner", t_karte); t_klopft = ws("klopft"); t_oh = ws("Oh")
-t_zahlst2 = ws("zahlst", t_oh); t_elf = ws("Elf"); t_isst = ws("isst"); t_sosse = ws("Soße"); t_danke = ws("danke")
+t_zahlst2 = ws("blechst", t_oh); t_elf = ws("Elf"); t_isst = ws("frisst"); t_sosse = ws("Soße"); t_danke = ws("danke")
 t_kiosk = ws("Tanke"); t_zieht2 = ws("zieht", t_kiosk); t_energy = ws("Energy"); t_chips = ws("Chips");
-t_unddu = ws("Und", t_chips); t_starrst = ws("starrst"); t_bastard = ws("Bastard", t_starrst); t_geld = ws("Geld", t_bastard)
+t_unddu = ws("Und", t_chips); t_starrst = ws("starrst"); t_bastard = ws("Bastard", t_starrst); t_geld = ws("Kohle", t_bastard)
 t_fragst = ws("fragst", t_geld); t_meingeld = ws("mein", t_fragst); t_ersagt = ws("sagt", t_meingeld)
 t_aber = ws("Aber"); t_naechsten = ws("nächsten"); t_story = ws("Story"); t_freundin = ws("Freundin"); t_dem = ws("essen", t_freundin); t_wixxer = ws("Wixxer")
 t_weisst = ws("Und", t_wixxer); t_schl = ws("Schlimmste"); t_du2 = ws("Du", t_schl + .05); t_morgen = ws("Morgen", t_du2)
-t_also = ws("Er", t_morgen); t_testet = ws("testet", t_also); t_shout = ws("Und", t_testet); t_bastard2 = ws("Bastard", t_shout); t_end = ws("Also", t_bastard2)
+t_also = ws("Der", t_morgen); t_testet = ws("testet", t_also); t_shout = ws("Und", t_testet); t_bastard2 = ws("Bastard", t_shout); t_end = ws("Also", t_bastard2)
 KEY_POPS.update({"#h-st", "#w-ca", "#d-st", "#k-st", "#k4-bb", "#u2-r"})
 
 # ================= SZENEN =================
@@ -1369,7 +1369,7 @@ KEY_POPS.update({"#h-st", "#w-ca", "#d-st", "#k-st", "#k4-bb", "#u2-r"})
 H = (shop("h", "smile", "sad", moods=("smug",))
      + g("h-up", stick("hfu", 650, 1180, 1.0, "smug", "up") + bill50(*hand_pos(650, 1180, 1.0, "up"), .55, 12), 0)
      + counter(1220) + text(330, 1150, "du", 36, "#F3E3CC", 900) + text(650, 1150, "dein Kumpel", 36, "#F3E3CC", 900)
-     + sbox(700, 600, ["Hab kein Geld dabei, Bruder 😔"], 32, gid="h-b1", op=0)
+     + sbox(700, 600, ["Hab kein Cash dabei, Bruder 😔"], 32, gid="h-b1", op=0)
      + g("h-pay", pill("h-payp", 330, 620, "du zahlst 💸", "red", 40, 1), 0)
      + stamp("h-st", 540, 330, "ER HATTE GELD!", 64, -8).replace('fill="none"', 'fill="#ffffff"', 1))
 scene("h", 0, t_jeder - .1, H, bg=BG)
@@ -1378,7 +1378,7 @@ hide("#hf", t_zieht - .1); show("#h-up", t_zieht - .1); tw(f'tl.fromTo("#h-up",{
 pop("#h-st", t_tasche - .2)
 
 # J „Jeder kennt so einen.“
-J_ = ground(1150) + "".join(stick(f"j{k}", 195 + k * 230, 1150, .6, "sad", "down") + sbox(195 + k * 230, 740, ["hab kein", "Geld dabei"], 22) for k in range(4))
+J_ = ground(1150) + "".join(stick(f"j{k}", 195 + k * 230, 1150, .6, "sad", "down") + sbox(195 + k * 230, 740, ["hab kein", "Cash dabei"], 22) for k in range(4))
 scene("j", t_jeder - .1, t_amende - .1, J_, bg=BG)
 
 # W Open Loop
@@ -1397,9 +1397,9 @@ pop("#s-tg", t_schick + .3, .6, .2); tw(f'tl.to("#s-tg",{{y:-14,duration:.3,yoyo
 # U1 Mittagspause im Dönerladen: Bestellung – Taschen abklopfen – „Hab mein Geld vergessen“
 U1 = (shop("u1", "smile", "smug", moods=("shock",)) + pill("u1-mp", 540, 80, "12:30 · MITTAGSPAUSE", "lila", 36, 1)
       + sbox(330, 600, ["Was willst du?"], 36, gid="u1-b1", op=0)
-      + sbox(690, 560, ["Döner mit allem, extra Fleisch.", "Und ’ne Cola 😋"], 32, gid="u1-b2", op=0)
+      + sbox(690, 560, ["Döner mit allem, extra Fleisch.", "Und ’ne Cola, Digga 😋"], 32, gid="u1-b2", op=0)
       + g("u1-kl", text(560, 930, "*klopf*", 34, LILA, 900) + text(760, 890, "*klopf*", 34, LILA, 900), 0)
-      + sbox(690, 560, ["Oh, Bro …", "hab mein Geld vergessen 😬"], 34, gid="u1-b3", op=0))
+      + sbox(690, 560, ["Oh, Bro … hab mein Portemonnaie", "vergessen, wallah 😬"], 34, gid="u1-b3", op=0))
 scene("u1", t_mittag - .1, t_zahlst2 - .1, U1, bg=BG)
 pop("#u1-b1", t_was - .1); hide("#u1-b1", t_karte - .2); pop("#u1-b2", t_mitallem - .1); hide("#u1-b2", t_klopft - .1)
 pop("#u1-kl", t_klopft); tw(f'tl.to("#u1-kl",{{y:-10,duration:.1,yoyo:true,repeat:7}},{t_klopft:.3f});'); hide("#u1-kl", t_oh - .1)
@@ -1436,7 +1436,7 @@ tw(f'tl.fromTo("#d-fi",{{x:400}},{{x:-120,duration:.3}},{t_bastard - .3:.3f});')
 # L „Ey, und mein Geld?“ – „Das ist für was anderes.“
 L_ = (ground(1240) + stick("ld", 330, 1240, 1.0, "sad", "down") + stick("lf", 750, 1240, 1.0, "smug", "down")
       + text(330, 1240 - 418 - 90, "du", 34, "#9A9088", 900) + text(750, 1240 - 418 - 90, "dein Kumpel", 34, "#9A9088", 900)
-      + sbox(330, 560, ["Ey, und mein Geld? 🤨"], 36, gid="l-b1", op=0) + sbox(740, 420, ["Das ist für", "was anderes 💅"], 36, gid="l-b2", op=0))
+      + sbox(330, 560, ["Ey, und mein Geld? 🤨"], 36, gid="l-b1", op=0) + sbox(740, 420, ["Chill mal, das ist", "für was anderes 💅"], 36, gid="l-b2", op=0))
 scene("l", t_fragst - .1, t_aber - .1, L_, bg=BG)
 pop("#l-b1", t_meingeld - .3); pop("#l-b2", t_ersagt - .1)
 
@@ -1464,7 +1464,7 @@ show("#k-p", t_naechsten - .2); pop("#k-st0", t_story - .1); pop("#k-yu", t_dem 
 SP = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + g("sp-l", spotlight(270), 1)
       + "".join(stick(f"sp{k}", 270 + k * 270, 1240, .7, "neutral", "down") for k in range(3))
       + g("sp-m", f'<rect width="1080" height="1920" fill="{BG}"/>' + shop("sm", "sad", "smug") + pill("sp-mp", 540, 520, "MORGEN", "red", 56, 1)
-          + sbox(690, 610, ["Hab kein Geld dabei 😔"], 34) + g("sp-pay", pill("sp-payp", 270, 630, "du zahlst 💸", "red", 40, 1), 1), 0))
+          + sbox(690, 610, ["Hab kein Cash dabei 😔"], 34) + g("sp-pay", pill("sp-payp", 270, 630, "du zahlst 💸", "red", 40, 1), 1), 0))
 scene("sp", t_weisst - .1, t_also - .1, SP, dark=True)
 tw(f'tl.to("#sp-l",{{x:540,duration:.5,ease:"power1.inOut"}},{t_weisst + .2:.3f}); tl.to("#sp-l",{{x:270,duration:.4,ease:"power1.inOut"}},{t_weisst + .8:.3f});')
 show("#sp-m", t_morgen - .1)
@@ -1559,9 +1559,9 @@ punch(t_shout + .3, 1.08, "50% 30%", 0, sound=False)
 json.dump(FX, open(os.path.join(HERE, "assets/fx.json"), "w"))
 
 # ================= UNTERTITEL =================
-REPL = [("B*STARD", "B*stard"), ("OPF*R", "Opf*r"), ("W*XXER", "W*xxer"), ("Zehn Minuten", "10 Minuten"), ("Elf Euro fünfzig.", "11,50 €."), ("einen Fünfziger", "einen 50er"), ("Zweitausendfünf", "2005"), ("vierzig Meter", "40 Meter"), ("Vierzig Meter", "40 Meter"), ("fünfzehnjähriges", "15-jähriges"), ("Vierzehnte", "14."), ("zweitausendfünfzehn", "2015"), ("fünfzig Jahre", "50 Jahre"), ("Fünfzig Jahre,", "50 Jahre,"), ("zwanzig Minuten,", "20 Minuten,"), ("fünfundvierzig Prozent", "45 Prozent"), ("zwölfhundert", "1.200"), ("Fünf-Punkte-Fragen,", "5-Punkte-Fragen,"), ("hundert Euro.", "100 Euro."), ("drei Monaten", "3 Monaten"), ("zwei Stunden", "2 Stunden"), ("zwei Wochen.", "2 Wochen."), ("drei Fragen", "3 Fragen"), ("zwei Klicks,", "2 Klicks,"), ("Zwei falsche", "2 falsche"), ("dreimal", "3-mal"), ("hundert Dezibel", "100 Dezibel"), ("ab zehn", "ab 22 Uhr"), ("von eins bis drei", "von 13 bis 15 Uhr"), ("bohrt zwölf,", "bohrt 12,"), ("dreißig Zentimetern", "30 Zentimetern"), ("dreißig Prozent", "30 Prozent"), ("einen Zentimeter", "1 Zentimeter"), ("Zwei Zentimeter", "2 Zentimeter"), ("zwei Monate", "2 Monate"), ("fünfzehn Minuten", "15 Minuten"), ("zehn bis zwanzig Minuten", "10 bis 20 Minuten"), ("zwanzig Minuten", "20 Minuten"), ("zehn Minuten", "10 Minuten"), ("drei Uhr", "3 Uhr"), ("drei Stunden", "3 Stunden"), ("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
+REPL = [("B*STARD", "B*stard"), ("OPF*R", "Opf*r"), ("W*XXER", "W*xxer"), ("Zehn Minuten", "10 Minuten"), ("Elf Euro fünfzig.", "11,50 €."), ("'nen Fuffi", "'nen Fuffi"), ("Zweitausendfünf", "2005"), ("vierzig Meter", "40 Meter"), ("Vierzig Meter", "40 Meter"), ("fünfzehnjähriges", "15-jähriges"), ("Vierzehnte", "14."), ("zweitausendfünfzehn", "2015"), ("fünfzig Jahre", "50 Jahre"), ("Fünfzig Jahre,", "50 Jahre,"), ("zwanzig Minuten,", "20 Minuten,"), ("fünfundvierzig Prozent", "45 Prozent"), ("zwölfhundert", "1.200"), ("Fünf-Punkte-Fragen,", "5-Punkte-Fragen,"), ("hundert Euro.", "100 Euro."), ("drei Monaten", "3 Monaten"), ("zwei Stunden", "2 Stunden"), ("zwei Wochen.", "2 Wochen."), ("drei Fragen", "3 Fragen"), ("zwei Klicks,", "2 Klicks,"), ("Zwei falsche", "2 falsche"), ("dreimal", "3-mal"), ("hundert Dezibel", "100 Dezibel"), ("ab zehn", "ab 22 Uhr"), ("von eins bis drei", "von 13 bis 15 Uhr"), ("bohrt zwölf,", "bohrt 12,"), ("dreißig Zentimetern", "30 Zentimetern"), ("dreißig Prozent", "30 Prozent"), ("einen Zentimeter", "1 Zentimeter"), ("Zwei Zentimeter", "2 Zentimeter"), ("zwei Monate", "2 Monate"), ("fünfzehn Minuten", "15 Minuten"), ("zehn bis zwanzig Minuten", "10 bis 20 Minuten"), ("zwanzig Minuten", "20 Minuten"), ("zehn Minuten", "10 Minuten"), ("drei Uhr", "3 Uhr"), ("drei Stunden", "3 Stunden"), ("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
         ("jeder Fünfte", "jeder 5."), ("jeder Dritte", "jeder 3."), ("Teil zwei", "Teil 2")]
-INSULTS = ("hässlich", "depp", "verarscht", "vollidiot", "junkie", "verkackt", "verkackst", "sack", "pisse", "bastard", "penner", "lappen", "ferkel", "gefickt", "vollidiot", "idiot", "opfer", "hurensohn", "wichser", "clown", "ekelhafter", "dreckiger", "wixxer")
+INSULTS = ("hässlich", "depp", "verarscht", "vollidiot", "junkie", "verkackt", "verkackst", "sack", "pisse", "bastard", "penner", "lappen", "ferkel", "gefickt", "vollidiot", "idiot", "opfer", "hurensohn", "wichser", "clown", "ekelhafter", "dreckiger", "wixxer", "schnorrer", "schmarotzer")
 
 
 def censor_word(t):
