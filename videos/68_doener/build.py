@@ -1323,12 +1323,17 @@ def receipt(x, y, gid=None, op=1):
     return g(gid, o, op) if gid else o
 
 
-def kiosk():
-    return (f'<rect x="120" y="420" width="840" height="820" fill="#E7E0D3" stroke="{INK}" stroke-width="7"/>'
-            f'<rect x="100" y="360" width="880" height="110" rx="12" fill="#5BA8F5" stroke="{INK}" stroke-width="7"/>' + text(540, 438, "KIOSK", 64, "#ffffff", 900)
-            + "".join(f'<path d="M {100 + k * 110} 470 l 110 0 l -15 60 l -80 0 Z" fill="{"#E3454C" if k % 2 else "#ffffff"}" stroke="{INK}" stroke-width="4"/>' for k in range(8))
-            + f'<rect x="180" y="600" width="720" height="330" fill="#CFE6F5" stroke="{INK}" stroke-width="6"/>'
-            + "".join(f'<rect x="{220 + k * 130}" y="{650 + (k % 2) * 30}" width="80" height="120" rx="10" fill="{c}" stroke="{INK}" stroke-width="4"/>' for k, c in enumerate(("#F4C23E", "#E3454C", "#7BD88F", "#6A4BD0", "#F1A1A4"))))
+def tanke():
+    """Moderne Tankstelle: Dach mit LED-Leiste, Schild TANKE, Zapfsäule, Shop mit Glasfront + Snacks."""
+    return (f'<rect x="60" y="300" width="960" height="90" rx="10" fill="#1F2937" stroke="{INK}" stroke-width="7"/><rect x="60" y="372" width="960" height="14" fill="#38BDF8"/>'
+            + text(540, 365, "⛽ TANKE · 24/7", 56, "#ffffff", 900)
+            + f'<rect x="150" y="390" width="34" height="850" fill="#9AA3B5" stroke="{INK}" stroke-width="5"/>'
+            + f'<rect x="440" y="520" width="560" height="720" fill="#E5E7EB" stroke="{INK}" stroke-width="7"/>'
+            + f'<rect x="470" y="560" width="500" height="380" fill="#CFE6F5" stroke="{INK}" stroke-width="6"/>'
+            + "".join(f'<rect x="{500 + k * 92}" y="{600 + (k % 2) * 24}" width="62" height="110" rx="10" fill="{c}" stroke="{INK}" stroke-width="4"/>' for k, c in enumerate(("#22C55E", "#38BDF8", "#F4C23E", "#E3454C", "#A855F7")))
+            + "".join(f'<rect x="{500 + k * 92}" y="790" width="70" height="90" rx="8" fill="{c}" stroke="{INK}" stroke-width="4"/>' for k, c in enumerate(("#F4C23E", "#E3454C", "#F4C23E", "#E3454C", "#F4C23E")))
+            + f'<g transform="translate(250,1240)"><rect x="-55" y="-330" width="110" height="330" rx="12" fill="#ffffff" stroke="{INK}" stroke-width="6"/><rect x="-38" y="-300" width="76" height="60" rx="6" fill="#111827"/>'
+            + text(0, -258, "1,89", 26, "#22C55E", 900) + f'<path d="M 55 -200 q 40 0 40 60 l 0 80" stroke="{INK}" stroke-width="8" fill="none"/><rect x="80" y="-70" width="30" height="50" rx="6" fill="#111827"/></g>')
 
 
 def los(x, y, gid=None, op=1):
@@ -1342,8 +1347,8 @@ t_sagt = ws("sagt"); t_zahlst = ws("zahlst"); t_opfer = ws("Opfer"); t_zehn = ws
 t_jeder = ws("Jeder"); t_amende = ws("Und", t_jeder); t_es = ws("Es", t_amende); t_schick = ws("Schick")
 t_mittag = ws("Mittagspause"); t_was = ws("Was", t_mittag); t_karte = ws("Karte"); t_mitallem = ws("Döner", t_karte); t_klopft = ws("klopft"); t_oh = ws("Oh")
 t_zahlst2 = ws("zahlst", t_oh); t_elf = ws("Elf"); t_isst = ws("isst"); t_sosse = ws("Soße"); t_danke = ws("danke")
-t_kiosk = ws("Kiosk"); t_zieht2 = ws("zieht", t_kiosk); t_energy = ws("Energy"); t_chips = ws("Chips"); t_rubbel = ws("Rubbellos")
-t_unddu = ws("Und", t_rubbel); t_starrst = ws("starrst"); t_bastard = ws("Bastard", t_starrst); t_geld = ws("Geld", t_bastard)
+t_kiosk = ws("Tanke"); t_zieht2 = ws("zieht", t_kiosk); t_energy = ws("Energy"); t_chips = ws("Chips");
+t_unddu = ws("Und", t_chips); t_starrst = ws("starrst"); t_bastard = ws("Bastard", t_starrst); t_geld = ws("Geld", t_bastard)
 t_fragst = ws("fragst", t_geld); t_meingeld = ws("mein", t_fragst); t_ersagt = ws("sagt", t_meingeld)
 t_aber = ws("Aber"); t_naechsten = ws("nächsten"); t_story = ws("Story"); t_ehren = ws("Ehrenmann"); t_dem = ws("Döner", t_ehren); t_wixxer = ws("Wixxer")
 t_weisst = ws("Und", t_wixxer); t_schl = ws("Schlimmste"); t_du2 = ws("Du", t_schl + .05); t_morgen = ws("Morgen", t_du2)
@@ -1401,14 +1406,14 @@ U2 = (g("u2-r", receipt(540, 760), 0)
 scene("u2", t_zahlst2 - .1, t_kiosk - .2, U2, bg=BG)
 pop("#u2-r", t_zahlst2 - .05, .6, .2); show("#u2-e", t_isst - .2); pop("#u2-so", t_sosse - .1); pop("#u2-dk", t_danke - .2)
 
-# U3 Kiosk: Fünfziger raus – Energy, Chips, Rubbellos
-U3 = (kiosk() + ground(1240) + stick("u3d", 280, 1240, .9, "smile", "down") + stick("u3f", 640, 1240, .9, "smug", "up")
-      + text(280, 1240 - 418 * .9 - 90, "du", 34, INK, 900)
-      + g("u3-b", bill50(*hand_pos(640, 1240, .9, "up"), .6, 10), 0)
-      + g("u3-e", can(860, 1180, .8), 0) + g("u3-c", chipbag(900, 980, .45), 0) + los(820, 780, "u3-l", 0))
+# U3 Tanke: Fünfziger raus – Energy und Chips
+U3 = (tanke() + ground(1240) + stick("u3d", 400, 1240, .9, "smile", "down") + stick("u3f", 700, 1240, .9, "smug", "up")
+      + text(400, 1240 - 418 * .9 - 90, "du", 34, INK, 900)
+      + g("u3-b", bill50(*hand_pos(700, 1240, .9, "up"), .6, 10), 0)
+      + g("u3-e", can(880, 1180, .8), 0) + g("u3-c", chipbag(900, 980, .45), 0))
 scene("u3", t_kiosk - .2, t_unddu - .1, U3, bg=BG)
 pop("#u3-b", t_zieht2 - .1); tw(f'tl.fromTo("#u3-b",{{y:40}},{{y:0,duration:.25,ease:"back.out(2)"}},{t_zieht2 - .1:.3f});')
-pop("#u3-e", t_energy - .1); pop("#u3-c", t_chips - .1); pop("#u3-l", t_rubbel - .1)
+pop("#u3-e", t_energy - .1); pop("#u3-c", t_chips - .1)
 
 # D „Und du?“ – grau, du starrst auf den Schein – „Der B*stard hatte die ganze Zeit Geld.“
 D_ = (f'<defs><radialGradient id="vig" cx="50%" cy="45%" r="70%"><stop offset="40%" stop-color="#E9E9E9"/><stop offset="100%" stop-color="#6E6E6E"/></radialGradient></defs><rect x="-60" y="-60" width="1200" height="2040" fill="url(#vig)"/>'

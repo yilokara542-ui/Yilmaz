@@ -30,7 +30,7 @@ noise(C["t_tasche"] - .2, .2, .05, 3, .3)                         # Stempel
 tone(C["t_amende"] + .1, 200, 120, .8, .12, .5)                   # Boom WARUM
 noise(C["t_klopft"], .5, .03, 3, .12)                             # klopf klopf
 tone(C["t_zahlst2"] - .05, 1200, 1500, .15, .07, .08); tone(C["t_zahlst2"] + .12, 1500, 1800, .15, .07, .08)  # Kasse
-whoosh(C["t_zieht2"] - .1); pop(C["t_energy"] - .1, 600); pop(C["t_chips"] - .1, 750); pop(C["t_rubbel"] - .1, 900)
+whoosh(C["t_zieht2"] - .1); pop(C["t_energy"] - .1, 600); pop(C["t_chips"] - .1, 750)
 noise(C["t_geld"] - .3, .2, .05, 3, .3)                           # Stempel
 tone(C["t_aber"], 160, 90, 1.0, .12, .6)                          # Boom „krank“
 pop(C["t_story"] - .1, 1000)                                      # Story-Pop
