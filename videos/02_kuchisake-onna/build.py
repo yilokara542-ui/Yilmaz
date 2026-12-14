@@ -147,6 +147,28 @@ def fit_html(img):
             f'<div class="fade" style="top:{top}%; background: linear-gradient(to bottom, {col}00 0%, {col} 100%)"></div></div>')
 
 
+TITLE_HTML = ('<div class="title-wrap">'
+              '<div class="t-kicker">JAPAN&nbsp;·&nbsp;LEGENDE</div>'
+              '<div class="t-name">KUCHISAKE-ONNA</div>'
+              '<div class="t-line"></div>'
+              '<div class="t-sub">Die Frau mit dem<br>aufgeschlitzten Mund</div>'
+              '</div>')
+
+
+def title_js(sid, a):
+    return [
+        f'tl.fromTo("#{sid} .t-kicker",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},{r(a+0.15)});',
+        f'tl.fromTo("#{sid} .t-name",{{opacity:0,scale:1.3}},{{opacity:1,scale:1,duration:0.9,ease:"power3.out"}},{r(a+1.0)});',
+        f'tl.fromTo("#{sid} .t-line",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"power2.out"}},{r(a+1.6)});',
+        f'tl.fromTo("#{sid} .t-sub",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},13.3);',
+    ]
+
+
+# where to start inside a clip when one clip feeds two shots
+MEDIA_START = {"s25": 0.0, "s07": 0.0, "s29": 3.3, "s28": 2.5, "s20": 1.0, "s22": 1.0, "s14": 0.0, "s18": 0.8}
+DEFAULT_MS = 0.4
+
+
 def build():
     words = load_words()
     groups = group(words)
@@ -164,11 +186,47 @@ def build():
             js.append(f'tl.to("#{sid} .card-in",{{scale:1.06,duration:{r(dur-0.22)},ease:"none"}},{r(a+0.22)});')
             js.append(f'tl.fromTo("#{sid} .cmd",{{opacity:0.55}},{{opacity:1,duration:0.06,repeat:3,yoyo:true,ease:"none"}},{r(a+0.25)});')
             continue
+        vid = HERE / f"assets/vid/{img}.mp4"
+        if vid.exists() and kind != "title_still":
+            b_, col = image_fit(img)
+            sc = 1.0 if b_ >= 0.95 else min(1.0 / (b_ + 0.04), 1.3)
+            ms = MEDIA_START.get(img, DEFAULT_MS)
+            if img == "s03" and a > 70:
+                ms = 2.4
+            if img == "s26" and kb == "tight":
+                ms = 3.0
+            body.append(
+                f'<video id="{sid}" class="clip vid" src="assets/vid/{img}.mp4" muted playsinline '
+                f'data-start="{a}" data-duration="{dur}" data-media-start="{ms}" data-track-index="1" '
+                f'style="transform: scale({sc:.3f}); background:{col}"></video>')
+            if b_ < 0.95:
+                lo = round((b_ - 0.09) * sc * 100, 1)
+                hi = round(min((b_ + 0.03) * sc, 1.0) * 100, 1)
+                grad = f"linear-gradient(to bottom, {col}00 0%, {col}00 {lo}%, {col} {hi}%, {col} 100%)"
+            else:
+                grad = "none"
+            extra = ""
+            if kind == "title":
+                extra = TITLE_HTML
+            if kb == "scare":
+                extra += '<div class="flash"></div>'
+            body.append(
+                f'<div id="{sid}o" class="clip ov" data-start="{a}" data-duration="{dur}" data-track-index="2">'
+                f'<div class="fadeov" style="background:{grad}"></div><div class="vg"></div>{extra}</div>')
+            if kind == "title":
+                js.extend(title_js(f"{sid}o", a))
+            if kb == "scare":
+                js.append(f'tl.fromTo("#{sid}o .flash",{{opacity:0.9}},{{opacity:0,duration:0.35,ease:"power2.out"}},{a});')
+            continue
         f, t = KB[kb]
         body.append(
             f'<div id="{sid}" class="clip shot" data-start="{a}" data-duration="{dur}" data-track-index="1">'
-            f'<div class="kb">{fit_html(img)}</div><div class="vg"></div></div>')
+            f'<div class="kb">{fit_html(img)}</div><div class="flk"></div><div class="vg"></div></div>')
         js.append(f'tl.fromTo("#{sid} .kb",{json.dumps(f)},{{...{json.dumps(t)},duration:{dur},ease:"none"}},{a});')
+        # light flicker so still shots breathe (deterministic pattern)
+        for k, (off, op) in enumerate([(0.35, 0.55), (0.42, 0.0), (1.3, 0.35), (1.36, 0.0), (2.2, 0.5), (2.27, 0.0)]):
+            if off < dur - 0.1:
+                js.append(f'tl.set("#{sid} .flk",{{opacity:{op}}},{r(a+off)});')
         if kind == "title":
             body[-1] = body[-1][:-6] + (
                 '<div class="title-wrap">'
@@ -190,6 +248,12 @@ def build():
                 js.append(f'tl.to("#{sid} img",{{x:{dx},y:{dy},duration:0.05,ease:"none"}},{r(a+0.02+k*0.05)});')
 
     # ---------- vignette (always on) ----------
+
+    # ---------- drifting fog over everything (below captions) ----------
+    body.append(f'<div id="fog" class="clip" data-start="0" data-duration="{END}" data-track-index="4">'
+                '<div class="fog f1"></div><div class="fog f2"></div></div>')
+    js.append(f'tl.fromTo("#fog .f1",{{x:-260,y:40}},{{x:260,y:-60,duration:{END},ease:"none"}},0);')
+    js.append(f'tl.fromTo("#fog .f2",{{x:240,y:0}},{{x:-300,y:80,duration:{END},ease:"none"}},0);')
 
     # ---------- captions ----------
     for gi, g in enumerate(groups):
