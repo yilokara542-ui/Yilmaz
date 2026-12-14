@@ -1561,6 +1561,123 @@ pop("#h-th", t_denkst - .1); hide("#h-th", t_nein - .1); hide("#h-nt", t_nein - 
 pop("#h-st", t_nein - .1); tw(f'tl.fromTo("#h-fi",{{x:400}},{{x:-150,duration:.3}},{t_bastard1 - .3:.3f});'); face_to("hf", "laugh", "shock", t_nein)
 tw(f'tl.to("#h-fi",{{x:400,duration:.3}},{t_bastard1 + .7:.3f});'); hide("#h-st", t_sterben - .4); pop("#h-rip", t_sterben - .2)
 
+# ================= HOOK-VARIANTEN (Feedback Video 72: „erstes Bild gefällt mir nicht – andere Beispiele“) =================
+def big_ear(x, y, s=1.0, gid=None):
+    o = (f'<g transform="translate({x},{y}) scale({s})">'
+         f'<path d="M -70 -200 C 80 -260 200 -130 160 10 C 135 95 75 115 62 175 C 52 232 -15 250 -50 205 L -70 -200 Z" fill="{SKIN}" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+         f'<path d="M -20 -140 C 70 -175 125 -95 100 -10 C 85 40 40 55 32 100" stroke="#D9A983" stroke-width="12" fill="none" stroke-linecap="round"/>'
+         f'<ellipse cx="0" cy="20" rx="26" ry="34" fill="#7A4A3A"/></g>')
+    return g(gid, o, 1) if gid else o
+
+
+def ear_cells(gid, cx, cy, r=170):
+    """Kreis-Ausschnitt „im Ohr“: Haarzellen-Rasen, die nacheinander leise umfallen."""
+    o = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" stroke="{INK}" stroke-width="8"/><rect x="{cx - r + 30}" y="{cy + 40}" width="{2 * r - 60}" height="30" rx="12" fill="#FBCFE8" stroke="{INK}" stroke-width="4"/>'
+    for k in range(6):
+        x = cx - 110 + k * 44
+        o += (f'<g id="{gid}-c{k}"><rect x="{x - 11}" y="{cy - 60}" width="22" height="104" rx="11" fill="#F9A8D4" stroke="{INK}" stroke-width="4"/>'
+              + "".join(f'<line x1="{x + d}" y1="{cy - 58}" x2="{x + d * 1.6}" y2="{cy - 86}" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>' for d in (-7, 0, 7)) + '</g>')
+    return g(gid, o + text(cx, cy + r + 50, "im Ohr", 34, INK, 900), 0)
+
+
+def fall_cells(gid, cx, cy, t0, t1):
+    pop(f"#{gid}", t0 - .3)
+    for k in range(6):
+        x = cx - 110 + k * 44
+        tw(f'tl.to("#{gid}-c{k}",{{rotation:{80 if k % 2 else -80},svgOrigin:"{x} {cy + 44}",duration:.35,ease:"bounce.out"}},{t0 + k * (t1 - t0) / 6:.3f});')
+        tw(f'tl.to("#{gid}-c{k} rect",{{fill:"#9AA3B5",duration:.3}},{t0 + k * (t1 - t0) / 6:.3f});')
+
+
+def vol_counter(gid, x, y, steps, times):
+    """Lautstärke-Anzeige wie am Handy: Regler + Prozentzahl, springt hoch."""
+    o = (f'<rect x="{x - 280}" y="{y - 60}" width="560" height="120" rx="60" fill="#1F2937" stroke="{INK}" stroke-width="6"/>'
+         + text(x - 220, y + 18, "♪", 52, "#ffffff", 900)
+         + f'<rect x="{x - 170}" y="{y - 12}" width="260" height="24" rx="12" fill="#4B5563"/>'
+         + g(f"{gid}-f", f'<rect x="{x - 170}" y="{y - 12}" width="260" height="24" rx="12" fill="#ffffff"/>', 1)
+         + "".join(g(f"{gid}-p{k}", text(x + 180, y + 16, f"{p} %", 40, RED if p >= 90 else "#ffffff", 900), 1 if k == 0 else 0) for k, p in enumerate(steps)))
+    for k in range(1, len(steps)):
+        hide(f"#{gid}-p{k - 1}", times[k]); show(f"#{gid}-p{k}", times[k])
+    tw(f'tl.set("#{gid}-f",{{scaleX:{steps[0] / 100},transformOrigin:"0% 50%"}},0);')
+    for k in range(1, len(steps)):
+        tw(f'tl.to("#{gid}-f",{{scaleX:{steps[k] / 100},transformOrigin:"0% 50%",duration:.25}},{times[k]:.3f});')
+    return g(gid, o, 1)
+
+
+import os as _os
+HOOK = _os.environ.get("HOOK", "")
+if HOOK:
+    T[:] = [c for c in T if '"#h-' not in c and '"#hf' not in c]
+    SCENES[:] = [sc for sc in SCENES if sc[0] != "h"]
+    _vt = [0, t_musik, t_voller, t_voller + .7]
+    _nein_common = stamp("hx-st", 540, 470, "NEIN", 110, -10).replace('fill="none"', 'fill="#ffffff"', 1) + poke("hx-fi")
+
+if HOOK == "A":   # U-Bahn: Sound läuft aus den Stöpseln, alle gucken – Prozent klettert auf 100
+    _s = 1.2; _hx2, _hy2 = 540, 1240 - 418 * _s; _px, _py = hand_pos(540, 1240, _s, "hold")
+    HA = (f'<rect x="0" y="0" width="1080" height="1300" fill="#DCE3EA"/><rect x="40" y="420" width="1000" height="260" rx="30" fill="#1E293B" stroke="{INK}" stroke-width="6"/>'
+          + g("ha-li", "".join(f'<rect x="{x}" y="{470 + (k % 3) * 70}" width="160" height="10" rx="5" fill="#FDE68A" opacity=".7"/>' for k, x in enumerate(range(-200, 1400, 230))), 1)
+          + "".join(f'<line x1="{x}" y1="0" x2="{x}" y2="1240" stroke="#EAB308" stroke-width="16"/>' for x in (290, 790))
+          + f'<rect x="0" y="1060" width="1080" height="70" fill="#64748B"/>' + ground(1240)
+          + stick("ha-l", 150, 1240, .95, "smile", "down", moods=("shock",)) + stick("ha-r", 930, 1240, .95, "smile", "down", moods=("shock",))
+          + g("ha-fig", stick("ha-d", 540, 1240, _s, "laugh", "hold", moods=("shock",)) + phone(_px, _py, 80, 140, "#1F2937") + earbuds(_hx2, _hy2, _s, _px, _py), 1)
+          + g("ha-nt", "".join(text(_hx2 + sd * (110 + k * 70), _hy2 - 20 - k * 50, "♪" if k % 2 else "♫", 64, RED, 900) for sd in (-1, 1) for k in range(3)), 1)
+          + vol_counter("ha-v", 540, 220, (40, 70, 90, 100), _vt)
+          + sbox(540, 400, ["Meine Ohren gewöhnen sich dran"], 32, gid="ha-th", op=0)
+          + _nein_common + ear_cells("ha-ec", 800, 560))
+    scene("h", 0, t_eisberg - .1, HA, bg="#DCE3EA")
+    tw(f'tl.to("#ha-li",{{x:-460,duration:{t_eisberg:.2f},ease:"none"}},0);')
+    tw(f'tl.to("#ha-fig",{{rotation:3,transformOrigin:"50% 100%",duration:.25,yoyo:true,repeat:{int((t_nein - .3) / .25)},ease:"sine.inOut"}},0);')
+    tw(f'tl.fromTo("#ha-nt",{{opacity:.2,y:20}},{{opacity:1,y:-20,duration:.5,repeat:{int(t_nein / .5)},ease:"none"}},0);')
+    face_to("ha-l", "smile", "shock", t_voller + .3); face_to("ha-r", "smile", "shock", t_voller + .6)
+    pop("#ha-th", t_denkst - .1); hide("#ha-th", t_nein - .1); hide("#ha-nt", t_nein - .1)
+    pop("#hx-st", t_nein - .1); tw(f'tl.fromTo("#hx-fi",{{x:400}},{{x:-150,duration:.3}},{t_bastard1 - .3:.3f});'); tw(f'tl.to("#hx-fi",{{x:400,duration:.3}},{t_bastard1 + .7:.3f});')
+    face_to("ha-d", "laugh", "shock", t_nein); hide("#hx-st", t_sterben - .9)
+    fall_cells("ha-ec", 800, 560, t_sterben - .4, t_eisberg - .5)
+
+if HOOK == "B":   # Ohr-Nahaufnahme: Stöpsel im Ohr, Schall prallt rein, Prozent klettert – Haarzellen fallen leise um
+    HB = (big_ear(470, 820, 2.1, "hb-ear") + g("hb-grey", big_ear(470, 820, 2.1).replace(f'fill="{SKIN}"', 'fill="#B8BCC6"'), 0)
+          + f'<g id="hb-bud"><path d="M 470 862 Q 560 1100 820 1150" stroke="{INK}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M 470 862 Q 560 1100 820 1150" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>'
+          f'<rect x="452" y="840" width="36" height="80" rx="18" fill="#ffffff" stroke="{INK}" stroke-width="6"/><ellipse cx="470" cy="855" rx="44" ry="40" fill="#ffffff" stroke="{INK}" stroke-width="7"/></g>'
+          + g("hb-w", "".join(f'<path d="M {700 + k * 70} {760 - k * 40} Q {650 + k * 70} 860 {700 + k * 70} {960 + k * 40}" stroke="{RED}" stroke-width="12" fill="none" stroke-linecap="round"/>' for k in range(3)), 1)
+          + phone(880, 1110, 150, 260, "#1F2937")
+          + vol_counter("hb-v", 540, 200, (40, 70, 90, 100), _vt)
+          + sbox(540, 400, ["Meine Ohren gewöhnen sich dran"], 32, gid="hb-th", op=0)
+          + _nein_common + ear_cells("hb-ec", 790, 600))
+    scene("h", 0, t_eisberg - .1, HB, bg=BG)
+    tw(f'tl.fromTo("#hb-w",{{x:120,opacity:.3}},{{x:-60,opacity:1,duration:.4,repeat:{int(t_nein / .4)},ease:"power1.in"}},0);')
+    tw(f'tl.to("#hb-ear",{{scale:1.03,transformOrigin:"40% 50%",duration:.2,yoyo:true,repeat:{int(t_nein / .2)},ease:"sine.inOut"}},0);')
+    pop("#hb-th", t_denkst - .1); hide("#hb-th", t_nein - .1); hide("#hb-w", t_nein - .1)
+    pop("#hx-st", t_nein - .1); tw(f'tl.fromTo("#hx-fi",{{x:400}},{{x:-150,duration:.3}},{t_bastard1 - .3:.3f});'); tw(f'tl.to("#hx-fi",{{x:400,duration:.3}},{t_bastard1 + .7:.3f});')
+    hide("#hx-st", t_sterben - .9)
+    tw(f'tl.to("#hb-grey",{{opacity:1,duration:{max(.5, t_eisberg - t_sterben):.2f}}},{t_sterben - .3:.3f});')
+    fall_cells("hb-ec", 790, 600, t_sterben - .4, t_eisberg - .5)
+
+if HOOK == "C":   # Gehör-Akku: du läufst mit Stöpseln durch die Stadt, Prozent klettert – Akku läuft leise leer
+    _s = 1.15; _hy3 = 1240 - 418 * _s
+    def _walker():
+        px, py = hand_pos(0, 1240, _s, "hold")
+        return stick("hc-d", 0, 1240, _s, "laugh", "hold", moods=("shock",)) + phone(px, py, 80, 140, "#1F2937") + earbuds(0, _hy3, _s, px, py)
+    HC = (f'<rect x="0" y="700" width="1080" height="540" fill="#E5DED5"/>'
+          + "".join(f'<rect x="{x}" y="{700 - h}" width="170" height="{h}" fill="#CBD5E1" stroke="{INK}" stroke-width="5"/>' for x, h in ((20, 260), (230, 380), (440, 200), (650, 330), (860, 250)))
+          + ground(1240) + g("hc-fig", _walker(), 1)
+          + vol_counter("hc-v", 540, 180, (40, 70, 90, 100), _vt)
+          + f'<g transform="translate(540,410)"><rect x="-200" y="-70" width="380" height="140" rx="22" fill="#ffffff" stroke="{INK}" stroke-width="8"/><rect x="180" y="-30" width="26" height="60" rx="6" fill="{INK}"/>'
+          + g("hc-bf", f'<rect x="-188" y="-58" width="356" height="116" rx="14" fill="#22C55E"/>', 1) + '</g>' + text(540, 535, "GEHÖR-AKKU", 40, INK, 900)
+          + g("hc-pc", "".join(g(f"hc-q{k}", text(540, 428, f"{p} %", 54, INK, 900), 1 if k == 0 else 0) for k, p in enumerate((100, 60, 20, 3))), 1)
+          + sbox(540, 640, ["Meine Ohren gewöhnen sich dran"], 32, gid="hc-th", op=0)
+          + stamp("hx-st", 760, 640, "NEIN", 90, -10).replace('fill="none"', 'fill="#ffffff"', 1) + poke("hx-fi"))
+    scene("h", 0, t_eisberg - .1, HC, bg=BG)
+    tw(f'tl.fromTo("#hc-fig",{{x:140}},{{x:540,duration:{t_nein - .2:.2f},ease:"none"}},0);')
+    tw(f'tl.to("#hc-d-b",{{y:-10,duration:.2,yoyo:true,repeat:{int((t_nein - .2) / .2)},ease:"sine.inOut"}},0);')
+    pop("#hc-th", t_denkst - .1); hide("#hc-th", t_nein - .1)
+    pop("#hx-st", t_nein - .1); tw(f'tl.fromTo("#hx-fi",{{x:400}},{{x:-150,duration:.3}},{t_bastard1 - .3:.3f});'); tw(f'tl.to("#hx-fi",{{x:400,duration:.3}},{t_bastard1 + .7:.3f});')
+    face_to("hc-d", "laugh", "shock", t_nein); hide("#hx-st", t_sterben - .9)
+    _ts = (t_bastard1 + .8, t_sterben - .2, t_sterben + .5)
+    for k, (tt, fr) in enumerate(zip(_ts, (.6, .2, .03))):
+        tw(f'tl.to("#hc-bf",{{scaleX:{fr},transformOrigin:"0% 50%",duration:.4}},{tt:.3f});')
+        hide(f"#hc-q{k}", tt); show(f"#hc-q{k + 1}", tt)
+    tw(f'tl.to("#hc-bf rect",{{fill:"{RED}",duration:.3}},{_ts[1]:.3f});')
+
+
 # T Eisberg-Titel: Kamera fährt runter – „ganz unten … nie wieder rückgängig“
 TT = ice("t-i", 0, ()) + g("t-tt", text(540, 170, "KOPFHÖRER-EISBERG", 72, INK, 900), 1) + g("t-h", pill("t-hp", 780, 440, "oben harmlos", "white", 34, 1), 0) + g("t-u", f'<rect width="1080" height="1920" fill="#050B14" opacity=".55"/>' + text(540, 1000, "🔒 nie wieder", 60, "#ffffff", 900) + text(540, 1080, "rückgängig", 60, RED, 900), 0)
 scene("t", t_eisberg - .1, t_schick - .1, TT, bg="#050B14")
