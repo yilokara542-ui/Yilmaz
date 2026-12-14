@@ -165,8 +165,77 @@ def title_js(sid, a):
 
 
 # where to start inside a clip when one clip feeds two shots
-MEDIA_START = {"s25": 0.0, "s07": 0.0, "s29": 3.3, "s28": 2.5, "s20": 1.0, "s22": 1.0, "s14": 0.0, "s18": 0.8}
+MEDIA_START = {"s05": 0.0, "s09": 0.2, "s25": 0.0, "s07": 0.0, "s29": 3.3, "s28": 2.5, "s20": 1.0, "s22": 1.0, "s14": 0.0, "s18": 0.8}
 DEFAULT_MS = 0.4
+
+
+XF = 0.3   # crossfade length between soft cuts
+HARD = {6.4, 7.9, 10.7, 46.3, 81.3, 82.7, 85.0}   # punch cuts stay hard
+GLITCH_END = {"s05": 2.15, "s07": 2.3}   # AI morph starts here -> never use beyond
+
+
+def tail_of(i):
+    """Outgoing shot overlaps the next one by XF when the next cut is soft."""
+    if i + 1 >= len(SHOTS):
+        return 0.0
+    na, _, nk, _, _ = SHOTS[i + 1]
+    return 0.0 if (na in HARD or nk == "card") else XF
+
+
+def media_start(i):
+    a, b, kind, img, kb = SHOTS[i]
+    ms = MEDIA_START.get(img, DEFAULT_MS)
+    if img == "s03" and a > 70:
+        ms = 2.4
+    return ms
+
+
+def clip_plan():
+    """(sid, src, start, need, speed) for every shot that uses an AI clip."""
+    import subprocess
+    plan = []
+    for i, (a, b, kind, img, kb) in enumerate(SHOTS):
+        src = HERE / f"assets/vid/{img}.mp4"
+        if kind == "card" or not src.exists():
+            continue
+        ln = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                                   "-of", "csv=p=0", str(src)], capture_output=True, text=True).stdout)
+        ms = media_start(i)
+        need = (b - a) + tail_of(i) + 0.1
+        avail = min(ln - 0.05, GLITCH_END.get(img, ln)) - ms
+        speed = 1.0 if need <= avail else max(0.6, avail / need)
+        plan.append((f"sh{i:02d}", src, ms, need, speed))
+    return plan
+
+
+def prep_clips(only=None):
+    import subprocess
+    from concurrent.futures import ThreadPoolExecutor
+    out = HERE / "assets/clips"
+    out.mkdir(exist_ok=True)
+    jobs = [p for p in clip_plan() if not only or p[0] in only]
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda p: _prep_one(out, *p), jobs))
+
+
+def _prep_one(out, sid, src, ms, need, speed):
+    import subprocess
+    dst = out / f"{sid}.mp4"
+    tail = ("minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
+            "tpad=stop_mode=clone:stop_duration=0.6")
+    # 1st try: drop near-duplicate frames (fixes "on threes" stutter), then interpolate.
+    # Calm clips lose too many frames that way -> fall back to plain interpolation.
+    for sel in ("select='gt(scene\\,0.004)+eq(n\\,0)',", ""):
+        vf = f"{sel}setpts=(PTS-STARTPTS)/{speed:.4f}," + tail
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{ms}", "-i", str(src),
+                        "-vf", vf, "-t", f"{need:.3f}", "-c:v", "libx264", "-crf", "16",
+                        "-pix_fmt", "yuv420p", "-an", "-movflags", "+faststart", str(dst)], check=True)
+        n = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v",
+                            "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", str(dst)],
+                           capture_output=True, text=True).stdout.strip()
+        if n.isdigit() and int(n) / 30 >= need - 0.05:
+            break
+    print(sid, src.name, f"ms={ms} need={need:.2f} speed={speed:.2f} frames={n} sel={bool(sel)}")
 
 
 def build():
@@ -178,6 +247,8 @@ def build():
     for i, (a, b, kind, img, kb) in enumerate(SHOTS):
         sid = f"sh{i:02d}"
         dur = r(b - a)
+        dur_x = r(b - a + tail_of(i))
+        fade_in = i > 0 and a not in HARD and kind != "card"
         if kind == "card":
             body.append(
                 f'<div id="{sid}" class="clip card" data-start="{a}" data-duration="{dur}" data-track-index="1">'
@@ -186,18 +257,13 @@ def build():
             js.append(f'tl.to("#{sid} .card-in",{{scale:1.06,duration:{r(dur-0.22)},ease:"none"}},{r(a+0.22)});')
             js.append(f'tl.fromTo("#{sid} .cmd",{{opacity:0.55}},{{opacity:1,duration:0.06,repeat:3,yoyo:true,ease:"none"}},{r(a+0.25)});')
             continue
-        vid = HERE / f"assets/vid/{img}.mp4"
-        if vid.exists() and kind != "title_still":
+        clip = HERE / f"assets/clips/{sid}.mp4"
+        if clip.exists():
             b_, col = image_fit(img)
             sc = 1.0 if b_ >= 0.95 else min(1.0 / (b_ + 0.04), 1.3)
-            ms = MEDIA_START.get(img, DEFAULT_MS)
-            if img == "s03" and a > 70:
-                ms = 2.4
-            if img == "s26" and kb == "tight":
-                ms = 3.0
             body.append(
-                f'<video id="{sid}" class="clip vid" src="assets/vid/{img}.mp4" muted playsinline '
-                f'data-start="{a}" data-duration="{dur}" data-media-start="{ms}" data-track-index="1" '
+                f'<video id="{sid}" class="clip vid" src="assets/clips/{sid}.mp4" muted playsinline '
+                f'data-start="{a}" data-duration="{dur_x}" data-media-start="0" data-track-index="1" '
                 f'style="transform: scale({sc:.3f}); background:{col}"></video>')
             if b_ < 0.95:
                 lo = round((b_ - 0.09) * sc * 100, 1)
@@ -211,43 +277,22 @@ def build():
             if kb == "scare":
                 extra += '<div class="flash"></div>'
             body.append(
-                f'<div id="{sid}o" class="clip ov" data-start="{a}" data-duration="{dur}" data-track-index="2">'
+                f'<div id="{sid}o" class="clip ov" data-start="{a}" data-duration="{dur_x}" data-track-index="2">'
                 f'<div class="fadeov" style="background:{grad}"></div><div class="vg"></div>{extra}</div>')
             if kind == "title":
                 js.extend(title_js(f"{sid}o", a))
             if kb == "scare":
                 js.append(f'tl.fromTo("#{sid}o .flash",{{opacity:0.9}},{{opacity:0,duration:0.35,ease:"power2.out"}},{a});')
+            if fade_in:
+                js.append(f'tl.fromTo(["#{sid}","#{sid}o"],{{opacity:0}},{{opacity:1,duration:{XF},ease:"sine.inOut"}},{a});')
             continue
         f, t = KB[kb]
         body.append(
-            f'<div id="{sid}" class="clip shot" data-start="{a}" data-duration="{dur}" data-track-index="1">'
-            f'<div class="kb">{fit_html(img)}</div><div class="flk"></div><div class="vg"></div></div>')
-        js.append(f'tl.fromTo("#{sid} .kb",{json.dumps(f)},{{...{json.dumps(t)},duration:{dur},ease:"none"}},{a});')
-        # light flicker so still shots breathe (deterministic pattern)
-        for k, (off, op) in enumerate([(0.35, 0.55), (0.42, 0.0), (1.3, 0.35), (1.36, 0.0), (2.2, 0.5), (2.27, 0.0)]):
-            if off < dur - 0.1:
-                js.append(f'tl.set("#{sid} .flk",{{opacity:{op}}},{r(a+off)});')
-        if kind == "title":
-            body[-1] = body[-1][:-6] + (
-                '<div class="title-wrap">'
-                '<div class="t-kicker">JAPAN&nbsp;·&nbsp;LEGENDE</div>'
-                '<div class="t-name">KUCHISAKE-ONNA</div>'
-                '<div class="t-line"></div>'
-                '<div class="t-sub">Die Frau mit dem<br>aufgeschlitzten Mund</div>'
-                '</div></div>')
-            js.append(f'tl.fromTo("#{sid} .t-kicker",{{opacity:0,y:-20}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},{r(a+0.15)});')
-            js.append(f'tl.fromTo("#{sid} .t-name",{{opacity:0,scale:1.3}},{{opacity:1,scale:1,duration:0.9,ease:"power3.out"}},{r(a+1.0)});')
-            js.append(f'tl.fromTo("#{sid} .t-line",{{scaleX:0}},{{scaleX:1,duration:0.6,ease:"power2.out"}},{r(a+1.6)});')
-            js.append(f'tl.fromTo("#{sid} .t-sub",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.5,ease:"power2.out"}},13.3);')
-        if kind == "img" and kb == "scare":
-            body[-1] = body[-1][:-6] + '<div class="flash"></div></div>'
-            js.append(f'tl.fromTo("#{sid} .flash",{{opacity:0.9}},{{opacity:0,duration:0.35,ease:"power2.out"}},{a});')
-            # deterministic shake
-            shake = [(-18, 10), (16, -12), (-12, -8), (10, 12), (-6, 4), (0, 0)]
-            for k, (dx, dy) in enumerate(shake):
-                js.append(f'tl.to("#{sid} img",{{x:{dx},y:{dy},duration:0.05,ease:"none"}},{r(a+0.02+k*0.05)});')
-
-    # ---------- vignette (always on) ----------
+            f'<div id="{sid}" class="clip shot" data-start="{a}" data-duration="{dur_x}" data-track-index="1">'
+            f'<div class="kb">{fit_html(img)}</div><div class="vg"></div></div>')
+        js.append(f'tl.fromTo("#{sid} .kb",{json.dumps(f)},{{...{json.dumps(t)},duration:{dur_x},ease:"none"}},{a});')
+        if fade_in:
+            js.append(f'tl.fromTo("#{sid}",{{opacity:0}},{{opacity:1,duration:{XF},ease:"sine.inOut"}},{a});')
 
     # ---------- drifting fog over everything (below captions) ----------
     body.append(f'<div id="fog" class="clip" data-start="0" data-duration="{END}" data-track-index="4">'
@@ -321,4 +366,8 @@ window.__timelines["main"] = tl;
 
 
 if __name__ == "__main__":
+    import sys
+    if "--prep" in sys.argv:
+        only = [x for x in sys.argv[2:] if x.startswith("sh")]
+        prep_clips(only or None)
     build()
