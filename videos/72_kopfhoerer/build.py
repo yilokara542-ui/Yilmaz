@@ -1499,13 +1499,13 @@ def vol_bar(x, y, frac, gid_fill, w=520, label="🔊"):
             + g(gid_fill, f'<rect x="{x - w / 2 + 5}" y="{y - 5}" width="{(w - 10) * frac}" height="30" rx="15" fill="{RED}"/>', 1))
 
 
-def db_meter(x, y, frac, col, val, gid=None, op=1):
+def db_meter(x, y, frac, col, val, gid=None, op=1, pct=""):
     """Senkrechter Dezibel-Messer mit Skala, Füllstand frac (0..1)."""
     h = 560
     o = (f'<rect x="{x - 60}" y="{y - h}" width="120" height="{h}" rx="30" fill="#ffffff" stroke="{INK}" stroke-width="7"/>'
          + "".join(f'<rect x="{x - 48}" y="{y - 14 - (k + 1) * 52}" width="96" height="44" rx="10" fill="{c if k < round(frac * 10) else "#EEF0F3"}"/>'
                    for k, c in enumerate(("#22C55E", "#22C55E", "#22C55E", "#84CC16", "#EAB308", "#EAB308", "#F97316", "#F97316", RED, RED)))
-         + text(x, y + 70, val, 52, col, 900))
+         + text(x, y + 70, val, 52, col, 900) + (text(x, y + 120, f"≈ {pct}", 42, INK, 900) + text(x, y + 152, "Lautstärke", 24, "#7A8090", 800) if pct else ""))
     return g(gid, o, op) if gid else o
 
 
@@ -1577,20 +1577,20 @@ def level(pfx, k, val, t0, t1, badges):
     pop(f"#{pfx}-i-b{k}", t0 + .3)
     return t0 + 1.1
 
-_b = [(1, "60 dB"), (2, "80 dB"), (3, "90 dB"), (4, "100 dB")]
+_b = [(1, "60 dB · ≈ 25 %"), (2, "80 dB · ≈ 60 %"), (3, "90 dB · ≈ 80 %"), (4, "100 dB · ≈ 100 %")]
 # E1 60 dB – normales Gespräch – den ganzen Tag
 _s1 = level("e1", 1, "60 dB", t_e1, t_e2, _b[:1])
-E1 = (mini_ice(1) + db_meter(880, 1100, .3, "#16A34A", "60 dB") + ground(1240)
+E1 = (mini_ice(1) + db_meter(870, 1050, .3, "#16A34A", "60 dB", pct="25 %") + ground(1240)
       + stick("e1a", 280, 1240, .9, "smile", "down") + stick("e1b", 560, 1240, .9, "laugh", "down")
       + sbox(280, 600, ["bla bla 💬"], 34) + sbox(560, 520, ["haha 😄"], 34)
-      + g("e1-ok", pill("e1-okp", 600, 240, "✅ den ganzen Tag", "white", 40, 1), 0))
+      + text(600, 330, "% = ca., je nach Handy & Kopfhörer", 28, "#7A8090", 800) + g("e1-ok", pill("e1-okp", 600, 240, "✅ den ganzen Tag", "white", 40, 1), 0))
 scene("e1", _s1, t_e2 - .1, E1, bg=BG)
 pop("#e1-ok", t_easy - .1)
 
 # E2 80 dB – volle Straße – WHO 40 Std./Woche – +3 dB = halbe Zeit
 _s2 = level("e2", 2, "80 dB", t_e2, t_e3, _b[:2])
 _bars = [(40, "80 dB"), (20, "83 dB"), (10, "86 dB"), (5, "89 dB")]
-E2 = (mini_ice(2) + db_meter(900, 1150, .6, "#CA8A04", "80 dB")
+E2 = (mini_ice(2) + db_meter(870, 1100, .6, "#CA8A04", "80 dB", pct="60 %")
       + f'<rect x="60" y="760" width="700" height="260" fill="#6B7280"/><rect x="60" y="880" width="700" height="12" fill="#ffffff" opacity=".8"/>'
       + "".join(f'<g transform="translate({140 + k * 230},{850 + (k % 2) * 90})"><rect x="-90" y="-40" width="180" height="70" rx="20" fill="{c}" stroke="{INK}" stroke-width="5"/><circle cx="-50" cy="34" r="20" fill="{INK}"/><circle cx="50" cy="34" r="20" fill="{INK}"/></g>' for k, c in enumerate(("#E3454C", "#38BDF8", "#F4C23E")))
       + g("e2-who", pill("e2-wp", 600, 240, "WHO: max. 40 Std. / Woche", "white", 38, 1), 0)
@@ -1605,7 +1605,7 @@ for k in range(4):
 
 # E3 90 dB – nur 4 Std./Woche – Handy-Warnung „Hohe Lautstärke“ – kein Bug, du Hohlbirne
 _s3 = level("e3", 3, "90 dB", t_e3, t_e4, _b[:3])
-E3 = (mini_ice(3) + db_meter(900, 1150, .8, "#EA580C", "90 dB")
+E3 = (mini_ice(3) + db_meter(870, 1100, .8, "#EA580C", "90 dB", pct="80 %")
       + g("e3-4", pill("e3-4p", 600, 240, "⏱ nur 4 Std. / Woche", "red", 44, 1), 0)
       + my_phone(400, 860, text(0, -230, "♪ Musik", 32, INK, 900)
                  + g("e3-wn", f'<rect x="-155" y="-160" width="310" height="230" rx="26" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(0, -110, "⚠️", 50, INK, 900)
@@ -1617,7 +1617,7 @@ pop("#e3-4", t_nur - .1); tw(f'tl.fromTo("#e3-wn",{{opacity:0,scale:.6,transform
 
 # E4 100 dB – volle Lautstärke – Wochenkonto nach 20 Min leer – Club 110 dB
 _s4 = level("e4", 4, "100 dB", t_e4, t_ohr, _b)
-E4 = (mini_ice(4) + db_meter(900, 1150, 1.0, RED, "100 dB")
+E4 = (mini_ice(4) + db_meter(870, 1100, 1.0, RED, "100 dB", pct="100 %")
       + g("u4-0", pill("u4-0p", 600, 240, "⏱ 20 Min. – Wochenkonto leer", "red", 36, 1), 0)
       + text(400, 560, "WOCHENKONTO", 44, INK, 900) + f'<rect x="120" y="600" width="560" height="140" rx="30" fill="#ffffff" stroke="{INK}" stroke-width="7"/>'
       + g("e4-f", f'<rect x="132" y="612" width="536" height="116" rx="22" fill="#22C55E"/>', 1)
