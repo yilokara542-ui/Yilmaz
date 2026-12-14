@@ -1648,7 +1648,7 @@ hide("#m-b", t_fiepen - .1); pop("#m-n", t_fiepen); tw(f'tl.to("#m-n",{{x:8,dura
 pop("#m-h", t_hilfe - .3)
 
 # B ganz unten im Eisberg: Haarzellen wachsen nie nach – was weg ist, bleibt weg
-B = (g("b-w", ice("b-i", LV[4] + 140, _b), 1) + f'<rect width="1080" height="1920" fill="#050B14" opacity=".3"/>' + g("b-gu", text(540, 300, "☠ GANZ UNTEN", 64, "#ffffff", 900), 0)
+B = (g("b-w", ice("b-i", LV[4] + 140, ()), 1) + f'<rect width="1080" height="1920" fill="#050B14" opacity=".3"/>' + g("b-gu", text(540, 300, "☠ GANZ UNTEN", 64, "#ffffff", 900), 0)
      + cells("b-c", 170, 1150, 11, 0, True, op=0) + g("b-t", text(540, 700, "wachsen NIE nach", 70, "#ffffff", 900), 0)
      + stamp("b-st", 540, 480, "WEG = WEG", 90, -8).replace('fill="none"', 'fill="#ffffff"', 1))
 scene("b", t_unten - .1, t_forscher - .1, B, bg="#050B14")
@@ -1806,7 +1806,61 @@ def split(ws_):
     return split(ws_[:i]) + split(ws_[i:])
 
 
-sents = [p_ for s_ in sents for p_ in split(s_)]
+# Feedback Video 72: Untertitel-Zeilen von Hand gesetzt (Sinn-Einheiten statt Zeichen-Zählung)
+SUBLINES = """Du hörst jeden Tag Musik auf voller Lautstärke
+und denkst, deine Ohren gewöhnen sich dran?
+Nein, du Bastard.
+Die gewöhnen sich nicht.
+Die sterben leise.
+Das ist der Kopfhörer-Eisberg.
+Oben harmlos.
+Ganz unten wartet etwas,
+das du nie wieder rückgängig machen kannst.
+Schick's dem mit den Dauer-Kopfhörern.
+Ebene eins: sechzig Dezibel.
+So laut wie ein normales Gespräch.
+Easy, den ganzen Tag.
+Ebene zwei: achtzig Dezibel.
+So laut wie eine volle Straße.
+Laut WHO maximal
+vierzig Stunden pro Woche.
+Aber: Alle drei Dezibel mehr
+halbieren deine Zeit.
+Ebene drei: neunzig Dezibel.
+Nur noch vier Stunden. Pro Woche.
+Deshalb nervt dein Handy
+mit „Hohe Lautstärke“.
+Das ist kein Bug, du Hohlbirne.
+Ebene vier: hundert Dezibel.
+Volle Lautstärke.
+Nach zwanzig Minuten
+ist dein Wochenkonto leer.
+Im Club sind's oft hundertzehn.
+In deinem Ohr stehen
+winzige Haarzellen, wie ein Rasen.
+Lauter Sound trampelt drüber.
+Das Fiepen nach der Party?
+Das ist dein Rasen,
+der um Hilfe schreit.
+Und ganz unten im Eisberg?
+Diese Haarzellen wachsen nie wieder nach.
+Was weg ist, bleibt weg.
+Laut Forschern hören über
+eine Milliarde junge Leute
+gefährlich laut.
+Und das Fiese:
+Du merkst es erst, wenn's zu spät ist.
+Also mach endlich leiser!
+Faustregel: höchstens sechzig Prozent,
+höchstens sechzig Minuten am Stück.
+Dann hörst du mit achtzig noch,
+wie dich jemand Bastard nennt.""".split("\n")
+_n = [len(l.split()) for l in SUBLINES]
+assert sum(_n) == len(SW), (sum(_n), len(SW))
+sents = []; _k = 0
+for n_ in _n:
+    sents.append(SW[_k:_k + n_]); _k += n_
+
 blocks = []
 for s_ in sents:
     txt = " ".join(w["t"] for w in s_)

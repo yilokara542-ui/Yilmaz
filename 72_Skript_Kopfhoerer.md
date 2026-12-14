@@ -1,7 +1,7 @@
 # Video 72: „Kopfhörer-Eisberg“ (Viral-Rezept aus 11i: Eisberg + echte Fakten + wenige Roasts)
 
 **Auftrag (User, 14.12.):** Komplettes virales Video mit der Analyse (11i). „Bastard“ seltener, dafür am Anfang. Spannender Hook, Thema mit Mehrwert, Beleidigungen nur zum Auflockern, Eisberg wenn passend. Über 1 Minute für die Monetarisierung. Teilen-Aufforderung nur kurz.
-**Stimme:** Rob (eleven_v4), Tempo +12 % · **ohne Hintergrundmusik** (nur Stimme + SFX) · weiße Kabel-Kopfhörer · keine Emojis am Ende · **Länge:** 75.2 s · **Wörter:** 214 (≈ 170 Wörter/min, vorher 183–197) · −14 LUFS · 2× B*stard (Hook + Callback am Ende), 1× H*hlbirne, normal gesprochen, +4,5 dB via boostwords.py
+**Stimme:** Rob (eleven_v4), Tempo +12 % · **ohne Hintergrundmusik** (nur Stimme + SFX) · weiße Kabel-Kopfhörer · keine Emojis am Ende · **Länge:** 80.0 s · **Wörter:** 214 (≈ 160 Wörter/min, natürliche Satzpausen via trimsil2.py, Untertitel nach Sinn-Einheiten) · −14 LUFS · 2× B*stard (Hook + Callback am Ende), 1× H*hlbirne, normal gesprochen, +4,5 dB via boostwords.py
 
 ## Aufbau (gemessen)
 | Zeit | Phase | Inhalt |
