@@ -1577,7 +1577,7 @@ def ear_cells(gid, cx, cy, r=170):
         x = cx - 110 + k * 44
         o += (f'<g id="{gid}-c{k}"><rect x="{x - 11}" y="{cy - 60}" width="22" height="104" rx="11" fill="#F9A8D4" stroke="{INK}" stroke-width="4"/>'
               + "".join(f'<line x1="{x + d}" y1="{cy - 58}" x2="{x + d * 1.6}" y2="{cy - 86}" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>' for d in (-7, 0, 7)) + '</g>')
-    return g(gid, o + text(cx, cy + r + 50, "im Ohr", 34, INK, 900), 0)
+    return g(gid, o + text(cx, cy + 128, "im Ohr", 30, INK, 900), 0)
 
 
 def fall_cells(gid, cx, cy, t0, t1):
@@ -1604,7 +1604,7 @@ def vol_counter(gid, x, y, steps, times):
 
 
 import os as _os
-HOOK = _os.environ.get("HOOK", "")
+HOOK = _os.environ.get("HOOK", "CB")   # Feedback Video 72: kurz C (ohne Akku), sobald es ums Ohr geht B
 if HOOK:
     T[:] = [c for c in T if '"#h-' not in c and '"#hf' not in c]
     SCENES[:] = [sc for sc in SCENES if sc[0] != "h"]
@@ -1677,6 +1677,38 @@ if HOOK == "C":   # Gehör-Akku: du läufst mit Stöpseln durch die Stadt, Proze
         hide(f"#hc-q{k}", tt); show(f"#hc-q{k + 1}", tt)
     tw(f'tl.to("#hc-bf rect",{{fill:"{RED}",duration:.3}},{_ts[1]:.3f});')
 
+
+
+if HOOK == "CB":   # Start: du läufst mit Stöpseln durch die Stadt (C, ohne Akku) → ab „deine Ohren“ Ohr-Nahaufnahme (B)
+    t_deine = ws("deine")
+    _s = 1.3; _hy3 = 1240 - 418 * _s
+    _px, _py = hand_pos(0, 1240, _s, "hold")
+    HC = (f'<rect x="0" y="700" width="1080" height="540" fill="#E5DED5"/>'
+          + "".join(f'<rect x="{x}" y="{700 - h}" width="170" height="{h}" fill="#CBD5E1" stroke="{INK}" stroke-width="5"/>' for x, h in ((20, 260), (230, 380), (440, 200), (650, 330), (860, 250)))
+          + ground(1240)
+          + g("hc-fig", stick("hc-d", 0, 1240, _s, "laugh", "hold") + phone(_px, _py, 80, 140, "#1F2937") + earbuds(0, _hy3, _s, _px, _py), 1)
+          + g("hc-nt", "".join(text(sd * (120 + k * 70), _hy3 - 30 - k * 50, "♪" if k % 2 else "♫", 64, RED, 900) for sd in (-1, 1) for k in range(3)), 1)
+          + vol_counter("hc-v", 540, 200, (40, 70, 90, 100), _vt))
+    scene("h", 0, t_deine - .05, HC, bg=BG)
+    tw(f'tl.fromTo("#hc-fig",{{x:180}},{{x:600,duration:{t_deine:.2f},ease:"none"}},0);')
+    tw(f'tl.fromTo("#hc-nt",{{x:180,opacity:.3}},{{x:600,opacity:1,duration:{t_deine:.2f},ease:"none"}},0);')
+    tw(f'tl.to("#hc-d-b",{{y:-12,duration:.2,yoyo:true,repeat:{int(t_deine / .2)},ease:"sine.inOut"}},0);')
+    HB = (big_ear(470, 820, 2.1, "hb-ear") + g("hb-grey", big_ear(470, 820, 2.1).replace(f'fill="{SKIN}"', 'fill="#B8BCC6"'), 0)
+          + f'<g id="hb-bud"><path d="M 470 862 Q 560 1100 820 1150" stroke="{INK}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M 470 862 Q 560 1100 820 1150" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>'
+          f'<rect x="452" y="840" width="36" height="80" rx="18" fill="#ffffff" stroke="{INK}" stroke-width="6"/><ellipse cx="470" cy="855" rx="44" ry="40" fill="#ffffff" stroke="{INK}" stroke-width="7"/></g>'
+          + g("hb-w", "".join(f'<path d="M {700 + k * 70} {760 - k * 40} Q {650 + k * 70} 860 {700 + k * 70} {960 + k * 40}" stroke="{RED}" stroke-width="12" fill="none" stroke-linecap="round"/>' for k in range(3)), 1)
+          + phone(880, 1110, 150, 260, "#1F2937")
+          + vol_counter("hb-v", 540, 200, (100,), [0])
+          + sbox(540, 400, ["Meine Ohren gewöhnen sich dran"], 32, gid="hb-th", op=0)
+          + _nein_common + ear_cells("hb-ec", 790, 600))
+    scene("h2", t_deine - .05, t_eisberg - .1, HB, bg=BG)
+    tw(f'tl.fromTo("#hb-w",{{x:120,opacity:.3}},{{x:-60,opacity:1,duration:.4,repeat:{int((t_nein - t_deine) / .4) + 1},ease:"power1.in"}},{t_deine:.3f});')
+    tw(f'tl.to("#hb-ear",{{scale:1.03,transformOrigin:"40% 50%",duration:.2,yoyo:true,repeat:{int((t_nein - t_deine) / .2)},ease:"sine.inOut"}},{t_deine:.3f});')
+    pop("#hb-th", t_deine + .1); hide("#hb-th", t_nein - .1); hide("#hb-w", t_nein - .1)
+    pop("#hx-st", t_nein - .1); tw(f'tl.fromTo("#hx-fi",{{x:400}},{{x:-150,duration:.3}},{t_bastard1 - .3:.3f});'); tw(f'tl.to("#hx-fi",{{x:400,duration:.3}},{t_bastard1 + .7:.3f});')
+    hide("#hx-st", t_sterben - .9)
+    tw(f'tl.to("#hb-grey",{{opacity:1,duration:{max(.5, t_eisberg - t_sterben):.2f}}},{t_sterben - .3:.3f});')
+    fall_cells("hb-ec", 790, 600, t_sterben - .4, t_eisberg - .5)
 
 # T Eisberg-Titel: Kamera fährt runter – „ganz unten … nie wieder rückgängig“
 TT = ice("t-i", 0, ()) + g("t-tt", text(540, 170, "KOPFHÖRER-EISBERG", 72, INK, 900), 1) + g("t-h", pill("t-hp", 780, 440, "oben harmlos", "white", 34, 1), 0) + g("t-u", f'<rect width="1080" height="1920" fill="#050B14" opacity=".55"/>' + text(540, 1000, "🔒 nie wieder", 60, "#ffffff", 900) + text(540, 1080, "rückgängig", 60, RED, 900), 0)
