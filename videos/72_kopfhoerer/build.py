@@ -1464,6 +1464,31 @@ def headphones(x, y, s=1.0, col="#111827"):
             f'<circle cx="-80" cy="19" r="10" fill="#38BDF8"/><circle cx="80" cy="19" r="10" fill="#38BDF8"/></g>')
 
 
+def earbuds(hx, hy, s, px, py):
+    """Weiße Kabel-Kopfhörer (In-Ear): Stöpsel in beiden Ohren, Kabel als Y zum Handy (Feedback Video 72)."""
+    r = 58 * s; jx, jy = hx, hy + r + 90 * s
+    o = ""
+    for sd in (-1, 1):
+        bx = hx + sd * (r + 2)
+        o += (f'<path d="M {bx} {hy + 30 * s} Q {bx + sd * 6} {hy + r + 40 * s} {jx} {jy}" stroke="{INK}" stroke-width="10" fill="none" stroke-linecap="round"/>'
+              f'<path d="M {bx} {hy + 30 * s} Q {bx + sd * 6} {hy + r + 40 * s} {jx} {jy}" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>')
+    o += (f'<path d="M {jx} {jy} Q {jx + 20} {py + 120} {px} {py + 72}" stroke="{INK}" stroke-width="10" fill="none" stroke-linecap="round"/>'
+          f'<path d="M {jx} {jy} Q {jx + 20} {py + 120} {px} {py + 72}" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>'
+          f'<circle cx="{jx}" cy="{jy}" r="7" fill="#ffffff" stroke="{INK}" stroke-width="3"/>')
+    for sd in (-1, 1):
+        bx = hx + sd * (r + 2)
+        o += (f'<rect x="{bx - 7}" y="{hy}" width="14" height="{34 * s}" rx="7" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
+              f'<ellipse cx="{bx}" cy="{hy - 2}" rx="{17 * s}" ry="{15 * s}" fill="#ffffff" stroke="{INK}" stroke-width="5"/>')
+    return o
+
+
+def bud_icon(x, y, s=1.0):
+    """Kleines Symbol: zwei weiße Stöpsel mit Kabel."""
+    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -24 6 Q -20 40 0 52 Q 20 40 24 6 M 0 52 L 0 80" stroke="{INK}" stroke-width="9" fill="none" stroke-linecap="round"/>'
+            f'<path d="M -24 6 Q -20 40 0 52 Q 20 40 24 6 M 0 52 L 0 80" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            f'<ellipse cx="-24" cy="-4" rx="17" ry="15" fill="#ffffff" stroke="{INK}" stroke-width="5"/><ellipse cx="24" cy="-4" rx="17" ry="15" fill="#ffffff" stroke="{INK}" stroke-width="5"/></g>')
+
+
 def waves(gid, x, y, n=3, col="#38BDF8", side=1):
     return g(gid, "".join(f'<path id="{gid}-{k}" d="M {x + side * (30 + k * 40)} {y - 40 - k * 25} Q {x + side * (60 + k * 45)} {y} {x + side * (30 + k * 40)} {y + 40 + k * 25}" stroke="{col}" stroke-width="10" fill="none" stroke-linecap="round"/>' for k in range(n)), 1)
 
@@ -1519,7 +1544,7 @@ KEY_POPS.update({"#h-st", "#u4-0", "#b-st", "#k4-bb", "#m-n", "#e-rg"})
 # ================= SZENEN =================
 _hx, _hy = 540, 1240 - 418 * 1.3
 # H Hook: Musik voll aufgedreht – Kopf wippt, Wellen pulsieren, Regler auf MAX – „Nein, du B*stard.“ – „Die sterben leise.“
-H = (ground(1240) + g("h-fig", stick("hf", 540, 1240, 1.3, "laugh", "hold", moods=("shock",)) + headphones(_hx, _hy, 1.3) + phone(*hand_pos(540, 1240, 1.3, "hold"), 80, 140, "#1F2937"), 1)
+H = (ground(1240) + g("h-fig", stick("hf", 540, 1240, 1.3, "laugh", "hold", moods=("shock",)) + phone(*hand_pos(540, 1240, 1.3, "hold"), 80, 140, "#1F2937") + earbuds(_hx, _hy, 1.3, *hand_pos(540, 1240, 1.3, "hold")), 1)
      + waves("h-wl", _hx - 110, _hy, 3, "#38BDF8", -1) + waves("h-wr", _hx + 110, _hy, 3, "#38BDF8", 1)
      + g("h-nt", "".join(text(200 + k * 170, 380 + (k % 2) * 60, "♪" if k % 2 else "♫", 80, LILA, 900) for k in range(5)), 1)
      + g("h-vol", vol_bar(560, 180, 1.0, "h-vf", 560) + text(560, 150, "MAX", 40, RED, 900), 1)
@@ -1537,12 +1562,12 @@ pop("#h-st", t_nein - .1); tw(f'tl.fromTo("#h-fi",{{x:400}},{{x:-150,duration:.3
 tw(f'tl.to("#h-fi",{{x:400,duration:.3}},{t_bastard1 + .7:.3f});'); hide("#h-st", t_sterben - .4); pop("#h-rip", t_sterben - .2)
 
 # T Eisberg-Titel: Kamera fährt runter – „ganz unten … nie wieder rückgängig“
-TT = ice("t-i", 0, ()) + g("t-tt", text(540, 170, "KOPFHÖRER-EISBERG", 72, INK, 900), 1) + g("t-h", pill("t-hp", 780, 440, "oben harmlos 🎧", "white", 34, 1), 0) + g("t-u", f'<rect width="1080" height="1920" fill="#050B14" opacity=".55"/>' + text(540, 1000, "🔒 nie wieder", 60, "#ffffff", 900) + text(540, 1080, "rückgängig", 60, RED, 900), 0)
+TT = ice("t-i", 0, ()) + g("t-tt", text(540, 170, "KOPFHÖRER-EISBERG", 72, INK, 900), 1) + g("t-h", pill("t-hp", 780, 440, "oben harmlos", "white", 34, 1), 0) + g("t-u", f'<rect width="1080" height="1920" fill="#050B14" opacity=".55"/>' + text(540, 1000, "🔒 nie wieder", 60, "#ffffff", 900) + text(540, 1080, "rückgängig", 60, RED, 900), 0)
 scene("t", t_eisberg - .1, t_schick - .1, TT, bg="#050B14")
 pop("#t-h", t_oben - .1); hide("#t-tt", t_ganz); hide("#t-h", t_ganz + .4); tw(f'tl.to("#t-i",{{y:-1900,duration:{max(.8, t_rueck - t_ganz):.2f},ease:"power2.inOut"}},{t_ganz - .1:.3f});'); pop("#t-u", t_rueck - .2)
 
 # S Teilen (kurz)
-S_ = big_phone(540, 860, 520, 760, "Gruppe", sbox(560, 700, ["der mit den", "Dauer-Kopfhörern 🎧"], 32)) + text(540, 1300, "", 10, INK, 900)
+S_ = big_phone(540, 860, 520, 760, "Gruppe", sbox(560, 700, ["der mit den", "Dauer-Kopfhörern"], 32)) + text(540, 1300, "", 10, INK, 900)
 scene("s", t_schick - .1, t_e1 - .1, S_, bg=BG)
 
 def level(pfx, k, val, t0, t1, badges):
@@ -1582,7 +1607,7 @@ for k in range(4):
 _s3 = level("e3", 3, "90 dB", t_e3, t_e4, _b[:3])
 E3 = (mini_ice(3) + db_meter(900, 1150, .8, "#EA580C", "90 dB")
       + g("e3-4", pill("e3-4p", 600, 240, "⏱ nur 4 Std. / Woche", "red", 44, 1), 0)
-      + my_phone(400, 860, text(0, -230, "🎧 Musik", 32, INK, 900)
+      + my_phone(400, 860, text(0, -230, "♪ Musik", 32, INK, 900)
                  + g("e3-wn", f'<rect x="-155" y="-160" width="310" height="230" rx="26" fill="#ffffff" stroke="{INK}" stroke-width="4"/>' + text(0, -110, "⚠️", 50, INK, 900)
                      + text(0, -50, "Hohe Lautstärke", 30, INK, 900) + text(0, -10, "kann dein Gehör", 22, "#7A8090", 800) + text(0, 18, "schädigen", 22, "#7A8090", 800)
                      + f'<rect x="-120" y="34" width="240" height="26" rx="13" fill="#E5E7EB"/>' + text(0, 54, "OK", 22, "#2563EB", 900), 0), .95)
@@ -1633,8 +1658,8 @@ tw(f'tl.fromTo("#b-c",{{opacity:0,y:40}},{{opacity:1,y:0,duration:.4}},{t_unten 
 # W Weltweit: > 1 Milliarde junge Leute hören gefährlich laut
 W_ = (f'<circle cx="540" cy="760" r="300" fill="#38BDF8" stroke="{INK}" stroke-width="8"/>'
       + f'<path d="M 360 620 Q 420 560 500 600 Q 540 680 470 720 Q 420 780 380 720 Z M 600 560 Q 700 540 760 620 Q 780 720 700 760 Q 640 700 600 640 Z M 520 840 Q 600 820 640 900 Q 600 980 540 960 Z" fill="#22C55E" stroke="{INK}" stroke-width="5"/>'
-      + "".join(headphones(540 + 330 * __import__("math").cos(a), 760 + 330 * __import__("math").sin(a), .45) for a in [k * .785 for k in range(8)])
-      + g("w-n", text(540, 1180, "> 1 MILLIARDE", 90, RED, 900) + text(540, 1250, "junge Leute (12–34 J.)", 38, INK, 800), 0))
+      + "".join(bud_icon(540 + 340 * __import__("math").cos(a), 740 + 340 * __import__("math").sin(a), .9) for a in [k * .785 for k in range(8)])
+      + g("w-n", text(540, 1205, "> 1 MILLIARDE", 90, RED, 900) + text(540, 1268, "junge Leute (12–34 J.)", 38, INK, 800), 0))
 scene("w", t_forscher - .1, t_also - .1, W_, bg=BG)
 tw(f'tl.fromTo("#w",{{rotation:0}},{{rotation:0}},0);') if False else None
 pop("#w-n", t_milliarde - .2)
@@ -1649,7 +1674,7 @@ _K = 1.45; _kx, _ky = 540, 1240 - 418 * _K
 K4 = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + spotlight(540) + ground(1240) + stick("k4", 540, 1240, _K, "shock", "down")
       + g("k4-red", f'<circle cx="{_kx}" cy="{_ky}" r="{58 * _K}" fill="#F07C7C"/>' + face("shock", _kx, _ky, INK, _K), 0)
       + g("k4-sw", "".join(f'<path d="M {dx} {dy} q 10 20 0 32 q -10 -12 0 -32 Z" fill="#7FB3E0" stroke="{INK}" stroke-width="3"/>' for dx, dy in ((_kx - 110, _ky - 50), (_kx + 100, _ky - 70), (_kx + 120, _ky + 5))), 0)
-      + g("k4-bb", sbubble_c(540, 300, "LEISER! 🔉", 380, 52), 0) + poke("k4-fi"))
+      + g("k4-bb", sbubble_c(540, 300, "LEISER!", 380, 52), 0) + poke("k4-fi"))
 scene("k4", t_shout - .05, t_faust - .1, K4, dark=True)
 pop("#k4-bb", t_shout + .1, .6, .2); tw(f'tl.fromTo("#k4-red",{{opacity:0}},{{opacity:1,duration:.3}},{t_shout:.3f});')
 pop("#k4-sw", t_shout + .2); tw(f'tl.fromTo("#k4-fi",{{x:400}},{{x:-60,duration:.3}},{t_shout + .3:.3f});')
@@ -1659,7 +1684,7 @@ E_ = (text(540, 230, "FAUSTREGEL 60/60", 70, INK, 900)
       + g("e-v", vol_bar(560, 420, .6, "e-vf", 560) + text(560, 390, "60 %", 40, "#16A34A", 900), 0)
       + g("e-t", clock(540, 650, 110, 1, 0) + text(540, 810, "max. 60 Min. am Stück", 40, INK, 900), 0)
       + g("e-old", f'<rect width="1080" height="1920" fill="{BG}"/>' + ground(1240) + oldman("eo", 380, 1240, 1.0) + stick("ek", 760, 1240, .95, "smug", "down")
-          + pill("e-80", 380, 300, "mit 80 👴", "lila", 44, 1) + sbox(760, 520, ["B*stard! 😏"], 40) + g("e-rg", sbox(360, 560, ["Hab ich gehört! 😎"], 36), 0), 0))
+          + pill("e-80", 380, 300, "mit 80", "lila", 44, 1) + sbox(760, 520, ["B*stard!"], 40) + g("e-rg", sbox(360, 560, ["Hab ich gehört!"], 36), 0), 0))
 scene("e", t_faust - .1, TOTAL, E_, bg=BG)
 pop("#e-v", t_prozent - .4); tw(f'tl.fromTo("#e-vf",{{scaleX:1.6,transformOrigin:"0% 50%"}},{{scaleX:1,duration:.5}},{t_prozent - .3:.3f});')
 pop("#e-t", t_minuten - .3); show("#e-old", t_achtzig - .4); pop("#e-rg", t_bastard2 + .3)
@@ -1827,7 +1852,6 @@ doc_ = f'''<!doctype html>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{TOTAL}" data-width="1080" data-height="1920">
       <audio id="vo" class="clip" data-start="0" data-duration="{VO_END:.2f}" data-volume="1" src="assets/voiceover.mp3"></audio>
-      <audio id="mus" class="clip" data-start="0" data-duration="{TOTAL}" data-volume="1" src="assets/music.wav"></audio>
       <audio id="sfx" class="clip" data-start="0" data-duration="{TOTAL}" data-volume="0.5" src="assets/sfx_bed.wav"></audio>
       {"".join(scene_html)}
       <div id="flash"></div>
