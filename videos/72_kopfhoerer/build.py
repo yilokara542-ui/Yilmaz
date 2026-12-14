@@ -1539,6 +1539,7 @@ t_ohr = ws("In", t_club); t_haar = ws("Haarzellen"); t_rasen = ws("Rasen"); t_tr
 t_unten = ws("Und", t_hilfe); t_nie = ws("nie", t_unten); t_weg = ws("Was", t_nie); t_forscher = ws("Laut", t_weg); t_milliarde = ws("Milliarde")
 t_also = ws("Und", t_milliarde); t_shout = ws("Also", t_also); t_faust = ws("Faustregel"); t_prozent = ws("Prozent", t_faust); t_minuten = ws("Minuten", t_prozent)
 t_achtzig = ws("achtzig", t_faust); t_bastard2 = ws("Bastard", t_faust); t_end = t_faust
+SHIFT_Y = 100   # Feedback Video 72: ganzes Bild tiefer (TikTok-Oberfläche oben verdeckt sonst Inhalt)
 KEY_POPS.update({"#h-st", "#u4-0", "#b-st", "#k4-bb", "#m-n", "#e-rg"})
 
 # ================= SZENEN =================
@@ -1770,7 +1771,7 @@ E4 = (mini_ice(4) + db_meter(870, 1100, 1.0, RED, "100 dB", pct="100 %")
       + g("u4-0", pill("u4-0p", 600, 240, "⏱ 20 Min. – Wochenkonto leer", "red", 36, 1), 0)
       + text(400, 560, "WOCHENKONTO", 44, INK, 900) + f'<rect x="120" y="600" width="560" height="140" rx="30" fill="#ffffff" stroke="{INK}" stroke-width="7"/>'
       + g("e4-f", f'<rect x="132" y="612" width="536" height="116" rx="22" fill="#22C55E"/>', 1)
-      + g("e4-c", f'<rect width="1080" height="1920" fill="#120A24"/>' + "".join(f'<rect x="{x}" y="0" width="70" height="1300" fill="{c}" opacity=".18" transform="rotate({r} {x + 35} 0)"/>' for x, c, r in ((200, "#F472B6", 18), (500, "#38BDF8", -12), (800, "#A855F7", 8)))
+      + g("e4-c", f'<rect x="-60" y="-300" width="1200" height="2400" fill="#120A24"/>' + "".join(f'<rect x="{x}" y="0" width="70" height="1300" fill="{c}" opacity=".18" transform="rotate({r} {x + 35} 0)"/>' for x, c, r in ((200, "#F472B6", 18), (500, "#38BDF8", -12), (800, "#A855F7", 8)))
           + "".join(f'<g transform="translate({x},1080)"><rect x="-110" y="-320" width="220" height="320" rx="20" fill="#111827" stroke="#ffffff" stroke-width="5"/><circle cx="0" cy="-210" r="60" fill="#1F2937" stroke="#9AA3B5" stroke-width="6"/><circle cx="0" cy="-70" r="40" fill="#1F2937" stroke="#9AA3B5" stroke-width="6"/></g>' for x in (170, 910))
           + "".join(stick(f"cl{k}", 380 + k * 160, 1240, .7, "laugh", "up", white=True) for k in range(3))
           + pill("e4-cp", 540, 300, "CLUB: oft 110 dB 🔊", "red", 46, 1), 0))
@@ -2030,7 +2031,7 @@ scene_html = []
 for sid, t0, t1, inner, dark in SCENES:
     # Zimmer-Deko (deco_bg) auf Wunsch des Users wieder entfernt (Feedback 09.12.) – schlichter Hintergrund
     scene_html.append(f'<div id="sc-{sid}" class="clip scene" data-start="{t0:.3f}" data-duration="{max(0.05, min(t1, TOTAL)-t0):.3f}" data-track-index="1">'
-                      f'<div class="cam" id="cam-{sid}"><div class="cam" id="pz-{sid}"><div class="cam" id="sh-{sid}"><svg viewBox="-60 -60 1200 2040" width="1200" height="2040" style="margin:-60px 0 0 -60px"><rect x="-60" y="-60" width="1200" height="2040" fill="{BGS[sid]}"/>{inner}</svg></div></div></div></div>')
+                      f'<div class="cam" id="cam-{sid}"><div class="cam" id="pz-{sid}"><div class="cam" id="sh-{sid}"><svg viewBox="-60 -60 1200 2040" width="1200" height="2040" style="margin:-60px 0 0 -60px"><rect x="-60" y="-60" width="1200" height="2040" fill="{BGS[sid]}"/><g transform="translate(0,{SHIFT_Y})">{inner}</g></svg></div></div></div></div>')
 doc_ = f'''<!doctype html>
 <html lang="de" data-resolution="portrait">
   <head>
@@ -2048,7 +2049,7 @@ doc_ = f'''<!doctype html>
       .scene svg {{ display: block; }}
       .cam {{ position: absolute; inset: 0; will-change: transform; }}
       #flash {{ position: absolute; inset: 0; z-index: 15; opacity: 0; pointer-events: none; background: #fff; }}
-      .sub {{ position: absolute; left: 130px; width: 820px; top: 1330px; text-align: center; z-index: 20; font-family: "TikTok Sans", Nunito, sans-serif; letter-spacing: 1px;
+      .sub {{ position: absolute; left: 130px; width: 820px; top: {1330 + SHIFT_Y}px; text-align: center; z-index: 20; font-family: "TikTok Sans", Nunito, sans-serif; letter-spacing: 1px;
         font-weight: 900; font-size: 60px; line-height: 1.22; color: #ffffff; text-shadow: 4px 0px 0 #140F0C, -4px 0px 0 #140F0C, 0px 4px 0 #140F0C, 0px -4px 0 #140F0C, 3px 3px 0 #140F0C, -3px 3px 0 #140F0C, 3px -3px 0 #140F0C, -3px -3px 0 #140F0C, 0 6px 10px rgba(0,0,0,.35); }}
     </style>
   </head>
