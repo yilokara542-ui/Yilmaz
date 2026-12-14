@@ -1336,12 +1336,20 @@ def dumbbell(x, y, s=1.0, rot=0):
 
 
 def gym_bg():
-    """Modernes Gym innen: dunkle Wand mit LED-Streifen, Spiegelwand, Hantelablage, Gummiboden."""
-    return (f'<rect x="-60" y="-60" width="1200" height="1400" fill="#2B2F3A"/><rect x="-60" y="300" width="1200" height="12" fill="#38BDF8"/>'
-            + text(540, 250, "FITNESS 24/7", 64, "#ffffff", 900)
-            + f'<rect x="-60" y="1240" width="1200" height="800" fill="#3A3F4B"/>'
-            + f'<rect x="80" y="1090" width="420" height="20" rx="6" fill="#9AA3B5" stroke="{INK}" stroke-width="4"/>'
-            + "".join(dumbbell(130 + k * 90, 1070, .35) for k in range(4)))
+    """Realistisches Gym innen: dunkle Wand, LED-Streifen, Spiegelwand, Squat-Rack mit Scheiben, Kurzhantel-Ablage, Laufband, Gummiboden mit Fugen."""
+    o = (f'<rect x="-60" y="-60" width="1200" height="1400" fill="#2B2F3A"/><rect x="-60" y="300" width="1200" height="12" fill="#38BDF8"/>'
+         + text(540, 250, "FITNESS 24/7", 64, "#ffffff", 900)
+         + f'<rect x="40" y="380" width="1000" height="560" fill="#3B4252" stroke="#1F2430" stroke-width="6"/>' + "".join(f'<line x1="{40 + k * 250}" y1="380" x2="{40 + k * 250}" y2="940" stroke="#1F2430" stroke-width="5"/>' for k in range(1, 4))
+         + f'<path d="M 80 420 l 80 -30 M 330 420 l 120 -40" stroke="#5B6477" stroke-width="8" stroke-linecap="round"/>'
+         + f'<rect x="-60" y="1240" width="1200" height="800" fill="#30343F"/>' + "".join(f'<line x1="{-60 + k * 180}" y1="1240" x2="{-60 + k * 180}" y2="1960" stroke="#262A33" stroke-width="4"/>' for k in range(8))
+         # Squat-Rack rechts hinten
+         + f'<rect x="830" y="640" width="22" height="600" fill="#111827"/><rect x="990" y="640" width="22" height="600" fill="#111827"/><rect x="820" y="630" width="200" height="18" fill="#111827"/>'
+         + f'<rect x="770" y="830" width="300" height="14" rx="6" fill="#D1D5DB" stroke="{INK}" stroke-width="3"/>'
+         + "".join(f'<rect x="{cx}" y="790" width="22" height="94" rx="4" fill="{c}" stroke="{INK}" stroke-width="3"/>' for cx, c in ((790, "#E3454C"), (814, "#1F2937"), (1026, "#1F2937"), (1050, "#E3454C")))
+         # Kurzhantel-Ablage links
+         + f'<rect x="60" y="1130" width="360" height="18" rx="6" fill="#9AA3B5" stroke="{INK}" stroke-width="4"/><rect x="80" y="1148" width="16" height="92" fill="#6B7280"/><rect x="384" y="1148" width="16" height="92" fill="#6B7280"/>'
+         + "".join(dumbbell(105 + k * 82, 1110, .32) for k in range(4)))
+    return o
 
 
 def bench(x, y):
@@ -1357,6 +1365,36 @@ def contract_card(x, y, lines, gid=None, op=1, w=600, h=330, title="MITGLIEDSVER
          + text(0, -h / 2 + 60, title, 40, INK, 900) + f'<line x1="{-w / 2 + 40}" y1="{-h / 2 + 86}" x2="{w / 2 - 40}" y2="{-h / 2 + 86}" stroke="#BDB4A6" stroke-width="4"/>'
          + "".join(text(0, -h / 2 + 140 + k * 56, t, 34, c, 800) for k, (t, c) in enumerate(lines)) + '</g>')
     return g(gid, o, op) if gid else o
+
+
+def idle(sels, t0, t1, amp=5, per=.8):
+    """Leichtes Atmen/Wippen, endet wieder auf y=0."""
+    n = max(1, int((t1 - t0) / per))
+    tw(f'tl.to("{sels}",{{y:-{amp},duration:{per / 2:.2f},yoyo:true,repeat:{2 * n - 1},ease:"sine.inOut"}},{t0:.3f});')
+
+
+def bench_press(pfx, x, y, up=True):
+    """Du liegst auf der Hantelbank (Seitenansicht), Langhantel über der Brust: up = Arme gestreckt."""
+    hy = y - 132
+    by = y - 360 if up else y - 230
+    elx, ely = (x - 60, (hy + by) / 2) if up else (x - 140, hy - 50)
+    o = (f'<path d="M {x + 60} {hy} L {x + 170} {hy - 70} L {x + 200} {y} M {x + 60} {hy} L {x + 150} {hy - 60} L {x + 230} {y}" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+         f'<line x1="{x - 140}" y1="{hy}" x2="{x + 60}" y2="{hy}" stroke="{INK}" stroke-width="11" stroke-linecap="round"/>'
+         f'<circle cx="{x - 200}" cy="{hy - 8}" r="58" fill="#ffffff" stroke="{INK}" stroke-width="11"/>' + face("sad", x - 200, hy - 8, INK, 1)
+         + f'<path d="M {x - 110} {hy} L {elx} {ely} L {x - 30} {by}" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+         + f'<circle cx="{x - 30}" cy="{by}" r="66" fill="#E3454C" stroke="{INK}" stroke-width="6"/><circle cx="{x - 30}" cy="{by}" r="38" fill="#1F2937"/><circle cx="{x - 30}" cy="{by}" r="12" fill="#D1D5DB"/>')
+    return g(pfx, o, 1 if up else 0)
+
+
+def pushup(pfx, x, y, up=True):
+    """Liegestütz (Seitenansicht): up = Arme gestreckt, sonst unten mit gebeugten Armen."""
+    sh = (x + 150, y - 160) if up else (x + 150, y - 75)
+    o = (f'<line x1="{x - 220}" y1="{y - 20}" x2="{sh[0]}" y2="{sh[1]}" stroke="{INK}" stroke-width="12" stroke-linecap="round"/>'
+         f'<circle cx="{sh[0] + 70}" cy="{sh[1] - 40}" r="56" fill="#ffffff" stroke="{INK}" stroke-width="11"/>' + face("shock", sh[0] + 70, sh[1] - 40, INK, .95)
+         + (f'<line x1="{sh[0] - 20}" y1="{sh[1] + 6}" x2="{sh[0] - 20}" y2="{y}" stroke="{INK}" stroke-width="11" stroke-linecap="round"/>' if up else
+            f'<path d="M {sh[0] - 20} {sh[1] + 6} L {sh[0] - 90} {y - 50} L {sh[0] - 20} {y}" stroke="{INK}" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+         + f'<line x1="{x - 220}" y1="{y - 20}" x2="{x - 240}" y2="{y}" stroke="{INK}" stroke-width="11" stroke-linecap="round"/>')
+    return g(pfx, o, 1 if up else 0)
 
 
 # ================= CUES =================
@@ -1382,17 +1420,30 @@ def gymfront(pfx, du_mood="smile", fr_mood="smug", moods=()):
             + text(330, 722, "du", 30, INK, 900) + text(730, 722, "dein Kumpel", 30, INK, 900))
 
 
-# H Hook: „Bro, meld dich mit mir im Gym an“ – du unterschreibst – 2 Wochen später: 1× da
+# H Hook: Kumpel kommt rein, flext – du unterschreibst (Unterschrift wird gezogen) – 2 Wochen: Kreuze erscheinen nacheinander
 H = (gymfront("h", "smile", "smug")
+     + g("h-fx", stick("hfx", 730, 1240, 1.0, "laugh", "up"), 0)
      + sbox(640, 560, ["Bro, meld dich mit mir an,", "wir ziehen das durch 💪"], 30, gid="h-b1", op=0)
-     + contract_card(540, 1000, [("Laufzeit: 24 Monate", INK), ("29,90 € / Monat", RED), ("✍️ Unterschrift: du", "#2E9E55")], "h-c", 0)
+     + g("h-c", contract_card(540, 1000, [("Laufzeit: 24 Monate", INK), ("29,90 € / Monat", RED), ("Unterschrift:", "#7A8090")])
+         + f'<path id="h-sig" d="M 420 1135 q 30 -50 50 0 t 50 -10 q 20 -40 40 10 t 60 -20 l 40 10" stroke="#1D4ED8" stroke-width="7" fill="none" stroke-linecap="round" style="stroke-dasharray:420;stroke-dashoffset:420"/>'
+         + f'<g id="h-pen"><rect x="-10" y="-90" width="20" height="90" rx="6" fill="#1F2937" transform="rotate(30)"/></g>', 0)
      + g("h-cal", f'<rect x="140" y="440" width="800" height="380" rx="20" fill="#ffffff" stroke="{INK}" stroke-width="6"/>' + text(540, 500, "2 WOCHEN", 40, INK, 900)
-         + "".join(f'<rect x="{180 + (k % 7) * 106}" y="{530 + (k // 7) * 130}" width="90" height="110" rx="12" fill="{"#DCFCE7" if k == 0 else "#F3F4F6"}" stroke="{INK}" stroke-width="3"/>'
-                   + text(225 + (k % 7) * 106, 605 + (k // 7) * 130, "✓" if k == 0 else "✗", 52, "#16A34A" if k == 0 else RED, 900) for k in range(14)), 0)
+         + "".join(f'<rect x="{180 + (k % 7) * 106}" y="{530 + (k // 7) * 130}" width="90" height="110" rx="12" fill="#F3F4F6" stroke="{INK}" stroke-width="3"/>'
+                   + g(f"h-x{k}", (f'<rect x="{180 + (k % 7) * 106}" y="{530 + (k // 7) * 130}" width="90" height="110" rx="12" fill="#DCFCE7" stroke="{INK}" stroke-width="3"/>' if k == 0 else "")
+                       + text(225 + (k % 7) * 106, 605 + (k // 7) * 130, "✓" if k == 0 else "✗", 52, "#16A34A" if k == 0 else RED, 900), 0) for k in range(14)), 0)
      + stamp("h-st", 540, 960, "1× DA!", 100, -10).replace('fill="none"', 'fill="#ffffff"', 1))
 scene("h", 0, t_jeder - .1, H, bg=BG)
-pop("#h-b1", .05); hide("#h-b1", t_unterschreibst - .1); pop("#h-c", t_unterschreibst - .1); hide("#h-c", t_zwei - .1)
-pop("#h-cal", t_zwei - .1); pop("#h-st", t_einmal - .1)
+tw('tl.fromTo("#hf",{x:420},{x:0,duration:.55,ease:"power2.out"},0);'); tw('tl.fromTo("#hf",{y:0},{y:-10,duration:.11,yoyo:true,repeat:4,ease:"sine.inOut"},0);')
+_t_durch = ws("durch")
+hide("#hf", _t_durch - .1); show("#h-fx", _t_durch - .1); tw(f'tl.fromTo("#h-fx",{{scale:.96,transformOrigin:"50% 100%"}},{{scale:1.04,duration:.15,yoyo:true,repeat:3}},{_t_durch - .1:.3f});')
+pop("#h-b1", .05); hide("#h-b1", t_unterschreibst - .1); pop("#h-c", t_unterschreibst - .2)
+tw(f'tl.to("#h-sig",{{strokeDashoffset:0,duration:.8,ease:"power1.inOut"}},{t_unterschreibst + .05:.3f});')
+tw(f'tl.fromTo("#h-pen",{{x:420,y:1135}},{{x:690,y:1120,duration:.8,ease:"power1.inOut"}},{t_unterschreibst + .05:.3f});')
+hide("#h-c", t_zwei - .1); pop("#h-cal", t_zwei - .1)
+for k in range(14):
+    tw(f'tl.fromTo("#h-x{k}",{{opacity:0,scale:1.6,transformOrigin:"50% 50%"}},{{opacity:1,scale:1,duration:.12}},{t_zwei + .1 + k * (max(.5, t_einmal - t_zwei - .2) / 14):.3f});')
+pop("#h-st", t_einmal - .1)
+idle("#hd", .1, t_jeder - .3)
 
 # J „Jeder kennt so einen Lappen.“
 J_ = ground(1150) + "".join(stick(f"j{k}", 195 + k * 230, 1150, .6, "smug", "up") + sbox(195 + k * 230, 700, ["Ab Montag", "Gym 💪"], 24) for k in range(4))
@@ -1411,60 +1462,101 @@ S_ = (gymfront("s", "smile", "smug")
 scene("s", t_schick - .1, t_montag - .1, S_, bg=BG)
 pop("#s-tg", t_schick + .3, .6, .2); tw(f'tl.to("#s-tg",{{y:-14,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"}},{t_schick + .6:.3f});')
 
-# U1 Montag im Gym: Spiegel-Selfie mit Pump-Gesicht – 2 Liegestütze – Story „Tag 1“
+# U1 Montag im Gym: Spiegel-Selfie (gespiegeltes Spiegelbild, Blitz) – Pump-Gesicht – 2 Liegestütze (2 echte Wiederholungen) – Story „Tag 1“
+_ph = hand_pos(330, 1240, 1.0, "hold")
 U1 = (gym_bg() + pill("u1-mp", 540, 80, "MONTAG · GYM", "lila", 40, 1)
-      + mirror(760, 820, 360, 760, stick("u1m", 760, 1180, .8, "laugh", "hold", white=False))
-      + stick("u1f", 330, 1240, 1.0, "smug", "hold", moods=("laugh",)) + phone(*hand_pos(330, 1240, 1.0, "hold"), 64, 112, "#BFE3F5")
+      + mirror(760, 860, 400, 700, f'<g transform="translate(1520,0) scale(-1,1)">' + stick("u1m", 760, 1200, .78, "smug", "hold", moods=("laugh",)) + phone(*hand_pos(760, 1200, .78, "hold"), 50, 88, "#1F2937") + '</g>')
+      + stick("u1f", 330, 1240, 1.0, "smug", "hold", moods=("laugh",)) + phone(*_ph, 64, 112, "#1F2937")
       + text(330, 1240 - 418 - 90, "dein Kumpel", 34, "#ffffff", 900)
-      + g("u1-fl", f'<rect x="-60" y="-60" width="1200" height="2040" fill="#ffffff" opacity=".8"/>', 0)
+      + g("u1-fl", f'<rect x="-60" y="-60" width="1200" height="2040" fill="#ffffff"/>', 0)
+      + g("u1-st0", "".join(f'<line x1="{_ph[0]}" y1="{_ph[1] - 40}" x2="{_ph[0] + 70 * __import__("math").cos(a)}" y2="{_ph[1] - 40 + 70 * __import__("math").sin(a)}" stroke="#FDE047" stroke-width="8" stroke-linecap="round"/>' for a in [k * .785 for k in range(8)]), 0)
       + g("u1-pump", pill("u1-pp", 330, 560, "😤 Pump-Gesicht", "white", 38, 1), 0)
-      + g("u1-lg", f'<rect width="1080" height="1920" fill="#2B2F3A"/><rect x="-60" y="1240" width="1200" height="800" fill="#3A3F4B"/>'
-          + f'<g transform="translate(540,1170)"><line x1="-200" y1="0" x2="160" y2="-60" stroke="{INK}" stroke-width="22" stroke-linecap="round"/><circle cx="220" cy="-80" r="58" fill="#ffffff" stroke="{INK}" stroke-width="11"/>'
-          + f'<line x1="120" y1="-52" x2="120" y2="70" stroke="{INK}" stroke-width="20" stroke-linecap="round"/><line x1="-60" y1="-24" x2="-60" y2="70" stroke="{INK}" stroke-width="20" stroke-linecap="round"/>' + face("shock", 220, -80, INK, 1) + '</g>'
-          + g("u1-cnt", text(540, 700, "2 Liegestütze", 80, "#ffffff", 900), 0) + text(540, 820, "😮‍💨", 90, INK, 900), 0)
+      + g("u1-lg", f'<rect width="1080" height="1920" fill="#2B2F3A"/>' + gym_bg() + f'<rect x="200" y="1200" width="680" height="40" rx="10" fill="#7C3AED" opacity=".85"/>'
+          + pushup("u1-pu1", 520, 1200, True) + pushup("u1-pu0", 520, 1200, False)
+          + g("u1-c1", text(540, 640, "1 …", 110, "#ffffff", 900), 0) + g("u1-c2", text(540, 640, "2 …", 110, "#ffffff", 900), 0)
+          + g("u1-c3", text(540, 780, "fertig 😮‍💨", 70, "#FDE047", 900), 0)
+          + g("u1-sw", "".join(f'<path d="M {dx} {dy} q 10 20 0 32 q -10 -12 0 -32 Z" fill="#7FB3E0" stroke="{INK}" stroke-width="3"/>' for dx, dy in ((780, 930), (820, 900))), 0), 0)
       + g("u1-st", f'<rect width="1080" height="1920" fill="{BG}"/>' + big_phone(540, 830, 560, 900, "dein Kumpel",
           f'<rect x="300" y="430" width="480" height="760" rx="30" fill="#111827"/>' + "".join(f'<rect x="{320 + k * 150}" y="450" width="140" height="8" rx="4" fill="#ffffff" opacity="{1 if k == 0 else .4}"/>' for k in range(3))
           + stick("u1s", 540, 1080, .75, "laugh", "up", white=True) + f'<rect x="330" y="1100" width="420" height="70" rx="20" fill="#ffffff"/>' + text(540, 1148, "Tag 1 💪 kein Weg zurück", 28, INK, 900)), 0))
 scene("u1", t_montag - .1, t_di - .1, U1, bg="#2B2F3A")
-tw(f'tl.fromTo("#u1-fl",{{opacity:.9}},{{opacity:0,duration:.35}},{t_selfie:.3f});'); pop("#u1-pump", t_pump - .1)
-tw(f'tl.set("#u1f-f-smug",{{opacity:0}},{t_pump - .1:.3f}); tl.set("#u1f-f-laugh",{{opacity:1}},{t_pump - .1:.3f});')
-show("#u1-lg", t_liege - .5); pop("#u1-cnt", t_liege - .2); show("#u1-st", t_story - .2)
+idle("#u1f", t_montag, t_selfie - .2, 4)
+tw(f'tl.fromTo("#u1-fl",{{opacity:.95}},{{opacity:0,duration:.4}},{t_selfie + .1:.3f});'); tw(f'tl.fromTo("#u1-st0",{{opacity:1,scale:.4,transformOrigin:"50% 50%"}},{{opacity:0,scale:1.4,duration:.4}},{t_selfie + .1:.3f});')
+pop("#u1-pump", t_pump - .1)
+for fid in ("u1f", "u1m"):
+    tw(f'tl.set("#{fid}-f-smug",{{opacity:0}},{t_pump - .1:.3f}); tl.set("#{fid}-f-laugh",{{opacity:1}},{t_pump - .1:.3f});')
+tw(f'tl.fromTo("#u1f",{{scale:1,transformOrigin:"50% 100%"}},{{scale:1.05,duration:.18,yoyo:true,repeat:3}},{t_pump:.3f});')
+show("#u1-lg", t_liege - .6)
+_r = t_liege - .5
+for k, (d, u) in enumerate(((0, .45), (.9, 1.35))):
+    tw(f'tl.set("#u1-pu1",{{opacity:0}},{_r + d:.3f}); tl.set("#u1-pu0",{{opacity:1}},{_r + d:.3f}); tl.set("#u1-pu0",{{opacity:0}},{_r + u:.3f}); tl.set("#u1-pu1",{{opacity:1}},{_r + u:.3f});')
+    pop(f"#u1-c{k + 1}", _r + u - .05); hide(f"#u1-c{k + 1}", _r + u + .4)
+pop("#u1-sw", _r + .9); pop("#u1-c3", _r + 1.8); show("#u1-st", t_story - .2)
+tw(f'tl.fromTo("#u1-st",{{y:80}},{{y:0,duration:.3,ease:"power2.out"}},{t_story - .2:.3f});')
 
-# U2 Chat: Di „Rücken zieht“, Mi „Bin krank“, Do „Leg Day? Nee, morgen“
+# U2 Chat: Tipp-Punkte, dann Nachrichten gleiten rein (Di, Mi, Do)
 def msg(y, t, gid):
     return g(gid, f'<rect x="300" y="{y - 50}" width="480" height="100" rx="30" fill="#E5E7EB" stroke="{INK}" stroke-width="4"/>' + text(325, y + 12, t, 32, INK, 800, "start"), 0)
-U2 = (my_phone(540, 860, f'<rect x="-170" y="-318" width="340" height="120" rx="40" fill="#F3F4F6"/>' + text(0, -240, "dein Kumpel 💬", 30, INK, 900), 1.35)
-      + g("u2-d1", pill("u2-d1p", 220, 520, "DI", "lila", 34, 1) + msg(520, "Bro, Rücken zieht 😩", "u2-m1"), 1)
-      + g("u2-d2", pill("u2-d2p", 220, 700, "MI", "lila", 34, 1) + msg(700, "Bin krank 🤒", "u2-m2"), 0)
-      + g("u2-d3", pill("u2-d3p", 220, 880, "DO", "lila", 34, 1) + msg(880, "Leg Day? Nee, morgen 😴", "u2-m3"), 0))
-scene("u2", t_di - .1, t_unddu - .1, U2, bg=BG)
-pop("#u2-m1", t_ruecken - .3); show("#u2-d2", t_mi - .1); pop("#u2-m2", t_mi + .2); show("#u2-d3", t_do - .1); pop("#u2-m3", t_do + .3)
 
-# D „Und du?“ – allein an der Hantelbank – er liegt zuhause und frisst Chips
-D_ = (gym_bg() + bench(540, 1240) + stick("dd", 300, 1240, 1.0, "sad", "down") + text(300, 1240 - 418 - 90, "du", 34, "#ffffff", 900)
-      + g("d-al", pill("d-alp", 540, 420, "allein 🥲", "white", 44, 1), 0)
+
+def typing(y, gid):
+    return g(gid, f'<rect x="300" y="{y - 40}" width="140" height="80" rx="30" fill="#E5E7EB" stroke="{INK}" stroke-width="4"/>' + "".join(f'<circle id="{gid}-{k}" cx="{335 + k * 35}" cy="{y}" r="10" fill="#6B7280"/>' for k in range(3)), 0)
+
+
+U2 = (my_phone(540, 860, f'<rect x="-170" y="-318" width="340" height="120" rx="40" fill="#F3F4F6"/>' + text(0, -240, "dein Kumpel 💬", 30, INK, 900), 1.35)
+      + "".join(pill(f"u2-d{k}p", 220, y, d, "lila", 34, 0) + typing(y, f"u2-t{k}") + msg(y, t, f"u2-m{k}")
+                for k, (y, d, t) in enumerate(((660, "DI", "Bro, Rücken zieht 😩"), (820, "MI", "Bin krank 🤒"), (980, "DO", "Leg Day? Nee, morgen 😴")))))
+scene("u2", t_di - .1, t_unddu - .1, U2, bg=BG)
+for k, (td, tm) in enumerate(((t_di, t_ruecken - .3), (t_mi - .1, t_mi + .25), (t_do - .1, t_do + .35))):
+    tw(f'tl.set("#u2-d{k}p",{{opacity:1}},{td:.3f});'); show(f"#u2-t{k}", td + .02)
+    for j in range(3):
+        tw(f'tl.to("#u2-t{k}-{j}",{{y:-8,duration:.15,yoyo:true,repeat:3}},{td + .05 + j * .08:.3f});')
+    hide(f"#u2-t{k}", tm); tw(f'tl.fromTo("#u2-m{k}",{{opacity:0,x:-40}},{{opacity:1,x:0,duration:.25,ease:"power2.out"}},{tm:.3f});')
+tw(f'tl.to("#u2-m2",{{rotation:-2,transformOrigin:"50% 50%",duration:.1,yoyo:true,repeat:3}},{t_do + .7:.3f});')
+
+# D „Und du?“ – du allein beim Bankdrücken (echte Wiederholungen, zittert) – er auf der Couch frisst Chips (Hand zum Mund, Krümel)
+_hx, _hy = 540 + 60, 1240 - 165 * 1.2 - 150 * 1.2
+D_ = (gym_bg() + bench(620, 1240).split('<rect x="' + str(620 - 190))[0] + bench_press("dbp1", 620, 1240, True) + bench_press("dbp0", 620, 1240, False)
+      + text(420, 960, "du", 34, "#ffffff", 900)
+      + g("d-al", pill("d-alp", 540, 420, "allein 🥲 · kein Spotter", "white", 40, 1), 0)
       + g("d-h", f'<rect width="1080" height="1920" fill="{BG}"/>' + f'<rect x="-60" y="300" width="1200" height="940" fill="#EDE3D6"/>' + ground(1240)
-          + sofa_fig("dk", 540, 1240, 1.2, "laugh", phone=False) + chipbag(780, 930, .4)
-          + text(540, 1240 - 600, "dein Kumpel · zuhause", 34, "#9A9088", 900), 0)
-      + stamp("d-st", 540, 360, "ER LIEGT AUF DER COUCH!", 46, -6).replace('fill="none"', 'fill="#ffffff"', 1) + poke("d-fi"))
+          + f'<rect x="120" y="420" width="300" height="190" rx="12" fill="#111827" stroke="{INK}" stroke-width="6"/><rect x="140" y="440" width="260" height="150" fill="#38BDF8" opacity=".55"/>'
+          + sofa_fig("dk", 540, 1240, 1.2, "laugh", phone=False) + chipbag(800, 960, .4)
+          + g("d-hand", f'<circle cx="{_hx}" cy="{_hy}" r="16" fill="{INK}"/><ellipse cx="{_hx + 6}" cy="{_hy - 16}" rx="18" ry="12" fill="#F4C23E" stroke="{INK}" stroke-width="3"/>', 1)
+          + g("d-kr", "".join(f'<circle cx="{540 + dx}" cy="{900 + dy}" r="6" fill="#F4C23E"/>' for dx, dy in ((-20, 0), (10, 20), (30, 5), (-5, 40))), 0)
+          + text(720, 600, "dein Kumpel · zuhause", 34, "#9A9088", 900), 0)
+      + stamp("d-st", 540, 330, "ER LIEGT AUF DER COUCH!", 46, -6).replace('fill="none"', 'fill="#ffffff"', 1) + poke("d-fi"))
 scene("d", t_unddu - .1, t_fragst - .1, D_, bg="#2B2F3A")
-pop("#d-al", t_hantel - .1); show("#d-h", t_bastard - .3); pop("#d-st", t_chips - .2); tw(f'tl.fromTo("#d-fi",{{x:400}},{{x:-120,duration:.3}},{t_chips - .1:.3f});')
+for k in range(3):
+    d = t_unddu + .2 + k * 1.0
+    tw(f'tl.set("#dbp1",{{opacity:0}},{d:.3f}); tl.set("#dbp0",{{opacity:1}},{d:.3f}); tl.set("#dbp0",{{opacity:0}},{d + .55:.3f}); tl.set("#dbp1",{{opacity:1}},{d + .55:.3f});')
+tw(f'tl.to("#dbp1",{{x:4,duration:.05,yoyo:true,repeat:11}},{t_unddu + 3.2:.3f});')
+pop("#d-al", t_hantel - .1); show("#d-h", t_bastard - .3)
+tw(f'tl.to("#d-hand",{{x:-70,y:-60,duration:.25,yoyo:true,repeat:5,ease:"sine.inOut"}},{t_bastard:.3f});'); pop("#d-kr", t_chips - .1)
+tw(f'tl.to("#d-kr",{{y:60,duration:.8}},{t_chips:.3f});')
+pop("#d-st", t_chips - .2); tw(f'tl.fromTo("#d-fi",{{x:400}},{{x:-120,duration:.3}},{t_chips - .1:.3f});')
 
 # L „Wann kommst du wieder?“ – „Chill, ich trainier jetzt mental.“ – „Der P*nner.“
 L_ = (ground(1240) + stick("ld", 300, 1240, 1.0, "sad", "hold") + phone(*hand_pos(300, 1240, 1.0, "hold"), 64, 112, "#BFE3F5")
       + sofa_fig("lk", 760, 1240, .9, "smug", phone=True) + text(300, 1240 - 418 - 90, "du", 34, "#9A9088", 900)
+      + g("l-z", text(880, 700, "🧘", 60, INK, 900), 0)
       + sbox(330, 560, ["Bro, wann kommst", "du wieder? 🤨"], 34, gid="l-b1", op=0) + sbox(760, 480, ["Chill, ich trainier", "jetzt mental 🧘"], 34, gid="l-b2", op=0))
 scene("l", t_fragst - .1, t_aber - .1, L_, bg=BG)
-pop("#l-b1", t_fragst); pop("#l-b2", t_ersagt - .1)
+pop("#l-b1", t_fragst); pop("#l-b2", t_ersagt - .1); pop("#l-z", t_mental - .1); tw(f'tl.to("#l-z",{{y:-20,duration:.5,yoyo:true,repeat:3,ease:"sine.inOut"}},{t_mental:.3f});')
+idle("#ld", t_fragst, t_aber - .3, 4)
 
-# K „Aber jetzt wird’s richtig krank.“ – er kündigt heimlich – du: 24 Monate × 29,90 € – „Der W*xxer.“
+# K „Aber jetzt wird’s richtig krank.“ – Push-Nachricht „Kündigung bestätigt“ gleitet rein – dein Vertrag: 24 Monate × 29,90 € = 717,60 € – „Der W*xxer.“
 K_ = (g("k-dk", f'<rect width="1080" height="1920" fill="{NAVY}"/>' + stick("kd0", 540, 1240, 1.0, "neutral", "down", white=True), 1)
       + g("k-p", f'<rect width="1080" height="1920" fill="{BG}"/>' + pill("k-pp", 540, 160, "NACH 1 MONAT", "lila", 46, 1)
-          + my_phone(320, 640, text(0, -200, "📧 Kündigung", 32, INK, 900) + text(0, -140, "bestätigt ✅", 34, "#16A34A", 900) + text(0, -60, "– dein Kumpel", 26, "#7A8090", 800), .75)
-          + g("k-v", contract_card(640, 1060, [("DEIN VERTRAG", INK), ("noch 24 Monate", RED), ("× 29,90 € 💸", RED)], None, 1, 560, 300), 0)
+          + my_phone(320, 640, text(0, -230, "🔒 12:47", 40, INK, 900) + g("k-n", f'<rect x="-155" y="-170" width="310" height="150" rx="24" fill="#ffffff" stroke="{INK}" stroke-width="4"/>'
+              + text(0, -125, "📧 FITNESS 24/7", 24, "#7A8090", 800) + text(0, -88, "Kündigung bestätigt ✅", 26, "#16A34A", 900) + text(0, -50, "an: dein Kumpel", 22, "#7A8090", 800), 0), .75)
+          + g("k-v", contract_card(640, 1040, [("DEIN VERTRAG", INK), ("noch 24 Monate", RED), ("× 29,90 €", RED)], None, 1, 560, 300), 0)
+          + g("k-sum", pill("k-sump", 640, 1230, "= 717,60 € 💸", "red", 46, 1), 0)
           + stamp("k-st", 540, 760, "HEIMLICH!", 86, -12).replace('fill="none"', 'fill="#ffffff"', 1), 0))
 scene("k", t_aber - .1, t_weisst - .1, K_, bg=NAVY)
-show("#k-p", t_monat - .3); pop("#k-v", t_hängst - .1); pop("#k-st", t_wixxer - .1)
+show("#k-p", t_monat - .3); tw(f'tl.fromTo("#k-n",{{opacity:0,y:-120}},{{opacity:1,y:0,duration:.35,ease:"back.out(1.6)"}},{t_kuendigt - .1:.3f});')
+pop("#k-v", t_hängst - .1); pop("#k-sum", t_neunund + .3); tw(f'tl.to("#k-sum",{{scale:1.08,transformOrigin:"50% 50%",duration:.2,yoyo:true,repeat:3}},{t_neunund + .6:.3f});')
+pop("#k-st", t_wixxer - .1)
 
 # SP „Wer ist der Schlimmste? Du.“ – „Nächstes Jahr meldest du dich wieder an.“
 SP = (f'<rect width="1080" height="1920" fill="{DARK}"/>' + g("sp-l", spotlight(270), 1)

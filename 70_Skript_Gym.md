@@ -20,6 +20,9 @@
 | 63.7 s | Schrei | „Und du zahlst jetzt 2 Jahre für seinen Gratismonat, du B*stard!“ – „2 JAHRE ZAHLEN! 😤“ |
 | 67.3 s | Loop | vor dem Gym, „?“ über dir + „Bro, meld dich an 💪“: „Also, mit wem meldest du dich als Nächstes an, du Opf*r?“ |
 
+## Animation (überarbeitet 14.12., Feedback „besser und realistischer“)
+Kumpel läuft ins Bild und flext · Unterschrift wird live gezogen · Kalender-Kreuze nacheinander · gespiegeltes Spiegel-Selfie mit Blitz · 2 echte Liegestütze mit Zähler + Schweiß · Chat mit Tipp-Punkten · du beim Bankdrücken (3 Wiederholungen, Zittern) · er auf der Couch, Hand zum Mund, Krümel, Fernseher · Push-Nachricht „Kündigung bestätigt“ gleitet rein · 24 × 29,90 € = 717,60 € · realistisches Gym (Squat-Rack, Scheiben, Hantelablage, Gummiboden)
+
 ## Skript
 „Bro, meld dich mit mir im Gym an, wir ziehen das durch“, labert er. Und du unterschreibst wie ein Opfer. Zwei Wochen später war der Bastard genau einmal da.
 Jeder kennt so einen Lappen.
