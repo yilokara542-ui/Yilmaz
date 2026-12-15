@@ -634,5 +634,16 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "4aa0f9e4-5c5c-4fca-bef9-207a9d7cdc52",
+      "completedAt": 1797333820741,
+      "output": "/home/user/Yilmaz/videos/73_wasser/render.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
