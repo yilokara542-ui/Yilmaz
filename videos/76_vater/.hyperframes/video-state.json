@@ -733,5 +733,16 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "79e420c8-183d-48bc-ada5-75487c77deae",
+      "completedAt": 1797446068384,
+      "output": "/home/user/Yilmaz/videos/76_vater/render.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
