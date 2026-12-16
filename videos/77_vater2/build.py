@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Video 77 „Vater deiner Freundin“ – Neuauflage: Loop-Comedy (jede Antwort endet mit neuer Frage), Animation wieder im Stil 11j (Pastell + Boden-Streifen, geteilter Bildschirm, Rückblende, Teil-2-Cliffhanger).
+"""Video 77 v2 „Vater deiner Freundin“ – Loop-Comedy mit Doppel-Fragen (nach jeder Antwort 2 Fragen), Animation verbessert: Esszimmer-Kulisse, bewegte Figuren, Wisch-Übergänge, ?/?? pro Frage.
 
 Zeiten aus assets/words.json (wortgenau, inkl. eingefügter Gag-Pausen). Aufruf: python3 build.py
 """
@@ -1694,36 +1694,51 @@ def bars(gid, x, y, w, h, op=0):
              + f'<rect x="{x}" y="{y}" width="{w + 22}" height="26" fill="#4B5563" stroke="#000" stroke-width="4"/>', op)
 
 
-# ================= CUES (77 – Loop-Comedy) =================
-t_mach = ws("Mach"); t_warum = ws("warum"); t_schwieger = ws("Schwiegerpapa"); t_bastard1 = ws("Bastard"); t_weisst = ws("weißt", t_bastard1)
-t_messer = ws("Messer"); t_langsam = ws("Langsam"); t_angeguckt = ws("angeguckt"); t_was1 = ws("was", t_angeguckt)
-t_kartoffel = ws("Kartoffelsalat"); t_sagt = ws("sagt", t_kartoffel); t_familie = ws("Familie"); t_zuschl = ws("zuschlagen"); t_nicht = ws("weißt", t_zuschl)
-t_boxer = ws("Boxer"); t_tasse = ws("Lieblingstasse"); t_jetzt = ws("jetzt", t_tasse); t_lobst = ws("lobst"); t_warum2 = ws("Warum", t_lobst)
-t_heilig = ws("heilig"); t_kind = ws("Kind"); t_geliebt = ws("geliebt"); t_passiert = ws("passiert"); t_feucht = ws("feucht"); t_zangen = ws("Grillzangen")
-t_17 = ws("Siebzehn"); t_problem = ws("Problem"); t_mutter = ws("Mutter"); t_fluestert = ws("flüstert"); t_also = ws("Der", t_fluestert); t_wo = ws("wo", t_also)
-t_shout = ws("Keiner", t_wo); t_lob = ws("Also", t_shout); t_sonntag = ws("Sonntag"); t_angeln = ws("angeln"); t_endg = ws("Endgegner"); t_teil2 = ws("Teil", t_endg)
+# ================= CUES (77 v2 – Loop-Comedy mit Doppel-Fragen) =================
+t_mach = ws("Mach"); t_warum = ws("warum"); t_guckt = ws("guckt"); t_weil = ws("Weil"); t_schwieger = ws("Schwiegerpapa"); t_bastard1 = ws("Bastard")
+t_weisst = ws("weißt", t_bastard1); t_messerq = ws("Messer", t_weisst); t_esstisch = ws("Esstisch"); t_langsam = ws("Langsam"); t_was1 = ws("was", t_langsam); t_schwitzt = ws("schwitzt")
+t_kartoffel = ws("Kartoffelsalat"); t_sagt = ws("sagt", t_kartoffel); t_zieht = ws("zieht"); t_familie = ws("Familie"); t_zuschl = ws("zuschlagen")
+t_tasse = ws("Tasse"); t_handsch = ws("Handschuhe"); t_boxer = ws("Boxer"); t_jetzt = ws("jetzt", t_boxer); t_sterben = ws("sterben")
+t_lobst = ws("lobst"); t_warum2 = ws("Warum", t_lobst); t_zittern = ws("zittern"); t_kind = ws("Kind"); t_geliebt = ws("geliebt"); t_dann = ws("passiert", t_geliebt)
+t_schluessel = ws("Schlüssel"); t_garage = ws("Garage"); t_17 = ws("Siebzehn"); t_gesehen = ws("gesehen", t_17); t_ohr = ws("Ohr")
+t_also = ws("Der", t_ohr); t_wo = ws("wo", t_also); t_shout = ws("Keiner", t_wo); t_lob = ws("Also", t_shout); t_sonntag = ws("Sonntag")
+t_angeln = ws("Angeln"); t_schaufel = ws("Schaufel"); t_teil2 = ws("Teil", t_schaufel)
 t_end = t_lob
 SHIFT_Y = 100
-KEY_POPS.update({"#h-ab", "#q2-x", "#q4-bx", "#k-bb", "#z-t2"})
+KEY_POPS.update({"#h-ab", "#k-bb", "#z-t2"})
 QTIMES = [w["e"] for w in W if w["t"].endswith("?") and w["s"] > t_mach + .3]
-YEL2 = "#FCEAB0"; GRN2 = "#D6F2CF"; PNK2 = "#F9D3DD"; BLU2 = "#CFE3F6"; LIL2 = "#E4DAFB"; ORG2 = "#FFE0C2"; NIGHT2 = "#27305A"
+YEL2 = "#FCEAB0"; GRN2 = "#D6F2CF"; PNK2 = "#F9D3DD"; BLU2 = "#CFE3F6"; LIL2 = "#E4DAFB"; NIGHT2 = "#27305A"
 
 
 def band(col):
     return f'<rect x="-60" y="1250" width="1200" height="1000" fill="{col}"/>'
 
 
+def room(wall="#F6E7C8", stripe="#EED9AF", floor="#C9A27A", lamp=True, win=True, pics=True):
+    """Esszimmer: Tapete mit Streifen, Fenster mit Vorhang, Hängelampe, Bilder, Holzboden-Streifen."""
+    o = f'<rect x="-60" y="-300" width="1200" height="1550" fill="{wall}"/>' + "".join(f'<rect x="{x}" y="-300" width="40" height="1550" fill="{stripe}"/>' for x in range(-40, 1100, 110))
+    if win:
+        o += (f'<rect x="700" y="260" width="280" height="300" rx="8" fill="#9ED3F5" stroke="#000" stroke-width="7"/><line x1="840" y1="260" x2="840" y2="560" stroke="#000" stroke-width="6"/>'
+              f'<path d="M 690 250 Q 730 420 700 570 L 680 570 L 680 250 Z" fill="#E3454C" stroke="#000" stroke-width="5"/><path d="M 990 250 Q 950 420 980 570 L 1000 570 L 1000 250 Z" fill="#E3454C" stroke="#000" stroke-width="5"/>')
+    if pics:
+        o += f'<rect x="120" y="300" width="160" height="120" fill="#fff" stroke="#8B5A2B" stroke-width="10"/><path d="M 130 410 L 190 340 L 230 380 L 270 330 L 270 410 Z" fill="#7BD88F"/>'
+    if lamp:
+        o += f'<line x1="540" y1="-300" x2="540" y2="170" stroke="#000" stroke-width="5"/><path d="M 460 230 Q 540 140 620 230 Z" fill="{YEL}" stroke="#000" stroke-width="6"/><ellipse cx="540" cy="232" rx="80" ry="10" fill="#FFF3B0" opacity=".9"/>'
+    return o + band(floor)
+
+
 def qloop(pfx, t0, t1):
-    """Großes „?“ (Loop-Signal) – ploppt bei jeder Frage in dieser Szene auf."""
-    o = ""
+    """„?“ bei der ersten Frage, „??“ bei der zweiten direkt danach – Loop-Signal oben rechts."""
     qs = [t for t in QTIMES if t0 <= t < t1]
+    o = ""
     for k, tq in enumerate(qs):
         gid = f"{pfx}-q{k}"
+        lab = "??" if k % 2 else "?"
+        o += g(gid, f'<circle cx="930" cy="250" r="105" fill="{LILA}" stroke="#ffffff" stroke-width="10"/>' + text(930, 300, lab, 140 if k % 2 == 0 else 110, "#ffffff", 900), 0)
+        tw(f'tl.fromTo("#{gid}",{{opacity:0,scale:.2,rotation:-30,transformOrigin:"930px 250px"}},{{opacity:1,scale:1,rotation:0,duration:.3,ease:"back.out(3)"}},{tq - .3:.3f});')
+        tw(f'tl.to("#{gid}",{{rotation:10,duration:.15,yoyo:true,repeat:3,transformOrigin:"930px 250px"}},{tq:.3f});')
         if k + 1 < len(qs):
-            tw(f'tl.to("#{gid}",{{opacity:0,duration:.1}},{qs[k + 1] - .3:.3f});')
-        o += g(gid, text(930, 330, "?", 190, LILA, 900, "middle", 'stroke="#ffffff" stroke-width="10" paint-order="stroke"'), 0)
-        tw(f'tl.fromTo("#{gid}",{{opacity:0,scale:.3,rotation:-20,transformOrigin:"930px 260px"}},{{opacity:1,scale:1,rotation:8,duration:.3,ease:"back.out(3)"}},{tq - .25:.3f});')
-        tw(f'tl.to("#{gid}",{{rotation:-8,duration:.25,yoyo:true,repeat:3,transformOrigin:"930px 260px"}},{tq + .1:.3f});')
+            tw(f'tl.to("#{gid}",{{opacity:0,duration:.08}},{qs[k + 1] - .32:.3f});')
     return o
 
 
@@ -1747,15 +1762,16 @@ def mug(x, y, s=1.0, txt="BOXER"):
             + f'<circle cx="-30" cy="20" r="28" fill="{CRED}" stroke="#000" stroke-width="5"/><circle cx="30" cy="20" r="28" fill="{CRED}" stroke="#000" stroke-width="5"/></g>')
 
 
-def grill(x, y, s=1.0):
-    return (f'<g transform="translate({x},{y}) scale({s})"><path d="M -150 -160 Q 0 -60 150 -160 Z" fill="#1F2937" stroke="#000" stroke-width="8"/>'
-            f'<rect x="-160" y="-175" width="320" height="22" rx="8" fill="#9AA3B5" stroke="#000" stroke-width="6"/>'
-            + "".join(f'<path d="M {-120 + k * 60} -185 q 10 -40 -5 -80" stroke="#C9CED6" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>' for k in range(5))
-            + f'<path d="M -100 -100 L -140 0 M 100 -100 L 140 0 M 0 -95 L 0 0" stroke="#000" stroke-width="10" stroke-linecap="round"/></g>')
+def grill(x, y, s=1.0, gid=None):
+    o = (f'<g transform="translate({x},{y}) scale({s})"><path d="M -150 -160 Q 0 -60 150 -160 Z" fill="#1F2937" stroke="#000" stroke-width="8"/>'
+         f'<rect x="-160" y="-175" width="320" height="22" rx="8" fill="#9AA3B5" stroke="#000" stroke-width="6"/>'
+         + f'<path d="M -100 -100 L -140 0 M 100 -100 L 140 0 M 0 -95 L 0 0" stroke="#000" stroke-width="10" stroke-linecap="round"/></g>')
+    smoke = "".join(f'<path class="smk" d="M {x - 120 * s + k * 60 * s} {y - 185 * s} q {14 * s} {-40 * s} {-5 * s} {-80 * s}" stroke="#C9CED6" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>' for k in range(5))
+    return g(gid, o + smoke, 1) if gid else o + smoke
 
 
 def tong(x, y, rot=0):
-    return f'<g transform="translate({x},{y}) rotate({rot})"><path d="M 0 0 L -14 120 M 0 0 L 14 120" stroke="#9AA3B5" stroke-width="10" stroke-linecap="round"/><rect x="-10" y="-30" width="20" height="40" rx="6" fill="#000"/></g>'
+    return f'<g transform="translate({x},{y}) rotate({rot})"><path d="M 0 0 L -14 120 M 0 0 L 14 120" stroke="#C9CED6" stroke-width="10" stroke-linecap="round"/><rect x="-10" y="-30" width="20" height="40" rx="6" fill="#000"/></g>'
 
 
 def mom(fid, x, y, s=1.0, mood="smug"):
@@ -1764,13 +1780,29 @@ def mom(fid, x, y, s=1.0, mood="smug"):
     return stick(fid, x, y, s, mood, "down", moods=("shock", "smile", "laugh"), extra=extra)
 
 
-# ================= SZENEN (Stil 11j: Pastell-Hintergründe + Boden-Streifen, Rückblenden, Cliffhanger) =================
-# H Hook: geteilter Bildschirm ER vs. DU – Uppercut lädt 0 → 99 % → „MACH LIEBER DAS“ = ABGEBROCHEN
+def sweat(gid, x, y, n=4):
+    return g(gid, "".join(f'<path id="{gid}-{k}" d="M {x + (k - n / 2) * 40} {y} q 10 20 0 32 q -10 -12 0 -32 Z" fill="#7FB3E0" stroke="#000" stroke-width="3"/>' for k in range(n)), 0)
+
+
+def drip(gid, n, t0, t1, dy=420):
+    for k in range(n):
+        tw(f'tl.fromTo("#{gid}-{k}",{{y:0,opacity:1}},{{y:{dy},opacity:.2,duration:.7,repeat:{max(0, int((t1 - t0) / .7) - 1)},ease:"power1.in"}},{t0 + k * .17:.3f});')
+
+
+def gloves(gid, x, y, s=1.0):
+    return g(gid, "".join(f'<g transform="translate({x + sd * 110 * s},{y})"><circle r="{46 * s}" fill="{CRED}" stroke="#000" stroke-width="6"/><rect x="{-30 * s}" y="{36 * s}" width="{60 * s}" height="{24 * s}" fill="#fff" stroke="#000" stroke-width="4"/></g>' for sd in (-1, 1)), 1)
+
+
+# ================= SZENEN =================
+# H Hook: geteilter Bildschirm ER vs. DU, Vater zeigt mit dem Finger (stößt), deine Faust zittert, Ladebalken 0 → 99 % → ABGEBROCHEN
 H = (f'<rect x="-60" y="-300" width="600" height="2400" fill="{PNK2}"/><rect x="540" y="-300" width="600" height="2400" fill="{BLU2}"/>'
+     + "".join(f'<rect x="{x}" y="-300" width="30" height="1550" fill="#F2BFCB"/>' for x in range(-20, 540, 100)) + "".join(f'<rect x="{x}" y="-300" width="30" height="1550" fill="#BCD6EE"/>' for x in range(580, 1100, 100))
      + band("#EFB6C6").replace('width="1200"', 'width="600"') + f'<rect x="540" y="1250" width="600" height="1000" fill="#A9C9E8"/>'
-     + text(270, 250, "ER", 64, "#000", 900) + text(810, 250, "DU", 64, "#000", 900)
-     + g("h-d", dad("hd", 270, 1240, 1.15, "smug"), 1) + cbubble("h-db", 270, 420, ["Und DU willst", "meine Tochter?!"], 36, 1, (0, 1))
-     + you("hy", 810, 1240, 1.15, "shock") + g("h-fi", fist(930, 860, .8), 1)
+     + text(270, 230, "ER", 70, "#000", 900) + text(810, 230, "DU", 70, "#000", 900)
+     + g("h-d", dad("hd", 250, 1240, 1.15, "smug") + g("h-pt", f'<path d="M 340 {1240 - 300} L 470 {1240 - 360}" stroke="#000" stroke-width="20" stroke-linecap="round"/><circle cx="478" cy="{1240 - 364}" r="14" fill="#000"/>', 1), 1)
+     + cbubble("h-db", 270, 400, ["Und DU willst", "meine Tochter?!"], 36, 1, (0, 1))
+     + g("h-y", you("hy", 810, 1240, 1.15, "shock"), 1) + g("h-fi", fist(940, 860, .85), 1)
+     + g("h-st", "".join(f'<path d="M {760 + k * 50} 640 q 16 -30 0 -60 q -16 -30 0 -60" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/>' for k in range(3)), 0)
      + f'<rect x="530" y="-300" width="20" height="2400" fill="#ffffff"/>'
      + load_bar("h-lb", 140, 560, 800)
      + g("h-ab", f'<g transform="rotate(-8 540 600)"><rect x="160" y="520" width="760" height="160" rx="20" fill="#ffffff" stroke="{CRED}" stroke-width="12"/>' + text(540, 628, "ABGEBROCHEN", 84, CRED, 900) + '</g>', 0))
@@ -1780,103 +1812,126 @@ for k, tt in enumerate((0, .6, 1.3, 2.1, 2.9, 3.7)):
         hide(f"#h-lb-p{k - 1}", tt); show(f"#h-lb-p{k}", tt)
 tw(f'tl.fromTo("#h-lb-f",{{scaleX:.02,transformOrigin:"0% 50%"}},{{scaleX:.99,duration:3.7,ease:"power1.in"}},0);')
 tw(f'tl.to("#h-fi",{{x:8,y:-6,duration:.05,yoyo:true,repeat:70}},0);')
-tw(f'tl.to("#h-d",{{x:6,duration:.12,yoyo:true,repeat:30}},0);')
+tw(f'tl.to("#h-pt",{{x:30,y:-10,duration:.2,yoyo:true,repeat:15,ease:"power2.out"}},0);')
+pop("#h-st", 1.5); tw(f'tl.to("#h-st",{{y:-30,opacity:.5,duration:.4,repeat:6}},1.6);')
 tw(f'tl.to("#h-lb-f rect",{{fill:"#9AA3B5",duration:.2}},{t_mach - .1:.3f});'); pop("#h-ab", t_mach - .1)
+tw(f'tl.to("#h-fi",{{y:220,opacity:0,duration:.4}},{t_mach:.3f});'); face_to("hy", "shock", "smile", t_mach + .3)
 
-# Q1 Rückblende „Erstes Treffen“: Haustür, „Hey, Schwiegerpapa!“ – Vater erstarrt – B*stard
-Q1 = (band("#E9CF85") + capbox("q1-c", 60, 150, "VOR 3 MONATEN – ERSTES TREFFEN", 32, "#fff", 1)
+# Q1 Warum so drauf? Warum guckt er nur DICH an? – Esszimmer, Todesblick-Linien
+Q1 = (room() + dad("q1d", 250, 1240, 1.05, "smug") + gf("q1g", 540, 1240, .85, "smile") + g("q1-y", you("q1y", 850, 1240, 1.05, "shock"), 1)
+      + g("q1-l", "".join(f'<line x1="{290}" y1="{1240 - 440 + k * 18}" x2="{810}" y2="{1240 - 450 + k * 18}" stroke="{CRED}" stroke-width="7" stroke-dasharray="24 16"/>' for k in range(2)), 0)
+      + qloop("q1", t_warum, t_weil))
+scene("q1", t_warum - .1, t_weil - .1, Q1, bg="#F6E7C8")
+idle("#q1g", t_warum, t_weil, 6, .8); pop("#q1-l", t_guckt - .2)
+tw(f'tl.to("#q1-l line",{{strokeDashoffset:-80,duration:.4,repeat:6,ease:"none"}},{t_guckt:.3f});'); tw(f'tl.to("#q1-y",{{x:20,duration:.3}},{t_guckt + .2:.3f});')
+
+# Q2 Rückblende: Haustür, „Hey, Schwiegerpapa!“ → Vater friert ein → B*stard → Messer-Silhouette blitzt
+Q2 = (band("#E9CF85") + capbox("q2-c", 60, 150, "VOR 3 MONATEN – ERSTES TREFFEN", 32, "#fff", 1)
       + f'<rect x="120" y="480" width="330" height="760" rx="8" fill="#B5651D" stroke="#000" stroke-width="8"/><circle cx="410" cy="880" r="16" fill="{YEL}" stroke="#000" stroke-width="4"/>'
-      + dad("q1d", 290, 1240, 1.0, "smug") + you("q1y", 760, 1240, 1.0, "laugh", "up")
-      + cbubble("q1-b", 760, 520, ["Hey,", "Schwiegerpapa!"], 40, 0, (0, 1))
-      + g("q1-ice", f'<rect x="200" y="680" width="180" height="560" fill="#BDE3FF" opacity=".55"/>' + text(290, 640, "*FRIERT EIN*", 40, "#ffffff", 900, "middle", 'stroke="#000" stroke-width="6" paint-order="stroke"'), 0)
-      + poke("q1-fi") + qloop("q1", t_warum, t_messer))
-scene("q1", t_warum - .1, t_messer - .1, Q1, bg=YEL2)
-pop("#q1-b", t_schwieger - .3); face_to("q1d", "smug", "shock", t_schwieger + .3); pop("#q1-ice", t_schwieger + .4)
-tw(f'tl.fromTo("#q1-fi",{{x:400}},{{x:-40,duration:.25}},{t_bastard1 - .25:.3f});'); tw(f'tl.to("#q1-fi",{{x:400,duration:.3}},{t_bastard1 + .6:.3f});')
+      + f'<rect x="60" y="1180" width="460" height="60" fill="#8B5A2B" stroke="#000" stroke-width="5"/>' + text(290, 1222, "WILLKOMMEN", 30, "#fff", 900)
+      + dad("q2d", 290, 1180, 1.0, "smug") + g("q2-y", you("q2y", 800, 1240, 1.0, "laugh", "up"), 1)
+      + cbubble("q2-b", 790, 520, ["Hey,", "Schwiegerpapa!"], 40, 0, (0, 1))
+      + g("q2-ice", f'<rect x="200" y="640" width="180" height="540" fill="#BDE3FF" opacity=".6" stroke="#fff" stroke-width="6"/>' + text(290, 610, "*FRIERT EIN*", 40, "#ffffff", 900, "middle", 'stroke="#000" stroke-width="6" paint-order="stroke"'), 0)
+      + g("q2-kn", f'<rect x="-60" y="-300" width="1200" height="2400" fill="#000" opacity=".75"/><path d="M 540 360 L 600 900 L 480 900 Z" fill="#E5E7EB" stroke="#fff" stroke-width="6"/><rect x="505" y="900" width="70" height="200" rx="14" fill="#5B3A29"/>', 0)
+      + poke("q2-fi") + qloop("q2", t_weil, t_esstisch - .1))
+scene("q2", t_weil - .1, t_esstisch - .3, Q2, bg=YEL2)
+idle("#q2-y", t_weil, t_schwieger, 10, .5); pop("#q2-b", t_schwieger - .3); face_to("q2d", "smug", "shock", t_schwieger + .3); pop("#q2-ice", t_schwieger + .4)
+tw(f'tl.fromTo("#q2-fi",{{x:400}},{{x:-40,duration:.25}},{t_bastard1 - .25:.3f});'); tw(f'tl.to("#q2-fi",{{x:400,duration:.3}},{t_bastard1 + .6:.3f});')
+tw(f'tl.fromTo("#q2-kn",{{opacity:0}},{{opacity:1,duration:.08,yoyo:true,repeat:3}},{t_messerq - .1:.3f});'); show("#q2-kn", t_messerq + .3)
 
-# Q2 Messer schärfen am Esstisch – Funken, Blick – du schwitzt
-_kx, _ky = hand_pos(260, 1010, 1.0, "hold")
-Q2 = (band("#4F5670") + f'<rect x="-60" y="-300" width="1200" height="1550" fill="#6D7690"/>'
-      + dad("q2d", 260, 1010, 1.0, "smug") + you("q2y", 820, 1010, 1.0, "shock") + table(540, 850)
-      + g("q2-k", f'<g transform="translate({_kx},{_ky - 40})"><rect x="-8" y="-10" width="16" height="70" rx="6" fill="#000"/><path d="M -10 -10 L -4 -190 L 14 -10 Z" fill="#E5E7EB" stroke="#000" stroke-width="5"/></g>', 1)
-      + g("q2-sp", "".join(f'<path d="M {_kx + 30} {_ky - 160 + k * 30} l {40 + k * 10} {-20 + k * 12}" stroke="{YEL}" stroke-width="7" stroke-linecap="round"/>' for k in range(4)), 0)
-      + g("q2-sw", "".join(f'<path d="M {dx} {dy} q 10 20 0 32 q -10 -12 0 -32 Z" fill="#7FB3E0" stroke="#000" stroke-width="3"/>' for dx, dy in ((740, 560), (900, 540), (910, 620))), 0)
-      + capbox("q2-x", 330, 160, "LANGSAM.", 60, CYEL, 0)
-      + qloop("q2", t_messer, t_kartoffel - .1))
-scene("q2", t_messer - .1, t_kartoffel - .3, Q2, bg="#6D7690")
-tw(f'tl.to("#q2-k",{{y:-50,duration:.22,yoyo:true,repeat:{int((t_kartoffel - t_messer) / .22)},ease:"sine.inOut"}},{t_messer:.3f});')
-tw(f'tl.to("#q2-sp",{{opacity:1,duration:.05,yoyo:true,repeat:{int((t_kartoffel - t_messer) / .1)}}},{t_messer:.3f});')
-pop("#q2-x", t_langsam - .1); pop("#q2-sw", t_angeguckt - .2)
+# Q3 Messer schärfen am Esstisch (Arm geht hin und her, Funken) – du schwitzt, Pfütze wächst
+_kx, _ky = hand_pos(250, 1010, 1.0, "hold")
+Q3 = (room("#DCD6E8", "#CFC6E0", "#8F86A8") + dad("q3d", 250, 1010, 1.0, "smug") + you("q3y", 830, 1010, 1.0, "shock") + table(540, 850)
+      + g("q3-k", f'<g transform="translate({_kx},{_ky - 40})"><rect x="-8" y="-10" width="16" height="70" rx="6" fill="#000"/><path d="M -10 -10 L -4 -190 L 14 -10 Z" fill="#E5E7EB" stroke="#000" stroke-width="5"/></g>', 1)
+      + g("q3-sp", "".join(f'<path d="M {_kx + 30} {_ky - 160 + k * 30} l {40 + k * 10} {-20 + k * 12}" stroke="{YEL}" stroke-width="7" stroke-linecap="round"/>' for k in range(4)), 0)
+      + capbox("q3-x", 330, 150, "LANGSAM.", 60, CYEL, 0)
+      + sweat("q3-sw", 830, 560, 4) + g("q3-pf", f'<ellipse cx="830" cy="1240" rx="160" ry="26" fill="#7FB3E0" opacity=".8"/>', 1)
+      + qloop("q3", t_esstisch - .3, t_kartoffel - .1))
+scene("q3", t_esstisch - .3, t_kartoffel - .3, Q3, bg="#DCD6E8")
+tw(f'tl.to("#q3-k",{{y:-50,rotation:-8,transformOrigin:"50% 100%",duration:.2,yoyo:true,repeat:{int((t_kartoffel - t_esstisch) / .2)},ease:"sine.inOut"}},{t_esstisch:.3f});')
+tw(f'tl.to("#q3-sp",{{opacity:1,duration:.05,yoyo:true,repeat:{int((t_kartoffel - t_esstisch) / .1)}}},{t_esstisch:.3f});')
+pop("#q3-x", t_langsam - .1); show("#q3-sw", t_was1); drip("q3-sw", 4, t_was1, t_kartoffel, 300)
+tw(f'tl.fromTo("#q3-pf",{{scaleX:0,transformOrigin:"50% 50%"}},{{scaleX:1.6,duration:{max(.5, t_kartoffel - t_schwitzt):.2f}}},{t_schwitzt:.3f});')
 
-# Q3 Kartoffelsalat: du greifst zur Schüssel – er zieht sie weg – „bleibt in der Familie“
-Q3 = (band("#B9E4AE") + dad("q3d", 230, 1010, 1.0, "smug") + you("q3y", 850, 1010, 1.0, "smile") + table(540, 850)
-      + g("q3-bo", f'<g transform="translate(540,830)"><path d="M -110 0 Q -110 90 0 90 Q 110 90 110 0 Z" fill="#ffffff" stroke="#000" stroke-width="7"/><ellipse cx="0" cy="0" rx="110" ry="26" fill="#FDE68A" stroke="#000" stroke-width="6"/>'
-          + "".join(f'<circle cx="{-60 + k * 30}" cy="{-8 + (k % 2) * 10}" r="12" fill="#F4C23E" stroke="#000" stroke-width="3"/>' for k in range(5)) + '</g>' + text(540, 970, "KARTOFFELSALAT", 30, "#000", 900), 1)
-      + cbubble("q3-yb", 820, 470, ["Kann ich den", "Kartoffelsalat?"], 34, 0, (.2, 1))
-      + cbubble("q3-db", 280, 420, ["Der bleibt", "in der Familie."], 38, 0, (0, 1))
-      + qloop("q3", t_kartoffel - .3, t_familie))
-scene("q3", t_kartoffel - .3, t_familie + .9, Q3, bg=GRN2)
-pop("#q3-yb", t_kartoffel - .1); tw(f'tl.to("#q3-bo",{{x:-240,duration:.35,ease:"power2.out"}},{t_sagt - .2:.3f});'); pop("#q3-db", t_familie - .8)
-face_to("q3y", "smile", "shock", t_familie)
+# Q4 Kartoffelsalat: du fragst – Vaters Hand zieht die Schüssel weg
+Q4 = (room("#E3F3DA", "#D3EAC6", "#9FC98F") + dad("q4d", 220, 1010, 1.0, "smug") + you("q4y", 860, 1010, 1.0, "smile") + table(540, 850)
+      + g("q4-bo", f'<g transform="translate(560,830)"><path d="M -110 0 Q -110 90 0 90 Q 110 90 110 0 Z" fill="#ffffff" stroke="#000" stroke-width="7"/><ellipse cx="0" cy="0" rx="110" ry="26" fill="#FDE68A" stroke="#000" stroke-width="6"/>'
+          + "".join(f'<circle cx="{-60 + k * 30}" cy="{-8 + (k % 2) * 10}" r="12" fill="#F4C23E" stroke="#000" stroke-width="3"/>' for k in range(5)) + '</g>'
+          + f'<path id="q4-arm" d="M 240 690 L 450 815" stroke="#000" stroke-width="16" stroke-linecap="round" opacity="0"/>', 1)
+      + cbubble("q4-yb", 830, 480, ["Kann ich den", "Kartoffelsalat?"], 34, 0, (.2, 1))
+      + qloop("q4", t_kartoffel - .3, t_familie - .5))
+scene("q4", t_kartoffel - .3, t_familie - .6, Q4, bg="#E3F3DA")
+pop("#q4-yb", t_kartoffel - .1); tw(f'tl.to("#q4-arm",{{opacity:1,duration:.1}},{t_zieht - .3:.3f});')
+tw(f'tl.to("#q4-bo",{{x:-260,duration:.45,ease:"power2.out"}},{t_zieht:.3f});'); face_to("q4y", "smile", "shock", t_zieht + .3)
 
-# Q4 Zuschlagen? Faust lädt wieder – ABER: Boxer-Tasse – Vater spannt Muskeln – Ladebalken leert sich
-Q4 = (band("#EFB6C6") + you("q4y", 760, 1240, 1.1, "smug") + g("q4-fi", fist(880, 860, .8), 1) + load_bar("q4-lb", 140, 220, 800)
-      + g("q4-bx", f'<rect x="-60" y="-300" width="1200" height="1550" fill="#FDE68A"/>' + mug(330, 820, 1.6, "BOXER")
-          + dad("q4d", 780, 1240, 1.05, "smug") + "".join(f'<circle cx="{780 + sd * 110}" cy="{1240 - 330}" r="44" fill="{CRED}" stroke="#000" stroke-width="6"/>' for sd in (-1, 1))
-          + capbox("q4-c", 110, 150, "STEHT AUF SEINER TASSE.", 40, "#fff", 1), 0)
-      + qloop("q4", t_familie + .9, t_lobst - .5))
-scene("q4", t_familie + .9, t_lobst - .6, Q4, bg=PNK2)
-tw(f'tl.fromTo("#q4-lb-f",{{scaleX:.02,transformOrigin:"0% 50%"}},{{scaleX:.85,duration:1.4}},{t_familie + 1.0:.3f});')
-for k in range(1, 6):
-    tt = t_familie + 1.0 + k * .28
-    hide(f"#q4-lb-p{k - 1}", tt); show(f"#q4-lb-p{k}", tt)
-show("#q4-bx", t_boxer - .2); tw(f'tl.fromTo("#q4-bx",{{scale:1.15,transformOrigin:"50% 50%"}},{{scale:1,duration:.3}},{t_boxer - .2:.3f});')
+# Q5 „Bleibt in der Familie“ → Faust lädt → Tasse? Schrank mit Handschuhen öffnet sich
+Q5 = (band("#EFB6C6") + f'<rect x="-60" y="-300" width="1200" height="1550" fill="{PNK2}"/>'
+      + g("q5-a", dad("q5d", 280, 1240, 1.1, "smug") + cbubble("q5-db", 300, 420, ["Der bleibt", "in der Familie."], 40, 1, (0, 1))
+          + you("q5y", 820, 1240, 1.05, "smug") + g("q5-fi", fist(940, 860, .8), 1), 1)
+      + g("q5-m", f'<rect x="-60" y="-300" width="1200" height="1550" fill="#FDE68A"/>' + mug(540, 760, 2.0, "BOXER"), 0)
+      + g("q5-s", f'<rect x="-60" y="-300" width="1200" height="1550" fill="#E8D5B5"/><rect x="240" y="300" width="600" height="900" fill="#5B3A29" stroke="#000" stroke-width="10"/>'
+          + gloves("q5-gl", 540, 700, 1.5) + g("q5-dl", f'<rect x="240" y="300" width="300" height="900" fill="#8B5A2B" stroke="#000" stroke-width="8"/>', 1)
+          + g("q5-dr", f'<rect x="540" y="300" width="300" height="900" fill="#8B5A2B" stroke="#000" stroke-width="8"/>', 1), 0)
+      + qloop("q5", t_familie - .6, t_boxer - .1))
+scene("q5", t_familie - .6, t_boxer - .2, Q5, bg=PNK2)
+tw(f'tl.to("#q5-fi",{{x:8,y:-6,duration:.05,yoyo:true,repeat:30}},{t_zuschl - .2:.3f});')
+hide("#q5-a", t_tasse - .5); show("#q5-m", t_tasse - .5); tw(f'tl.fromTo("#q5-m",{{scale:1.3,transformOrigin:"50% 50%"}},{{scale:1,duration:.3}},{t_tasse - .5:.3f});')
+hide("#q5-m", t_handsch - .7); show("#q5-s", t_handsch - .7)
+tw(f'tl.to("#q5-dl",{{scaleX:.05,transformOrigin:"0% 50%",duration:.4}},{t_handsch - .2:.3f});'); tw(f'tl.to("#q5-dr",{{scaleX:.05,transformOrigin:"100% 50%",duration:.4}},{t_handsch - .2:.3f});')
 
-# Q5 Du lobst seinen Grill – Vater erstarrt (positiv)
-Q5 = (band("#E9CF85") + grill(300, 1240, 1.3) + you("q5y", 820, 1240, 1.05, "laugh", "up")
-      + cbubble("q5-b", 780, 430, ["Was für", "ein GRILL!"], 46, 0, (.2, 1))
-      + capbox("q5-c", 60, 150, "DER GEHEIM-ZUG", 40, CRED, 1, "#fff")
-      + qloop("q5", t_lobst - .6, t_heilig - .1))
-scene("q5", t_lobst - .6, t_heilig - .2, Q5, bg=YEL2)
-pop("#q5-b", t_lobst - .2)
+# Q6 Er war Boxer – schlägt in die Luft – „und jetzt? ohne zu sterben?“ – du schrumpfst
+Q6 = (room("#FDE68A", "#F9D86B", "#D9A441", False, False, False) + capbox("q6-c", 60, 150, "BOXER. 1998.", 48, CRED, 1, "#fff")
+      + g("q6-d", dad("q6d", 330, 1240, 1.2, "smug") + gloves("q6-gl", 330, 1240 - 330 * 1.2, 1.1), 1)
+      + g("q6-y", you("q6y", 850, 1240, .8, "shock"), 1)
+      + qloop("q6", t_boxer - .2, t_lobst - .1))
+scene("q6", t_boxer - .2, t_lobst - .2, Q6, bg="#FDE68A")
+tw(f'tl.to("#q6-gl g:first-child",{{x:90,duration:.12,yoyo:true,repeat:{int((t_lobst - t_boxer) / .24)},ease:"power2.out"}},{t_boxer:.3f});')
+tw(f'tl.to("#q6-gl g:last-child",{{x:90,duration:.12,yoyo:true,repeat:{int((t_lobst - t_boxer) / .24)},ease:"power2.out"}},{t_boxer + .12:.3f});')
+tw(f'tl.to("#q6-y",{{scale:.6,transformOrigin:"850px 1240px",duration:{max(.6, t_sterben - t_boxer):.2f}}},{t_boxer + .3:.3f});')
 
-# Q6 Grill heilig wie ein drittes Kind – Familienfoto: Tochter, Sohn, GRILL (mit Herz)
-Q6 = (band("#C7B8F0") + f'<rect x="100" y="300" width="880" height="700" rx="10" fill="#ffffff" stroke="#C89A5E" stroke-width="22"/>'
-      + text(540, 380, "UNSERE KINDER", 44, "#000", 900)
-      + gf("q6g", 260, 900, .6, "smile") + stick("q6s", 460, 900, .6, "smile", "down") + grill(760, 900, .8)
-      + g("q6-h", heart(760, 560, 60, CRED), 0) + g("q6-k", text(760, 980, "Kind Nr. 3", 34, CRED, 900), 0)
-      + qloop("q6", t_heilig - .2, t_feucht - .1))
-scene("q6", t_heilig - .2, t_feucht - .2, Q6, bg=LIL2)
-pop("#q6-k", t_kind - .1); pop("#q6-h", t_geliebt - .2); tw(f'tl.to("#q6-h",{{scale:1.25,transformOrigin:"50% 50%",duration:.25,yoyo:true,repeat:5}},{t_geliebt:.3f});')
+# Q7 Du lobst seinen Grill – Vater zittert vor Rührung
+Q7 = (room("#FFE8D6", "#FAD9BF", "#E0B48A", False, True, True) + grill(560, 1240, 1.0, "q7-g")
+      + g("q7-d", dad("q7d", 230, 1240, 1.0, "smug"), 1) + you("q7y", 870, 1240, 1.0, "laugh", "up")
+      + cbubble("q7-b", 830, 470, ["Was für", "ein GRILL!"], 48, 0, (.2, 1))
+      + qloop("q7", t_lobst - .2, t_kind - .5))
+scene("q7", t_lobst - .2, t_kind - .6, Q7, bg="#FFE8D6")
+pop("#q7-b", t_lobst - .2); tw(f'tl.to("#q7-g .smk",{{y:-30,opacity:.2,duration:.6,repeat:8,stagger:.1}},{t_lobst:.3f});')
+tw(f'tl.to("#q7-d",{{x:7,duration:.04,yoyo:true,repeat:40}},{t_zittern - .2:.3f});'); face_to("q7d", "smug", "shock", t_zittern)
 
-# Q7 Augen feucht – Grillzangen-Sammlung (17 Stück, Zähler)
-Q7 = (band("#A9C9E8") + dad("q7d", 200, 1240, 1.0, "laugh")
-      + g("q7-t", "".join(f'<circle cx="{185 + dx}" cy="{1240 - 418 + 10}" r="9" fill="#7FB3E0"/>' for dx in (-22, 38)), 0)
-      + f'<rect x="380" y="260" width="640" height="760" rx="10" fill="#8B5A2B" stroke="#000" stroke-width="8"/>'
-      + "".join(g(f"q7-z{k}", tong(450 + (k % 6) * 105, 330 + (k // 6) * 220, (k % 3 - 1) * 8), 0) for k in range(17))
-      + g("q7-n", text(700, 1150, "17", 120, CRED, 900, "middle", 'stroke="#000" stroke-width="6" paint-order="stroke"'), 0)
-      + qloop("q7", t_feucht - .2, t_mutter - .1))
-scene("q7", t_feucht - .2, t_mutter - .1, Q7, bg=BLU2)
-pop("#q7-t", t_feucht); tw(f'tl.to("#q7-t",{{y:60,opacity:0,duration:.9,repeat:2}},{t_feucht + .2:.3f});')
+# Q8 Grill = drittes Kind (Familienfoto) – Herz pocht – Vater holt einen Schlüssel (glitzert)
+Q8 = (band("#C7B8F0") + f'<rect x="-60" y="-300" width="1200" height="1550" fill="{LIL2}"/><rect x="100" y="260" width="880" height="680" rx="10" fill="#ffffff" stroke="#C89A5E" stroke-width="22"/>'
+      + text(540, 340, "UNSERE KINDER", 44, "#000", 900)
+      + gf("q8g", 260, 860, .6, "smile") + stick("q8s", 460, 860, .6, "smile", "down") + grill(760, 860, .8)
+      + g("q8-h", heart(760, 520, 60, CRED), 0) + g("q8-k", text(760, 930, "Kind Nr. 3", 34, CRED, 900), 0)
+      + g("q8-key", f'<g transform="translate(540,1120)"><circle cx="-60" cy="0" r="40" fill="none" stroke="{YEL}" stroke-width="16"/><rect x="-20" y="-10" width="160" height="20" fill="{YEL}" stroke="#000" stroke-width="3"/><rect x="100" y="10" width="16" height="30" fill="{YEL}"/><rect x="124" y="10" width="16" height="22" fill="{YEL}"/></g>'
+          + "".join(f'<path d="M {540 + dx} {1050 + dy} l 0 -24 M {528 + dx} {1038 + dy} l 24 0" stroke="#fff" stroke-width="5"/>' for dx, dy in ((-120, -30), (170, 10))), 0)
+      + qloop("q8", t_kind - .6, t_garage - .1))
+scene("q8", t_kind - .6, t_garage - .2, Q8, bg=LIL2)
+pop("#q8-k", t_kind - .1); pop("#q8-h", t_geliebt - .2); tw(f'tl.to("#q8-h",{{scale:1.25,transformOrigin:"50% 50%",duration:.25,yoyo:true,repeat:5}},{t_geliebt:.3f});')
+pop("#q8-key", t_schluessel - .3); tw(f'tl.to("#q8-key",{{rotation:12,transformOrigin:"540px 1120px",duration:.15,yoyo:true,repeat:5}},{t_schluessel:.3f});')
+
+# Q9 Garage: Tor rollt hoch → Wand mit 17 Grillzangen (Lichtkegel) → Mutter lugt rein
+Q9 = (f'<rect x="-60" y="-300" width="1200" height="2400" fill="#2B2F3E"/>' + band("#1F2230")
+      + f'<polygon points="540,-100 140,1240 940,1240" fill="#FDE68A" opacity=".18"/>'
+      + "".join(g(f"q9-z{k}", tong(250 + (k % 6) * 115, 300 + (k // 6) * 230, (k % 3 - 1) * 8), 0) for k in range(17))
+      + g("q9-n", text(860, 1120, "17", 130, CRED, 900, "middle", 'stroke="#fff" stroke-width="6" paint-order="stroke"'), 0)
+      + g("q9-tor", f'<rect x="80" y="200" width="920" height="1050" fill="#9AA3B5" stroke="#000" stroke-width="8"/>' + "".join(f'<line x1="80" y1="{260 + k * 90}" x2="1000" y2="{260 + k * 90}" stroke="#6B7280" stroke-width="8"/>' for k in range(11)), 1)
+      + g("q9-m", mom("q9m", 120, 1240, .9, "smug"), 0)
+      + qloop("q9", t_garage - .2, t_also))
+scene("q9", t_garage - .2, t_also - .1, Q9, bg="#2B2F3E")
+tw(f'tl.to("#q9-tor",{{scaleY:.02,transformOrigin:"50% 0%",duration:.6,ease:"power2.in"}},{t_garage:.3f});')
 for k in range(17):
-    show(f"#q7-z{k}", t_zangen - .1 + k * max(.05, (t_17 + .3 - t_zangen) / 17))
-pop("#q7-n", t_17)
+    show(f"#q9-z{k}", t_garage + .3 + k * max(.05, (t_17 + .3 - t_garage - .3) / 17))
+pop("#q9-n", t_17); show("#q9-m", t_gesehen - .5); tw(f'tl.fromTo("#q9-m",{{x:-200}},{{x:0,duration:.4}},{t_gesehen - .5:.3f});')
 
-# Q8 Die Mutter hat alles gesehen – lugt aus der Küchentür
-Q8 = (band("#EFB6C6") + f'<rect x="80" y="380" width="380" height="860" fill="#FFF7ED" stroke="#000" stroke-width="8"/>'
-      + g("q8-m", mom("q8m", 360, 1240, 1.0, "smug"), 1) + f'<rect x="-60" y="380" width="200" height="900" fill="{PNK2}"/>'
-      + you("q8y", 820, 1240, 1.0, "shock") + capbox("q8-c", 560, 160, "DIE MUTTER.", 48, CYEL, 0))
-scene("q8", t_mutter - .1, t_also - .1, Q8, bg=PNK2)
-tw(f'tl.fromTo("#q8-m",{{x:-260}},{{x:0,duration:.5,ease:"power2.out"}},{t_mutter:.3f});'); pop("#q8-c", t_mutter)
-
-# W Flüstern: Mutter am Ohr – Vermisst-Plakat „der letzte Freund“
+# W Flüstern: Mutter am Ohr – Plakat „VERMISST – der letzte Freund“
 WQ = (f'<rect x="-60" y="-300" width="1200" height="2400" fill="#EDE3D6"/>' + band("#D9CBB8") + text(540, 220, "*flüster*", 42, "#9A9088", 800)
-      + mom("wm", 330, 1240, 1.1, "smug") + you("wy", 760, 1240, 1.1, "shock")
-      + g("w-pl", f'<g transform="rotate(4 540 560)"><rect x="380" y="320" width="320" height="420" fill="#ffffff" stroke="#000" stroke-width="7"/>' + text(540, 390, "VERMISST", 52, CRED, 900)
-          + stick("wx", 540, 700, .5, "smile", "down") + text(540, 725, "der letzte Freund", 24, "#000", 800) + '</g>', 0)
+      + g("w-m", mom("wm", 380, 1240, 1.1, "smug"), 1) + you("wy", 720, 1240, 1.1, "shock")
+      + g("w-pl", f'<g transform="rotate(4 540 560)"><rect x="380" y="300" width="320" height="420" fill="#ffffff" stroke="#000" stroke-width="7"/>' + text(540, 370, "VERMISST", 52, CRED, 900)
+          + stick("wx", 540, 680, .5, "smile", "down") + text(540, 705, "der letzte Freund", 24, "#000", 800) + '</g>', 0)
       + qloop("w", t_also - .1, t_shout))
 scene("w", t_also - .1, t_shout - .05, WQ, bg="#EDE3D6")
-pop("#w-pl", t_wo - .6)
+tw(f'tl.to("#w-m",{{x:80,rotation:8,transformOrigin:"380px 1240px",duration:.5}},{t_also:.3f});'); pop("#w-pl", t_wo - .6)
 
 # K Schrei: „KEINER WEISS ES!“
 _K = 1.3; _kx2, _ky2 = 540, 1240 - 418 * _K
@@ -1886,17 +1941,18 @@ K = (f'<rect x="-60" y="-300" width="1200" height="2400" fill="{DARK}"/>' + spot
 scene("k", t_shout - .05, t_lob - .1, K, dark=True)
 pop("#k-bb", t_shout + .05, .6, .2); tw(f'tl.fromTo("#k4-red",{{opacity:0}},{{opacity:1,duration:.3}},{t_shout:.3f});')
 
-# Z Ende: Also lob den Grill → nächster Sonntag: Vater mit Angel = ENDGEGNER (Lebensbalken) → TEIL 2
+# Z Ende: lob den Grill → nächster Sonntag: Angel + Schaufel → ENDGEGNER → TEIL 2
 Z = (f'<rect x="-60" y="-300" width="1200" height="2400" fill="{NIGHT2}"/>' + band("#1B2140")
      + g("z-a", grill(300, 1240, 1.1) + you("zy", 780, 1240, 1.0, "laugh", "up") + capbox("z-c", 60, 160, "LOB DEN GRILL.", 46, CYEL, 1), 1)
-     + g("z-b", f'<rect x="-60" y="-300" width="1200" height="1550" fill="{NIGHT2}"/>' + capbox("z-s", 60, 160, "NÄCHSTER SONNTAG …", 40, "#fff", 1)
-         + dad("zd", 480, 1240, 1.2, "smug") + f'<path d="M 600 {1240 - 300} L 960 300" stroke="#8B5A2B" stroke-width="12" stroke-linecap="round"/><path d="M 960 300 Q 1000 600 980 760" stroke="#ffffff" stroke-width="3" fill="none"/>'
-         + cbubble("z-db", 300, 420, ["Gehen wir", "angeln?"], 42, 1, (.4, 1)), 0)
-     + g("z-boss", text(540, 420, "ENDGEGNER", 96, CRED, 900, "middle", 'stroke="#fff" stroke-width="6" paint-order="stroke"')
-         + f'<rect x="140" y="460" width="800" height="50" rx="10" fill="#1F2937" stroke="#fff" stroke-width="5"/><rect x="148" y="468" width="784" height="34" rx="6" fill="{CRED}"/>', 0)
+     + g("z-b", f'<rect x="-60" y="-300" width="1200" height="1550" fill="{NIGHT2}"/>' + capbox("z-s", 80, 160, "NÄCHSTER SONNTAG …", 40, "#fff", 1)
+         + dad("zd", 460, 1240, 1.15, "smug") + f'<path d="M 580 {1240 - 290} L 960 300" stroke="#8B5A2B" stroke-width="12" stroke-linecap="round"/><path d="M 960 300 Q 1000 600 980 760" stroke="#ffffff" stroke-width="3" fill="none"/>'
+         + cbubble("z-db", 300, 430, ["Angeln?"], 46, 1, (.4, 1))
+         + g("z-sh", f'<g transform="translate(330,960) rotate(-20)"><rect x="-8" y="-260" width="16" height="260" fill="#8B5A2B" stroke="#000" stroke-width="4"/><path d="M -50 0 L 50 0 L 40 90 Q 0 120 -40 90 Z" fill="#9AA3B5" stroke="#000" stroke-width="6"/></g>', 0), 0)
+     + g("z-boss", text(540, 620, "ENDGEGNER", 96, CRED, 900, "middle", 'stroke="#fff" stroke-width="6" paint-order="stroke"'), 0)
      + g("z-t2", text(540, 1130, "TEIL 2", 130, CYEL, 900, "middle", 'stroke="#000" stroke-width="8" paint-order="stroke"'), 0))
 scene("z", t_lob - .1, TOTAL, Z, bg=NIGHT2)
-hide("#z-a", t_sonntag - .2); show("#z-b", t_sonntag - .2); tw(f'tl.to("#z-db",{{opacity:0,duration:.15}},{t_endg - .35:.3f});'); pop("#z-boss", t_endg - .2); pop("#z-t2", t_teil2 - .1)
+hide("#z-a", t_sonntag - .2); show("#z-b", t_sonntag - .2); pop("#z-sh", t_schaufel - .3)
+tw(f'tl.to("#z-db",{{opacity:0,duration:.15}},{t_schaufel + .3:.3f});'); pop("#z-boss", t_schaufel + .4); pop("#z-t2", t_teil2 - .1)
 
 # ================= KAMERA / EFFEKTE (Feedback Video 54: Zooms + Effekte) =================
 FX = {"hit": [], "whoosh": [], "riser": []}
@@ -1947,23 +2003,26 @@ for k, (sid, t0, t1, *_r) in enumerate(SCENES):
     if k:
         frm = 1.06 if k % 2 else .96
         tw(f'tl.fromTo("#pz-{sid}",{{scale:{frm},transformOrigin:"50% 50%"}},{{scale:1,duration:.55,ease:"power2.out"}},{t0:.3f});')
+        tw(f'tl.fromTo("#sh-{sid}",{{x:{260 if k % 2 else -260}}},{{x:0,duration:.32,ease:"power3.out"}},{t0:.3f});')
         FX["whoosh"].append(round(t0 - .08, 3))
 
-# Video 77 (Loop-Comedy, Stil 11j): Punch-ins bei jeder Pointe
+# Video 77 v2 (Loop-Comedy, Doppel-Fragen): Punch-ins bei jeder Pointe
 punch(t_mach - .1, 1.1, "50% 40%", .7, sound=False); shake(t_mach, 10)
+punch(t_guckt, 1.12, "30% 40%", .7, sound=False)
 punch(t_schwieger + .3, 1.12, "30% 45%", .7, sound=False); shake(t_bastard1, 8)
 punch(t_langsam - .1, 1.1, "30% 40%", .8, sound=False)
-punch(t_familie - .6, 1.1, "30% 35%", .7, sound=False)
-punch(t_boxer - .1, 1.12, "40% 45%", .8, sound=False); shake(t_boxer, 12)
-punch(t_geliebt - .1, 1.1, "70% 35%", .7, sound=False)
-punch(t_17, 1.1, "65% 55%", .7, sound=False)
+punch(t_zieht, 1.1, "40% 60%", .7, sound=False)
+punch(t_tasse - .4, 1.1, "50% 45%", .7, sound=False)
+punch(t_boxer - .1, 1.12, "35% 45%", .8, sound=False); shake(t_boxer, 12)
+punch(t_zittern, 1.1, "25% 45%", .7, sound=False)
+punch(t_17, 1.1, "70% 70%", .7, sound=False)
 creep(t_also, t_shout - .1, 1.1, "50% 45%")
 flash(t_shout - .05, "#E04646", .45); shake(t_shout, 16)
-punch(t_endg - .2, 1.12, "50% 35%", 0, sound=False)
+punch(t_schaufel - .2, 1.12, "35% 50%", .8, sound=False)
 json.dump(FX, open(os.path.join(HERE, "assets/fx.json"), "w"))
 
 # ================= UNTERTITEL =================
-REPL = [("Siebzehn Stück","17 Stück"), ("Teil zwei","Teil 2"), ("B*STARD", "B*stard"), ("OPF*R", "Opf*r"), ("W*XXER", "W*xxer"), ("Zehn Jahre", "10 Jahre"), ("'nen Fuffi", "'nen Fuffi"), ("Zweitausendfünf", "2005"), ("vierzig Meter", "40 Meter"), ("Vierzig Meter", "40 Meter"), ("fünfzehnjähriges", "15-jähriges"), ("Vierzehnte", "14."), ("zweitausendfünfzehn", "2015"), ("fünfzig Jahre", "50 Jahre"), ("Fünfzig Jahre,", "50 Jahre,"), ("zwanzig Minuten,", "20 Minuten,"), ("fünfundvierzig Prozent", "45 Prozent"), ("zwölfhundert", "1.200"), ("Fünf-Punkte-Fragen,", "5-Punkte-Fragen,"), ("hundert Euro.", "100 Euro."), ("drei Monaten", "3 Monaten"), ("zwei Stunden", "2 Stunden"), ("zwei Wochen.", "2 Wochen."), ("drei Fragen", "3 Fragen"), ("zwei Klicks,", "2 Klicks,"), ("Zwei falsche", "2 falsche"), ("dreimal", "3-mal"), ("hundert Dezibel", "100 Dezibel"), ("ab zehn", "ab 22 Uhr"), ("von eins bis drei", "von 13 bis 15 Uhr"), ("bohrt zwölf,", "bohrt 12,"), ("dreißig Zentimetern", "30 Zentimetern"), ("dreißig Prozent", "30 Prozent"), ("einen Zentimeter", "1 Zentimeter"), ("Zwei Zentimeter", "2 Zentimeter"), ("zwei Monate", "2 Monate"), ("fünfzehn Minuten", "15 Minuten"), ("zehn bis zwanzig Minuten", "10 bis 20 Minuten"), ("zwanzig Minuten", "20 Minuten"), ("zehn Minuten", "10 Minuten"), ("drei Uhr", "3 Uhr"), ("drei Stunden", "3 Stunden"), ("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
+REPL = [("Siebzehn Grillzangen","17 Grillzangen"), ("Teil zwei","Teil 2"), ("B*STARD", "B*stard"), ("OPF*R", "Opf*r"), ("W*XXER", "W*xxer"), ("Zehn Jahre", "10 Jahre"), ("'nen Fuffi", "'nen Fuffi"), ("Zweitausendfünf", "2005"), ("vierzig Meter", "40 Meter"), ("Vierzig Meter", "40 Meter"), ("fünfzehnjähriges", "15-jähriges"), ("Vierzehnte", "14."), ("zweitausendfünfzehn", "2015"), ("fünfzig Jahre", "50 Jahre"), ("Fünfzig Jahre,", "50 Jahre,"), ("zwanzig Minuten,", "20 Minuten,"), ("fünfundvierzig Prozent", "45 Prozent"), ("zwölfhundert", "1.200"), ("Fünf-Punkte-Fragen,", "5-Punkte-Fragen,"), ("hundert Euro.", "100 Euro."), ("drei Monaten", "3 Monaten"), ("zwei Stunden", "2 Stunden"), ("zwei Wochen.", "2 Wochen."), ("drei Fragen", "3 Fragen"), ("zwei Klicks,", "2 Klicks,"), ("Zwei falsche", "2 falsche"), ("dreimal", "3-mal"), ("hundert Dezibel", "100 Dezibel"), ("ab zehn", "ab 22 Uhr"), ("von eins bis drei", "von 13 bis 15 Uhr"), ("bohrt zwölf,", "bohrt 12,"), ("dreißig Zentimetern", "30 Zentimetern"), ("dreißig Prozent", "30 Prozent"), ("einen Zentimeter", "1 Zentimeter"), ("Zwei Zentimeter", "2 Zentimeter"), ("zwei Monate", "2 Monate"), ("fünfzehn Minuten", "15 Minuten"), ("zehn bis zwanzig Minuten", "10 bis 20 Minuten"), ("zwanzig Minuten", "20 Minuten"), ("zehn Minuten", "10 Minuten"), ("drei Uhr", "3 Uhr"), ("drei Stunden", "3 Stunden"), ("Ebene eins", "Ebene 1"), ("Ebene zwei", "Ebene 2"), ("Ebene drei", "Ebene 3"), ("Ebene vier", "Ebene 4"),
         ("jeder Fünfte", "jeder 5."), ("jeder Dritte", "jeder 3."), ("Teil zwei", "Teil 2")]
 INSULTS = ("hässlich", "depp", "verarscht", "vollidiot", "junkie", "verkackt", "verkackst", "sack", "pisse", "bastard", "penner", "lappen", "ferkel", "gefickt", "vollidiot", "idiot", "opfer", "hurensohn", "wichser", "clown", "ekelhafter", "dreckiger", "wixxer", "schnorrer", "schmarotzer", "verräter", "bettler", "heuchler", "streber", "schwätzer", "vollpfosten", "hohlbirne")
 
@@ -2017,43 +2076,43 @@ SUBLINES = """Der Vater deiner Freundin wird respektlos
 und du willst ihm direkt einen Uppercut drücken?
 Mach lieber das.
 Aber warum ist der Typ überhaupt so drauf?
+Und warum guckt er nur dich so an?
 Weil du beim ersten Treffen
 „Hey, Schwiegerpapa“ gesagt hast, du Bastard.
 Und weißt du, was er dann gemacht hat?
+Und warum mit einem Messer?
 Er hat am Esstisch sein Messer geschärft.
 Langsam.
-Und dich dabei angeguckt.
 Und was machst du?
-Du fragst, ob du den Kartoffelsalat haben kannst.
+Und warum schwitzt du so?
+Du fragst nach dem Kartoffelsalat.
 Und was sagt er?
+Und warum zieht er die Schüssel weg?
 „Der Kartoffelsalat bleibt in der Familie.“
-Genau da willst du zuschlagen.
-Aber weißt du, was du nicht weißt?
+Jetzt willst du zuschlagen.
+Aber weißt du, was auf seiner Tasse steht?
+Und warum hat er Handschuhe im Schrank?
 Er war früher Boxer.
-Steht auf seiner Lieblingstasse.
 Und jetzt?
-Jetzt machst du das, womit keiner rechnet:
+Was machst du, ohne zu sterben?
 Du lobst seinen Grill.
-Warum ausgerechnet den Grill?
-Weil für so einen Vater der Grill heilig ist.
-Wie ein drittes Kind.
+Warum der Grill?
+Und warum fängt er an zu zittern?
+Weil der Grill sein drittes Kind ist.
 Nur mehr geliebt.
-Und was passiert, wenn du ihn lobst?
-Seine Augen werden feucht.
-Er zeigt dir seine Grillzangen-Sammlung.
-Siebzehn Stück.
-Aber da gibt's noch ein Problem.
-Welches?
-Die Mutter.
-Sie hat alles gesehen.
-Und sie flüstert dir was zu.
+Und was passiert dann?
+Und warum holt er einen Schlüssel?
+Er schließt die Garage auf.
+Siebzehn Grillzangen.
+Und weißt du, wer das alles gesehen hat?
+Und was sie dir ins Ohr sagt?
 Der letzte Freund hat zurückgemotzt.
 Weißt du, wo der jetzt ist?
 Keiner weiß es!
 Also lob den Grill.
 Und nächsten Sonntag?
-Da fragt er, ob du mit ihm angeln gehst.
-Und das ist der wahre Endgegner.
+Er fragt: Angeln?
+Und warum nimmt er eine Schaufel mit?
 Teil zwei.""".split("\n")
 _n = [len(l.split()) for l in SUBLINES]
 assert sum(_n) == len(SW), (sum(_n), len(SW))

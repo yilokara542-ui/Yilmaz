@@ -25,16 +25,21 @@ def sting(t0, g=.35):
 # Leitfaden 9: Effekte nur bei bestimmten Ereignissen, nie rhythmisch
 tone(.1, 200, 900, 3.6, .05, 3.6)                                   # Ladebalken lädt hoch
 tone(C["t_mach"] - .1, 600, 120, .5, .12, .3); noise(C["t_mach"] - .05, .2, .05, 3, .3)   # ABGEBROCHEN
+tone(C["t_guckt"], 300, 300, .6, .04, .5)                           # Todesblick
 tone(C["t_schwieger"] + .4, 1500, 1500, .4, .04, .3)               # *friert ein*
 tap(C["t_bastard1"] - .1)                                           # Finger
-noise(C["t_messer"], 1.6, .05, 1, .06)                              # Messer schärfen
-whoosh(C["t_sagt"] - .2)                                            # Schüssel weg
+tone(C["t_messerq"] - .1, 2500, 1200, .25, .05, .15)                # Messer blitzt
+noise(C["t_esstisch"], 1.8, .05, 1, .06)                            # Messer schärfen
+whoosh(C["t_zieht"])                                                # Schüssel weg
+tone(C["t_tasse"] - .4, 900, 900, .1, .06, .05)                     # Tasse
+noise(C["t_handsch"] - .2, .4, .1, 3, .15)                          # Schrank auf
 tone(C["t_boxer"] - .1, 160, 80, .8, .12, .5)                       # Boom BOXER
 pop(C["t_kind"], 900); pop(C["t_geliebt"], 1100)                    # Herz
+tone(C["t_schluessel"], 2400, 2600, .3, .05, .2)                    # Schlüssel klimpert
+noise(C["t_garage"], .7, .2, 4, .15)                                # Garagentor
 pop(C["t_17"], 800); pop(C["t_17"] + .05, 1000)                     # 17
-whoosh(C["t_mutter"])                                               # Mutter lugt rein
 sting(C["t_shout"] - .05, .4)                                       # Schrei
-tone(C["t_endg"] - .2, 140, 70, 1.2, .12, .8)                       # Endgegner
+tone(C["t_schaufel"], 140, 70, 1.2, .12, .8)                        # Schaufel – Endgegner
 # Kamera-Zooms/Wackeln/Blitze bewusst OHNE eigene Geräusche (Feedback Video 54)
 out = out/max(1e-6, np.max(np.abs(out)))*.5
 with wave.open(os.path.join(HERE, "assets/sfx_bed.wav"), "wb") as w:
