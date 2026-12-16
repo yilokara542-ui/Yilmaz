@@ -833,5 +833,18 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "c7d10345-04c8-4d99-93b1-2a0d052f6b90",
+      "completedAt": 1797446998570,
+      "output": "/home/user/Yilmaz/videos/77_vater2/render.mp4",
+      "status": "completed",
+      "revision": "ad3793db-4670-446e-9e63-9d408ac556c2"
+    },
+    "retainedRevisions": [
+      "ad3793db-4670-446e-9e63-9d408ac556c2"
+    ]
+  },
+  "pendingArtifactCleanup": []
 }
