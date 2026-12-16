@@ -1,2 +1,4 @@
 node_modules/
 __pycache__/
+videos/*/work-*/
+videos/*/.render.hf-transaction-*/
