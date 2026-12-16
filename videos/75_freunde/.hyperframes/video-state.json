@@ -837,5 +837,16 @@
         "attribution": "unversioned"
       }
     ]
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "6a44d484-33b5-4445-b4cd-8a9d8b828e08",
+      "completedAt": 1797444737935,
+      "output": "/home/user/Yilmaz/videos/75_freunde/render.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
