@@ -2494,15 +2494,15 @@
   },
   "renders": {
     "latest": {
-      "id": "d00eee96-89f0-4fd0-bdbe-32f57553dbf9",
-      "completedAt": 1797448454486,
+      "id": "cb918bab-4992-4b17-95fb-7627f8a1ec01",
+      "completedAt": 1797464540595,
       "output": "/home/user/Yilmaz/videos/77_vater2/render.mp4",
       "status": "completed",
-      "revision": "752bbeaa-48c4-4573-83fd-02a1f759d544"
+      "revision": "ae44dbfb-80f0-48be-8a18-4d660bece7d1"
     },
     "retainedRevisions": [
-      "752bbeaa-48c4-4573-83fd-02a1f759d544",
-      "ad3793db-4670-446e-9e63-9d408ac556c2"
+      "ae44dbfb-80f0-48be-8a18-4d660bece7d1",
+      "752bbeaa-48c4-4573-83fd-02a1f759d544"
     ]
   },
   "pendingArtifactCleanup": []
