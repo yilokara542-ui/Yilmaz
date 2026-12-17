@@ -1,0 +1,513 @@
+{
+ "_doc": "Handlung für JEDE Kombination: Köder (Entscheidung), wo der Hinweis auf die Schwäche liegt, und wie die Schwäche OHNE bestimmten Gegenstand am Ort genutzt wird (so ist jede Kombination lösbar). item_roles = Standardrolle, wenn weder links.json noch memory.item_reveals etwas für die Kombination festlegen. item_default = Standardrolle je Gegenstand; item_roles (Kategorie) nur als Rückfall für neue Gegenstände ohne Eintrag.",
+ "monsters": {
+  "smiler": {
+   "lure": {
+    "say": "Die Waldkamera zeigt ihn links. Weit weg.",
+    "follow": "DU GLAUBST DER KAMERA."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Notiz des Wachmanns: 'Nur Bildschirme lügen. Sieh ihn mit eigenen Augen an.'"
+   },
+   "counter": {
+    "loc": "tower",
+    "how": "Oben im Turm hältst du den Blick auf ihn – er erstarrt, bis die Sonne kommt."
+   }
+  },
+  "antler": {
+   "lure": {
+    "say": "Hinter dir knackt ein Ast. Dann Stille.",
+    "follow": "DU RENNST LOS."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Ranger-Logbuch: 'Er ist blind. Wer stillsteht, ist nicht da.'"
+   },
+   "counter": {
+    "loc": "lake",
+    "how": "Du stehst bis zur Brust im See, völlig still; ein geworfener Stein lenkt ihn ins Schilf."
+   }
+  },
+  "faceless": {
+   "lure": {
+    "say": "Jemand ruft deinen Namen. Mit der Stimme deiner Mutter.",
+    "follow": "DU FOLGST DER STIMME."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Logbuch: 'Er folgt jeder Stimme, die er hört – auch einer Aufnahme.'"
+   },
+   "counter": {
+    "loc": "lake",
+    "how": "Ein Tonband auf dem morschen Steg; er folgt der Stimme und bricht ein."
+   }
+  },
+  "crawler": {
+   "lure": {
+    "say": "Ein enger Felsspalt. Der kürzeste Weg.",
+    "follow": "DU KRIECHST HINEIN."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Kratzer an der Hüttenwand enden am Regenfass: 'MEIDET WASSER'."
+   },
+   "counter": {
+    "loc": "lake",
+    "how": "Du watest in den See; seine Beine finden keinen Halt."
+   }
+  },
+  "strawman": {
+   "lure": {
+    "say": "Eine Vogelscheuche am Weg. Sie zeigt in den Wald.",
+    "follow": "DU GEHST, WOHIN SIE ZEIGT."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Zettel im Stroh: 'Bei Windstille steht er. Nasses Stroh trägt ihn nicht.'"
+   },
+   "counter": {
+    "loc": "lake",
+    "how": "Bei Windstille stößt du ihn vom Steg – nasses Stroh, er sinkt."
+   }
+  },
+  "elder": {
+   "lure": {
+    "say": "Ein Pfad öffnet sich zwischen den Bäumen. Breit und frei.",
+    "follow": "DU NIMMST DEN NEUEN PFAD."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Karte des Rangers: Steinwege und Stege sind rot markiert: 'SICHER'."
+   },
+   "counter": {
+    "loc": "road",
+    "how": "Du bleibst auf dem Asphalt der Waldstraße – für ihn bist du verschwunden."
+   }
+  },
+  "hounds": {
+   "lure": {
+    "say": "Hecheln im Unterholz. Ein Hund jault wie verletzt.",
+    "follow": "DU SUCHST DEN HUND."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Zwinger-Notiz: 'Ohne den mit dem Halsband laufen sie ziellos. Wasser löscht die Spur.'"
+   },
+   "counter": {
+    "loc": "lake",
+    "how": "Du schwimmst über die Bucht; die Spur reißt ab, das Rudel verliert dich."
+   }
+  },
+  "shadow": {
+   "lure": {
+    "say": "Im Fenster der Hütte brennt Licht. Jemand winkt.",
+    "follow": "DU GEHST ZUM FENSTER."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Dienstplan des Nachtwächters: 'Licht senkrecht von oben – kein Schatten, kein Weg.'"
+   },
+   "counter": {
+    "loc": "gas",
+    "how": "Unter der Neonlampe der Tankstelle gibt es keinen Schatten; er kann nicht zu dir."
+   }
+  },
+  "wick": {
+   "lure": {
+    "say": "Dein Licht flackert. Vorne brennt ein Feuer.",
+    "follow": "DU GEHST ZUM FEUER."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Kiste mit Notfall-Leuchtstäben: 'Kaltes Licht kann er nicht löschen.'"
+   },
+   "counter": {
+    "loc": "ranger",
+    "how": "Du knickst die Leuchtstäbe aus der Kiste; er weicht zurück und verlischt draußen."
+   }
+  },
+  "underneath": {
+   "lure": {
+    "say": "Unter dem Steg weint ein Kind.",
+    "follow": "DU BEUGST DICH HINUNTER."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Brett mit Kreide: 'Er greift nie ins Licht.'"
+   },
+   "counter": {
+    "loc": "gas",
+    "how": "Die hell erleuchtete Tankstelle: auf beleuchtetem Boden bist du sicher."
+   }
+  },
+  "static": {
+   "lure": {
+    "say": "Das Funkgerät im Rangerhaus rauscht deinen Namen.",
+    "follow": "DU SCHALTEST ES EIN."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Stromschema: 'Geerdeter Mast zieht ihn an und hält ihn.'"
+   },
+   "counter": {
+    "loc": "tower",
+    "how": "Du lockst ihn an den geerdeten Stahlmast des Turms; er bleibt hängen."
+   }
+  },
+  "swarm": {
+   "lure": {
+    "say": "Ein Licht im Turm. Motten umkreisen es.",
+    "follow": "DU GEHST ZUM LICHT."
+   },
+   "weakness_clue": {
+    "loc": "tower",
+    "text": "Insektenfalle im Turm: violettes Licht, voller toter Motten."
+   },
+   "counter": {
+    "loc": "tower",
+    "how": "Du schaltest die UV-Insektenfalle ein; der Schwarm vergisst seine Form."
+   }
+  },
+  "twins": {
+   "lure": {
+    "say": "Zwei Stimmen rufen – links und rechts gleichzeitig.",
+    "follow": "DU GEHST ZU EINER STIMME."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Krankenakte: 'Kabel trennen = Orientierung verloren.'"
+   },
+   "counter": {
+    "loc": "lake",
+    "how": "Du führst sie über den Bach zum See; das Wasser unterbricht das Kabel."
+   }
+  },
+  "deer": {
+   "lure": {
+    "say": "Ein Reh steht ganz still am Weg. Es sieht dich an.",
+    "follow": "DU BLEIBST STEHEN."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Foto im Rangerhaus: der Schatten des Rehs ist ein Mensch auf allen vieren."
+   },
+   "counter": {
+    "loc": "fallen_tree",
+    "how": "Du erkennst den Schatten und gehst weiter, ohne anzuhalten – es bleibt zurück."
+   }
+  },
+  "guest": {
+   "lure": {
+    "say": "Der Ranger winkt dich ins Haus. 'Schnell, rein hier!'",
+    "follow": "DU GEHST HINEIN."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Brief des echten Rangers: 'Frag nach dem Namen meines Hundes.'"
+   },
+   "counter": {
+    "loc": "ranger",
+    "how": "Du stellst die geheime Frage; er kennt die Antwort nicht und erstarrt."
+   }
+  },
+  "echo": {
+   "lure": {
+    "say": "Du hörst deine eigenen Schritte – hinter dir.",
+    "follow": "DU DREHST DICH UM."
+   },
+   "weakness_clue": {
+    "loc": "tower",
+    "text": "Tonbandnotiz: 'Er muss wiederholen. Gib ihm ein Geräusch, und du weißt, wo er ist.'"
+   },
+   "counter": {
+    "loc": "tower",
+    "how": "Du klatschst einmal; das Echo verrät ihn, du gehst in die andere Richtung."
+   }
+  },
+  "burrow": {
+   "lure": {
+    "say": "Weicher Waldboden. Ein schneller Weg zum See.",
+    "follow": "DU LÄUFST ÜBER DEN WEICHEN BODEN."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Kreide am Hüttenboden: 'Nicht durch Stein. Nicht durch Holz. Nicht nach oben.'"
+   },
+   "counter": {
+    "loc": "tower",
+    "how": "Du kletterst auf den Turm; er kann dich dort nicht spüren."
+   }
+  },
+  "miner": {
+   "lure": {
+    "say": "Aus dem Schacht singt jemand deinen Namen.",
+    "follow": "DU STEIGST HINAB."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Grubenplan im Rangerhaus: 'Er sieht nur, was seine Lampe trifft.'"
+   },
+   "counter": {
+    "loc": "fallen_tree",
+    "how": "Unter dem umgestürzten Baum endet ein alter Stollen: Du stehst im Lampenkegel und siehst nicht hinein – er geht an dir vorbei."
+   }
+  },
+  "drowned": {
+   "lure": {
+    "say": "Ein Mädchen am Ufer bittet: 'Hilf mir raus.'",
+    "follow": "DU GEHST INS WASSER."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Zeitungsartikel 1987: 'Sie kam nie über trockenen Boden.'"
+   },
+   "counter": {
+    "loc": "road",
+    "how": "Auf der trockenen Asphaltstraße ist sie machtlos."
+   }
+  },
+  "ferryman": {
+   "lure": {
+    "say": "Ein Boot legt an. 'Steig ein. Umsonst.'",
+    "follow": "DU STEIGST EIN."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Münzglas im Rangerhaus: 'Alte Münzen für den Fährmann – er hält Wort.'"
+   },
+   "counter": {
+    "loc": "lake",
+    "how": "Du bezahlst mit einer alten Münze aus dem Glas; er bringt dich sicher über den See."
+   }
+  },
+  "wisp": {
+   "lure": {
+    "say": "Lichter im Sumpf. Wie Taschenlampen eines Suchtrupps.",
+    "follow": "DU FOLGST DEN LICHTERN."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Suchtrupp-Bericht: 'Markiert euren Weg. Der Kompass lügt.'"
+   },
+   "counter": {
+    "loc": "fallen_tree",
+    "how": "Du hast Steine auf den Weg gelegt; du findest zurück, die Lichter verlieren dich."
+   }
+  },
+  "whisper": {
+   "lure": {
+    "say": "Hinter dir flüstert jemand deinen Namen.",
+    "follow": "DU DREHST DICH UM."
+   },
+   "weakness_clue": {
+    "loc": "tower",
+    "text": "Inschrift am Turm: 'Er ist immer hinter dir. Rücken an die Wand.'"
+   },
+   "counter": {
+    "loc": "tower",
+    "how": "Mit dem Rücken an der Turmwand wartest du; er kann nicht hinter dich."
+   }
+  },
+  "bellman": {
+   "lure": {
+    "say": "Eine Glocke schlägt. Einmal. Ganz nah.",
+    "follow": "DU LÄUFST VON DER GLOCKE WEG."
+   },
+   "weakness_clue": {
+    "loc": "tower",
+    "text": "Turmglocke mit Seil: 'Zweite Glocke = er verzählt sich.'"
+   },
+   "counter": {
+    "loc": "tower",
+    "how": "Du läutest die Turmglocke dazwischen; er verzählt sich und beginnt von vorn."
+   }
+  },
+  "pale_girl": {
+   "lure": {
+    "say": "Ein Mädchen zählt. 'Eins… zwei…' Versteck dich!",
+    "follow": "DU VERSTECKST DICH IM GEBÜSCH."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Kinderzeichnung: ein Baum mit 'FREI!' darunter."
+   },
+   "counter": {
+    "loc": "fallen_tree",
+    "how": "Du berührst den umgestürzten Baum zuerst und rufst den Spruch – du bist frei."
+   }
+  },
+  "minute": {
+   "lure": {
+    "say": "Die Uhr springt auf 03:17. Wieder. Und wieder.",
+    "follow": "DU WARTEST AB."
+   },
+   "weakness_clue": {
+    "loc": "ranger",
+    "text": "Stehengebliebene Wanduhr: 'Was von draußen kommt, zeigt den Neubeginn.'"
+   },
+   "counter": {
+    "loc": "fallen_tree",
+    "how": "Mit der stehengebliebenen Uhr aus dem Rangerhaus erkennst du den Neubeginn und verlässt den Kreis."
+   }
+  },
+  "other": {
+   "lure": {
+    "say": "Du siehst dich selbst – 17 Sekunden voraus.",
+    "follow": "DU LÄUFST DIR NACH."
+   },
+   "weakness_clue": {
+    "loc": "hut",
+    "text": "Kritzelei an der Wand: 'Tu, was du nie tun würdest.'"
+   },
+   "counter": {
+    "loc": "lake",
+    "how": "Du springst ohne Grund in den eiskalten See – das hat er nicht vorhergesehen."
+   }
+  }
+ },
+ "item_roles": {
+  "observation": {
+   "role": "info",
+   "how": "zeigt Spuren von {m}, die mit bloßem Auge unsichtbar sind"
+  },
+  "navigation": {
+   "role": "escape",
+   "how": "hält den Fluchtweg frei und markiert den Rückweg"
+  },
+  "communication": {
+   "role": "info",
+   "how": "empfängt eine Warnung des alten Suchtrupps über {m}"
+  },
+  "medical": {
+   "role": "escape",
+   "how": "holt dich nach der ersten Begegnung mit {m} wieder auf die Beine"
+  },
+  "investigation": {
+   "role": "info",
+   "how": "macht ein verstecktes Detail von {m} sichtbar"
+  },
+  "experimental": {
+   "role": "distract",
+   "how": "verschafft dir einmal ein paar Sekunden Vorsprung vor {m}"
+  },
+  "survival": {
+   "role": "distract",
+   "how": "lenkt {m} kurz ab und gibt dir Licht für die Flucht"
+  }
+ },
+ "item_default": {
+  "flashlight": {
+   "role": "distract",
+   "how": "blendet {m} kurz und leuchtet den Fluchtweg aus"
+  },
+  "mirror": {
+   "role": "info",
+   "how": "zeigt, was hinter dir steht – auch {m}"
+  },
+  "keycard": {
+   "role": "escape",
+   "how": "öffnet Labortüren und Tore – ein Fluchtweg, den {m} nicht kennt"
+  },
+  "tracker": {
+   "role": "info",
+   "how": "zeigt als roten Punkt, wo {m} wirklich ist"
+  },
+  "night_camera": {
+   "role": "info",
+   "how": "zeigt Spuren von {m}, die im Dunkeln unsichtbar sind"
+  },
+  "thermal": {
+   "role": "info",
+   "how": "zeigt, wo {m} gerade war – und ob es Wärme hat"
+  },
+  "polaroid": {
+   "role": "info",
+   "how": "ein Foto zeigt nach Sekunden, wie {m} wirklich aussieht"
+  },
+  "binoculars": {
+   "role": "info",
+   "how": "zeigt {m} von weitem, bevor es nah ist"
+  },
+  "compass": {
+   "role": "info",
+   "how": "die Nadel zittert und zeigt in die Richtung von {m}"
+  },
+  "chalk": {
+   "role": "escape",
+   "how": "markiert den Rückweg, damit du vor {m} nicht im Kreis läufst"
+  },
+  "rope": {
+   "role": "escape",
+   "how": "bringt dich auf Höhen und über Lücken, wohin {m} nicht folgt"
+  },
+  "radio": {
+   "role": "info",
+   "how": "empfängt eine Warnung des alten Suchtrupps über {m}"
+  },
+  "recorder": {
+   "role": "distract",
+   "how": "spielt Geräusche ab und lockt {m} in die falsche Richtung"
+  },
+  "whistle": {
+   "role": "distract",
+   "how": "ein lauter Pfiff lenkt {m} für Sekunden ab"
+  },
+  "first_aid": {
+   "role": "escape",
+   "how": "holt dich nach der ersten Begegnung mit {m} wieder auf die Beine"
+  },
+  "smelling_salts": {
+   "role": "escape",
+   "how": "reißt dich aus der Starre, wenn {m} dich lähmt"
+  },
+  "stay_awake": {
+   "role": "escape",
+   "how": "hält dich wach – du merkst, wann {m} dich in die Irre führt"
+  },
+  "uv_lamp": {
+   "role": "info",
+   "how": "macht unsichtbare Spuren von {m} sichtbar"
+  },
+  "time_watch": {
+   "role": "info",
+   "how": "der rote Zeiger springt, wann immer {m} in der Nähe ist"
+  },
+  "canary": {
+   "role": "info",
+   "how": "der Vogel verstummt, sobald {m} näher kommt"
+  },
+  "coin": {
+   "role": "distract",
+   "how": "fällt klirrend auf Stein und lockt {m} weg"
+  },
+  "blood_lantern": {
+   "role": "escape",
+   "how": "ein roter Lichtkreis, in dem du kurz vor {m} sicher bist"
+  },
+  "hourglass": {
+   "role": "escape",
+   "how": "hält die Zeit für einen Atemzug an – genug, um {m} zu entkommen"
+  },
+  "mask": {
+   "role": "escape",
+   "how": "macht dich fast unsichtbar, solange {m} dich nur ansieht"
+  },
+  "tuning_fork": {
+   "role": "distract",
+   "how": "die Labor-Frequenz lässt {m} kurz erstarren"
+  },
+  "glow_sticks": {
+   "role": "escape",
+   "how": "kaltes Licht, das nicht ausgeht – dein Weg bleibt sichtbar"
+  },
+  "flare": {
+   "role": "distract",
+   "how": "60 Sekunden grelles Licht und Rauch zwischen dir und {m}"
+  },
+  "camphor": {
+   "role": "escape",
+   "how": "überdeckt deinen Geruch, damit {m} deine Spur verliert"
+  }
+ }
+}

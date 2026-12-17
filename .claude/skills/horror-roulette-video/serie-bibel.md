@@ -104,6 +104,39 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 
 ## `[FB]` THE LAST NIGHT – Survival-Universum (ab Folge 1 v2, Video 05; ersetzt Nummerierung und Gegenstände des Abschnitts darunter)
 
+### `[FB]` Zufallssystem und neuer Videoanfang (ab 17.12.2026, hat Vorrang)
+
+**Ablauf jeder Folge** (keine weiteren Auswahlen):
+
+| Nr. | Teil | Dauer |
+|---|---|---|
+| 1 | Hook mit Monster-Nahaufnahme | ca. 4 s |
+| 2 | Monster-Roulette über **alle** Monster der Datenbank | |
+| 3 | Zufälliges Monster | |
+| 4 | SUBJECT SELECTED: Akte + Besonderheit sichtbar | |
+| 5 | Item-Roulette über **alle** Items | |
+| 6 | Zufälliges Item | |
+| 7 | ITEM SELECTED + SPECIAL ABILITY | |
+| 8 | Ausbruch im Labor (nur Übergang) | ca. 8 s |
+| 9 | Überleben im Wald | |
+
+Folge 1 dauert so bis zum Wald 31,4 s.
+
+**Ziehung:** `videos/_serie/lastnight/draw.py`.
+- Ein Monster und ein Item je Folge, unabhängig voneinander, mit echtem Zufall aus der ganzen Datenbank.
+- Das Ergebnis wird in `save/draws.json` gespeichert und nie neu gezogen.
+- Schon gezogene Monster und Items sind gesperrt, bis alle einmal dran waren.
+- Folge 1 = THE FACELESS + TRACKER (Ortungsgerät), gespeichert als „festgelegt“, weil vor dem System produziert.
+
+**Jede Kombination funktioniert** (`db/plot.json`):
+- Jedes Monster hat einen Lockruf (die Entscheidungsfalle), einen Ort mit Schwächen-Hinweis und einen Gegen-Einsatz über die Umgebung.
+- Das Item hilft unterwegs mit seiner Rolle (Info, Spuren, Weg, Ablenkung, Zeit), muss die Schwäche aber nicht verraten.
+- Die Geschichte passt sich der Kombination an, nicht die Ziehung der Geschichte.
+
+**Englische Kartentexte:** `name_en` und `ability_tag` in `db/items.json`. Beispiel: CRACKED MIRROR / REVEALS HIDDEN PRESENCES.
+
+**Darstellung:** Monster ohne eigene Zeichnung erscheinen im Roulette als Silhouette aus `_serie/glyphs.py`. Für eine echte Folge mit so einem Monster muss erst eine Figur gezeichnet werden.
+
 **Kanon im Code:** `videos/_serie/lastnight/universe.py` (Held, Monster, Items, Orte, Wege, Gegen-Einsätze, Staffel), `story.py` (Zustand, Beats, Enden, Entscheidungen). Was dort steht, gilt.
 
 **Monster (feste Nummern):**

@@ -168,7 +168,7 @@ def reveals(episode):
 
 # ------------------------------------------------------------------ Qualitätskontrolle
 M_FIELDS = ["id", "name", "category", "look", "size_vs_hero", "ability", "weakness", "movement", "sound", "hunt", "habitat", "accent", "danger", "menu_tag"]
-I_FIELDS = ["id", "name", "category", "look", "description", "function", "story_use", "drawback", "sound", "env"]
+I_FIELDS = ["id", "name", "name_en", "ability_tag", "category", "look", "description", "function", "story_use", "drawback", "sound", "env"]
 STORY_Q = list(STORIES["questions"])
 ANIM_M = ["first", "idle", "hunt", "weak"]
 ANIM_I = ["inv", "use"]

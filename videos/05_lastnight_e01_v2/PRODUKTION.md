@@ -370,3 +370,42 @@ Daten und Logik stehen in `_serie/lastnight/memory.py`, `db/memory.json` und `sa
 - Gespeichert ist der kanonische Weg B (`python3 memory.py --record episode.json`). Folge 2 liest diesen Stand. Wählen die Zuschauer dort ein Monster, das schon da war, zeigt die Akte `RETURNED` und alles Bekannte.
 - Ehrlich: Die Akte steht etwa 1,4 s vollständig im Bild. Länger geht nicht, ohne den Sprechertext zu verschieben (der Ausbruchs-Text beginnt bei 16,85 s). Zum Lesen muss man pausieren. Die ausführliche Fassung ist die Endkarte (2–2,7 s).
 - Eine neue Tonaufnahme war nicht nötig. Die neuen Momente nutzen vorhandene Klänge (whoosh, sting, type).
+
+---
+
+## 29. Neuer Videoanfang + Zufalls-Roulettes (Update 17.12.2026)
+
+**Ehrlich vorweg:**
+- **Folge 1 wurde nicht zufällig gezogen.** Sie war mit THE FACELESS + ORTUNGSGERÄT schon produziert (Sprechertext, Szenen, Ton), bevor es das Zufallssystem gab. In `save/draws.json` steht sie deshalb als `method: festgelegt` mit Begründung. Das Roulette läuft echt über alle 26 bzw. 28 Einträge und landet auf diesem gespeicherten Ergebnis.
+- **Ab Folge 2 wird echt gezogen.** Andere Kombinationen haben einen vollständigen Beat-Plan (`story.plan_generic`), aber noch **kein** produziertes Video: Sprechertext, Szenen und Figuren fehlen. 19 Monster gibt es bisher nur als Roulette-Silhouette.
+
+**Neuer Anfang (beide Enden gleich):**
+
+| Zeit | Teil | Inhalt |
+|---|---|---|
+| 0,0–4,0 s | Hook | Extreme Nahaufnahme eines unbekannten Monsters (rote Schlitzaugen, Zähne), Flackern, Whip-Pan, Sting. „EIN MONSTER IST AUSGEBROCHEN.“, dann als Glitch mit Zoom „DU HAST KEINE CHANCE.“ |
+| 4,0–10,8 s | Monster-Roulette | „WAS JAGT DICH HEUTE NACHT?“. Alle 26 Monster mit ID, Klasse, Silhouette, Name und Bedrohung. Nahaufnahmen im Hintergrund, Kippen, Tick pro Karte, schnell → langsam → abrupter Stopp bei 10,55 s |
+| 10,8–14,6 s | SUBJECT SELECTED | Akte (SUBJECT THE FACELESS, ID 003, CLASS MIMIC CREATURES, ABILITY VOICE IMITATION, SPECIAL TRAIT BORROWED FACE, STATUS UNKNOWN …). Der Gesichtsabdruck pulsiert sichtbar |
+| 14,6–20,2 s | Item-Roulette | „WAS HAST DU BEI DIR?“. Alle 28 Items in Grün, Stopp bei 19,95 s |
+| 20,2–23,6 s | ITEM SELECTED | TRACKER, SPECIAL ABILITY: SHOWS WHERE IT REALLY IS. Gerät mit piependem Punkt |
+| 23,6–27,7 s | Ausbruch | Warnung, Kuppel bricht, roter Alarm. Der Held hält das Gerät schon |
+| 27,7–31,4 s | Flucht | Lauf durch den Gang, Ausgangstür öffnet sich, danach Wald (Geschichte unverändert ab 31,4 s) |
+
+Entfernt wurden: Labor-Gang mit weißen Lichtern und 03:17, „DU KANNST JETZT SCHON AUFGEBEN.“, das 4-Kuppel-Menü, der Notfallschrank und die alte Item-Wahl.
+
+**Sprecher:** ein neues Intro `assets/vo_intro.mp3` (8,8 s, Viktor, eine einzige ElevenLabs-Generierung, ca. 89 Credits). Wortzeiten stehen in `assets/words_intro.json`. Text: „Ein Monster ist ausgebrochen. Du hast keine Chance. Was dich heute Nacht jagt, entscheidet der Zufall. Und was du bei dir hast, auch.“ Der restliche Sprechertext ist unverändert und nur verschoben.
+
+**Code:**
+- `_serie/roulette.py`: Karten, Rolle, Ticks und Stopp.
+- `_serie/glyphs.py`: Silhouetten und Icons.
+- `_serie/measure_glyphs.py`: misst die Zeichnungen, damit sie in die Karten passen.
+- `_serie/lastnight/draw.py`: Ziehung und Speicherung.
+- `db/plot.json`: Handlung für jedes Monster und Rolle für jedes Item.
+- `build.py` prüft mit `draw.check_state`, ob die Folge zur Ziehung passt.
+
+**Tests:**
+- `python3 -m unittest test_db test_story test_memory test_draw` in `_serie/lastnight`: 56 Tests OK.
+- `test_draw.EveryCombination` baut alle 26 × 28 × 2 Pläne. Geprüft wird jeweils: genau eine Monster- und eine Item-Wahl; Roulettes vor dem Ausbruch; zusammenhängende Wege auf der Weltkarte; jedes Ende passt; Weg B ist lösbar, mit mindestens 3 Item-Einsätzen und allen Phasen.
+- `hyperframes check`: 0 Fehler in beiden Enden.
+
+**Ton-Fehler gefunden und behoben:** Mit dem neuen Anfang lag die erste Tonspur bei 10,95 s. ffmpeg übernahm diesen Versatz, und `atrim` schnitt den Mix deshalb bei 61,25 s statt bei 72,2 s ab. Ende A wäre ab 61 s stumm gewesen. Lösung: `asetpts=N/SR/TB` vor dem Schnitt in `mix.py`. Beide Enden wurden mit dem korrigierten Mix gerendert.

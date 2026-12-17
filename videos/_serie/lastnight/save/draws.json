@@ -1,0 +1,16 @@
+{
+ "draws": {
+  "1": {
+   "episode": 1,
+   "monster": "faceless",
+   "item": "tracker",
+   "reel_seed": 317,
+   "method": "festgelegt",
+   "reason": "Folge 1 war schon produziert (Sprecher, Szenen, Ton für THE FACELESS + ORTUNGSGERÄT), bevor die Zufallsauswahl eingebaut wurde. Das Roulette landet auf diesem gespeicherten Ergebnis.",
+   "pool": {
+    "monster": 26,
+    "item": 28
+   }
+  }
+ }
+}

@@ -19,10 +19,6 @@
     "class": {
      "ep": 1,
      "via": "menu"
-    },
-    "appearance": {
-     "ep": 1,
-     "via": "menu"
     }
    },
    "notes": [],
@@ -37,10 +33,6 @@
      "via": "menu"
     },
     "class": {
-     "ep": 1,
-     "via": "menu"
-    },
-    "appearance": {
      "ep": 1,
      "via": "menu"
     }
@@ -62,19 +54,19 @@
     },
     "appearance": {
      "ep": 1,
-     "via": "menu"
+     "via": "beat:subject_selected"
     },
     "abilities": {
      "ep": 1,
-     "via": "beat:select_monster"
+     "via": "beat:subject_selected"
+    },
+    "trait": {
+     "ep": 1,
+     "via": "beat:subject_selected"
     },
     "first_sighting": {
      "ep": 1,
      "via": "beat:breakout"
-    },
-    "trait": {
-     "ep": 1,
-     "via": "beat:lure"
     },
     "behavior": {
      "ep": 1,
@@ -120,8 +112,356 @@
     "class": {
      "ep": 1,
      "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "strawman": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
     },
-    "appearance": {
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "elder": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "hounds": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "shadow": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "wick": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "underneath": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "static": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "swarm": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "twins": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "deer": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "guest": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "echo": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "burrow": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "miner": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "drowned": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "ferryman": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "wisp": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "whisper": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "bellman": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "pale_girl": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "minute": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "other": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
      "ep": 1,
      "via": "menu"
     }

@@ -13,7 +13,9 @@
           "loc": "hut",
           "effect": "zeigt frische Kratzspuren am Schloss"
         }
-      ]
+      ],
+      "name_en": "FLASHLIGHT",
+      "ability_tag": "BLINDS WHAT HIDES IN THE DARK"
     },
     "mirror": {
       "look": "ovaler Handspiegel mit Silberrahmen, Glas gesprungen",
@@ -27,7 +29,9 @@
           "loc": "lake",
           "effect": "spiegelt Mondlicht als lautloses Signal"
         }
-      ]
+      ],
+      "name_en": "CRACKED MIRROR",
+      "ability_tag": "REVEALS HIDDEN PRESENCES"
     },
     "keycard": {
       "look": "weiße Laborkarte 'B-7' mit Chip, grüner LED und rotem Band, Text 'ZUGANG ALLE SEKTOREN'",
@@ -41,7 +45,9 @@
           "loc": "underground",
           "effect": "öffnet das Tor des unterirdischen Zugangs"
         }
-      ]
+      ],
+      "name_en": "ACCESS CARD",
+      "ability_tag": "OPENS EVERY LAB DOOR"
     },
     "tracker": {
       "look": "graues Handgerät mit rundem grünem Radar, rotem Punkt, zwei Tasten und Antenne mit roter LED",
@@ -55,7 +61,9 @@
           "loc": "ranger",
           "effect": "piept über dem versteckten Fach im Boden"
         }
-      ]
+      ],
+      "name_en": "TRACKER",
+      "ability_tag": "SHOWS WHERE IT REALLY IS"
     }
   },
   "items": {
@@ -76,7 +84,9 @@
           "loc": "hut",
           "effect": "zeigt Fußspuren im Staub, die man im Dunkeln nicht sieht"
         }
-      ]
+      ],
+      "name_en": "NIGHT CAMERA",
+      "ability_tag": "SEES WHAT EYES CANNOT"
     },
     "thermal": {
       "id": "ITM-006",
@@ -95,7 +105,9 @@
           "loc": "fog_forest",
           "effect": "sieht durch den Nebel auf 30 Meter"
         }
-      ]
+      ],
+      "name_en": "THERMAL SCANNER",
+      "ability_tag": "SEES HEAT THROUGH WALLS"
     },
     "polaroid": {
       "id": "ITM-007",
@@ -114,7 +126,9 @@
           "loc": "complex",
           "effect": "Foto eines leeren Raums zeigt Kinder, die dort einmal spielten"
         }
-      ]
+      ],
+      "name_en": "INSTANT CAMERA",
+      "ability_tag": "CAPTURES TRUE FORMS"
     },
     "binoculars": {
       "id": "ITM-008",
@@ -133,7 +147,9 @@
           "loc": "tower",
           "effect": "vom Turm sieht man ZONE 03:17 und Lichter im Komplex"
         }
-      ]
+      ],
+      "name_en": "BINOCULARS",
+      "ability_tag": "SPOTS DANGER FROM AFAR"
     },
     "compass": {
       "id": "ITM-009",
@@ -152,7 +168,9 @@
           "loc": "zone",
           "effect": "Nadel dreht sich wild – die Zone ist der Ursprung"
         }
-      ]
+      ],
+      "name_en": "BROKEN COMPASS",
+      "ability_tag": "POINTS AT ANOMALIES"
     },
     "chalk": {
       "id": "ITM-010",
@@ -171,7 +189,9 @@
           "loc": "fog_forest",
           "effect": "Pfeile an Bäumen zeigen, dass der Weg im Kreis führt"
         }
-      ]
+      ],
+      "name_en": "CHALK",
+      "ability_tag": "MARKS THAT NEVER MOVE"
     },
     "rope": {
       "id": "ITM-011",
@@ -190,7 +210,9 @@
           "loc": "tower",
           "effect": "Abkürzung über die kaputte Turmtreppe"
         }
-      ]
+      ],
+      "name_en": "CLIMBING ROPE",
+      "ability_tag": "REACHES HEIGHTS AND GAPS"
     },
     "radio": {
       "id": "ITM-012",
@@ -209,7 +231,9 @@
           "loc": "tower",
           "effect": "auf dem Turm Empfang: Funk aus ZONE 03:17"
         }
-      ]
+      ],
+      "name_en": "SIGNAL RADIO",
+      "ability_tag": "RECEIVES HIDDEN WARNINGS"
     },
     "recorder": {
       "id": "ITM-013",
@@ -228,7 +252,9 @@
           "loc": "complex",
           "effect": "abgespielt öffnet Dr. W.s Stimme ein Sprachschloss"
         }
-      ]
+      ],
+      "name_en": "VOICE RECORDER",
+      "ability_tag": "RECORDS AND REPLAYS VOICES"
     },
     "whistle": {
       "id": "ITM-014",
@@ -247,7 +273,9 @@
           "loc": "lake",
           "effect": "der Pfiff weckt die Vögel am See – sie fliegen von einem Versteck auf"
         }
-      ]
+      ],
+      "name_en": "WHISTLE",
+      "ability_tag": "LOUDEST SOUND IN THE FOREST"
     },
     "first_aid": {
       "id": "ITM-015",
@@ -266,7 +294,9 @@
           "loc": "hut",
           "effect": "in der Box liegt ein Zettel mit dem Code der Hütte (0317)"
         }
-      ]
+      ],
+      "name_en": "FIRST AID KIT",
+      "ability_tag": "KEEPS YOU RUNNING"
     },
     "smelling_salts": {
       "id": "ITM-016",
@@ -285,7 +315,9 @@
           "loc": "lab",
           "effect": "weckt den bewusstlosen Wächter im Gang (Folge 2)"
         }
-      ]
+      ],
+      "name_en": "SMELLING SALTS",
+      "ability_tag": "BREAKS TRANCE AND FREEZE"
     },
     "stay_awake": {
       "id": "ITM-017",
@@ -304,7 +336,9 @@
           "loc": "zone",
           "effect": "in der Zone bemerkst du, dass dieselbe Minute zum zweiten Mal läuft"
         }
-      ]
+      ],
+      "name_en": "STAY-AWAKE PILLS",
+      "ability_tag": "NO SLEEP. NO SLEEPWALKING."
     },
     "uv_lamp": {
       "id": "ITM-018",
@@ -323,7 +357,9 @@
           "loc": "ranger",
           "effect": "zeigt eine unsichtbare Nachricht an der Wand: 'SIE KOMMEN UM 03:17'"
         }
-      ]
+      ],
+      "name_en": "UV LAMP",
+      "ability_tag": "SHOWS INVISIBLE MARKS"
     },
     "time_watch": {
       "id": "ITM-019",
@@ -342,7 +378,9 @@
           "loc": "zone",
           "effect": "zeigt, dass die Zone 61 Sekunden pro Minute hat"
         }
-      ]
+      ],
+      "name_en": "TIME WATCH",
+      "ability_tag": "DETECTS TIME ANOMALIES"
     },
     "canary": {
       "id": "ITM-020",
@@ -361,7 +399,9 @@
           "loc": "underground",
           "effect": "verstummt vor dem einsturzgefährdeten Gang"
         }
-      ]
+      ],
+      "name_en": "CANARY CAGE",
+      "ability_tag": "WARNS OF DANGER BELOW"
     },
     "coin": {
       "id": "ITM-021",
@@ -380,7 +420,9 @@
           "loc": "lake",
           "effect": "auf dem Steg hingelegt erscheint das Boot"
         }
-      ]
+      ],
+      "name_en": "OLD COIN",
+      "ability_tag": "PAYS WHAT MONEY CANNOT"
     },
     "blood_lantern": {
       "id": "ITM-022",
@@ -399,7 +441,9 @@
           "loc": "hut",
           "effect": "die rote Flamme zeigt alte Schriftzeichen an den Hüttenwänden"
         }
-      ]
+      ],
+      "name_en": "BLOOD LANTERN",
+      "ability_tag": "A CIRCLE OF RED LIGHT"
     },
     "hourglass": {
       "id": "ITM-023",
@@ -418,7 +462,9 @@
           "loc": "zone",
           "effect": "in der Zone fällt der Sand nach oben"
         }
-      ]
+      ],
+      "name_en": "HOURGLASS",
+      "ability_tag": "STOPS TIME WHILE SAND FALLS"
     },
     "mask": {
       "id": "ITM-024",
@@ -437,7 +483,9 @@
           "loc": "complex",
           "effect": "Kameras im Komplex sehen dich nicht"
         }
-      ]
+      ],
+      "name_en": "FORGOTTEN MASK",
+      "ability_tag": "HIDES YOU FROM EYES"
     },
     "tuning_fork": {
       "id": "ITM-025",
@@ -456,7 +504,9 @@
           "loc": "lab",
           "effect": "öffnet die Klangschlösser der Kuppel-Wartungstüren"
         }
-      ]
+      ],
+      "name_en": "TUNING FORK 0317",
+      "ability_tag": "FREEZES LAB CREATIONS"
     },
     "glow_sticks": {
       "id": "ITM-026",
@@ -475,7 +525,9 @@
           "loc": "underground",
           "effect": "markiert den Rückweg im Tunnel"
         }
-      ]
+      ],
+      "name_en": "GLOW STICKS",
+      "ability_tag": "LIGHT THAT CANNOT DIE"
     },
     "flare": {
       "id": "ITM-027",
@@ -494,7 +546,9 @@
           "loc": "tower",
           "effect": "auf dem Turm angezündet antwortet ein Licht aus dem Komplex"
         }
-      ]
+      ],
+      "name_en": "SIGNAL FLARE",
+      "ability_tag": "60 SECONDS OF BLINDING LIGHT"
     },
     "camphor": {
       "id": "ITM-028",
@@ -513,7 +567,9 @@
           "loc": "road",
           "effect": "auf der Straße verteilt bricht jede Geruchsspur ab"
         }
-      ]
+      ],
+      "name_en": "CAMPHOR OIL",
+      "ability_tag": "ERASES YOUR SCENT"
     }
   }
 }

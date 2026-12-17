@@ -76,7 +76,8 @@ def run(out="assets/mix.m4a"):
         add("vo_take1.mp3", a, b, 5, f, ",afade=t=in:d=0.02")
     for a, b, f in vo["story"]:
         add("vo_story.mp3", a, b, 4, f, ",afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04" % (b - a - 0.04))
-    add("vo_hook.mp3", 0, 2.2, 5, vo["hook"], ",afade=t=in:d=0.02")
+    for a, b, f in vo["intro"]:
+        add("vo_intro.mp3", a, b, 5, f, ",afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04" % (b - a - 0.04))
     for file, a, b, t, g, fx in plan["sfx"]:
         add(file, a, b, g, t, fx)
     end = [b["t"] for b in plan["beats"] if b["id"] == "ending"][0]
@@ -86,7 +87,7 @@ def run(out="assets/mix.m4a"):
     ins.extend(["-i", "assets/ui.wav"])
     k = ins.count("-i") - 1
     fl.append(f"[{k}]volume=0dB[a{k}]"); labels.append(f"[a{k}]")
-    fl.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,atrim=0:{TOTAL},"
+    fl.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,asetpts=N/SR/TB,apad=whole_dur={TOTAL},atrim=0:{TOTAL},"
               f"afade=t=out:st={TOTAL - 0.6}:d=0.6,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]")
     cmd = ["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fl), "-map", "[out]", "-c:a", "aac", "-b:a", "192k", out]
     subprocess.run(cmd, check=True, cwd=HERE)

@@ -17,13 +17,15 @@ Erzeugt von `mem_doc.py`. Daten: `db/memory.json` (Besonderheit, Spuren, Geheimn
 | Auslöser | Feld(er) |
 |---|---|
 | Monster stand im Menü | NAME, KLASSIFIZIERUNG, ERSCHEINUNG |
-| Beat `select_monster` (gewähltes Monster) | FÄHIGKEITEN |
+| Beat `subject_selected` (gewähltes Monster) | ERSCHEINUNG, FÄHIGKEITEN, BESONDERHEIT |
 | Beat `breakout` (gewähltes Monster) | ERSTE SICHTUNG |
 | Beat `lure` (gewähltes Monster) | BESONDERHEIT, VERHALTEN |
 | Beat `caught` (gewähltes Monster) | BESONDERHEIT, VERHALTEN |
 | Beat `at_the_door` (gewähltes Monster) | BESONDERHEIT, VERHALTEN |
 | Beat `logbook` (gewähltes Monster) | SCHWÄCHE |
 | Beat `map_zone` (gewähltes Monster) | 03:17-AM-VERBINDUNG |
+| Beat `weakness_clue` (gewähltes Monster) | SCHWÄCHE |
+| Beat `secret_0317` (gewähltes Monster) | 03:17-AM-VERBINDUNG |
 | Gegenstand im Einsatz + passende Enthüllung | Feld laut `item_reveals` (Text als Beobachtung gespeichert) |
 | versteckter Hinweis (stories.json) in dieser Folge, am besuchten Ort | SPUREN |
 | Ende SUCCESS | ÜBERLEBENSSTRATEGIE |
@@ -117,7 +119,7 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 |---|---|---|
 | NAME | THE SMILER · ID 001 | 1 |
 | KLASSIFIZIERUNG | Schattenwesen · GEFAHR 3/5 (HOCH) | 1 |
-| ERSCHEINUNG | schwarzer, sehr dünner Schatten-Mensch, überlange Arme und Finger, riesiges weißes Grinsen mit Zähnen, winzige weiße Augen | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
 | BESONDERHEIT | UNBEKANNT | — |
 | VERHALTEN | UNBEKANNT | — |
 | FÄHIGKEITEN | UNBEKANNT | — |
@@ -134,7 +136,7 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 |---|---|---|
 | NAME | THE ANTLER · ID 002 | 1 |
 | KLASSIFIZIERUNG | Waldwesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
-| ERSCHEINUNG | großer schwarzer Humanoid mit riesigem verzweigtem Geweih, leuchtend blaue Augen, lange Arme | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
 | BESONDERHEIT | UNBEKANNT | — |
 | VERHALTEN | UNBEKANNT | — |
 | FÄHIGKEITEN | UNBEKANNT | — |
@@ -168,7 +170,381 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 |---|---|---|
 | NAME | THE CRAWLER · ID 004 | 1 |
 | KLASSIFIZIERUNG | Untergrundwesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
-| ERSCHEINUNG | großer runder blasser Kopf, kleine schwarze Augen, sechs sehr lange dünne Spinnenbeine, Knie hoch über dem Kopf | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE STRAWMAN · 006 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE STRAWMAN · ID 006 | 1 |
+| KLASSIFIZIERUNG | Waldwesen · GEFAHR 3/5 (HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE ELDER · 007 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE ELDER · ID 007 | 1 |
+| KLASSIFIZIERUNG | Waldwesen · GEFAHR 5/5 (TÖDLICH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE BRANCH HOUNDS · 008 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE BRANCH HOUNDS · ID 008 | 1 |
+| KLASSIFIZIERUNG | Waldwesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE SHADOW · 009 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE SHADOW · ID 009 | 1 |
+| KLASSIFIZIERUNG | Schattenwesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE WICK · 010 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE WICK · ID 010 | 1 |
+| KLASSIFIZIERUNG | Schattenwesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE UNDERNEATH · 011 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE UNDERNEATH · ID 011 | 1 |
+| KLASSIFIZIERUNG | Schattenwesen · GEFAHR 3/5 (HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE STATIC · 012 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE STATIC · ID 012 | 1 |
+| KLASSIFIZIERUNG | Laborschöpfungen · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE SWARM · 013 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE SWARM · ID 013 | 1 |
+| KLASSIFIZIERUNG | Laborschöpfungen · GEFAHR 3/5 (HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE TWINS · 014 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE TWINS · ID 014 | 1 |
+| KLASSIFIZIERUNG | Laborschöpfungen · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE DEER · 015 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE DEER · ID 015 | 1 |
+| KLASSIFIZIERUNG | Nachahmer · GEFAHR 3/5 (HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE GUEST · 016 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE GUEST · ID 016 | 1 |
+| KLASSIFIZIERUNG | Nachahmer · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE ECHO · 017 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE ECHO · ID 017 | 1 |
+| KLASSIFIZIERUNG | Nachahmer · GEFAHR 3/5 (HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE BURROW · 018 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE BURROW · ID 018 | 1 |
+| KLASSIFIZIERUNG | Untergrundwesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE MINER · 019 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE MINER · ID 019 | 1 |
+| KLASSIFIZIERUNG | Untergrundwesen · GEFAHR 3/5 (HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE DROWNED · 020 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE DROWNED · ID 020 | 1 |
+| KLASSIFIZIERUNG | Wasserwesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE FERRYMAN · 021 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE FERRYMAN · ID 021 | 1 |
+| KLASSIFIZIERUNG | Wasserwesen · GEFAHR 2/5 (MITTEL) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE WISP · 022 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE WISP · ID 022 | 1 |
+| KLASSIFIZIERUNG | Wasserwesen · GEFAHR 3/5 (HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE WHISPER · 023 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE WHISPER · ID 023 | 1 |
+| KLASSIFIZIERUNG | Uralte Wesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE BELLMAN · 024 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE BELLMAN · ID 024 | 1 |
+| KLASSIFIZIERUNG | Uralte Wesen · GEFAHR 5/5 (TÖDLICH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE PALE GIRL · 025 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE PALE GIRL · ID 025 | 1 |
+| KLASSIFIZIERUNG | Unbekannte Objekte · GEFAHR 4/5 (SEHR HOCH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE MINUTE · 026 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE MINUTE · ID 026 | 1 |
+| KLASSIFIZIERUNG | Unbekannte Objekte · GEFAHR 5/5 (TÖDLICH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
+| BESONDERHEIT | UNBEKANNT | — |
+| VERHALTEN | UNBEKANNT | — |
+| FÄHIGKEITEN | UNBEKANNT | — |
+| SCHWÄCHE | UNBEKANNT | — |
+| SPUREN | UNBEKANNT | — |
+| ERSTE SICHTUNG | UNBEKANNT | — |
+| GEHEIMNIS | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+
+### THE OTHER · 027 — Status: nur gesichtet (Menü)
+
+| Feld | Stand | seit Folge |
+|---|---|---|
+| NAME | THE OTHER · ID 027 | 1 |
+| KLASSIFIZIERUNG | Unbekannte Objekte · GEFAHR 5/5 (TÖDLICH) | 1 |
+| ERSCHEINUNG | UNBEKANNT | — |
 | BESONDERHEIT | UNBEKANNT | — |
 | VERHALTEN | UNBEKANNT | — |
 | FÄHIGKEITEN | UNBEKANNT | — |

@@ -40,7 +40,7 @@ class Data(unittest.TestCase):
 class Unlock(unittest.TestCase):
     def test_card_before_first_encounter(self):
         c = dict(M.card("faceless", M.Memory(), 1))
-        self.assertEqual((c["STATUS"], c["THREAT LEVEL"], c["SPECIAL TRAIT"], c["WEAKNESS"]), ("ESCAPED", "UNKNOWN", "???", "UNKNOWN"))
+        self.assertEqual((c["STATUS"], c["THREAT LEVEL"], c["SPECIAL TRAIT"], c["WEAKNESS"]), ("UNKNOWN", "UNKNOWN", "BORROWED FACE", "UNKNOWN"))
 
     def test_success_unlocks_weakness_and_survival_but_not_secret(self):
         mem = M.Memory().record_episode(state("B"))

@@ -56,7 +56,9 @@ class Plan(unittest.TestCase):
             beats = S.plan_episode(st)
             self.assertEqual(sum(b.get("select") == "monster" for b in beats), 1)
             self.assertEqual(sum(b.get("select") == "item" for b in beats), 1)
-            self.assertLess([b["id"] for b in beats].index("select_monster"), [b["id"] for b in beats].index("select_item"))
+            ids = [b["id"] for b in beats]
+            self.assertLess(ids.index("monster_roulette"), ids.index("item_roulette"))
+            self.assertLess(ids.index("item_roulette"), ids.index("breakout"))       # beide Auswahlen VOR dem Ausbruch
 
     def test_item_is_used_actively(self):
         for st in self.all_states():
@@ -66,7 +68,7 @@ class Plan(unittest.TestCase):
     def test_main_story_outside_the_lab(self):
         st = state()
         beats = S.plan_episode(st)
-        after = beats[[b["id"] for b in beats].index("select_item") + 1:]
+        after = beats[[b["id"] for b in beats].index("run_to_exit") + 1:]
         self.assertTrue(all(not U.LOCATIONS[b["loc"]]["lab"] for b in after))
         self.assertGreater(len(after), len(beats) / 2)
 

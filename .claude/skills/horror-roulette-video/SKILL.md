@@ -32,7 +32,46 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 ### `[FB]` THE LAST NIGHT – Survival-Universum (ab Video 05 = Folge 1 v2, hat Vorrang vor dem Block darunter)
 Vorlage: `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTION.md), Bausteine `videos/_serie/kit.py` + `forest.py` + `cast.py`, Logik `videos/_serie/lastnight/` (universe.py, story.py, Tests).
-- `[FB]` **Neue Reihenfolge:** dunkler Gang mit 03:17 → rote Lichter „EIN MONSTER BRICHT AUS.“ → „DU KANNST JETZT SCHON AUFGEBEN.“ → **CHOOSE YOUR MONSTER** (Kamera-Swipe durch 4 Kuppeln wie ein Spielmenü) → Ausbruch **des gewählten** Monsters → Flucht durch den Notausgang → **CHOOSE YOUR ITEM** → Überleben. Die Monster-Wahl kommt also **vor** dem Ausbruch.
+- `[FB]` **NEUER VIDEOANFANG + ZUFALLS-ROULETTES (gilt ab 17.12.2026, hat Vorrang vor allen Reihenfolge- und Menü-Regeln darunter):**
+  - **Reihenfolge, fest:**
+    1. Sofortige Horror-Hook.
+    2. Monster-Roulette über die gesamte Datenbank.
+    3. Zufälliges Monster.
+    4. Anzeige der Besonderheit.
+    5. Item-Roulette über die gesamte Datenbank.
+    6. Zufälliges Item.
+    7. Anzeige der Funktion.
+    8. Das Monster bricht aus.
+    9. Die Überlebensgeschichte.
+
+    Sonst gibt es **keine** Auswahl in der Folge. `story.intro_beats()` liefert genau diese Beats. `test_story` und `test_draw` prüfen das.
+  - **Hook ab Bild 1:** extreme Nahaufnahme eines unbekannten Monsters im Dunkeln (Augen, Zähne), schnelle Kamerafahrt, harter Sound. Dazu „EIN MONSTER IST AUSGEBROCHEN.“ und als Glitch mit Zoom „DU HAST KEINE CHANCE.“. **Kein** Labor-Gang, keine weißen Lichter und kein 03:17-Intro mehr vorweg.
+  - **Monster-Roulette** (`videos/_serie/roulette.py`, `R.reel`):
+    - Karten **aller** Monster der Datenbank mit ID, Kategorie, Silhouette, Name und Bedrohung, dazu im Hintergrund wechselnde Nahaufnahmen.
+    - Tempo: schnell → langsam → **abrupter** Stopp (Kurve wird bei 90 % abgeschnitten), mit Kippen und Perspektivwechsel.
+    - Ein Tick bei jeder Karte. Zeige „N SUBJECTS IN DATABASE“.
+    - Danach die Karte „SUBJECT SELECTED“ (SUBJECT, ID, CLASS, ABILITY, SPECIAL TRAIT, STATUS: UNKNOWN, THREAT, WEAKNESS, LAST SEEN 03:17) und die Besonderheit sichtbar animiert.
+  - **Item-Roulette:**
+    - Gleich aufgebaut, in Grün, über **alle** Items.
+    - Englische Kartentexte aus `items.json` (`name_en`, `ability_tag`).
+    - Danach „ITEM SELECTED: <NAME>“ und „SPECIAL ABILITY: …“.
+  - **Echter Zufall** (`videos/_serie/lastnight/draw.py`):
+    - Vor dem Bauen einer neuen Folge `python3 draw.py --episode N --state <ordner>/episode.json` ausführen.
+    - Ziehung mit `secrets.SystemRandom` aus dem **dynamischen** Pool: neue Einträge in der Datenbank sind automatisch dabei.
+    - Monster und Item werden **unabhängig** gezogen. Das Ergebnis wird einmal atomar in `save/draws.json` gespeichert und nie neu berechnet; ein Reload ändert nichts.
+    - Bereits gezogene Monster und Items werden gemieden, bis der Pool leer ist.
+    - Die Rolle ist aus `reel_seed` deterministisch und landet immer auf dem gespeicherten Ergebnis.
+    - `build.py` bricht ab, wenn `episode.json` nicht zur Ziehung passt (`check_state`). Gezeigt = erzählt.
+  - **Item passt nicht zwingend zum Monster:**
+    - Die Geschichte gibt jedem Item eine sinnvolle Rolle (`story.item_role`): Verknüpfung → Memory-Enthüllung → `item_default` → Kategorie.
+    - Die Lösung kommt immer über die Umgebung (`db/plot.json`: Lockruf, Schwächen-Hinweis und Gegen-Einsatz je Monster). So ist jede Kombination lösbar.
+    - `test_draw.EveryCombination` prüft alle 26 × 28 × 2 Fälle.
+  - **Labor nur als Übergang:** Warnung, Kuppel bricht, roter Alarm, Lauf zur Ausgangstür (ca. 8 s), dann sofort der Wald.
+  - **Ehrlichkeit:**
+    - Folge 1 ist als `festgelegt` gespeichert (vor dem Zufallssystem produziert); das steht so in `draws.json`.
+    - Kombinationen ohne Sprechertext und Zeichnungen haben nur einen Beat-Plan und gelten **nicht** als produziertes Video.
+    - Monster ohne eigene Zeichnung erscheinen im Roulette als Silhouette (`_serie/glyphs.py`).
+- `[FB]` **(abgelöst durch NEUER VIDEOANFANG oben)** Alte Reihenfolge: dunkler Gang mit 03:17 → rote Lichter „EIN MONSTER BRICHT AUS.“ → „DU KANNST JETZT SCHON AUFGEBEN.“ → **CHOOSE YOUR MONSTER** (Kamera-Swipe durch 4 Kuppeln wie ein Spielmenü) → Ausbruch **des gewählten** Monsters → Flucht durch den Notausgang → **CHOOSE YOUR ITEM** → Überleben. Die Monster-Wahl kommt also **vor** dem Ausbruch.
 - `[FB]` **Das Labor ist nur der Start.** Die Hauptwelt ist ein dunkler, abgelegener Wald mit **fester Weltkarte** (13 Orte in `universe.LOCATIONS`/`PATHS`): Nebelwald, Waldstraße, Rangerhaus, Hütte, umgestürzter Baum, See mit Steg, Beobachtungsturm, Tankstelle, Forschungskomplex, unterirdischer Zugang, ZONE 03:17. Wege nur entlang der Karte. Minikarte im HUD zeigt den Ort.
 - `[FB]` **Genau zwei Auswahlen, jede einmal,** als fester Folgen-Zustand in `episode.json` (`EpisodeState`, zweites Setzen = `SelectionLocked`). Nie neu fragen. Das gewählte Monster jagt die ganze Folge, und das Item wird **aktiv** eingesetzt (mehrfach, mit sichtbarer Wirkung auf die Handlung).
 - `[FB]` **Monster-Nummern:** 001 SMILER (Kameras), 002 ANTLER (hört alles), 003 FACELESS (Stimmen), 004 CRAWLER (Engstellen). Jedes hat eine feste Schwäche, die **in der Geschichte entdeckt** wird. Die Lösung passt zur Fähigkeit.
@@ -55,7 +94,7 @@ Vorlage: `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTI
   - Jedes Monster braucht alle 12 Pflichtangaben, einen Bild-Prompt mit 10 Teilen im Serien-Stil, 7 Geschichtsantworten mit der Folge der Enthüllung, einen versteckten Hinweis und mindestens 4 hilfreiche Gegenstände mit mindestens 2 Rollen.
   - Jeder Gegenstand braucht Funktion, Einsatz, Nachteil, Sound, Inventar-Animation, eine Umgebungs-Interaktion und mindestens ein Monster, gegen das er hilft. Bloße Deko ist verboten.
   - Fähigkeit, Schwäche und Silhouette dürfen nicht doppelt vorkommen (der Test prüft das). Zwei Monster mit derselben Mechanik werden umgebaut (Beispiel: DEER kopierte wie GUEST → jetzt „kommt näher, solange du still stehst“).
-- `[FB]` **Menüs aus der Datenbank:**
+- `[FB]` **(abgelöst durch die Zufalls-Roulettes oben; nur noch Archiv)** Menüs aus der Datenbank:
   - `selection_pool(folge, used)` liefert genau **ein** Monster-Menü mit 4 Monstern aus verschiedenen Kategorien, ohne bereits benutzte.
   - `item_pool(monster)` liefert genau **ein** Item-Menü. Es zeigt nur Gegenstände, die gegen das gewählte Monster helfen, mit gemischten Rollen: nicht jeder besiegt, manche geben nur Info, öffnen Wege oder lenken ab.
   - `EpisodeState` sperrt beide Auswahlen und lehnt unfaire Gegenstände ab.
@@ -227,6 +266,8 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - **Ablauf:** `python3 build.py` → `npx hyperframes check` → `npx hyperframes snapshot --at …` ansehen → `npx hyperframes render -o renders/….mp4`. Warnungen „line_unread“ bei Untertiteln sind gewollt (Genre-Tempo).
 - Untertitel bei y ≈ 1250–1330 px, HUD ab y = 150 px (außerhalb der TikTok-Kopfzeile).
 
+- **Ton-Mix prüfen:** Nach `amix` immer zuerst `asetpts=N/SR/TB`, dann `atrim` (siehe `mix.py`). Sonst übernimmt ffmpeg den Zeitversatz der ersten Spur, und die Tonspur endet zu früh. In Folge 1 brach Ende A so bei 61 s statt 72 s ab. Danach die Länge von `assets/mix.m4a` mit `ffprobe` gegen die Videolänge prüfen.
+
 ## 9. Checkliste vor dem Export
 
 - [ ] Hook in 2 s („DU HAST 10 SEKUNDEN …“), Countdown sichtbar `[FB]`
@@ -256,6 +297,25 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-17 – Auftrag „UPDATE-PROMPT: NEUER VIDEOANFANG & ZUFÄLLIGE MONSTER-AUSWAHL“ und die Punkte 8–12 des Nutzers. Inhalt:
+  - Alten Labor-Gang-Anfang entfernen. Sofortige Hook mit extremer Nahaufnahme eines unbekannten Monsters, schneller Kamera und starkem Sound, dazu „EIN MONSTER IST AUSGEBROCHEN.“ und „DU HAST KEINE CHANCE.“.
+  - Monster-Roulette über die gesamte Datenbank (Silhouetten, Nahaufnahmen, Namen, Klassen; schnell → langsam → abrupter Stopp), danach „SUBJECT SELECTED“ mit Besonderheit und STATUS.
+  - Item-Roulette über die gesamte Datenbank, danach „ITEM SELECTED“ und „SPECIAL ABILITY“.
+  - Echter Zufall: dynamische Datenbank, genau eins pro Folge, gespeichert, nie neu berechnet; gezeigt = erzählt; neue Einträge automatisch dabei; Wiederholungen vermeiden.
+  - Item unabhängig vom Monster ziehen; die Geschichte gibt ihm eine sinnvolle Rolle.
+  - Reihenfolge 1–9; Labor nur als kurzer Übergang; Stil bleibt.
+  - Viele Kombinationen testen.
+
+  → Regel geändert: Abschnitt 2 (neuer Block „NEUER VIDEOANFANG + ZUFALLS-ROULETTES“ mit Vorrang, alte Reihenfolge und Menü-Regel als abgelöst markiert) und `serie-bibel.md` (Abschnitt Zufallssystem).
+
+  Gebaut:
+  - `draw.py`, `save/draws.json`, `db/plot.json` (Lockruf, Hinweis und Gegen-Einsatz für alle 26 Monster, Rollen für alle 28 Items)
+  - `story.intro_beats`, `plan_generic`, `item_role`
+  - `roulette.py`, `glyphs.py` (19 Monster-Silhouetten, 21 Item-Icons), `measure_glyphs.py`
+  - `test_draw.py`; alle 1456 Kombinationen geprüft, 56 Tests grün
+  - Folge 1: neuer Anfang (Hook, beide Roulettes, Karten, kurzer Laborübergang) mit neuem Sprecher-Intro (1 Generierung); beide Enden neu gerendert
+
+  Ehrlich: Folge 1 ist festgelegt, nicht gezogen.
 - 2026-12-17 – Auftrag „PROMPT: MONSTER MEMORY – DAS GEDÄCHTNIS DER MONSTER“: vollständiges Memory-System ins bestehende Projekt integrieren, kein loses Nebensystem. Inhalt: 12 Aktenfelder; einzigartige, außergewöhnliche Besonderheit je Monster (kein Tempo/Stärke/Unsichtbarkeit, keine Wiederholung); kurze Forschungsakte im Video bei der ersten Wahl; Besonderheit durch Animation, Ton oder Szene zeigen; Freischalten über Folgen durch Begegnungen, Hinweise, Gegenstände und Handlung, ohne dass etwas verloren geht; Gegenstände enthüllen Spezialinfos; eine Auswahl pro Folge bleibt; Qualitätskontrolle. → Regel neu: Abschnitt 2 „Monster Memory“, `serie-bibel.md` (Memory-Abschnitt). Gebaut:
   - `memory.py`, `db/memory.json` (26 Besonderheiten, 39 Enthüllungen durch Gegenstände), `save/memory.json` (Folge 1, Weg B), `test_memory.py` (15 Tests), `mem_doc.py` → `MONSTER-MEMORY.md`
   - in Folge 1: Forschungsakte nach der Wahl, Gesichtsabdruck des Faceless (`cast.hollow_imprint`) in der Lockruf-Szene und in „caught“, Endkarte „MONSTER MEMORY UPDATED“ in beiden Enden

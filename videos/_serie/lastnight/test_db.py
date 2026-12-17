@@ -83,19 +83,21 @@ class StateIntegration(unittest.TestCase):
         with self.assertRaises(S.SelectionLocked):
             st.choose_item("rope")
 
-    def test_unfair_item_refused(self):
+    def test_random_item_always_accepted_and_gets_a_role(self):
+        """Zufall: jeder Gegenstand ist erlaubt, auch ohne Verknüpfung – die Handlung gibt ihm eine Rolle"""
         st = S.EpisodeState(2)
         st.choose_monster("strawman")
-        with self.assertRaises(ValueError):
-            st.choose_item("uv_lamp")
+        st.choose_item("uv_lamp")
+        self.assertIn(S.item_role("strawman", "uv_lamp")["role"], D.ROLES)
 
-    def test_unbuilt_combo_is_reported_not_faked(self):
+    def test_non_canon_combo_gets_generic_plan(self):
         st = S.EpisodeState(1)
         st.choose_monster("strawman")
         st.choose_item("compass")
         st.decide("e1_lure", "B")
-        with self.assertRaises(NotImplementedError):
-            S.plan_episode(st)
+        ids = [b["id"] for b in S.plan_episode(st)]
+        self.assertIn("weakness_clue", ids)
+        self.assertIn("counter", ids)
 
 
 if __name__ == "__main__":

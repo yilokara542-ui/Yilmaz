@@ -45,16 +45,18 @@ DANGER_EN = {1: "LOW", 2: "MEDIUM", 3: "HIGH", 4: "SEVERE", 5: "LETHAL"}
 # ------------------------------------------------------------------ Freischalt-Regeln (aus den Beats von story.py)
 # Beat-ID -> Felder des GEWÄHLTEN Monsters
 BEAT_UNLOCKS = {
-    "select_monster": ("abilities",),          # Akte erscheint: Fähigkeit bekannt, Rest gesperrt
+    "subject_selected": ("appearance", "abilities", "trait"),  # SUBJECT SELECTED: Fähigkeit + Besonderheit werden gezeigt
     "breakout": ("first_sighting",),
     "lure": ("trait", "behavior"),             # erste Begegnung: Besonderheit wird SICHTBAR gezeigt
     "caught": ("trait", "behavior"),
     "at_the_door": ("trait", "behavior"),
     "logbook": ("weakness",),
     "map_zone": ("link_0317",),
+    "weakness_clue": ("weakness",),            # jede weitere Folge (story.plan_generic)
+    "secret_0317": ("link_0317",),
 }
 STORY_TIMED = {"link_0317": "link_0317"}     # Feld -> Frage in stories.json (Folge der Enthüllung gilt)
-MENU_FIELDS = ("name", "class", "appearance")   # für jedes Monster, das im Menü stand
+MENU_FIELDS = ("name", "class")   # für jedes Monster, das im Roulette durchläuft (Name + Klassifizierung auf der Karte)
 GENERIC = ("schnell", "schneller", "stark", "stärker", "unsichtbar", "speed", "strength", "invisible")
 
 
@@ -85,8 +87,8 @@ def research_file(key):
 
 # ------------------------------------------------------------------ was eine Folge freischaltet
 def menu_for(st):
-    """die vier Monster, die im Menü dieser Folge stehen (Folge 1 = Kanon-Kuppeln)"""
-    return D.selection_pool(st.episode)
+    """alle Monster, die im Roulette der Folge durchlaufen (= die ganze Datenbank)"""
+    return list(D.MONSTERS)
 
 
 def unlocks_for_episode(st, ending=None):
@@ -227,13 +229,14 @@ def card(k, mem, ep):
     known = mem.known(k)
     trait = TRAITS[k]
     return [
-        ("MONSTER DATABASE", None),
+        ("SUBJECT SELECTED", None),
         ("SUBJECT", m["name"]),
         ("ID", m["id"]),
-        ("STATUS", "RETURNED" if mem.returning(k) else "ESCAPED"),
-        ("THREAT LEVEL", DANGER_EN[m["danger"]] if "weakness" in known else "UNKNOWN"),
+        ("CLASS", D.CATEGORIES["monster"][m["category"]]["name"].upper()),
         ("ABILITY", trait["tags"]["ability"]),
-        ("SPECIAL TRAIT", trait["trait_tag"] if "trait" in known else "???"),
+        ("SPECIAL TRAIT", trait["trait_tag"]),        # wird bei der Auswahl gezeigt (SUBJECT SELECTED)
+        ("STATUS", "RETURNED" if mem.returning(k) else "UNKNOWN"),
+        ("THREAT LEVEL", DANGER_EN[m["danger"]] if "weakness" in known else "UNKNOWN"),
         ("WEAKNESS", trait["tags"]["weakness"] if "weakness" in known else "UNKNOWN"),
         ("LAST SEEN", "03:17 AM"),
     ]
