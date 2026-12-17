@@ -295,3 +295,67 @@ def tree_wipe(p):
             '<path d="M760,-100 C700,500 820,1200 760,2100 L860,2100 C900,1200 800,500 880,-100z" fill="#020203"/>'
             '<path d="M120,-100 C100,600 140,1300 110,2100" stroke="#0c0d12" stroke-width="30" fill="none"/>'
             '<path d="M420,-100 C440,700 400,1300 430,2100" stroke="#0c0d12" stroke-width="18" fill="none"/></g>')
+
+
+# ------------------------------------------------------------------ THE SLEEPWALKER (Nutzer-Design 17.12.2026)
+# gleiche Rig-Ids und Drehpunkte wie hero() (HERO_PIVOT, Ausdrucks-Gruppen), also überall austauschbar.
+# Stil: großer runder weißer Kopf, kleine schwarze Ovalaugen, müder neutraler Blick, dünne schwarze Arme und Beine,
+# rot gestreifter Pyjama, rote Schlafmütze mit Bommel, rote Hausschuhe. Flach, saubere schwarze Kontur, KEINE Schatten.
+SW_RED, SW_STRIPE, SW_RED_D, SW_POM = "#d0313b", "#f6d4d2", "#a8222b", "#f6f1ea"
+
+
+def _sw_stripes(x0, y0, x1, y1, step=26, w=8):
+    return "".join(f'<rect x="{x}" y="{y0}" width="{w}" height="{y1-y0}" fill="{SW_STRIPE}"/>' for x in range(int(x0) + 10, int(x1), step))
+
+
+def sleepwalker(p, expr="neutral", sitting=False, hold=""):
+    """Front view, origin at the feet, ~760 tall incl. cap. Same rig as hero(): {p}ll/lr/bd/al/ar/hd/fc + expression groups."""
+    up = 95 if sitting else 0
+    g = [f'<g id="{p}">', '<ellipse cx="0" cy="4" rx="110" ry="14" fill="#000" opacity=".4"/>']
+    for side, sx in (("ll", -34), ("lr", 34)):
+        s = 1 if sx > 0 else -1
+        g.append(f'<g id="{p}{side}"><path d="M{sx},{-215+up} V-22" stroke="{INK}" stroke-width="13" stroke-linecap="round"/>'
+                 f'<path d="M{sx - 26 + s*8},-4 Q{sx - 28 + s*8},-34 {sx + s*8},-34 Q{sx + 32 + s*8},-34 {sx + 30 + s*8},-4z" fill="{SW_RED}" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+                 f'<path d="M{sx - 20 + s*8},-24 Q{sx + s*8},-32 {sx + 22 + s*8},-24" stroke="{SW_POM}" stroke-width="6" fill="none" stroke-linecap="round"/></g>')
+    g.append(f'<g transform="translate(0,{up})"><g id="{p}bd">')
+
+    def arm(side, sx, extra=""):
+        s = 1 if sx > 0 else -1
+        cid = f"{p}{side}c"
+        sleeve = f"M{sx - s*16},-420 L{sx + s*10},-424 L{sx + s*30},-330 L{sx - s*2},-322z"
+        return (f'<g id="{p}{side}">{extra}'
+                f'<path d="M{sx + s*12},-330 L{sx + s*18},-230" stroke="{INK}" stroke-width="12" stroke-linecap="round"/>'
+                f'<circle cx="{sx + s*18}" cy="-222" r="18" fill="{INK}"/>'
+                f'<clipPath id="{cid}"><path d="{sleeve}"/></clipPath><path d="{sleeve}" fill="{SW_RED}"/>'
+                f'<g clip-path="url(#{cid})">{_sw_stripes(sx - 40, -430, sx + 40, -315, step=22, w=7)}</g>'
+                f'<path d="{sleeve}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/></g>')
+    g.append(arm("al", -92))
+    cid = f"{p}tc"
+    torso = "M-84,-424 Q-88,-438 -66,-440 L66,-440 Q88,-438 84,-424 L92,-205 L-92,-205z"
+    g.append(f'<clipPath id="{cid}"><path d="{torso}"/></clipPath><path d="{torso}" fill="{SW_RED}"/>'
+             f'<g clip-path="url(#{cid})">{_sw_stripes(-96, -442, 96, -205)}</g>'
+             f'<path d="{torso}" fill="none" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'
+             f'<path d="M-44,-440 L-6,-396 L-22,-440z M44,-440 L6,-396 L22,-440z" fill="{SW_RED_D}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
+             + "".join(f'<circle cx="0" cy="{y}" r="7" fill="{SW_POM}" stroke="{INK}" stroke-width="3"/>' for y in (-356, -306, -256)))
+    g.append(arm("ar", 92, f'<g transform="translate(110,-222)">{hold}</g>' if hold else ""))
+    # head: plain white circle, no shading
+    g.append(f'<g id="{p}hd"><rect x="-6" y="-452" width="12" height="20" fill="{INK}"/>'
+             f'<circle cx="0" cy="-560" r="118" fill="{HEAD}" stroke="{INK}" stroke-width="6"/>')
+    face = _hero_face(p, expr)
+    # tired: heavy upper lids over the small oval eyes + faint bags
+    lids = (f'<path d="M-58,-578 H-30 V-561 H-58z M30,-578 H58 V-561 H30z" fill="{HEAD}"/>'
+            f'<path d="M-59,-561 H-29 M29,-561 H59" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>'
+            f'<path d="M-54,-536 q10,5 20,0 M34,-536 q10,5 20,0" stroke="#9aa2b8" stroke-width="3" fill="none" stroke-linecap="round"/>')
+    face = face.replace('<ellipse cx="44" cy="-560" rx="11" ry="17" fill="#0b0b0e"/></g>',
+                        '<ellipse cx="44" cy="-560" rx="11" ry="17" fill="#0b0b0e"/>' + lids + '</g>', 1)
+    g.append(face)
+    # red striped sleeping cap: soft cone flopping down to the side (no fur brim), small pom-pom at the tip
+    cc = f"{p}cc"
+    cone = "M-112,-640 C-120,-770 60,-800 140,-740 C190,-704 214,-640 210,-590 L186,-592 C180,-650 150,-690 110,-690 L108,-640z"
+    g.append(f'<g id="{p}cap"><clipPath id="{cc}"><path d="{cone}"/></clipPath><path d="{cone}" fill="{SW_RED}"/>'
+             f'<g clip-path="url(#{cc})">' + "".join(f'<path d="M{x},-820 L{x + 90},-560" stroke="{SW_STRIPE}" stroke-width="12"/>' for x in range(-150, 240, 46)) + '</g>'
+             f'<path d="{cone}" fill="none" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+             f'<rect x="-116" y="-662" width="232" height="38" rx="16" fill="{SW_RED_D}" stroke="{INK}" stroke-width="6"/>'
+             f'<circle id="{p}pom" cx="198" cy="-578" r="17" fill="{SW_STRIPE}" stroke="{INK}" stroke-width="5"/></g>')
+    g.append('</g></g></g></g>')
+    return "".join(g)

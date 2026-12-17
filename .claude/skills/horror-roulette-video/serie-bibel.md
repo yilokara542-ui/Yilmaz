@@ -43,6 +43,16 @@ Code: `C.item(kind, prefix)`, Bewegung `item_life()`.
 `F.hero()`: großer runder weißer Kopf, blau gestreifte Kleidung, dunkelblaue Mütze, schwarze Hände und Beine.
 Trägt den gewählten Gegenstand in der rechten Hand (`hold=`; Laterne in Skala 0,42).
 
+### `[FB]` THE SLEEPWALKER (zweite Spielfigur, Nutzer-Design 17.12.2026)
+
+`F.sleepwalker()` in `videos/_serie/film.py`, Bild: `videos/_serie/sleepwalker.png` (neu: `python3 videos/_serie/sleepwalker_sheet.py`).
+Großer runder weißer Kopf (ohne Schattierung), kleine schwarze Ovalaugen mit schweren Lidern (müde), leichte Augenringe, gerader Mund,
+dünne schwarze Arme und Beine, schwarze runde Hände, **rot gestreifter Pyjama** (`#d0313b`, Streifen `#f6d4d2`, kurze Ärmel, Knöpfe),
+**rote gestreifte Schlafmütze** mit dunkelrotem Bund, Zipfel hängt zur Seite, **kleiner Bommel** (kein Fell-Rand, sonst wirkt es wie eine Weihnachtsmütze),
+**rote Hausschuhe** mit hellem Rand. Flach, saubere schwarze Kontur, keine Schatten.
+Gleiche Rig-Ids und Drehpunkte wie `F.hero()` (`HERO_PIVOT`, Ausdrücke neutral/unsure/fear/shock/closed/relief, `hold=` für Gegenstände): in jeder Szene 1:1 austauschbar.
+Noch in keinem Video eingesetzt.
+
 ## Wie die Kombination die Geschichte steuert (Pflicht)
 
 Jede Geschichte = **Regel des Monsters × Mechanik des Gegenstands**. Daraus entstehen Spannung, Wendepunkt und Pointe.
