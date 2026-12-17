@@ -416,5 +416,67 @@ def mask(p):
     return "".join(g)
 
 
+# ---- THE LAST NIGHT: neue Gegenstände (ab Folge 1 v2). Gleicher Stil: flache Formen, dicke Kontur, Griff unten bei y ~190
+def flashlight(p, beam=True):
+    """TASCHENLAMPE: schwarzer Griff, gelber Kopf, Lichtkegel nach oben.
+    ids: {p}bm Lichtkegel (opacity/scaleY, Drehpunkt 0 -150), {p}lens Linse, {p}bat 3 Akku-Balken {p}b0..b2"""
+    g = [f'<g id="{p}">']
+    if beam:
+        g.append(f'<g id="{p}bm"><path d="M-60,-160 L60,-160 L260,-760 L-260,-760z" fill="#ffe28a" opacity=".22"/>'
+                 f'<path d="M-40,-160 L40,-160 L140,-760 L-140,-760z" fill="#fff6cc" opacity=".25"/></g>')
+    g.append(f'<rect x="-34" y="-60" width="68" height="290" rx="16" fill="#2a2d38" stroke="{INK}" stroke-width="7"/>'
+             + "".join(f'<rect x="-34" y="{y}" width="68" height="10" fill="#151720"/>' for y in (40, 80, 120, 160))
+             + f'<path d="M-70,-170 L70,-170 L44,-60 L-44,-60z" fill="#e2b93b" stroke="{INK}" stroke-width="7"/>'
+             f'<rect x="-78" y="-186" width="156" height="26" rx="8" fill="#c99d22" stroke="{INK}" stroke-width="6"/>'
+             f'<ellipse id="{p}lens" cx="0" cy="-186" rx="66" ry="12" fill="#fff6cc"/>'
+             f'<rect x="-16" y="-30" width="32" height="40" rx="6" fill="{RED}" stroke="{INK}" stroke-width="4"/>'
+             + "".join(f'<rect id="{p}b{k}" x="-20" y="{196 - k*16}" width="40" height="11" rx="2" fill="#5dff9a"/>' for k in range(3))
+             + '</g>')
+    return "".join(g)
+
+
+def keycard(p):
+    """SCHLÜSSELMODUL: Labor-Sicherheitskarte am Band, grüner Chip, LED.
+    ids: {p}cd Karte (Schwingen, Drehpunkt 0 -230), {p}led grüne LED"""
+    return (f'<g id="{p}"><circle cx="0" cy="0" r="220" fill="#5dff9a" opacity=".07" class="glow"/>'
+            f'<path d="M-40,-300 Q0,-240 0,-220 Q0,-240 40,-300" stroke="#c0392b" stroke-width="12" fill="none"/>'
+            f'<g id="{p}cd"><rect x="-130" y="-200" width="260" height="380" rx="24" fill="#e8ebf2" stroke="{INK}" stroke-width="7"/>'
+            f'<rect x="-130" y="-200" width="260" height="90" rx="24" fill="#2a2d38"/><rect x="-130" y="-130" width="260" height="20" fill="#2a2d38"/>'
+            f'<rect x="-22" y="-232" width="44" height="40" rx="8" fill="#9aa0b0" stroke="{INK}" stroke-width="5"/>'
+            f'<text x="0" y="-140" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="44" fill="#5dff9a">B-7</text>'
+            f'<rect x="-90" y="-70" width="90" height="70" rx="10" fill="#d6a92a" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M-90,-35 H0 M-45,-70 V0" stroke="{INK}" stroke-width="3"/>'
+            f'<circle id="{p}led" cx="70" cy="-40" r="18" fill="#5dff9a" stroke="{INK}" stroke-width="4"/>'
+            f'<rect x="-90" y="40" width="180" height="14" rx="4" fill="#9aa0b0"/><rect x="-90" y="70" width="120" height="14" rx="4" fill="#9aa0b0"/>'
+            f'<path d="M-100,130 H100" stroke="{RED}" stroke-width="10"/>'
+            f'<text x="0" y="168" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="17" letter-spacing="1" fill="#2a2d38">ZUGANG ALLE SEKTOREN</text></g></g>')
+
+
+def tracker(p, dots=(("d", 40, -70),)):
+    """ORTUNGSGERÄT: dunkles Handgerät mit Antenne, rundem grünen Radar und rotem Punkt (= wo das Versuchsobjekt WIRKLICH ist).
+    ids: {p}sw Radar-Strahl (Rotation um 0 -60), {p}{name} rote Punkte (x/y frei verschiebbar), {p}led Antennen-LED, {p}scr Schirm"""
+    rc = f"{p}rc"
+    g = [f'<g id="{p}"><circle cx="0" cy="-40" r="230" fill="#ff5a3a" opacity=".06" class="glow"/>',
+         f'<path d="M80,-190 L110,-300" stroke="{INK}" stroke-width="16" stroke-linecap="round"/><path d="M80,-190 L110,-300" stroke="#4a4f5e" stroke-width="8" stroke-linecap="round"/>'
+         f'<circle id="{p}led" cx="112" cy="-306" r="16" fill="{RED}" stroke="{INK}" stroke-width="5"/>',
+         f'<rect x="-130" y="-200" width="260" height="440" rx="40" fill="#2a2d38" stroke="{INK}" stroke-width="7"/>'
+         f'<rect x="-110" y="-180" width="220" height="250" rx="22" fill="#151720"/>',
+         f'<clipPath id="{rc}"><circle cx="0" cy="-60" r="96"/></clipPath>'
+         f'<g id="{p}scr"><circle cx="0" cy="-60" r="96" fill="#06140e"/>'
+         f'<g clip-path="url(#{rc})"><circle cx="0" cy="-60" r="64" fill="none" stroke="#1f5a3a" stroke-width="3"/>'
+         f'<circle cx="0" cy="-60" r="32" fill="none" stroke="#1f5a3a" stroke-width="3"/>'
+         f'<path d="M-96,-60 H96 M0,-156 V36" stroke="#1f5a3a" stroke-width="3"/>'
+         f'<g id="{p}sw"><path d="M0,-60 L0,-160 A100,100 0 0 1 70,-131z" fill="#5dff9a" opacity=".28"/><path d="M0,-60 L0,-160" stroke="#5dff9a" stroke-width="4"/></g>'
+         f'<circle cx="0" cy="-60" r="8" fill="#5dff9a"/>']
+    for name, x, y in dots:
+        g.append(f'<g id="{p}{name}"><circle cx="{x}" cy="{y}" r="22" fill="{RED}" opacity=".35"/><circle cx="{x}" cy="{y}" r="12" fill="#ff3a2a"/></g>')
+    g.append(f'</g><circle cx="0" cy="-60" r="96" fill="none" stroke="{INK}" stroke-width="5"/></g>'
+             f'<rect x="-80" y="96" width="60" height="38" rx="10" fill="#4a4f5e" stroke="{INK}" stroke-width="4"/>'
+             f'<rect x="20" y="96" width="60" height="38" rx="10" fill="{RED}" stroke="{INK}" stroke-width="4"/>'
+             f'<rect x="-60" y="160" width="120" height="12" rx="4" fill="#151720"/><rect x="-60" y="186" width="120" height="12" rx="4" fill="#151720"/></g>')
+    return "".join(g)
+
+
 def item(kind, p):
-    return {"lantern": lantern, "mirror": mirror, "timekeeper": timekeeper, "mask": mask}[kind](p)
+    return {"lantern": lantern, "mirror": mirror, "timekeeper": timekeeper, "mask": mask,
+            "flashlight": flashlight, "keycard": keycard, "tracker": tracker}[kind](p)

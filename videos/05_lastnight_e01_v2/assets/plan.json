@@ -1,0 +1,405 @@
+{
+ "state": {
+  "episode": 1,
+  "monster": "faceless",
+  "item": "tracker",
+  "decisions": {
+   "e1_lure": "A"
+  }
+ },
+ "ending": "FAILED",
+ "reason": "Du bist dem Köder gefolgt: du folgst der stimme.",
+ "total": 72.2,
+ "beats": [
+  {
+   "id": "corridor_317",
+   "phase": "INTRO",
+   "loc": "lab",
+   "clue": "Uhr 03:17",
+   "t": [
+    0.0,
+    3.0
+   ]
+  },
+  {
+   "id": "alarm_hook",
+   "phase": "INTRO",
+   "loc": "lab",
+   "t": [
+    3.0,
+    5.6
+   ]
+  },
+  {
+   "id": "give_up",
+   "phase": "INTRO",
+   "loc": "lab",
+   "t": [
+    5.6,
+    8.1
+   ]
+  },
+  {
+   "id": "select_monster",
+   "phase": "INTRO",
+   "loc": "lab",
+   "select": "monster",
+   "t": [
+    8.1,
+    15.9
+   ]
+  },
+  {
+   "id": "breakout",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "t": [
+    15.9,
+    20.0
+   ]
+  },
+  {
+   "id": "run_to_exit",
+   "phase": "ESCAPE",
+   "loc": "exit",
+   "t": [
+    20.0,
+    23.6
+   ]
+  },
+  {
+   "id": "select_item",
+   "phase": "ESCAPE",
+   "loc": "exit",
+   "select": "item",
+   "t": [
+    23.6,
+    31.4
+   ]
+  },
+  {
+   "id": "forest_arrival",
+   "phase": "ESCAPE",
+   "loc": "fog_forest",
+   "t": [
+    31.4,
+    37.8
+   ]
+  },
+  {
+   "id": "item_ping",
+   "phase": "ESCAPE",
+   "loc": "fog_forest",
+   "item_use": "zeigt: das Monster ist dir gefolgt",
+   "t": [
+    37.8,
+    41.9
+   ]
+  },
+  {
+   "id": "lure",
+   "phase": "SURVIVAL",
+   "loc": "fog_forest",
+   "t": [
+    41.9,
+    48.5
+   ]
+  },
+  {
+   "id": "decision_lure",
+   "phase": "SURVIVAL",
+   "loc": "fog_forest",
+   "decision": "e1_lure",
+   "t": [
+    48.5,
+    53.8
+   ]
+  },
+  {
+   "id": "follow_lure",
+   "phase": "SURVIVAL",
+   "loc": "fog_forest",
+   "t": [
+    53.8,
+    57.9
+   ]
+  },
+  {
+   "id": "caught",
+   "phase": "SURVIVAL",
+   "loc": "fog_forest",
+   "t": [
+    57.9,
+    63.5
+   ]
+  },
+  {
+   "id": "ending",
+   "phase": "END",
+   "loc": "fog_forest",
+   "ending": "FAILED",
+   "t": [
+    63.5,
+    68.6
+   ]
+  },
+  {
+   "id": "vote",
+   "phase": "END",
+   "loc": "fog_forest",
+   "t": [
+    68.6,
+    72.2
+   ]
+  }
+ ],
+ "vo": {
+  "story": [
+   [
+    0.0,
+    1.35,
+    0.9
+   ],
+   [
+    1.5,
+    2.7,
+    16.85
+   ],
+   [
+    2.9,
+    4.0,
+    18.15
+   ],
+   [
+    4.2,
+    4.85,
+    19.4
+   ],
+   [
+    5.1,
+    8.3,
+    20.3
+   ],
+   [
+    8.4,
+    11.4,
+    28.4
+   ],
+   [
+    11.6,
+    23.4,
+    33.2
+   ],
+   [
+    23.4,
+    26.2,
+    48.6
+   ],
+   [
+    92.0,
+    96.25,
+    53.8
+   ],
+   [
+    96.4,
+    99.35,
+    59.5
+   ],
+   [
+    99.4,
+    104.35,
+    63.5
+   ],
+   [
+    104.4,
+    107.3,
+    68.6
+   ]
+  ],
+  "take1": [
+   [
+    0.0,
+    2.1,
+    5.75
+   ],
+   [
+    2.1,
+    5.0,
+    8.3
+   ],
+   [
+    5.0,
+    6.6,
+    14.1
+   ],
+   [
+    6.6,
+    8.7,
+    23.8
+   ]
+  ],
+  "hook": 3.25,
+  "mother": [
+   [
+    0.0,
+    3.6,
+    45.0,
+    "call"
+   ],
+   [
+    0.2,
+    1.05,
+    58.25,
+    "whisper"
+   ]
+  ],
+  "tape": []
+ },
+ "sfx": [
+  [
+   "sfx_alarm.mp3",
+   0,
+   2.6,
+   3.0,
+   -2,
+   ",afade=t=out:st=2.0:d=0.6"
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   2.0,
+   16.15,
+   4,
+   ""
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   1.5,
+   16.55,
+   2,
+   ""
+  ],
+  [
+   "sfx_shatter.mp3",
+   0,
+   3.0,
+   16.92,
+   4,
+   ""
+  ],
+  [
+   "sfx_alarm.mp3",
+   0,
+   1.3,
+   17.05,
+   -4,
+   ",afade=t=out:st=0.8:d=0.4"
+  ],
+  [
+   "sfx_faceless.mp3",
+   0,
+   1.3,
+   18.1,
+   2,
+   ",afade=t=out:st=1.0:d=0.3"
+  ],
+  [
+   "sfx_run.mp3",
+   0,
+   2.0,
+   19.4,
+   -2,
+   ",afade=t=out:st=1.6:d=0.4"
+  ],
+  [
+   "sfx_run.mp3",
+   1.0,
+   3.4,
+   20.0,
+   -4,
+   ",afade=t=out:st=2.0:d=0.4"
+  ],
+  [
+   "sfx_light1.mp3",
+   4.08,
+   5.0,
+   1.5,
+   -4,
+   ""
+  ],
+  [
+   "sfx_exit.mp3",
+   0,
+   null,
+   31.35,
+   2,
+   ""
+  ],
+  [
+   "sfx_run.mp3",
+   0,
+   1.8,
+   31.6,
+   -4,
+   ",afade=t=out:st=1.4:d=0.4"
+  ],
+  [
+   "sfx_faceless.mp3",
+   0,
+   null,
+   40.7,
+   0,
+   ""
+  ],
+  [
+   "sfx_bush.mp3",
+   0,
+   null,
+   55.0,
+   0,
+   ""
+  ],
+  [
+   "sfx_faceless.mp3",
+   0,
+   2.5,
+   59.95,
+   4,
+   ""
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   61.61,
+   2,
+   ""
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   63.6,
+   -4,
+   ""
+  ],
+  [
+   "vo_mother.mp3",
+   0.0,
+   3.6,
+   45.0,
+   1,
+   ",lowpass=f=2600,aecho=0.8:0.7:180|320:0.4|0.25"
+  ],
+  [
+   "vo_mother.mp3",
+   0.2,
+   1.05,
+   58.25,
+   3,
+   ",asetrate=48000*0.9,aresample=48000,aecho=0.8:0.6:40:0.4"
+  ]
+ ],
+ "forest_from": 31.4
+}

@@ -1,0 +1,564 @@
+{
+"words": [
+{
+"text": "Du",
+"start": 0.081,
+"end": 0.161
+},
+{
+"text": "kannst",
+"start": 0.241,
+"end": 0.481
+},
+{
+"text": "jetzt",
+"start": 0.561,
+"end": 0.801
+},
+{
+"text": "schon",
+"start": 0.841,
+"end": 1.041
+},
+{
+"text": "aufgeben.",
+"start": 1.161,
+"end": 1.921
+},
+{
+"text": "Vier",
+"start": 2.241,
+"end": 2.481
+},
+{
+"text": "Kuppeln.",
+"start": 2.561,
+"end": 3.281
+},
+{
+"text": "Wähle",
+"start": 3.521,
+"end": 3.841
+},
+{
+"text": "ein",
+"start": 3.921,
+"end": 4.001
+},
+{
+"text": "Monster.",
+"start": 4.281,
+"end": 4.881
+},
+{
+"text": "The",
+"start": 5.201,
+"end": 5.281
+},
+{
+"text": "Faceless.",
+"start": 5.441,
+"end": 6.401
+},
+{
+"text": "Jetzt",
+"start": 6.721,
+"end": 6.961
+},
+{
+"text": "wähle,",
+"start": 7.041,
+"end": 7.321
+},
+{
+"text": "was",
+"start": 7.361,
+"end": 7.521
+},
+{
+"text": "du",
+"start": 7.561,
+"end": 7.601
+},
+{
+"text": "mitnimmst.",
+"start": 7.681,
+"end": 8.521
+},
+{
+"text": "Der",
+"start": 8.801,
+"end": 8.961
+},
+{
+"text": "zerbrochene",
+"start": 9.041,
+"end": 9.601
+},
+{
+"text": "Spiegel.",
+"start": 9.681,
+"end": 10.601
+},
+{
+"text": "Drei",
+"start": 11.041,
+"end": 11.201
+},
+{
+"text": "Uhr",
+"start": 11.281,
+"end": 11.441
+},
+{
+"text": "siebzehn.",
+"start": 11.521,
+"end": 12.281
+},
+{
+"text": "Du",
+"start": 12.561,
+"end": 12.641
+},
+{
+"text": "wachst",
+"start": 12.681,
+"end": 12.881
+},
+{
+"text": "im",
+"start": 12.961,
+"end": 13.041
+},
+{
+"text": "Labor",
+"start": 13.241,
+"end": 13.441
+},
+{
+"text": "auf.",
+"start": 13.521,
+"end": 14.041
+},
+{
+"text": "Kuppel",
+"start": 14.241,
+"end": 14.481
+},
+{
+"text": "vier",
+"start": 14.641,
+"end": 14.881
+},
+{
+"text": "ist",
+"start": 14.961,
+"end": 15.201
+},
+{
+"text": "leer.",
+"start": 15.281,
+"end": 15.801
+},
+{
+"text": "The",
+"start": 16.081,
+"end": 16.161
+},
+{
+"text": "Faceless",
+"start": 16.241,
+"end": 16.721
+},
+{
+"text": "macht",
+"start": 16.761,
+"end": 16.961
+},
+{
+"text": "kein",
+"start": 17.041,
+"end": 17.201
+},
+{
+"text": "Geräusch.",
+"start": 17.281,
+"end": 17.961
+},
+{
+"text": "Keine",
+"start": 18.161,
+"end": 18.401
+},
+{
+"text": "Schritte.",
+"start": 18.481,
+"end": 19.081
+},
+{
+"text": "Kein",
+"start": 19.281,
+"end": 19.521
+},
+{
+"text": "Atem.",
+"start": 19.601,
+"end": 20.281
+},
+{
+"text": "Nur",
+"start": 20.561,
+"end": 20.641
+},
+{
+"text": "dein",
+"start": 20.721,
+"end": 20.881
+},
+{
+"text": "Spiegel",
+"start": 20.961,
+"end": 21.361
+},
+{
+"text": "zeigt,",
+"start": 21.441,
+"end": 21.814
+},
+{
+"text": "was",
+"start": 21.868,
+"end": 21.921
+},
+{
+"text": "hinter",
+"start": 21.961,
+"end": 22.161
+},
+{
+"text": "dir",
+"start": 22.241,
+"end": 22.321
+},
+{
+"text": "steht.",
+"start": 22.401,
+"end": 23.001
+},
+{
+"text": "Hinter",
+"start": 23.281,
+"end": 23.521
+},
+{
+"text": "dir:",
+"start": 23.601,
+"end": 24.041
+},
+{
+"text": "der",
+"start": 24.241,
+"end": 24.321
+},
+{
+"text": "leere",
+"start": 24.401,
+"end": 24.641
+},
+{
+"text": "Gang.",
+"start": 24.721,
+"end": 25.281
+},
+{
+"text": "Du",
+"start": 25.521,
+"end": 25.601
+},
+{
+"text": "gehst",
+"start": 25.681,
+"end": 25.841
+},
+{
+"text": "weiter.",
+"start": 25.881,
+"end": 26.441
+},
+{
+"text": "Du",
+"start": 26.641,
+"end": 26.721
+},
+{
+"text": "schaust",
+"start": 26.801,
+"end": 27.041
+},
+{
+"text": "wieder",
+"start": 27.081,
+"end": 27.281
+},
+{
+"text": "hinein.",
+"start": 27.321,
+"end": 27.921
+},
+{
+"text": "Jetzt",
+"start": 28.161,
+"end": 28.481
+},
+{
+"text": "steht",
+"start": 28.561,
+"end": 28.721
+},
+{
+"text": "er",
+"start": 28.801,
+"end": 28.881
+},
+{
+"text": "am",
+"start": 28.961,
+"end": 29.041
+},
+{
+"text": "Ende",
+"start": 29.121,
+"end": 29.281
+},
+{
+"text": "des",
+"start": 29.361,
+"end": 29.441
+},
+{
+"text": "Gangs.",
+"start": 29.521,
+"end": 30.041
+},
+{
+"text": "Du",
+"start": 30.241,
+"end": 30.321
+},
+{
+"text": "rennst.",
+"start": 30.401,
+"end": 30.801
+},
+{
+"text": "Zur",
+"start": 31.121,
+"end": 31.201
+},
+{
+"text": "Sicherheitstür.",
+"start": 31.281,
+"end": 32.161
+},
+{
+"text": "Code:",
+"start": 32.321,
+"end": 32.721
+},
+{
+"text": "null,",
+"start": 32.961,
+"end": 33.201
+},
+{
+"text": "drei,",
+"start": 33.281,
+"end": 33.681
+},
+{
+"text": "eins,",
+"start": 33.734,
+"end": 33.921
+},
+{
+"text": "sieben.",
+"start": 34.001,
+"end": 34.401
+},
+{
+"text": "Die",
+"start": 34.641,
+"end": 34.721
+},
+{
+"text": "Tür",
+"start": 34.801,
+"end": 34.881
+},
+{
+"text": "geht",
+"start": 34.961,
+"end": 35.121
+},
+{
+"text": "auf.",
+"start": 35.281,
+"end": 35.601
+},
+{
+"text": "Du",
+"start": 35.761,
+"end": 35.841
+},
+{
+"text": "drehst",
+"start": 35.881,
+"end": 36.081
+},
+{
+"text": "dich",
+"start": 36.134,
+"end": 36.241
+},
+{
+"text": "um.",
+"start": 36.321,
+"end": 36.721
+},
+{
+"text": "Nichts.",
+"start": 36.961,
+"end": 37.561
+},
+{
+"text": "Ein",
+"start": 37.761,
+"end": 37.841
+},
+{
+"text": "letzter",
+"start": 37.921,
+"end": 38.241
+},
+{
+"text": "Blick",
+"start": 38.281,
+"end": 38.481
+},
+{
+"text": "in",
+"start": 38.521,
+"end": 38.561
+},
+{
+"text": "den",
+"start": 38.641,
+"end": 38.721
+},
+{
+"text": "Spiegel.",
+"start": 38.801,
+"end": 39.401
+},
+{
+"text": "Hinter",
+"start": 39.681,
+"end": 39.921
+},
+{
+"text": "dir",
+"start": 40.001,
+"end": 40.081
+},
+{
+"text": "ist",
+"start": 40.161,
+"end": 40.321
+},
+{
+"text": "Glas.",
+"start": 40.401,
+"end": 41.161
+},
+{
+"text": "Du",
+"start": 41.361,
+"end": 41.441
+},
+{
+"text": "stehst",
+"start": 41.521,
+"end": 41.841
+},
+{
+"text": "in",
+"start": 41.921,
+"end": 42.001
+},
+{
+"text": "Kuppel",
+"start": 42.041,
+"end": 42.321
+},
+{
+"text": "vier.",
+"start": 42.481,
+"end": 43.081
+},
+{
+"text": "Welches",
+"start": 43.441,
+"end": 43.761
+},
+{
+"text": "Monster",
+"start": 43.841,
+"end": 44.161
+},
+{
+"text": "soll",
+"start": 44.241,
+"end": 44.401
+},
+{
+"text": "als",
+"start": 44.481,
+"end": 44.561
+},
+{
+"text": "Nächstes",
+"start": 44.641,
+"end": 45.041
+},
+{
+"text": "ausbrechen?",
+"start": 45.161,
+"end": 45.801
+},
+{
+"text": "Schreib",
+"start": 46.001,
+"end": 46.241
+},
+{
+"text": "es",
+"start": 46.321,
+"end": 46.401
+},
+{
+"text": "in",
+"start": 46.441,
+"end": 46.481
+},
+{
+"text": "die",
+"start": 46.521,
+"end": 46.561
+},
+{
+"text": "Kommentare.",
+"start": 46.641,
+"end": 47.521
+}
+]
+}

@@ -102,6 +102,45 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 
 ---
 
+## `[FB]` THE LAST NIGHT – Survival-Universum (ab Folge 1 v2, Video 05; ersetzt Nummerierung und Gegenstände des Abschnitts darunter)
+
+**Kanon im Code:** `videos/_serie/lastnight/universe.py` (Held, Monster, Items, Orte, Wege, Gegen-Einsätze, Staffel), `story.py` (Zustand, Beats, Enden, Entscheidungen). Was dort steht, gilt.
+
+**Monster (feste Nummern):**
+
+| ID | Name | Fähigkeit | Schwäche (wird in der Geschichte entdeckt) |
+|---|---|---|---|
+| 001 | THE SMILER | erscheint auf Kameras, wo er nicht ist | kann sich nicht bewegen, solange ihn ein Mensch mit eigenen Augen ansieht |
+| 002 | THE ANTLER | hört jede Bewegung, auch aus der Ferne | blind: Stille macht unsichtbar, fremde Geräusche lenken ihn ab |
+| 003 | THE FACELESS | ahmt vertraute Stimmen nach | muss jeder Stimme folgen, auch einer Aufnahme |
+| 004 | THE CRAWLER | kriecht durch jede Engstelle | meidet offenes Wasser |
+
+**Items:**
+- TASCHENLAMPE: Licht zeigt Spuren, blendet
+- DEFEKTER SPIEGEL: zeigt, was hinter dir steht; jeder Blick kostet einen Riss
+- SCHLÜSSELMODUL: öffnet jede Labor-Tür, jedes Tor und jeden Notfallschrank
+- ORTUNGSGERÄT: roter Punkt zeigt, wo das Monster wirklich ist; piept bei Nähe
+
+Der Gegen-Einsatz für alle 16 Paare steht in `universe.COUNTER`.
+
+**Welt:**
+- Labor B-7, dann Notausgang (Bunker im Hang), dann Wald.
+- Feste Karte mit 13 Orten (Bild: `videos/05_lastnight_e01_v2/weltkarte.png`).
+- Uhr bleibt 03:17, Mond oben rechts.
+- Wald: drei Tannen-Ebenen, Nebelbänder in Bewegung, Wald-Atmo.
+
+**Zustand:**
+- `episode.json` = {Folge, Monster, Item, Entscheidungen}.
+- Monster und Item werden einmal gesetzt und nie neu gefragt.
+- Die Kommentar-Mehrheit wird als Entscheidung der nächsten Folge eingetragen.
+
+**Folge 1 (FACELESS + ORTUNGSGERÄT):**
+- Entscheidung „Stimme oder Gerät?“
+  - B: Rangerhaus → Logbuch (Schwäche) → Karte (ZONE 03:17, „KUPPEL ÖFFNEN 03:17 – BEFEHL DR. W.“) → Tonband-Falle am morschen Steg → SUCCESS → neuer Punkt beim Turm.
+  - A: der Stimme gefolgt → kein Gesicht → FAILED.
+- Folge 2 startet am Turm (A) oder am unterirdischen Zugang (B).
+- Das ältere Rätsel „leere Kuppel 003“ und die Sanduhr ruhen. Die Kuppel-Reihe 005+ ist für Staffel 2 reserviert (der Sleepwalker = SUBJECT 005).
+
 ## `[FB]` THE LAST NIGHT – 03:17 AM (Serie ab Video 04, verbindlich)
 
 **Grundidee:** Unter der Erde liegt ein geheimes Labor (Sektor 03). In nummerierten Glaskuppeln sitzen Monster. Um 03:17 bricht eins aus. Du bist THE SLEEPWALKER. Die Uhr bleibt auf 03:17 stehen.
