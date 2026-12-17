@@ -13,44 +13,28 @@ _st.LW = 28  # Feedback Video 59 + 78: dickere SCHWARZE Striche (weiße Figuren 
 _stick_orig = _st.stick
 
 
-def stick(*a, **k):
-    """Feedback 78 v2: nur SCHWARZE Striche dicker (LW 28, Kopf-Kontur 16); weiße Figuren (dunkle Szenen) bleiben bei LW 19."""
-    white = k.get("white", False)
-    _st.LW = 19 if white else 28
-    o = _stick_orig(*a, **k)
-    _st.LW = 28
-    if white:
-        return o
-    o = re.sub(r'(<circle cx="0" cy="-418" r="58"[^>]*?)stroke-width="(7|11)"', r'\1stroke-width="16"', o)
-    return re.sub(r'<circle cx="(-?\d+)" cy="(-?\d+)" r="7" fill=', r'<circle cx="\1" cy="\2" r="13" fill=', o)
+HEAD_CY, HEAD_R, FACE_K = -446, 88, 1.5   # Feedback 17.12. (Referenzbild Klo-Figur): großer Kopf, dicke Kontur, Punkt-Augen
 
 
-_face_orig = _st.face
+def stick(fid, x, y, s=1.0, mood="smile", pose="down", moods=(), white=False, stubble=False, extra=""):
+    """Strichmännchen wie im Referenzbild des Users (17.12.): großer runder Kopf mit dicker schwarzer Kontur,
+    schwarze Punkt-Augen + einfacher Mund, Körper/Arme/Beine gleich dicke Linien ohne Gelenk-Punkte.
+    Weiße Figuren (dunkle Szenen) behalten dünnere Linien (Feedback 78 v2)."""
+    col = "#ffffff" if white else INK
+    lw = 19 if white else 26
+    (lh, le, re_, rh) = _st.ARMS[pose]
+    body = (f'<path d="M -34 0 L -16 -100 L 0 -200 L 16 -100 L 34 0" stroke="{col}" stroke-width="{lw}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<line x1="0" y1="-200" x2="0" y2="-362" stroke="{col}" stroke-width="{lw}" stroke-linecap="round"/>'
+            f'<path d="M {lh[0]} {lh[1]} L {le[0]} {le[1]} L 0 -330 L {re_[0]} {re_[1]} L {rh[0]} {rh[1]}" stroke="{col}" stroke-width="{lw}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    head = f'<circle cx="0" cy="{HEAD_CY}" r="{HEAD_R}" fill="#ffffff" stroke="{col}" stroke-width="{lw if white else 22}"/>'
+    if stubble:
+        head += "".join(f'<circle cx="{_st._R.uniform(-55,55):.0f}" cy="{_st._R.uniform(HEAD_CY + 30, HEAD_CY + 60):.0f}" r="3" fill="{INK}"/>' for _ in range(14))
+    allm = [mood] + [m for m in moods if m != mood]
+    faces = "".join(f'<g id="{fid}-f-{m}" opacity="{1 if m == mood else 0}">{face(m, 0, HEAD_CY, INK, FACE_K)}</g>' for m in allm)
+    return f'<g id="{fid}"><g transform="translate({x},{y}) scale({s})"><g id="{fid}-b">{body}{head}{faces}{extra}</g></g></g>'
 
 
-def _face_new(mood, cx=0, cy=0, col=INK, k=1.0):
-    """Feedback 78 v2: andere Augen – große weiße Augen mit schwarzer Pupille + Glanzpunkt statt Punkt-Augen."""
-    o = _face_orig(mood, cx, cy, col, k)
-    if mood in ("laugh", "smug", "dumb"):
-        return o
-    ex = 19 * k; ey = cy - 8 * k
-    if mood == "shock":
-        o = o.split("<ellipse", 1)[1]; o = "<ellipse" + o
-        rx, ry, pr = 13 * k, 15 * k, 4 * k
-    else:
-        dots = f'<circle cx="{cx-ex}" cy="{ey}" r="{5.5*k}" fill="{col}"/><circle cx="{cx+ex}" cy="{ey}" r="{5.5*k}" fill="{col}"/>'
-        o = o.replace(dots, "", 1)
-        rx, ry, pr = 11 * k, 14 * k, 6.5 * k
-    dy = 3 * k if mood == "sad" else 0
-    eyes = "".join(f'<ellipse cx="{cx+s*ex:.1f}" cy="{ey:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#ffffff" stroke="{col}" stroke-width="{3.5*k:.1f}"/>'
-                   f'<circle cx="{cx+s*ex+2*k:.1f}" cy="{ey+2*k+dy:.1f}" r="{pr:.1f}" fill="{col}"/><circle cx="{cx+s*ex+4*k:.1f}" cy="{ey-1*k+dy:.1f}" r="{1.8*k:.1f}" fill="#ffffff"/>' for s in (-1, 1))
-    if mood == "sad":
-        eyes += "".join(f'<path d="M {cx+s*ex-12*k:.1f} {ey-16*k-(s*4*k):.1f} L {cx+s*ex+12*k:.1f} {ey-16*k+(s*4*k):.1f}" stroke="{col}" stroke-width="{3.5*k:.1f}" stroke-linecap="round"/>' for s in (-1, 1))
-    return eyes + o
-
-
-_st.face = _face_new
-face = _face_new
+_st.stick = stick
 
 
 
@@ -1691,7 +1675,7 @@ def bed_scene(pfx, x, y, s=1.0, mood="smile", moods=(), white=True, tablet=False
     hx, hy = hand_pos(x, y - 10 * s, s, "hold")
     dev = (f'<rect x="{hx - 6}" y="{hy - 70 * s:.0f}" width="{(70 if tablet else 46) * s:.0f}" height="{(96 if tablet else 84) * s:.0f}" rx="10" fill="#1F2937" stroke="#ffffff" stroke-width="4"/>'
            f'<rect x="{hx}" y="{hy - 62 * s:.0f}" width="{(58 if tablet else 34) * s:.0f}" height="{(80 if tablet else 68) * s:.0f}" rx="6" fill="#BFE3F5"/>')
-    fx, fy = x, y - 10 * s - 418 * s
+    fx, fy = x, y - 10 * s + HEAD_CY * s
     glow = f'<polygon points="{hx + 10},{hy - 50 * s:.0f} {fx - 40 * s:.0f},{fy - 70 * s:.0f} {fx - 60 * s:.0f},{fy + 70 * s:.0f}" fill="#8EC5FF" opacity=".35"/>'
     return (f'<rect x="{x - 330 * s:.0f}" y="{y - 330 * s:.0f}" width="{30 * s:.0f}" height="{360 * s:.0f}" rx="8" fill="#6C4FA3" stroke="{INK}" stroke-width="5"/>'
             + glow + stick(pfx, x, y - 10 * s, s, mood, "hold", moods=moods, white=white)
@@ -1757,8 +1741,8 @@ def level(pfx, k, t0, badges):
 _b = [(1, "Handy im Dunkeln"), (2, "Blaulicht"), (3, "Blinzeln"), (4, "Kurzsichtig")]
 # E1 Handy im Dunkeln: Pupille riesig, Display blendet, müde ≠ kaputt, nach dem Schlafen wieder normal
 _s1 = level("e1", 1, t_e1, _b[:1])
-E1 = (mini_ice(1) + f'<rect x="200" y="290" width="680" height="420" rx="40" fill="{NIGHT}" stroke="{INK}" stroke-width="7"/>' + eye(540, 500, 1.2, "e1-pu")
-      + g("e1-gl", f'<polygon points="560,500 872,320 872,680" fill="#ffffff" opacity=".45"/>' + text(720, 690, "blendet", 40, "#ffffff", 900), 0)
+E1 = (mini_ice(1) + f'<rect x="200" y="250" width="680" height="380" rx="40" fill="{NIGHT}" stroke="{INK}" stroke-width="7"/>' + eye(540, 440, 1.1, "e1-pu")
+      + g("e1-gl", f'<polygon points="560,440 872,280 872,600" fill="#ffffff" opacity=".45"/>' + text(720, 610, "blendet", 40, "#ffffff", 900), 0)
       + ground(1240) + stick("e1d", 300, 1240, 1.0, "neutral", "hold", moods=("sad", "dumb", "smile"))
       + g("e1-ph", f'<rect x="{hand_pos(300, 1240, 1.0)[0] - 6:.0f}" y="{hand_pos(300, 1240, 1.0)[1] - 80:.0f}" width="50" height="90" rx="10" fill="#1F2937" stroke="{INK}" stroke-width="4"/>', 1)
       + g("e1-m", pill("e1-mp", 760, 930, "müde ≠ kaputt", "red", 46, 1), 0)
@@ -1803,12 +1787,12 @@ _s4 = level("e4", 4, t_e4, _b)
 _cs = .36
 E4 = (mini_ice(4) + g("e4-top", g("e4-y", text(560, 330, "2050", 120, INK, 900), 0) + ground(780, 80, 1000)
       + "".join(stick(f"c{k}", 130 + k * 92, 780, _cs, "smile") for k in range(10))
-      + g("e4-sp", "".join(specs(130 + k * 92, 780 - 418 * _cs - 4, 12) for k in range(10) if k % 2 == 0 or k == 9), 0)
+      + g("e4-sp", "".join(specs(130 + k * 92, 780 + HEAD_CY * _cs - 6, 13) for k in range(10) if k % 2 == 0 or k == 9), 0)
       + g("e4-p", pill("e4-pp", 560, 870, "fast jeder 2. kurzsichtig", "red", 40, 1), 0), 1)
       + g("e4-n", ground(1240, 60, 520) + stick("e4d", 280, 1240, .95, "dumb", "hold")
-          + f'<rect x="{hand_pos(280, 1240, .95)[0] - 30:.0f}" y="{1240 - 418 * .95 - 40:.0f}" width="46" height="84" rx="10" fill="#1F2937" stroke="{INK}" stroke-width="4"/>'
-          + text(280, 720, "viel Nahsehen", 38, INK, 900), 0)
-      + g("e4-t", sun(790, 1000, 80, col="#E6D9A8") + f'<line x1="680" y1="1100" x2="900" y2="900" stroke="{RED}" stroke-width="14" stroke-linecap="round"/>' + text(790, 720, "zu wenig Tageslicht", 34, INK, 900), 0)
+          + f'<rect x="{hand_pos(280, 1240, .95)[0] + 8:.0f}" y="{1240 + HEAD_CY * .95 - 30:.0f}" width="46" height="84" rx="10" fill="#1F2937" stroke="{INK}" stroke-width="4"/>'
+          + text(280, 620, "viel Nahsehen", 38, INK, 900), 0)
+      + g("e4-t", sun(790, 1000, 80, col="#E6D9A8") + f'<line x1="680" y1="1100" x2="900" y2="900" stroke="{RED}" stroke-width="14" stroke-linecap="round"/>' + text(790, 620, "zu wenig Tageslicht", 34, INK, 900), 0)
       + g("e4-r", pill("e4-rp", 540, 450, "= RISIKO", "red", 56, 1), 0))
 scene("e4", _s4, t_unten - .1, E4, bg=BG)
 pop("#e4-y", t_2050 - .1); pop("#e4-sp", t_zweite); pop("#e4-p", t_zweite + .3)
@@ -1848,9 +1832,9 @@ for k in range(4):
     show(f"#lp-n{k}", tt)
 
 # K4 Schrei
-_K = 1.45; _kx, _ky = 540, 1240 - 418 * _K
+_K = 1.45; _kx, _ky = 540, 1240 + HEAD_CY * _K
 K4 = (f'<rect x="-60" y="-300" width="1200" height="2400" fill="{DARK}"/>' + spotlight(540) + ground(1240) + stick("k4", 540, 1240, _K, "shock", "down")
-      + g("k4-red", f'<circle cx="{_kx}" cy="{_ky}" r="{58 * _K}" fill="#F07C7C"/>' + face("shock", _kx, _ky, INK, _K), 0)
+      + g("k4-red", f'<circle cx="{_kx}" cy="{_ky}" r="{HEAD_R * _K}" fill="#F07C7C" stroke="{INK}" stroke-width="{22 * _K:.0f}"/>' + face("shock", _kx, _ky, INK, _K * FACE_K), 0)
       + g("k4-bb", sbubble_c(540, 300, "LEG DAS HANDY WEG!", 680, 50), 0) + poke("k4-fi"))
 scene("k4", t_shout - .05, t_faust - .1, K4, dark=True)
 pop("#k4-bb", t_shout + .1, .6, .2); tw(f'tl.fromTo("#k4-red",{{opacity:0}},{{opacity:1,duration:.3}},{t_shout:.3f});'); tw(f'tl.fromTo("#k4-fi",{{x:400}},{{x:-60,duration:.3}},{t_shout + .3:.3f});')
