@@ -19,8 +19,18 @@ VO_FILE = "vo_de_take1.mp3"
 
 
 def load_words(name):
-    return [w for w in json.load(open(HERE / "assets" / name))["words"]
-            if w.get("type") == "word" and not w["text"].startswith("[")]
+    out, tag = [], False
+    for w in json.load(open(HERE / "assets" / name))["words"]:
+        if w.get("type") != "word":
+            continue
+        t = w["text"]
+        if t.startswith("["):
+            tag = True
+        if not tag:
+            out.append(w)
+        if t.endswith("]"):
+            tag = False
+    return out
 
 
 def sentence_starts(ws):
@@ -172,7 +182,7 @@ def ko_body(mask=True):
     s.append(f'<path d="M-62,-548 L-118,-250 L-92,-238 L-46,-470z M62,-548 L118,-250 L92,-238 L46,-470z" fill="{KO_RED_D}" stroke="#2a0507" stroke-width="5"/>')
     s.append('<path d="M-104,-240 l-10,56 M-98,-238 l-2,60 M-90,-240 l8,54 M104,-240 l10,56 M98,-238 l2,60 M90,-240 l-8,54" stroke="#e8e4dc" stroke-width="8" stroke-linecap="round"/>')
     # hair behind
-    s.append('<path d="M-92,-700 C-120,-560 -110,-420 -80,-360 L80,-360 C110,-420 120,-560 92,-700z" fill="#08080b"/>')
+    s.append('<g class="hd"><path d="M-92,-700 C-120,-560 -110,-420 -80,-360 L80,-360 C110,-420 120,-560 92,-700z" fill="#08080b"/>')
     s.append('<ellipse cx="0" cy="-660" rx="72" ry="86" fill="#e8e4dc" stroke="#111" stroke-width="5"/>')
     s.append('<path d="M-80,-700 C-70,-770 70,-770 80,-700 C40,-730 10,-720 0,-700 C-10,-720 -40,-730 -80,-700z" fill="#08080b"/>')
     s.append('<ellipse cx="-26" cy="-668" rx="10" ry="12" fill="#111"/><ellipse cx="26" cy="-668" rx="10" ry="12" fill="#111"/>')
@@ -180,6 +190,7 @@ def ko_body(mask=True):
         s.append('<path d="M-60,-646 Q0,-662 60,-646 L52,-596 Q0,-578 -52,-596z" fill="#f4f4f0" stroke="#111" stroke-width="4"/>')
     else:
         s.append(f'<path d="M-70,-640 Q0,-600 70,-640" stroke="{KO_RED}" stroke-width="8" fill="none"/>')
+    s.append('<circle class="glow" cx="-24" cy="-670" r="3" fill="#fff"/><circle class="glow" cx="28" cy="-670" r="3" fill="#fff"/></g>')
     return "".join(s)
 
 
@@ -187,25 +198,32 @@ def ko_at(x, y, s, mask=True, extra=""):
     return f'<g transform="translate({x},{y}) scale({s})" {extra}>{ko_body(mask)}</g>'
 
 
-def ko_face(mask=True, mask_id=None, mouth_id=None):
-    """Big frontal face for the reveal, centred on (540,900)."""
+def ko_face(mask=True, mask_id=None, mouth_id=None, pre="kf"):
+    """Big frontal face for the reveal, centred on (540,900).
+    ids: {pre}br breathing wrapper, {pre}hd head (pivot 0,380), {pre}ey pupils, {pre}lid eyelids, mouth {pre}m"""
+    mouth_id = mouth_id or f"{pre}m"
     f = []
-    f.append('<g transform="translate(540,900)">')
+    f.append(f'<g transform="translate(540,900)"><g id="{pre}br">')
     # hair mass
     f.append('<path d="M-360,-260 C-420,200 -380,700 -330,1100 L330,1100 C380,700 420,200 360,-260 C300,-560 -300,-560 -360,-260z" fill="#060609"/>')
     # coat collar
     f.append(f'<path d="M-330,640 L-120,430 L0,560 L120,430 L330,640 L380,1100 L-380,1100z" fill="{KO_RED}" stroke="#2a0507" stroke-width="8"/>')
     f.append(f'<path d="M-120,430 L0,560 L120,430 L60,1100 L-60,1100z" fill="{KO_RED_D}"/>')
     # neck + face
+    f.append(f'<g id="{pre}hd">')
     f.append('<rect x="-70" y="300" width="140" height="200" fill="#d6d1c8"/>')
     f.append('<ellipse cx="0" cy="40" rx="250" ry="330" fill="#ebe7df" stroke="#111" stroke-width="10"/>')
+    f.append('<path d="M120,-200 C260,-60 250,200 150,330 C230,150 220,-40 120,-200z" fill="#b9b2a6" opacity=".35"/>')
     # bangs
     f.append('<path d="M-262,-30 C-250,-300 -120,-380 0,-380 C120,-380 250,-300 262,-30 L236,-30 L222,-84 L-222,-84 L-236,-30z" fill="#060609"/>')
     f.append('<path d="M-240,-20 C-290,200 -270,420 -250,520 L-200,520 C-220,380 -230,160 -200,0z M240,-20 C290,200 270,420 250,520 L200,520 C220,380 230,160 200,0z" fill="#060609"/>')
     # eyes: dark sockets, tiny pupils
     f.append('<ellipse cx="-95" cy="-10" rx="62" ry="50" fill="#3a2a30" opacity=".55"/><ellipse cx="95" cy="-10" rx="62" ry="50" fill="#3a2a30" opacity=".55"/>')
     f.append('<ellipse cx="-95" cy="-6" rx="40" ry="30" fill="#0b0b0f"/><ellipse cx="95" cy="-6" rx="40" ry="30" fill="#0b0b0f"/>')
-    f.append('<circle cx="-88" cy="-10" r="8" fill="#fff"/><circle cx="102" cy="-10" r="8" fill="#fff"/>')
+    f.append(f'<g id="{pre}ey"><circle cx="-95" cy="-6" r="13" fill="#5a0a0e"/><circle cx="95" cy="-6" r="13" fill="#5a0a0e"/>'
+             '<circle cx="-88" cy="-10" r="7" fill="#fff"/><circle cx="102" cy="-10" r="7" fill="#fff"/></g>')
+    f.append(f'<g id="{pre}lid"><ellipse cx="-95" cy="-6" rx="54" ry="40" fill="#e0dbd2" stroke="#111" stroke-width="6"/>'
+             '<ellipse cx="95" cy="-6" rx="54" ry="40" fill="#e0dbd2" stroke="#111" stroke-width="6"/></g>')
     f.append('<path d="M-150,-70 L-50,-56 M150,-70 L50,-56" stroke="#111" stroke-width="10" stroke-linecap="round"/>')
     # slit mouth (always drawn, hidden behind the mask until it slides off)
     mid = f' id="{mouth_id}"' if mouth_id else ""
@@ -224,7 +242,7 @@ def ko_face(mask=True, mask_id=None, mouth_id=None):
                  '<path d="M-235,30 Q0,-10 235,30 L210,250 Q0,320 -210,250z" fill="#f6f6f2" stroke="#111" stroke-width="9"/>'
                  '<path d="M-200,100 Q0,70 200,100 M-205,160 Q0,130 205,160 M-200,215 Q0,200 200,215" stroke="#cfcfc9" stroke-width="6" fill="none"/>'
                  '</g>')
-    f.append('</g>')
+    f.append('</g></g></g>')
     return "".join(f)
 
 
@@ -431,14 +449,14 @@ def creature(kind):
 
 
 _C = {
-    "orlok": ("orlok", "GRAF ORLOK", "GEFAHR: EXTREM", RED),
-    "clown": ("clown", "DER CLOWN", "GEFAHR: HOCH", "#9a5cff"),
-    "nonne": ("nonne", "DIE NONNE", "GEFAHR: EXTREM", RED),
-    "oma": ("oma", "DIE OMA", "GEFAHR: SCHWER", "#ff7a1a"),
-    "krampus": ("krampus", "KRAMPUS", "GEFAHR: HOCH", "#9a5cff"),
-    "hachi": ("hachi", "HACHISHAKUSAMA", "GEFAHR: EXTREM", RED),
+    "orlok": ("orlok", "DER BLUTGRAF", "GEFAHR: EXTREM", RED),
+    "clown": ("clown", "GRINSEFRATZE", "GEFAHR: HOCH", "#9a5cff"),
+    "nonne": ("nonne", "SCHWESTER QUAL", "GEFAHR: EXTREM", RED),
+    "oma": ("oma", "OMA KNOCHENBRECH", "GEFAHR: SCHWER", "#ff7a1a"),
+    "krampus": ("krampus", "DER KETTENBOCK", "GEFAHR: HOCH", "#9a5cff"),
+    "hachi": ("hachi", "DIE LANGE FRAU", "GEFAHR: EXTREM", RED),
     "empty": ("empty", "LEER", "NUR EIN TRAUM", "#f2c230"),
-    "ko": ("ko", "KUCHISAKE-ONNA", "GEFAHR: EXTREM", RED),
+    "ko": ("ko", "DIE SCHLITZFRAU", "GEFAHR: EXTREM", RED),
 }
 STRIP = ("orlok", "clown", "nonne", "oma", "krampus", "hachi", "clown", "nonne", "empty", "ko", "oma", "orlok")
 CAPSULES = [_C[k] for k in STRIP]
@@ -460,6 +478,7 @@ def capsule(i, kind, label, threat, col):
     o.append(f'<path d="M{cx-150},660 L{cx+150},660 L{cx+150},1380 L{cx-150},1380z" fill="url(#spot)" opacity=".5"/>')
     o.append(f'<ellipse cx="{cx}" cy="1345" rx="130" ry="22" fill="#000" opacity=".45"/>')
     o.append(f'<g transform="translate({cx},1340) scale({_SCALE.get(kind, 0.95)})"><g id="lunge{i}"><g id="bob{i}">{creature(kind)}</g></g></g>')
+    o.append(f'<rect id="cl{i}" x="{cx-150}" y="660" width="300" height="720" fill="#000" opacity="0"/>')
     # glass front with a highlight
     o.append(f'<path d="M{cx-150},660 L{cx-60},660 L{cx-150},900z" fill="#fff" opacity=".06"/>')
     o.append(f'<rect x="{cx-180}" y="1380" width="360" height="90" rx="8" fill="#14171e" stroke="#0a0b0f" stroke-width="6"/>')
@@ -482,6 +501,26 @@ def _ease(name, p):
         s = 1.6
         return 1 + (s + 1) * (p - 1) ** 3 + s * (p - 1) ** 2
     return p
+
+
+def head_motion(sel, pivot, t0, t1, rng, amp=18):
+    """creepy head motion: slow tilts broken up by jerky twitches (deterministic, non-overlapping)"""
+    o = f"{pivot[0]} {pivot[1]}"
+    t, ang = t0, 0.0
+    at(0, sel, rotation=0, svgOrigin=o)
+    while t < t1 - 0.4:
+        new = rng.uniform(-amp, amp)
+        if rng.random() < 0.45:
+            d = rng.uniform(0.6, 1.3)
+            d = min(d, t1 - t)
+            tween(t, sel, round(d, 3), ease="sine.inOut", rotation=round(new, 1), svgOrigin=o)
+        else:
+            j = [new + rng.uniform(-14, 14) for _ in range(2)]
+            for k, a in enumerate(j + [new]):
+                at(t + k * 0.045, sel, rotation=round(a, 1), svgOrigin=o)
+            d = 0.14
+        t += d + rng.uniform(0.15, 0.55)
+        ang = new
 
 
 def beacon(bid, x, y):
@@ -515,8 +554,8 @@ def intro():
     led = ['<g id="iled" opacity="0"><rect x="250" y="262" width="580" height="74" rx="10" fill="#050608" stroke="#3a3f4c" stroke-width="4"/>']
     for n in names:
         nid = "led_" + "".join(ch for ch in n if ch.isalnum())
-        colr = "#7cf2a4" if n == "LEER" else ("#ff4a3a" if n == "KUCHISAKE-ONNA" else "#ffb020")
-        led.append(f'<text id="{nid}" opacity="0" x="540" y="314" font-family="Montserrat" font-weight="900" font-size="40" '
+        colr = "#7cf2a4" if n == "LEER" else ("#ff4a3a" if n == "DIE SCHLITZFRAU" else "#ffb020")
+        led.append(f'<text id="{nid}" opacity="0" x="540" y="{314 if len(n) <= 12 else 311}" font-family="Montserrat" font-weight="900" font-size="{40 if len(n) <= 12 else 33}" '
                    f'letter-spacing="4" text-anchor="middle" fill="{colr}">{n}</text>')
     led.append('<rect x="254" y="266" width="572" height="66" rx="8" fill="url(#ledscan)" opacity=".5"/></g>')
     led = "".join(led)
@@ -587,13 +626,36 @@ def intro():
                 last_tick = t
             cur = i
 
-    # idle life in the capsules: breathing creatures, pulsing eyes
+    # life in the capsules: breathing, broken-doll head twitches, claws, tongue, flickering cell lights
     for i, c in enumerate(CAPSULES):
-        if c[0] == "empty":
+        kind = c[0]
+        if kind == "empty":
             continue
+        rng = random.Random(100 + i)
         t0, d = 0.05 * (i % 5), 0.45 + 0.05 * (i % 3)
-        tween(t0, f"#bob{i}", d, ease="sine.inOut", frm={"scaleY": 1, "transformOrigin": "50% 100%"},
-              scaleY=1.035, yoyo=True, repeat=int((VO - 0.4 - t0) / d) // 2 * 2 - 1)
+        rep_n = int((VO - 0.4 - t0) / d) // 2 * 2 - 1
+        if kind == "nonne":      # she floats
+            tween(t0, f"#bob{i}", 0.9, ease="sine.inOut", frm={"y": 0}, y=-26, yoyo=True, repeat=int((VO - 0.4 - t0) / 0.9) // 2 * 2 - 1)
+        else:
+            tween(t0, f"#bob{i}", d, ease="sine.inOut", frm={"scaleY": 1, "transformOrigin": "50% 100%"},
+                  scaleY=1.035, yoyo=True, repeat=rep_n)
+        hp, fp = A.PIVOT[kind]
+        head_motion(f"#cap{i} .hd", hp, 0.2 + rng.random() * 0.4, 6.15 if i == CAP_TARGET else VO - 0.5, rng,
+                    amp=34 if kind in ("clown", "oma") else 18)
+        if fp:
+            fx = f"#cap{i} .fx"
+            if kind == "orlok":   # claws flex
+                tween(t0, fx, 0.32, ease="power2.inOut", frm={"scaleY": 1, "svgOrigin": f"{fp[0]} {fp[1]}"}, scaleY=1.12,
+                      yoyo=True, repeat=int((VO - 0.5) / 0.32) // 2 * 2 - 1)
+            if kind == "oma":     # rolling pin raised, ready to strike
+                tween(t0 + 0.3, fx, 0.7, ease="power3.inOut", frm={"rotation": 0, "svgOrigin": f"{fp[0]} {fp[1]}"}, rotation=-28,
+                      yoyo=True, repeat=int((VO - 1.0) / 0.7) // 2 * 2 - 1)
+            if kind == "krampus": # tongue lashes
+                tween(t0, fx, 0.18, ease="sine.inOut", frm={"scaleY": 1, "skewX": 0, "svgOrigin": f"{fp[0]} {fp[1]}"}, scaleY=1.35, skewX=14,
+                      yoyo=True, repeat=int((VO - 0.5) / 0.18) // 2 * 2 - 1)
+        for _ in range(3):
+            tf = 0.8 + rng.random() * 5.0
+            flicker(f"#cl{i}", tf, [(0, .75), (.05, 0), (.1, .55), (.17, 0)])
     tween(0, f"#{sid} .glow", 0.25, ease="sine.inOut", frm={"opacity": 1}, opacity=0.25, yoyo=True, repeat=23)
 
     # rotating red alarm beacons once the wheel spins
@@ -619,6 +681,11 @@ def intro():
     at(6.25, "#ib2o", opacity=0)
     for k, dx in enumerate((24, -20, 16, -12, 8, -4, 2, 0)):
         at(6.27 + k * 0.035, f"#{sid}", x=dx, y=-dx // 2)
+    hsel = f"#cap{CAP_TARGET} .hd"
+    hp = A.PIVOT["ko"][0]
+    for k, r in enumerate((-16, 12, -6, 8)):
+        at(6.25 + k * 0.05, hsel, rotation=r, svgOrigin=f"{hp[0]} {hp[1]}")
+    tween(6.5, hsel, 1.3, ease="sine.inOut", rotation=14)
     tween(6.25, f"#lunge{CAP_TARGET}", 0.35, ease="back.out(3)", frm={"scale": 1, "transformOrigin": "50% 100%"}, scale=1.12)
     tween(6.25, f"#{sid}c", 1.5, ease="power2.inOut", frm={"scale": 1, "y": 0}, scale=1.32, y=-120)
     scenes.append(f'<div id="inamec" class="clip" data-start="6.45" data-duration="{VO - 6.45}" data-track-index="2">{svg(name_svg())}</div>')
@@ -632,8 +699,8 @@ def intro():
 
 def name_svg():
     return ('<g id="iname" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-            f'<text x="540" y="1690" font-size="96" fill="{RED}" stroke="#000" stroke-width="4" paint-order="stroke">KUCHISAKE-ONNA</text>'
-            '<text x="540" y="1760" font-size="40" fill="#fff" letter-spacing="3" stroke="#000" stroke-width="3" paint-order="stroke">DIE FRAU MIT DEM SCHLITZMUND</text></g>')
+            f'<text x="540" y="1690" font-size="92" fill="{RED}" stroke="#000" stroke-width="4" paint-order="stroke">DIE SCHLITZFRAU</text>'
+            '<text x="540" y="1756" font-size="34" fill="#fff" letter-spacing="2" stroke="#000" stroke-width="3" paint-order="stroke">KUCHISAKE-ONNA · SIE FRAGT NUR EINMAL</text></g>')
 
 
 # ----------------------------------------------------------------- HUD + captions
@@ -673,24 +740,27 @@ def captions():
         groups.append(cur)
     html = []
     for gi, g in enumerate(groups):
-        start = v(g[0]["start"])
-        nxt = v(groups[gi + 1][0]["start"]) if gi + 1 < len(groups) else TOTAL - 0.5
-        end = min(nxt, v(g[-1]["end"]) + 0.6)
+        # words carry German-take times: film time = VO + t (v() is only for English-take times)
+        start = round(VO + g[0]["start"] - 0.04, 3)
+        nxt = round(VO + groups[gi + 1][0]["start"] - 0.04, 3) if gi + 1 < len(groups) else TOTAL - 0.5
+        end = min(nxt, round(VO + g[-1]["end"] + 0.45, 3))
         if gi + 1 == len(groups):
             end = TOTAL - 0.5
         red_done = False
         parts = []
-        for w in g:
+        cid = f"cap_{gi}"
+        for wi, w in enumerate(g):
             t = w["text"].upper().replace('"', "")
             key = w["text"].lower().replace("...", "").strip('".,?!:\u201c\u201d\u2026')
+            cls = ""
             if (not red_done) and key in HIGHLIGHT:
-                parts.append(f'<span class="r">{t}</span>'); red_done = True
-            else:
-                parts.append(t)
+                cls = ' class="r"'; red_done = True
+            parts.append(f'<b id="{cid}w{wi}"{cls}>{t}</b>')
+            # each word pops in exactly when it is spoken
+            wt = max(start, round(VO + w["start"] - 0.03, 3))
+            tween(wt, f"#{cid}w{wi}", 0.1, frm={"scale": 0.7, "opacity": 0}, scale=1, opacity=1)
         text = " ".join(parts)
-        cid = f"cap_{gi}"
         html.append(f'<div id="{cid}" class="clip cap" data-start="{start}" data-duration="{round(end-start,3)}" data-track-index="4"><span>{text}</span></div>')
-        tween(start, f"#{cid} span", 0.12, frm={"scale": 0.82, "opacity": 0}, scale=1, opacity=1)
     return "".join(html)
 
 
@@ -698,6 +768,39 @@ def captions():
 def blink_in(sid, t, dur=0.6):
     """eyes opening: black lids part"""
     pass
+
+
+def ko_head(sel, t0, t1, seed, amp=14):
+    head_motion(sel, A.PIVOT["ko"][0], t0, t1, random.Random(seed), amp=amp)
+
+
+def face_life(pre, t0, t1, seed, tilt=0, twitch=False, blink=None):
+    """make the big face feel alive: breathing, slow head tilt, twitches, darting pupils, a slow blink"""
+    rng = random.Random(seed)
+    dur = t1 - t0
+    n = max(1, int(dur / 0.9) // 2 * 2 - 1)
+    tween(t0, f"#{pre}br", round(dur / (n + 1), 3), ease="sine.inOut", frm={"scale": 1, "svgOrigin": "0 600"}, scale=1.018,
+          yoyo=True, repeat=n)
+    o = "0 380"
+    at(t0, f"#{pre}lid", scaleY=0, transformOrigin="50% 0%")
+    if twitch:
+        t, k = t0 + 0.3, 0
+        at(t0, f"#{pre}hd", rotation=0, svgOrigin=o)
+        while t < t1 - 0.6:
+            a = tilt * (0.5 + 0.5 * (k % 2)) + rng.uniform(-3, 3)
+            for j, b in enumerate((a + rng.uniform(-6, 6), a)):
+                at(t + j * 0.05, f"#{pre}hd", rotation=round(b, 1), svgOrigin=o)
+            t += rng.uniform(0.5, 1.0); k += 1
+    else:
+        tween(t0, f"#{pre}hd", round(dur, 3), ease="sine.inOut", frm={"rotation": 0, "svgOrigin": o}, rotation=tilt)
+    # pupils dart (sets only, so they snap like an animal's)
+    t = t0 + 0.25
+    while t < t1 - 0.3:
+        at(t, f"#{pre}ey", x=round(rng.uniform(-14, 14)), y=round(rng.uniform(-6, 6)))
+        t += rng.uniform(0.35, 0.8)
+    if blink and blink < t1 - 0.5:
+        tween(blink, f"#{pre}lid", 0.16, ease="power2.in", scaleY=1)
+        tween(blink + 0.3, f"#{pre}lid", 0.35, ease="power1.out", late=True, scaleY=0)
 
 
 def build_story():
@@ -758,6 +861,7 @@ def build_story():
     scene(v(38.5), v(41.2), road("rj", lit=(1, 1, 1, 1, 0, 0), woman=2), cam=(1.1, 1.45), origin="45% 47%")
     at(v(38.5), "#rjW", opacity=0)
     flicker("#rjW", v(39.9), [(0, .7), (.06, 0), (.12, 1)])
+    ko_head("#rjW .hd", v(40.1), v(41.2), 11)
     # 18. long red coat, white mask (tilt up the figure)
     s = scene(v(41.2), v(44.8), road("rk", lit=(1, 1, 1, 1, 0, 0), woman=2), cam=None,
               origin="0% 0%")
@@ -767,8 +871,12 @@ def build_story():
     sc = 4.2
     tl.append(f'tl.fromTo("#{s}c",{{scale:{sc},x:{540-fx*sc},y:{1100-(fy-120)*sc}}},'
               f'{{x:{540-fx*sc},y:{900-(fy-270)*sc},duration:3.6,ease:"power1.inOut"}},{v(41.2)});')
+    ko_head("#rkW .hd", v(41.2), v(44.8), 12)
     # 19. she doesn't move
     scene(v(44.8), v(46.3), road("rl", lit=(1, 1, 1, 1, 0, 0), woman=2), cam=(1.6, 1.66), origin="44% 46%")
+    at(v(44.8), "#rlW .hd", rotation=16, svgOrigin="0 -585")
+    for k, r in enumerate((24, 8, 18)):
+        at(v(45.6) + k * 0.05, "#rlW .hd", rotation=r, svgOrigin="0 -585")
     # 20. you blink
     s = scene(v(46.3), v(47.3), closeup("neutral", road("rm", lit=(1, 1, 1, 1, 0, 0))) +
               '<rect id="bT" width="1080" height="960" y="-980" fill="#000"/><rect id="bB" y="1940" width="1080" height="960" fill="#000"/>',
@@ -778,12 +886,14 @@ def build_story():
     # 21. three: she's under the second light now
     scene(v(47.3), v(49.9), road("rn", lit=(1, 1, 1, 0, 0, 0), woman=1), cam=(1.35, 1.5), origin="38% 52%", shake=True)
     flicker("#rnL3", v(47.3), [(0, 1), (.08, 0)])
+    ko_head("#rnW .hd", v(47.4), v(49.9), 13, amp=26)
     # 22. you look down, your phone dies
     scene(v(49.9), v(52.4), phone("pb", pct="1%", time="23:59"), cam=(1.08, 1.18), origin="50% 40%")
     flicker("#pbscr", v(51.5), [(0, .3), (.06, 1), (.12, .1), (.2, .8), (.28, 0)])
     # 23. two. one.
     scene(v(52.4), v(53.25), road("ro", lit=(1, 1, 1, 0, 0, 0), woman=1), cam=(1.5, 1.55), origin="38% 52%", shake=True)
     flicker("#roL2", v(52.5), [(0, .3), (.06, 0)])
+    at(v(52.4), "#roW .hd", rotation=-30, svgOrigin="0 -585")
     scene(v(53.25), v(54.2), road("rp", lit=(1, 1, 0, 0, 0, 0)), cam=(1.7, 1.75), origin="45% 55%", shake=True)
     flicker("#rpL1", v(53.28), [(0, .3), (.06, 0)])
     at(v(53.25), "#rpL0", opacity=1)
@@ -799,12 +909,16 @@ def build_story():
     scene(v(59.7), v(62.4), hand_on_shoulder("ho"), cam=(1.0, 1.12), origin="70% 40%", shake=True)
     tween(v(60.3), "#hoh", 1.3, ease="power2.out", frm={"x": 420, "y": -380}, x=0, y=0)
     # 27. she leans in close
-    scene(v(62.4), v(64.0), red_bg() + ko_face(True), cam=(0.9, 1.05), origin="50% 45%", pan=(380, 0, 0, 0))
+    scene(v(62.4), v(64.0), red_bg() + ko_face(True, pre="fa"), cam=(0.9, 1.05), origin="50% 45%", pan=(380, 0, 0, 0))
+    face_life("fa", v(62.4), v(64.0), 21, tilt=-8, blink=v(63.1))
     # 28. the mask slides off
-    scene(v(64.0), v(65.8), red_bg() + ko_face(True, mask_id="km"), cam=(1.1, 1.15), origin="50% 50%")
+    scene(v(64.0), v(65.8), red_bg() + ko_face(True, mask_id="km", pre="fb"), cam=(1.1, 1.15), origin="50% 50%")
+    face_life("fb", v(64.0), v(65.8), 22, tilt=6)
     tween(v(64.6), "#km", 0.9, ease="power2.in", frm={"y": 0, "rotation": 0, "svgOrigin": "540 1000"}, y=1300, rotation=-14)
     # 29. her smile goes all the way to her ears
-    scene(v(65.8), v(69.0), red_bg() + ko_face(False), cam=(1.15, 1.45), origin="50% 52%", shake=True)
+    scene(v(65.8), v(69.0), red_bg() + ko_face(False, pre="fc"), cam=(1.15, 1.45), origin="50% 52%", shake=True)
+    face_life("fc", v(65.8), v(69.0), 23, tilt=-7, twitch=True, blink=v(67.9))
+    tween(v(65.8), "#fcm", 2.6, ease="power2.out", frm={"scaleX": 0.82, "scaleY": 0.9, "svgOrigin": "0 100"}, scaleX=1.08, scaleY=1.06)
     # 30. the rest of the words on the glass
     scene(v(69.0), v(74.5), glass("gd", reveal=True), cam=(1.2, 1.34), origin="50% 55%")
     tween(v(69.0), "#gdtorch", 2.5, ease="sine.inOut", frm={"y": 0}, y=460)
@@ -812,7 +926,9 @@ def build_story():
     tween(v(72.56), "#gdr1", 0.4, opacity=1)
     tween(v(73.2), "#gdr2", 0.35, frm={"opacity": 0, "scale": 1.25, "svgOrigin": "540 1130"}, opacity=1, scale=1)
     # 31. "Am I pretty?" - hold on her face, then cut
-    scene(v(74.5), TOTAL - 0.4, red_bg() + ko_face(False), cam=(1.55, 1.8), origin="50% 52%", shake=True)
+    scene(v(74.5), TOTAL - 0.4, red_bg() + ko_face(False, pre="fd"), cam=(1.55, 1.8), origin="50% 52%", shake=True)
+    face_life("fd", v(74.5), TOTAL - 0.4, 24, tilt=9, twitch=True, blink=v(74.5) + 2.2)
+    tween(v(74.5), "#fdm", 2.6, ease="sine.inOut", frm={"scaleX": 0.95, "svgOrigin": "0 100"}, scaleX=1.1)
 
 
 # ----------------------------------------------------------------- assemble
@@ -840,6 +956,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  color:#fff;text-transform:uppercase;-webkit-text-stroke:3px #000;paint-order:stroke fill;
  text-shadow:0 5px 0 #000,0 0 18px rgba(0,0,0,.8)}
 .cap .r{color:#ff2a2a}
+.cap b{display:inline-block;font-weight:900}
 """
 
 

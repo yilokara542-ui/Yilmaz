@@ -178,7 +178,7 @@ def orlok():
             + "".join(f'<circle cx="{s*22}" cy="{-470 + k*48}" r="6" fill="#55555f"/>' for k in range(8) for s in (-1, 1)) +
             '<path d="M-60,-530 Q-120,-560 -96,-470 L-82,-520z M60,-530 Q120,-560 96,-470 L82,-520z" fill="#16161c"/>'
             '<path d="M-14,-540 L-10,-570 L10,-570 L14,-540z" fill="#cfcbb8"/>'
-            '<path d="M-54,-600 C-58,-700 58,-700 54,-600 C52,-560 30,-540 0,-538 C-30,-540 -52,-560 -54,-600z" fill="#d6d2bf" stroke="#111" stroke-width="5"/>'
+            '<g class="hd"><path d="M-54,-600 C-58,-700 58,-700 54,-600 C52,-560 30,-540 0,-538 C-30,-540 -52,-560 -54,-600z" fill="#d6d2bf" stroke="#111" stroke-width="5"/>'
             '<path d="M-52,-630 L-98,-690 L-48,-600z M52,-630 L98,-690 L48,-600z" fill="#cdc8b4" stroke="#111" stroke-width="4"/>'
             '<path d="M-42,-640 Q-24,-650 -8,-636 M8,-636 Q24,-650 42,-640" stroke="#111" stroke-width="7" fill="none"/>'
             '<ellipse cx="-24" cy="-622" rx="13" ry="10" fill="#1a1414"/><ellipse cx="24" cy="-622" rx="13" ry="10" fill="#1a1414"/>'
@@ -186,12 +186,12 @@ def orlok():
             '<path d="M0,-622 Q8,-590 -4,-576 Q4,-572 8,-578" stroke="#111" stroke-width="4" fill="none"/>'
             '<path d="M-14,-562 Q0,-568 14,-562" stroke="#3a2020" stroke-width="4" fill="none"/>'
             '<rect x="-8" y="-564" width="6" height="16" fill="#f4f0e0"/><rect x="2" y="-564" width="6" height="16" fill="#f4f0e0"/>'
-            '<path d="M-40,-610 Q-46,-560 -30,-548 M40,-610 Q46,-560 30,-548" stroke="#a8a390" stroke-width="3" fill="none"/>'
+            '<path d="M-40,-610 Q-46,-560 -30,-548 M40,-610 Q46,-560 30,-548" stroke="#a8a390" stroke-width="3" fill="none"/></g>'
             # claws raised in front of the chest
-            + "".join(f'<path d="M{sx*40},-420 C{sx*(46+k*8)},-470 {sx*(50+k*10)},-520 {sx*(58+k*12)},-560" stroke="#d6d2bf" stroke-width="7" fill="none" stroke-linecap="round"/>'
+            '<g class="fx">' + "".join(f'<path d="M{sx*40},-420 C{sx*(46+k*8)},-470 {sx*(50+k*10)},-520 {sx*(58+k*12)},-560" stroke="#d6d2bf" stroke-width="7" fill="none" stroke-linecap="round"/>'
                       f'<path d="M{sx*(58+k*12)},-560 l{sx*6},-14" stroke="#3a3428" stroke-width="5" stroke-linecap="round"/>'
                       for sx in (-1, 1) for k in range(4)) +
-            '<ellipse cx="-42" cy="-412" rx="18" ry="14" fill="#d6d2bf"/><ellipse cx="42" cy="-412" rx="18" ry="14" fill="#d6d2bf"/>')
+            '<ellipse cx="-42" cy="-412" rx="18" ry="14" fill="#d6d2bf"/><ellipse cx="42" cy="-412" rx="18" ry="14" fill="#d6d2bf"/></g>')
 
 
 def clown():
@@ -208,13 +208,13 @@ def clown():
             # yellow ruff
             + "".join(f'<circle cx="{-96 + k*24}" cy="{-500 + (6 if k % 2 else 0)}" r="20" fill="#f2c230" stroke="#111" stroke-width="3"/>' for k in range(9)) +
             # head
-            '<ellipse cx="0" cy="-590" rx="62" ry="74" fill="#f6f4ee" stroke="#111" stroke-width="5"/>'
+            '<g class="hd"><ellipse cx="0" cy="-590" rx="62" ry="74" fill="#f6f4ee" stroke="#111" stroke-width="5"/>'
             '<path d="M-60,-620 C-120,-680 -130,-560 -70,-580 C-120,-560 -110,-520 -60,-560z M60,-620 C120,-680 130,-560 70,-580 C120,-560 110,-520 60,-560z" fill="#3fbf5a" stroke="#111" stroke-width="4"/>'
             '<path d="M-36,-640 L-22,-600 L-36,-560 L-50,-600z M36,-640 L50,-600 L36,-560 L22,-600z" fill="#141018"/>'
             '<circle class="glow" cx="-36" cy="-602" r="6" fill="#ff3b30"/><circle class="glow" cx="36" cy="-602" r="6" fill="#ff3b30"/>'
             '<circle cx="0" cy="-580" r="14" fill="#e0241b" stroke="#111" stroke-width="3"/>'
             '<path d="M-52,-560 Q0,-500 52,-560 Q0,-530 -52,-560z" fill="#b5121b" stroke="#111" stroke-width="4"/>'
-            + "".join(f'<path d="M{-40 + k*10},-556 l5,12 l5,-12z" fill="#fff"/>' for k in range(8)))
+            + "".join(f'<path d="M{-40 + k*10},-556 l5,12 l5,-12z" fill="#fff"/>' for k in range(8)) + '</g>')
 
 
 def nun():
@@ -222,13 +222,13 @@ def nun():
     return ('<path d="M-70,-560 C-120,-420 -150,-180 -150,0 L150,0 C150,-180 120,-420 70,-560 Q0,-600 -70,-560z" fill="#121216" stroke="#000" stroke-width="5"/>'
             '<path d="M-150,0 C-120,-60 -100,-40 -80,0 M150,0 C120,-60 100,-40 80,0" stroke="#24242c" stroke-width="5" fill="none"/>'
             '<path d="M-86,-640 C-96,-520 -110,-470 -120,-420 L120,-420 C110,-470 96,-520 86,-640 Q0,-700 -86,-640z" fill="#0b0b0e"/>'
-            '<path d="M-58,-640 C-62,-580 -52,-530 -40,-510 L40,-510 C52,-530 62,-580 58,-640 Q0,-664 -58,-640z" fill="#f1efe9" stroke="#111" stroke-width="4"/>'
+            '<g class="hd"><path d="M-58,-640 C-62,-580 -52,-530 -40,-510 L40,-510 C52,-530 62,-580 58,-640 Q0,-664 -58,-640z" fill="#f1efe9" stroke="#111" stroke-width="4"/>'
             '<path d="M-46,-626 C-48,-580 -36,-546 0,-536 C36,-546 48,-580 46,-626 Q0,-640 -46,-626z" fill="#c9c4bd"/>'
             '<path d="M-30,-620 l10,26 l-6,18 M24,-628 l-8,30" stroke="#6d665e" stroke-width="3" fill="none"/>'
             '<ellipse cx="-20" cy="-598" rx="13" ry="11" fill="#0b0b0e"/><ellipse cx="20" cy="-598" rx="13" ry="11" fill="#0b0b0e"/>'
             '<circle class="glow" cx="-20" cy="-598" r="5" fill="#ff3b30"/><circle class="glow" cx="20" cy="-598" r="5" fill="#ff3b30"/>'
             '<path d="M-22,-562 Q0,-546 22,-562 L18,-556 L12,-560 L6,-552 L0,-560 L-6,-552 L-12,-560 L-18,-556z" fill="#1a0a0c" stroke="#3a1a1a" stroke-width="2"/>'
-            '<path d="M-58,-640 H58" stroke="#f1efe9" stroke-width="12"/>'
+            '<path d="M-58,-640 H58" stroke="#f1efe9" stroke-width="12"/></g>'
             # rosary
             + "".join(f'<circle cx="{-46 + k*10}" cy="{-500 + abs(k-4.5)*-6 + 60}" r="4" fill="#8a7d62"/>' for k in range(10)) +
             '<path d="M0,-428 V-388 M-12,-414 H12" stroke="#8a7d62" stroke-width="6"/>'
@@ -244,18 +244,18 @@ def granny_type():
             '<path d="M-90,-20 h50 v18 h-56z M40,-20 h50 l6,18 h-56z" fill="#6a4c3a" stroke="#111" stroke-width="4"/>'
             '<path d="M-70,-450 L-130,-300 L-110,-290 L-60,-400z" fill="#a98089" stroke="#111" stroke-width="4"/>'
             '<ellipse cx="-122" cy="-292" rx="16" ry="14" fill="#e6dccf" stroke="#111" stroke-width="3"/>'
-            '<path d="M70,-450 L130,-560 L150,-548 L86,-420z" fill="#a98089" stroke="#111" stroke-width="4"/>'
+            '<g class="fx"><path d="M70,-450 L130,-560 L150,-548 L86,-420z" fill="#a98089" stroke="#111" stroke-width="4"/>'
             '<rect x="118" y="-680" width="26" height="150" rx="10" fill="#b07a47" stroke="#111" stroke-width="4" transform="rotate(18 131 -605)"/>'
-            '<ellipse cx="138" cy="-556" rx="16" ry="14" fill="#e6dccf" stroke="#111" stroke-width="3"/>'
+            '<ellipse cx="138" cy="-556" rx="16" ry="14" fill="#e6dccf" stroke="#111" stroke-width="3"/></g>'
             # head (bent forward), bun, glasses
-            '<circle cx="-10" cy="-596" r="30" fill="#bfbcb6" stroke="#111" stroke-width="4"/>'
+            '<g class="hd"><circle cx="-10" cy="-596" r="30" fill="#bfbcb6" stroke="#111" stroke-width="4"/>'
             '<path d="M-58,-540 C-60,-610 40,-620 42,-546 C40,-500 20,-474 -8,-472 C-38,-474 -56,-500 -58,-540z" fill="#e2d9cc" stroke="#111" stroke-width="5"/>'
             '<path d="M-60,-552 C-60,-600 40,-610 44,-552 C20,-580 -30,-580 -60,-552z" fill="#c9c6c0" stroke="#111" stroke-width="3"/>'
             '<circle cx="-28" cy="-530" r="15" fill="#f4f8ff" stroke="#2a2a2a" stroke-width="4"/><circle cx="14" cy="-530" r="15" fill="#f4f8ff" stroke="#2a2a2a" stroke-width="4"/>'
             '<path d="M-13,-530 H-1" stroke="#2a2a2a" stroke-width="4"/>'
             '<circle class="glow" cx="-28" cy="-530" r="5" fill="#0d0d10"/><circle class="glow" cx="14" cy="-530" r="5" fill="#0d0d10"/>'
             '<path d="M-36,-494 Q-8,-480 22,-494" stroke="#5a2a2a" stroke-width="4" fill="none"/>'
-            '<path d="M-44,-508 l8,4 M30,-508 l-8,4 M-40,-552 q10,-4 20,0" stroke="#9a8f80" stroke-width="3" fill="none"/>')
+            '<path d="M-44,-508 l8,4 M30,-508 l-8,4 M-40,-552 q10,-4 20,0" stroke="#9a8f80" stroke-width="3" fill="none"/></g>')
 
 
 def krampus():
@@ -268,25 +268,26 @@ def krampus():
             '<path d="M-120,-430 Q20,-300 120,-200 M-120,-280 Q0,-360 110,-420" stroke="#8d8f96" stroke-width="10" stroke-dasharray="16 6" fill="none"/>'
             '<path d="M100,-450 L150,-280 L132,-272 L86,-390z M-100,-450 L-150,-280 L-132,-272 L-86,-390z" fill="#4a2e1e" stroke="#111" stroke-width="4"/>'
             + "".join(f'<path d="M{-150 + k*4},-270 L{-176 + k*10},-140" stroke="#6b5136" stroke-width="4"/>' for k in range(6)) +
-            '<ellipse cx="0" cy="-560" rx="62" ry="70" fill="#5a2c22" stroke="#111" stroke-width="5"/>'
+            '<g class="hd"><ellipse cx="0" cy="-560" rx="62" ry="70" fill="#5a2c22" stroke="#111" stroke-width="5"/>'
             '<path d="M-40,-610 C-110,-660 -130,-740 -90,-790 C-100,-720 -70,-680 -24,-630z M40,-610 C110,-660 130,-740 90,-790 C100,-720 70,-680 24,-630z" fill="#2b2420" stroke="#111" stroke-width="4"/>'
             '<path d="M-32,-588 L-8,-576 M32,-588 L8,-576" stroke="#111" stroke-width="6"/>'
             '<ellipse cx="-22" cy="-566" rx="12" ry="9" fill="#ffd23f"/><ellipse cx="22" cy="-566" rx="12" ry="9" fill="#ffd23f"/>'
             '<rect class="glow" x="-24" y="-574" width="4" height="16" fill="#111"/><rect class="glow" x="20" y="-574" width="4" height="16" fill="#111"/>'
             '<path d="M-30,-520 Q0,-500 30,-520 L24,-510 Q0,-496 -24,-510z" fill="#1a0a08"/>'
-            '<path d="M-6,-506 C-10,-470 10,-440 0,-400 C18,-440 16,-480 8,-506z" fill="#c22a3a" stroke="#5a0f18" stroke-width="3"/>'
-            '<path d="M-26,-516 l4,12 l4,-12 M18,-516 l4,12 l4,-12" fill="#f4f0e0"/>')
+            '<path class="fx" d="M-6,-506 C-10,-470 10,-440 0,-400 C18,-440 16,-480 8,-506z" fill="#c22a3a" stroke="#5a0f18" stroke-width="3"/>'
+            '<path d="M-26,-516 l4,12 l4,-12 M18,-516 l4,12 l4,-12" fill="#f4f0e0"/></g>')
 
 
 def hachi():
     return ('<path d="M-70,-40 L-110,-560 Q0,-600 110,-560 L70,-40z" fill="#eeeeea" stroke="#111" stroke-width="6"/>'
             '<path d="M-60,-560 C-90,-450 -80,-360 -60,-300 L60,-300 C80,-360 90,-450 60,-560z" fill="#0b0b0f"/>'
-            '<ellipse cx="0" cy="-610" rx="56" ry="66" fill="#e8e4dc" stroke="#111" stroke-width="5"/>'
+            '<g class="hd"><ellipse cx="0" cy="-610" rx="56" ry="66" fill="#e8e4dc" stroke="#111" stroke-width="5"/>'
             '<ellipse cx="-20" cy="-616" rx="9" ry="12" fill="#111"/><ellipse cx="20" cy="-616" rx="9" ry="12" fill="#111"/>'
+            '<circle class="glow" cx="-20" cy="-616" r="3" fill="#ff3b30"/><circle class="glow" cx="20" cy="-616" r="3" fill="#ff3b30"/>'
             '<path d="M-14,-582 Q0,-576 14,-582" stroke="#111" stroke-width="4" fill="none"/>'
             '<ellipse cx="0" cy="-660" rx="150" ry="26" fill="#f4f4f0" stroke="#111" stroke-width="5"/>'
             '<path d="M-60,-662 Q0,-760 60,-662z" fill="#f4f4f0" stroke="#111" stroke-width="5"/>'
-            '<path d="M-56,-620 C-70,-520 -60,-460 -50,-440 M56,-620 C70,-520 60,-460 50,-440" stroke="#0b0b0f" stroke-width="22"/>'
+            '<path d="M-56,-620 C-70,-520 -60,-460 -50,-440 M56,-620 C70,-520 60,-460 50,-440" stroke="#0b0b0f" stroke-width="22"/></g>'
             '<path d="M-30,-40 V0 M30,-40 V0" stroke="#111" stroke-width="14"/>')
 
 
@@ -295,3 +296,15 @@ def empty():
             '<path d="M-44,-70 q12,8 24,0 M20,-70 q12,8 24,0" stroke="#111" stroke-width="5" fill="none"/>'
             '<text x="80" y="-150" font-family="Montserrat" font-weight="900" font-size="44" fill="#f3ead2">z</text>'
             '<text x="112" y="-196" font-family="Montserrat" font-weight="900" font-size="30" fill="#f3ead2">z</text>')
+
+
+# pivot points (creature-local) for the head ("hd") and the extra part ("fx")
+PIVOT = {
+    "orlok": ((0, -545), (0, -410)),
+    "clown": ((0, -520), None),
+    "nonne": ((0, -520), None),
+    "oma": ((-8, -478), (80, -440)),
+    "krampus": ((0, -500), (0, -506)),
+    "hachi": ((0, -560), None),
+    "ko": ((0, -585), None),
+}

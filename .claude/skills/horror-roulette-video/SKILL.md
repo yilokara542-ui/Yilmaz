@@ -50,6 +50,8 @@ Festgelegt mit Video 02: Serientitel `[FB]` deutsch **„GRUSEL ZIEHUNG“** (we
 - Erlaubt: gemeinfreie Filmfiguren (z. B. Graf Orlok aus *Nosferatu* 1922), Folklore/Urban Legends (Krampus, Hachishakusama, Kuchisake-onna, Wendigo …) und **eigene Archetypen** im Geist bekannter Figuren: „DER CLOWN“ (grüne Haare, lila-schwarz gestreift, gelbe Halskrause), „DIE NONNE“ (dämonisch, rote Augen), „DIE OMA“ (Nachthemd, Brille, Nudelholz).
 - Verboten: geschützte Figuren 1:1 oder erkennbar nachgebaut (Pennywise, Valak/The Nun, Granny, Freddy, Chucky, Five-Nights-Figuren …). Auf einem monetarisierten Account drohen Copyright-Strikes und Verlust der Creator Rewards. Merkmale, an denen man das Original eindeutig erkennt (orange Haare + silberner Anzug + Ballon, gelbe Augen der Nonne usw.), weglassen.
 - Figuren in `art.py` zeichnen, mit Schattierung und leuchtenden Augen (Klasse `glow`).
+- `[FB]` **Jedes Monster bekommt einen gruseligen deutschen Namen** (nicht den Filmnamen, nicht „DIE OMA“), kurz genug für Schild und LED-Anzeige (≤ 16 Zeichen). Aktuelle Namen: DER BLUTGRAF, GRINSEFRATZE, SCHWESTER QUAL, OMA KNOCHENBRECH, DER KETTENBOCK, DIE LANGE FRAU, DIE SCHLITZFRAU. Der Legenden-Name darf in die Unterzeile („KUCHISAKE-ONNA · SIE FRAGT NUR EINMAL“).
+- `[FB]` **Monster gruselig und lebendig animieren, nie still:** Kopf als eigene Gruppe (`hd`, Drehpunkt am Hals in `art.PIVOT`) mit langsamen Neigungen, unterbrochen von ruckartigen „kaputte-Puppe“-Zuckern; Atmen; ein typisches Extra-Teil (`fx`): Krallen beugen sich, Nudelholz hebt sich zum Schlag, Zunge peitscht; die Nonne schwebt; Zellenlicht flackert. In der Geschichte: Kopf neigt sich ruckartig, Pupillen springen, langsames Blinzeln, das Gesicht atmet, das Schlitzlächeln zieht sich in die Breite. Neigungen ≤ 15°, sonst sieht es kaputt statt gruselig aus.
 
 `[FB]` **Intro-Animation (Pflicht-Ablauf, 8 s):** Hallenlichter klacken nacheinander an (0–0,5 s) → Titel knallt mit Wackler rein → LED-Anzeige oben zeigt live den Namen unter dem Zeiger → Glücksrad mit horizontaler Bewegungsunschärfe, Zeiger tickt bei jeder Zelle, rote Rundumleuchten drehen sich, Kreaturen atmen/wippen, Augen pulsieren → grüner Blitz + „NUR EIN TRAUM?“ beim Fast-Stopp auf LEER → roter Glitch, Rad rutscht eine Zelle weiter → Boom: Weißblitz, Spot, Kamerawackler, Kreatur springt nach vorn, Name knallt mit Wackler rein.
 
@@ -74,7 +76,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 4. Untertitel (Text auf dem Bild)
 
-- **1–4 Wörter pro Einblendung**, wechselt ca. jede 0,7–1,2 s, synchron zur Stimme. Ganzer Text in GROSSBUCHSTABEN, fett, serifenlos, weiß mit dünnem schwarzem Rand/Schatten.
+- **1–4 Wörter pro Einblendung**, wechselt ca. jede 0,7–1,2 s, synchron zur Stimme. `[FB]` **Jedes Wort erscheint genau in dem Moment, in dem es gesprochen wird** (Wort-Zeitstempel aus der Transkription der fertigen Stimme, keine Umrechnung). Regie-Tags in eckigen Klammern (z. B. „[flüsternd]“) gehören nie in die Untertitel. Ganzer Text in GROSSBUCHSTABEN, fett, serifenlos, weiß mit dünnem schwarzem Rand/Schatten.
 - Position: unteres Drittel, mittig, ca. 75–80 % Bildhöhe. Nie verdeckt von TikTok-UI (rechte Spalte frei lassen).
 - **1 Schlüsselwort pro Einblendung in Rot** (Gefahr, Ort, Sinneseindruck): „OLD **FENCE** POST“, „ONE **WINDOW LIT**“, „**RED** PAPER“, „HER **ELBOWS**“. Farbe passend zum Inhalt ist erlaubt („OR **BLUE** PAPER?“ in Blau).
 - Zitate/gelesene Schrift in Anführungszeichen: „"TAPPING DON'T RUN"“.
@@ -121,6 +123,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - **Blender wird nicht gebraucht:** Der Stil ist flach 2D, SVG in HyperFrames reicht und ist schneller zu ändern. Blender nur, wenn echte 3D-Kamerafahrten durch Räume gewünscht sind.
 - **Stimme:** ElevenLabs `eleven_v4`, deutsche Stimme „Viktor – Audiobook Narrator“ (voice_id `UWIS1FSyElVr3TaO2JYD`, tief, Thriller). Erste Zeile mit `[ruhig, leise, langsame Horror-Erzählung]`, letzte Zeile der Kreatur mit `[flüsternd]`. ~165 deutsche Wörter ≈ 75–80 s. (Englische Fassung: „Mike/Stillwater“, `PovLkSo8643uWB3D1H0S`.)
 - **Zeitplan aus der Sprache:** `build.py` richtet alle Szenen an Satzanfängen der Transkription aus (Satz-für-Satz-Zuordnung). Neues Skript daher mit gleicher Satzzahl pro Zeile wie das Vorlage-Skript schreiben oder die Szenenliste neu setzen.
+- `[FB]` **Achtung Zeitbasis:** `v()` rechnet nur Zeiten der englischen Vorlage auf den deutschen Take um. Untertitel und alles, was aus `words_de.json` kommt, laufen direkt auf `VO + t`. Bei einem neuen Video ohne englische Vorlage `v()` weglassen.
 - **Wortzeiten:** ElevenLabs-Transkription (`eleven_scribe_v1`) des gewählten Takes, Download `words.json`. Untertitel und Schnitte daran ausrichten.
 - **Soundeffekte:** ElevenLabs `eleven_text_to_sound_v3`: Atmo-Loop (30 s), Lichtflackern + Klonk, langsame Absätze, Schock-Stinger, Roulette-Ticken + Spot-Boom. Varianten nach Lautstärkeverlauf auswählen.
 - **Netz:** cdn.jsdelivr.net ist gesperrt → GSAP und Schriften (Montserrat 800/900, Special Elite) lokal in `assets/` (über npm geholt).
@@ -143,12 +146,15 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Roulette-Figuren nur gemeinfrei, Folklore oder eigener Archetyp, keine geschützte Film-/Spielfigur `[FB]`
 - [ ] Intro-Animation nach Pflicht-Ablauf (Lichter, Titel-Slam, LED-Anzeige, Unschärfe, Fast-Stopp, Glitch, Boom) `[FB]`
 - [ ] Spielfigur halbrealistisch, Bomberjacke + grauer Hoodie `[FB]`
+- [ ] Jedes Monster mit gruseligem Namen, Kopf/Teile bewegen sich (Zucken, Atmen, Extra-Teil) `[FB]`
+- [ ] Untertitel-Snapshot gegen Wort-Zeitstempel geprüft: Wort erscheint beim Sprechen, keine Regie-Tags `[FB]`
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
 
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
 
+- 2026-12-17 – Feedback zu Video 02 v2: "Gebe jeden Monster einen gruseligeren Namen und animieren ihn auch gruseliger. Passe die Untertitel auf die Stimme an. Mache Monster besser und realistischer animiert" → Regel geändert: Abschnitt 2 (gruselige Namen, Animationsregeln für Monster), Abschnitt 4 (Wort-genaue Untertitel, keine Regie-Tags), 8b (Fehlerursache), Checkliste. Ursache der Asynchronität: deutsche Wortzeiten wurden fälschlich durch die Englisch→Deutsch-Umrechnung geschickt.
 - 2026-12-17 – Feedback zu Video 02: "Benutze Charakter aus Horror Filme und spielen, wie Granny, pennywise, the nun … Mache den Anfang wo der Monster ausgewählt wird besser animiert … ändere den Charakter und mache ihn realistischer und ändere die Kleidung" → Regel geändert: Abschnitt 2 (Horror-Figuren, aber nur gemeinfrei/Folklore/eigene Archetypen, keine geschützten Figuren; Pflicht-Ablauf der Intro-Animation; realistische Spielfigur mit neuer Kleidung). Video 02 v2 gerendert.
 - 2026-12-17 – Feedback zu Video 02: "Mache den Anfang mit den Monstern länger und ändere das Video komplett auf Deutsch" → Regel geändert: Abschnitt 1 (Aufteilung 8 s Intro, Sprache Deutsch), Abschnitt 2 (Ablauf verlängertes Intro, deutscher Serientitel), 8b (deutsche Stimme), Checkliste.
 
