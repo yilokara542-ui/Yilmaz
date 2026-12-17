@@ -1,0 +1,594 @@
+{
+ "state": {
+  "episode": 2,
+  "monster": "underneath",
+  "item": "hourglass",
+  "decisions": {
+   "e2_lure": "A"
+  }
+ },
+ "ending": "FAILED",
+ "reason": "Du bist dem Köder gefolgt: du beugst dich hinunter.",
+ "total": 70.8,
+ "beats": [
+  {
+   "id": "hook",
+   "phase": "INTRO",
+   "loc": "lab",
+   "t": [
+    0.0,
+    5.15
+   ]
+  },
+  {
+   "id": "monster_roulette",
+   "phase": "INTRO",
+   "loc": "lab",
+   "select": "monster",
+   "t": [
+    5.15,
+    10.85
+   ]
+  },
+  {
+   "id": "subject_selected",
+   "phase": "INTRO",
+   "loc": "lab",
+   "t": [
+    10.85,
+    14.2
+   ]
+  },
+  {
+   "id": "breakout",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "t": [
+    14.2,
+    22.4
+   ]
+  },
+  {
+   "id": "item_roulette",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "select": "item",
+   "t": [
+    22.4,
+    26.5
+   ]
+  },
+  {
+   "id": "item_selected",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "t": [
+    26.5,
+    30.4
+   ]
+  },
+  {
+   "id": "run_to_exit",
+   "phase": "ESCAPE",
+   "loc": "exit",
+   "t": [
+    30.4,
+    32.1
+   ]
+  },
+  {
+   "id": "arrival",
+   "phase": "SURVIVAL",
+   "loc": "tower",
+   "cut": true,
+   "t": [
+    32.1,
+    34.2
+   ]
+  },
+  {
+   "id": "item_first_use",
+   "phase": "SURVIVAL",
+   "loc": "tower",
+   "item_use": "SANDUHR: hält die Zeit für einen Atemzug an – genug, um THE UNDERNEATH zu entkommen",
+   "item_role": "escape",
+   "t": [
+    34.2,
+    35.25
+   ]
+  },
+  {
+   "id": "missing_room",
+   "phase": "SECRET",
+   "loc": "tower",
+   "clue": "Bauplan mit Lücke bei Sektor 03 – eine Tür, die auf keinem Plan steht; die Uhr im Raum steht auf 03:17",
+   "past": "Im fehlenden Raum hängt eine zweite dunkelrote Kapuzenjacke. Auf dem Etikett nur: „005“.",
+   "t": [
+    35.2,
+    43.45
+   ]
+  },
+  {
+   "id": "weakness_clue",
+   "phase": "SECRET",
+   "loc": "tower",
+   "clue": "Brett mit Kreide: 'Er greift nie ins Licht.'",
+   "t": [
+    43.45,
+    47.2
+   ]
+  },
+  {
+   "id": "lure",
+   "phase": "SURVIVAL",
+   "loc": "tower",
+   "lure": "Unter dem Steg weint ein Kind.",
+   "t": [
+    47.2,
+    50.85
+   ]
+  },
+  {
+   "id": "decision_lure",
+   "phase": "SURVIVAL",
+   "loc": "tower",
+   "decision": "e2_lure",
+   "t": [
+    50.85,
+    56.4
+   ]
+  },
+  {
+   "id": "follow_lure",
+   "phase": "SURVIVAL",
+   "loc": "tower",
+   "consequence": "DU BEUGST DICH HINUNTER.",
+   "t": [
+    56.4,
+    58.9
+   ]
+  },
+  {
+   "id": "caught",
+   "phase": "SURVIVAL",
+   "loc": "tower",
+   "t": [
+    58.9,
+    61.6
+   ]
+  },
+  {
+   "id": "ending",
+   "phase": "END",
+   "loc": "tower",
+   "ending": "FAILED",
+   "t": [
+    61.6,
+    66.4
+   ]
+  },
+  {
+   "id": "vote",
+   "phase": "END",
+   "loc": "tower",
+   "t": [
+    66.4,
+    70.8
+   ]
+  }
+ ],
+ "vote_before": {
+  "result": "A",
+  "method": "secrets.SystemRandom",
+  "note": "Das Kommentar-Ergebnis von Folge 1 lag bei der Produktion von Folge 2 nicht vor; der Nutzer hatte Zufall als Option angeboten bekommen. Gezogen am 17.12.2026 (videos/06_lastnight_e02/vote_e01.json)."
+ },
+ "vo": {
+  "v3": [
+   [
+    0.2,
+    2.45,
+    0.25
+   ],
+   [
+    2.45,
+    4.85,
+    2.7
+   ],
+   [
+    4.85,
+    7.35,
+    5.4
+   ],
+   [
+    7.35,
+    8.95,
+    11.0
+   ],
+   [
+    8.95,
+    10.45,
+    12.75
+   ],
+   [
+    10.45,
+    14.85,
+    17.9
+   ],
+   [
+    14.85,
+    17.7,
+    22.45
+   ],
+   [
+    17.7,
+    21.6,
+    26.4
+   ],
+   [
+    21.6,
+    45.58,
+    30.4
+   ],
+   [
+    67.1,
+    72.2,
+    56.4
+   ],
+   [
+    72.2,
+    75.4,
+    62.0
+   ],
+   [
+    75.4,
+    78.4,
+    66.5
+   ]
+  ]
+ },
+ "sfx": [
+  [
+   "sfx_sting1.mp3",
+   0,
+   null,
+   0.05,
+   -8,
+   ""
+  ],
+  [
+   "sfx_sting2.mp3",
+   0,
+   null,
+   10.0,
+   -6,
+   ""
+  ],
+  [
+   "sfx_scratch.mp3",
+   0,
+   1.6,
+   11.61,
+   -6,
+   ",afade=t=out:st=1.2:d=0.4"
+  ],
+  [
+   "sfx_sting1.mp3",
+   0,
+   null,
+   13.39,
+   -3,
+   ""
+  ],
+  [
+   "sfx_alarm.mp3",
+   0,
+   3.6,
+   14.55,
+   -2,
+   ",afade=t=out:st=3.0:d=0.6"
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   0.6,
+   14.78,
+   -2,
+   ",afade=t=out:st=0.4:d=0.2"
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   0.6,
+   15.23,
+   -2,
+   ",afade=t=out:st=0.4:d=0.2"
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   0.6,
+   15.6,
+   1,
+   ",afade=t=out:st=0.4:d=0.2"
+  ],
+  [
+   "sfx_shatter.mp3",
+   0,
+   null,
+   15.95,
+   3,
+   ""
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   16.05,
+   1,
+   ""
+  ],
+  [
+   "sfx_scratch.mp3",
+   0,
+   1.8,
+   16.15,
+   2,
+   ",afade=t=out:st=1.4:d=0.4"
+  ],
+  [
+   "sfx_alarm.mp3",
+   0,
+   4.5,
+   17.9,
+   -9,
+   ",afade=t=out:st=3.9:d=0.6"
+  ],
+  [
+   "sfx_run.mp3",
+   0,
+   1.4,
+   21.33,
+   -5,
+   ",afade=t=out:st=1.0:d=0.4"
+  ],
+  [
+   "sfx_door.mp3",
+   0,
+   1.0,
+   26.05,
+   -4,
+   ""
+  ],
+  [
+   "sfx_door.mp3",
+   0,
+   1.0,
+   30.56,
+   -3,
+   ""
+  ],
+  [
+   "sfx_run.mp3",
+   0,
+   1.7,
+   30.4,
+   -6,
+   ",afade=t=out:st=1.3:d=0.4"
+  ],
+  [
+   "sfx_sting2.mp3",
+   0,
+   null,
+   38.48,
+   -4,
+   ""
+  ],
+  [
+   "sfx_bulb.mp3",
+   0,
+   0.6,
+   47.79,
+   -8,
+   ",afade=t=out:st=0.4:d=0.2"
+  ],
+  [
+   "sfx_child.mp3",
+   0.5,
+   6.5,
+   49.2,
+   -3,
+   ",lowpass=f=2400,aecho=0.8:0.6:60:0.3,afade=t=in:d=0.3,afade=t=out:st=5.2:d=0.8"
+  ],
+  [
+   "sfx_scratch.mp3",
+   0,
+   2.2,
+   59.66,
+   3,
+   ",afade=t=out:st=1.7:d=0.4"
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   60.69,
+   3,
+   ""
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   61.7,
+   -4,
+   ""
+  ]
+ ],
+ "beds": {
+  "lab": [
+   [
+    0,
+    32.1
+   ]
+  ],
+  "forest": [
+   [
+    32.1,
+    35.2
+   ]
+  ],
+  "station": []
+ },
+ "draw": {
+  "episode": 2,
+  "monster": "underneath",
+  "item": "hourglass",
+  "reel_seed": 1605114963,
+  "method": "secrets.SystemRandom",
+  "pool": {
+   "monster": 26,
+   "item": 28
+  },
+  "candidates": {
+   "monster": 25,
+   "item": 27
+  },
+  "drawn_at": "2026-12-17T22:07:38+00:00"
+ },
+ "reel": {
+  "monster": [
+   21,
+   23,
+   8,
+   14,
+   7,
+   16,
+   9,
+   18,
+   15,
+   1,
+   22,
+   2,
+   26,
+   3,
+   0,
+   12,
+   5,
+   20,
+   11,
+   13,
+   17,
+   6,
+   24,
+   25,
+   19,
+   17,
+   2,
+   3,
+   16,
+   10
+  ],
+  "item": [
+   12,
+   14,
+   15,
+   24,
+   13,
+   14,
+   21,
+   0,
+   20,
+   8,
+   21,
+   8,
+   20,
+   15,
+   24,
+   5,
+   18,
+   3,
+   24,
+   9,
+   2,
+   15,
+   10,
+   9,
+   2,
+   26,
+   11,
+   7,
+   8,
+   4,
+   21,
+   27,
+   23,
+   22
+  ],
+  "system": "domelab.py (Monster) + containment.py (Spinde)"
+ },
+ "past_clue": "Im fehlenden Raum hängt eine zweite dunkelrote Kapuzenjacke. Auf dem Etikett nur: „005“.",
+ "memory": {
+  "card": [
+   [
+    "SUBJECT SELECTED",
+    null
+   ],
+   [
+    "SUBJECT",
+    "THE UNDERNEATH"
+   ],
+   [
+    "ID",
+    "011"
+   ],
+   [
+    "CLASS",
+    "SHADOW CREATURES"
+   ],
+   [
+    "ABILITY",
+    "WAITS BELOW"
+   ],
+   [
+    "SPECIAL TRAIT",
+    "ONE SLIPPER"
+   ],
+   [
+    "STATUS",
+    "UNKNOWN"
+   ],
+   [
+    "THREAT LEVEL",
+    "UNKNOWN"
+   ],
+   [
+    "WEAKNESS",
+    "UNKNOWN"
+   ],
+   [
+    "LAST SEEN",
+    "03:17 AM"
+   ]
+  ],
+  "trait": "ONE SLIPPER",
+  "trait_show": {
+   "type": "scene",
+   "how": "Ein Steg, Kamera kippt nach unten: vor der Lücke zwischen den Brettern steht ein nasser Kinderhausschuh."
+  },
+  "unlocked": [
+   "appearance",
+   "trait",
+   "behavior",
+   "abilities",
+   "weakness",
+   "first_sighting"
+  ],
+  "locked": [
+   "SPUREN",
+   "GEHEIMNIS",
+   "03:17-AM-VERBINDUNG",
+   "ÜBERLEBENSSTRATEGIE"
+  ],
+  "survival_lost": true
+ }
+}

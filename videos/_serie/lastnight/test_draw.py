@@ -110,7 +110,8 @@ class EveryCombination(unittest.TestCase):
             tag = (st.monster, st.item, st.decisions)
             self.assertEqual(sum(b.get("select") == "monster" for b in beats), 1, tag)
             self.assertEqual(sum(b.get("select") == "item" for b in beats), 1, tag)
-            self.assertLess(ids.index("item_roulette"), ids.index("breakout"), tag)
+            self.assertLess(ids.index("subject_selected"), ids.index("breakout"), tag)   # [FB] v3: Ausbruch direkt nach der Monster-Auswahl
+            self.assertLess(ids.index("breakout"), ids.index("item_roulette"), tag)
             for a, b in zip(beats, beats[1:]):
                 if b.get("cut"):          # Schnitt vom Labor-Übergang zum Outcast am Startort der Abstimmung
                     self.assertEqual(b["loc"], S.start_loc(st.episode), tag)

@@ -228,16 +228,16 @@ def walk(pid, t0, t1, dx, step=0.5, run=False, carry=True):
     n = max(1, int((t1 - t0) / step))
     a = 19 if run else 11          # lange Beine: kleine Winkel, sonst Spagat
     rep = n - 1
-    tween(t0, f"#{pid}ll", step, ease="sine.inOut", frm={"rotation": -a, "svgOrigin": _o(HP["ll"])}, rotation=a, yoyo=True, repeat=rep)
-    tween(t0, f"#{pid}lr", step, ease="sine.inOut", frm={"rotation": a, "svgOrigin": _o(HP["lr"])}, rotation=-a, yoyo=True, repeat=rep)
-    tween(t0, f"#{pid}al", step, ease="sine.inOut", frm={"rotation": a * 0.9, "svgOrigin": _o(HP["al"])}, rotation=-a * 0.9, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}ll", step, ease="sine.inOut", frm={"rotation": -a, "svgOrigin": _o(HP["ll"])}, rotation=a, yoyo=True, repeat=rep, late=True)
+    tween(t0, f"#{pid}lr", step, ease="sine.inOut", frm={"rotation": a, "svgOrigin": _o(HP["lr"])}, rotation=-a, yoyo=True, repeat=rep, late=True)
+    tween(t0, f"#{pid}al", step, ease="sine.inOut", frm={"rotation": a * 0.9, "svgOrigin": _o(HP["al"])}, rotation=-a * 0.9, yoyo=True, repeat=rep, late=True)
     ka = 0.3 if carry else 0.9          # der Arm mit dem Gegenstand schwingt nur wenig
-    tween(t0, f"#{pid}ar", step, ease="sine.inOut", frm={"rotation": -a * ka, "svgOrigin": _o(HP["ar"])}, rotation=a * ka, yoyo=True, repeat=rep)
-    tween(t0, f"#{pid}bd", step / 2, ease="sine.inOut", frm={"y": 0}, y=-6 if run else -3, yoyo=True, repeat=n * 2 - 1)
+    tween(t0, f"#{pid}ar", step, ease="sine.inOut", frm={"rotation": -a * ka, "svgOrigin": _o(HP["ar"])}, rotation=a * ka, yoyo=True, repeat=rep, late=True)
+    tween(t0, f"#{pid}bd", step / 2, ease="sine.inOut", frm={"y": 0}, y=-6 if run else -3, yoyo=True, repeat=n * 2 - 1, late=True)
     if run:
         lean(pid, t0, 7, 0.2)
         tween(t0, f"#{pid}hood", 0.3, ease="power1.out", rotation=-4, svgOrigin="0 -600")
-    tween(t0, f"#{pid}", round(t1 - t0, 3), ease="none", frm={"x": 0}, x=dx)
+    tween(t0, f"#{pid}", round(t1 - t0, 3), ease="none", frm={"x": 0}, x=dx, late=True)
 
 
 # ---- Bewegungs-Set THE OUTCAST (Nutzer-Liste: umsehen, zurückweichen, erschrecken, verstecken/beobachten,

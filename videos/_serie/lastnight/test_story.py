@@ -58,7 +58,8 @@ class Plan(unittest.TestCase):
             self.assertEqual(sum(b.get("select") == "item" for b in beats), 1)
             ids = [b["id"] for b in beats]
             self.assertLess(ids.index("monster_roulette"), ids.index("item_roulette"))
-            self.assertLess(ids.index("item_roulette"), ids.index("breakout"))       # beide Auswahlen VOR dem Ausbruch
+            self.assertLess(ids.index("subject_selected"), ids.index("breakout"))    # [FB] v3: Monster gewählt -> es bricht aus
+            self.assertLess(ids.index("breakout"), ids.index("item_roulette"))       # -> dann erst der Gegenstand
 
     def test_item_is_used_actively(self):
         for st in self.all_states():

@@ -1,4 +1,4 @@
-"""THE OUTCAST – fester Protagonist von THE LAST NIGHT – 03:17 AM (ersetzt THE SLEEPWALKER ab 17.12.2026).
+"""THE OUTCAST (v2, Redesign 17.12.2026: erwachsener, kantiger, tiefe dunkle Augen, abgenutzte Kleidung, angespannte Haltung) – fester Protagonist von THE LAST NIGHT – 03:17 AM (ersetzt THE SLEEPWALKER ab 17.12.2026).
 
 Zentrale Charakterdefinition: Diese Datei ist die EINZIGE Zeichnung der Figur. Jede Szene, jedes Blatt und jede
 Nahaufnahme ruft outcast()/outcast_side() auf. Farben, Proportionen, Frisur, Narbe und Kleidung stehen hier und
@@ -21,7 +21,8 @@ SHIRT = "#121216"
 PANTS, PANTS_S = "#1e2028", "#121319"
 SHOE, SOLE = "#0d0d11", "#3a3c46"
 SCAR = "#c9837f"
-EYE_W, IRIS = "#d9d3cd", "#1d1b24"
+EYE_W, IRIS = "#cdc6c0", "#0c0a10"
+SOCKET, WORN, TEAR = "#8c7672", "#5e141b", "#150407"   # v2: tiefe Augenhöhlen, abgewetzter Stoff, Risse
 STRING = "#3a3a44"
 
 COLORS = {"Haut": SKIN, "Haut-Schatten": SKIN_S, "Haare": HAIR, "Jacke": HOOD, "Jacke-Schatten": HOOD_S,
@@ -65,17 +66,17 @@ EY = -664
 def _eye(ex, kind):
     if kind == "n":     # müde, halb bedeckte Iris
         return (f'<path d="M{ex-9},{EY} Q{ex},{EY-7} {ex+9},{EY} Q{ex},{EY+5} {ex-9},{EY}z" fill="{EYE_W}"/>'
-                f'<circle cx="{ex}" cy="{EY-0.5}" r="4.3" fill="{IRIS}"/><circle cx="{ex-1.4}" cy="{EY-2}" r="1.1" fill="#d6d0e0"/>'
+                f'<circle cx="{ex}" cy="{EY-0.5}" r="5.2" fill="{IRIS}"/><circle cx="{ex-1.6}" cy="{EY-2.2}" r="1.2" fill="#d6d0e0"/>'
                 f'<path d="M{ex-10},{EY} Q{ex},{EY-8} {ex+10},{EY-1} L{ex+10},{EY-8} L{ex-10},{EY-8}z" fill="{SKIN}"/>'
                 f'<path d="M{ex-10},{EY} Q{ex},{EY-8} {ex+10},{EY-1}" stroke="{INK}" stroke-width="3" fill="none" stroke-linecap="round"/>'
-                f'<path d="M{ex-7},{EY+7} q7,3 14,0" stroke="{SKIN_D}" stroke-width="1.8" fill="none" stroke-linecap="round"/>')
+                f'<path d="M{ex-8},{EY+7} q8,4 16,0" stroke="#7c6660" stroke-width="2.4" fill="none" stroke-linecap="round"/>')
     if kind == "w":     # weit offen
         return (f'<path d="M{ex-9},{EY} Q{ex},{EY-11} {ex+9},{EY} Q{ex},{EY+8} {ex-9},{EY}z" fill="{EYE_W}" stroke="{INK}" stroke-width="1.6"/>'
                 f'<circle cx="{ex}" cy="{EY-1}" r="2.8" fill="{IRIS}"/>'
                 f'<path d="M{ex-10},{EY-1} Q{ex},{EY-12} {ex+10},{EY-1}" stroke="{INK}" stroke-width="3" fill="none" stroke-linecap="round"/>')
     if kind == "h":     # schmal (misstrauisch, konzentriert, wütend)
         return (f'<path d="M{ex-9},{EY+1} Q{ex},{EY-3} {ex+9},{EY+1} Q{ex},{EY+4} {ex-9},{EY+1}z" fill="{EYE_W}"/>'
-                f'<circle cx="{ex}" cy="{EY+1}" r="3.6" fill="{IRIS}"/>'
+                f'<circle cx="{ex}" cy="{EY+1}" r="4.4" fill="{IRIS}"/>'
                 f'<path d="M{ex-10},{EY+1} Q{ex},{EY-4} {ex+10},{EY+1} L{ex+10},{EY-9} L{ex-10},{EY-9}z" fill="{SKIN}"/>'
                 f'<path d="M{ex-10},{EY+1} Q{ex},{EY-4} {ex+10},{EY+1}" stroke="{INK}" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
                 f'<path d="M{ex-6},{EY+5} q6,2 12,0" stroke="{SKIN_D}" stroke-width="1.6" fill="none" stroke-linecap="round"/>')
@@ -125,7 +126,7 @@ def scar():
 
 
 MOUTHS = {
-    "m_n": f'<path d="M-8,-622 Q0,-623 8,-621" stroke="{INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+    "m_n": f'<path d="M-9,-620 Q0,-623 9,-619" stroke="{INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
     "m_w": f'<path d="M-9,-621 Q0,-626 9,-621 Q0,-616 -9,-621z" fill="#3a1418" stroke="{INK}" stroke-width="2"/>',
     "m_o": f'<ellipse cx="0" cy="-619" rx="5" ry="7" fill="#2a0c10" stroke="{INK}" stroke-width="2"/>',
     "m_s": f'<path d="M-8,-622 Q0,-618 8,-622" stroke="{INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
@@ -145,7 +146,8 @@ def face(p, expr):
     for k in "nuasd":
         g.append(f'<g id="{p}b_{k}" opacity="{_vis(expr, "b_" + k)}">{_brows(k)}</g>')
     g.append(scar())
-    g.append(f'<path d="M1,-658 Q-2,-650 -2,-646 Q1,-643 4,-645" stroke="{SKIN_D}" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')
+    g.append(f'<path d="M2,-672 L-1,-648 Q1,-643 6,-646" stroke="{SKIN_D}" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+             f'<path d="M-5,-613 q5,2 10,0" stroke="{SKIN_D}" stroke-width="1.6" fill="none" stroke-linecap="round"/>')
     for k, svg in MOUTHS.items():
         g.append(f'<g id="{p}{k}" opacity="{_vis(expr, k)}">{svg}</g>')
     g.append('</g>')
@@ -185,7 +187,7 @@ def hair_front(p):
 HOOD_OUT = "M-68,-672 C-74,-770 74,-770 68,-672 C66,-632 56,-600 42,-584 L-42,-584 C-56,-600 -66,-632 -68,-672z"
 CAVITY = "M-54,-676 C-58,-752 58,-752 54,-676 C52,-640 44,-612 32,-596 L-32,-596 C-44,-612 -52,-640 -54,-676z"
 RIM = "M-32,-596 C-44,-612 -52,-640 -54,-676 C-58,-752 58,-752 54,-676 C52,-640 44,-612 32,-596"
-FACE = "M-38,-690 C-40,-652 -34,-626 -18,-610 Q0,-600 18,-610 C34,-626 40,-652 38,-690 C36,-724 -36,-724 -38,-690z"
+FACE = "M-36,-692 C-38,-662 -35,-636 -24,-618 L-9,-604 Q0,-600 9,-604 L24,-618 C35,-636 38,-662 36,-692 C34,-724 -34,-724 -36,-692z"
 
 
 def head(p, expr, hood=True):
@@ -201,7 +203,11 @@ def head(p, expr, hood=True):
     g.append(f'<clipPath id="{fid}"><path d="{FACE}"/></clipPath><path d="{FACE}" fill="{SKIN}"/>'
              f'<g clip-path="url(#{fid})"><path d="M16,-724 C32,-680 32,-630 8,-602 L44,-602 L44,-724z" fill="{SKIN_S}" opacity=".75"/>'
              f'<path d="M-44,-700 L44,-700 L44,-690 Q30,-680 20,-690 Q8,-676 -4,-688 Q-18,-678 -28,-690 Q-38,-682 -44,-688z" fill="{SKIN_S}" opacity=".55"/>'
-             f'<path d="M-30,-640 q4,12 14,22" stroke="{SKIN_S}" stroke-width="3" fill="none" opacity=".8"/></g>'
+             f'<path d="M-30,-640 q4,12 14,22" stroke="{SKIN_S}" stroke-width="3" fill="none" opacity=".8"/>'
+             f'<path d="M-31,-650 Q-26,-634 -22,-622 L-29,-628z M31,-650 Q26,-634 22,-622 L29,-628z" fill="{SKIN_D}" opacity=".55"/>'
+             f'<path d="M{EYES[0]-15},{EY-2} Q{EYES[0]},{EY-14} {EYES[0]+14},{EY-4} Q{EYES[0]},{EY+4} {EYES[0]-15},{EY-2}z" fill="{SOCKET}" opacity=".45"/>'
+             f'<path d="M{EYES[1]+15},{EY-2} Q{EYES[1]},{EY-14} {EYES[1]-14},{EY-4} Q{EYES[1]},{EY+4} {EYES[1]+15},{EY-2}z" fill="{SOCKET}" opacity=".45"/>'
+             f'<path d="M-44,-730 L44,-730 L44,-688 Q30,-694 18,-686 Q6,-694 -6,-688 Q-20,-695 -30,-687 Q-38,-692 -44,-686z" fill="{HOOD_IN}" opacity=".5"/></g>'
              f'<path d="{FACE}" fill="none" stroke="{INK}" stroke-width="3.4" stroke-linejoin="round"/>')
     g.append(face(p, expr))
     g.append(hair_front(p))
@@ -210,12 +216,13 @@ def head(p, expr, hood=True):
         g.append(f'<g id="{p}hood"><clipPath id="{cv}"><path d="{CAVITY}"/></clipPath>'
                  f'<path d="{RIM}" stroke="{INK}" stroke-width="16" fill="none" clip-path="url(#{cv})"/>'
                  f'<path d="{RIM}" stroke="{HOOD}" stroke-width="7" fill="none" stroke-linecap="round"/>'
-                 f'<path d="M-48,-652 C-52,-700 -46,-726 -24,-734" stroke="{HOOD_H}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></g>')
+                 f'<path d="M-48,-652 C-52,-700 -46,-726 -24,-734" stroke="{HOOD_H}" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>'
+                 f'<path d="M50,-712 l8,-4 l-3,8 l7,0 l-9,6z" fill="{TEAR}" stroke="{INK}" stroke-width="1.6"/></g>')
     return "".join(g)
 
 
 # ------------------------------------------------------------------ body
-TORSO = "M-58,-584 Q-68,-576 -66,-548 L-61,-382 L61,-382 L66,-548 Q68,-576 58,-584 Q0,-598 -58,-584z"
+TORSO = "M-56,-590 Q-68,-580 -66,-548 L-61,-382 L61,-382 L66,-548 Q68,-580 56,-590 Q0,-600 -56,-590z"
 
 
 def _leg(p, side, sx, up):
@@ -226,6 +233,9 @@ def _leg(p, side, sx, up):
             f'<path d="M{sx-19},{top} L{sx+18},{top} L{sx+15},-40 L{sx-15},-40z" fill="{PANTS}" stroke="{INK}" stroke-width="3.4" stroke-linejoin="round"/>'
             f'<path d="M{sx+5},{top} L{sx+17},{top} L{sx+14},-41 L{sx+4},-41z" fill="{PANTS_S}"/>'
             f'<path d="M{sx-8},{knee:.0f} q6,4 12,0" stroke="{PANTS_S}" stroke-width="2.4" fill="none"/>'
+            + (f'<path d="M{sx-12},{knee - 6:.0f} L{sx+10},{knee - 10:.0f} L{sx+12},{knee + 24:.0f} L{sx-11},{knee + 26:.0f}z" fill="#282b36" opacity=".9"/>'
+               f'<path d="M{sx-9},{knee + 8:.0f} l5,-3 l4,3 l5,-3 l4,3" stroke="{INK}" stroke-width="2" fill="none"/>' if sx < 0 else "")
+            + f'<path d="M{sx-15},-44 l4,5 l3,-5 l4,6 l3,-6 l4,5 l3,-5" stroke="{PANTS_S}" stroke-width="2" fill="none"/>'
             f'<path d="M{sx-20},-42 L{sx+20},-42 Q{sx+20 + s*8},-10 {sx+16 + s*4},0 L{sx-16 + s*4},0 Q{sx-20 - s*2},-10 {sx-20},-42z" fill="{SHOE}" stroke="{INK}" stroke-width="3"/>'
             f'<path d="M{sx-17 + s*4},-5 H{sx+17 + s*4}" stroke="{SOLE}" stroke-width="4" stroke-linecap="round"/></g>')
 
@@ -241,7 +251,10 @@ def _arm(p, side, sx, extra=""):
             f'<path d="M{hx+s*3},-376 l{s*2},16" stroke="{SKIN_D}" stroke-width="1.4"/>')
     shade = (f'<path d="M{x(4)},-578 Q{x(12)},-520 {x(10)},-470 L{x(6)},-404 L{x(13)},-402 L{x(17)},-470 Q{x(21)},-522 {x(14)},-576z" '
              f'fill="{HOOD_S}" opacity="{0.95 if s > 0 else 0.6}"/>')
-    cuff = (f'<path d="M{x(-15)},-406 L{x(14)},-406 L{x(13)},-388 L{x(-14)},-388z" fill="{HOOD_S}" stroke="{INK}" stroke-width="2.6" stroke-linejoin="round"/>')
+    cuff = (f'<path d="M{x(-15)},-406 L{x(14)},-406 L{x(13)},-388 L{x(8)},-383 L{x(4)},-389 L{x(-2)},-382 L{x(-7)},-389 L{x(-14)},-388z" fill="{HOOD_S}" stroke="{INK}" stroke-width="2.6" stroke-linejoin="round"/>')
+    if s < 0:   # Riss am linken Ellbogen (Bild links), darunter ein Kratzer
+        cuff += (f'<path d="M{x(-9)},-498 l4,-4 l3,4 l4,-5 l4,4" stroke="{TEAR}" stroke-width="3" fill="none" stroke-linejoin="bevel"/>'
+                 f'<path d="M{x(-8)},-495 l4,-3 l3,3" stroke="{HOOD_H}" stroke-width="1.1" fill="none" opacity=".8"/>')
     return (f'<g id="{p}{side}">{hand}<path d="{sleeve}" fill="{HOOD}"/>{shade}'
             f'<path d="M{x(-11)},-478 q6,-4 12,2" stroke="{HOOD_S}" stroke-width="2.4" fill="none"/>'
             f'<path d="{sleeve}" fill="none" stroke="{INK}" stroke-width="3.4" stroke-linejoin="round"/>{cuff}{extra}</g>')
@@ -257,9 +270,13 @@ def _torso(p):
             f'<path d="M-16,-600 L16,-600 L14,-370 L-14,-370z" fill="{SHIRT}"/>'
             f'<path d="M-15,-592 L-13,-382 M15,-592 L13,-382" stroke="{HOOD_S}" stroke-width="3"/>'
             f'<path d="M-54,-566 L-50,-400" stroke="{HOOD_H}" stroke-width="3" opacity=".6"/>'
-            f'<path d="M-48,-448 Q-40,-436 -30,-430 M48,-448 Q40,-436 30,-430" stroke="{HOOD_S}" stroke-width="4" stroke-linecap="round"/></g>'
+            f'<path d="M-48,-448 Q-40,-436 -30,-430 M48,-448 Q40,-436 30,-430" stroke="{HOOD_S}" stroke-width="4" stroke-linecap="round"/>'
+            f'<ellipse cx="-40" cy="-500" rx="12" ry="20" fill="{WORN}" opacity=".7"/><ellipse cx="44" cy="-420" rx="10" ry="7" fill="{WORN}" opacity=".6"/>'
+            f'<path d="M-50,-428 l6,-5 l4,4 l6,-6 l5,5 l5,-4" stroke="{TEAR}" stroke-width="3.2" fill="none" stroke-linejoin="bevel"/>'
+            f'<path d="M-49,-425 l6,-4 l4,4 l6,-5" stroke="{HOOD_H}" stroke-width="1.2" fill="none" opacity=".8"/></g>'
             f'<path d="{TORSO}" fill="none" stroke="{INK}" stroke-width="3.6" stroke-linejoin="round"/>'
             f'<path d="M-62,-392 L62,-392 L61,-364 L-61,-364z" fill="{HOOD_S}" stroke="{INK}" stroke-width="3.2" stroke-linejoin="round"/>'
+            f'<path d="M-40,-364 l4,7 l4,-7 M20,-364 l3,9 l3,-9 l3,6 l2,-6" stroke="{INK}" stroke-width="2" fill="{HOOD_S}"/>'
             f'{strings}')
 
 
@@ -298,7 +315,7 @@ def outcast(p, expr="neutral", sitting=False, hold="", back=False, hood=True):
     g.append(_back_torso(p, op))
     g.append(_arm(p, "al", -60))
     g.append(_arm(p, "ar", 60, f'<g transform="translate({HAND[0]},{HAND[1]})">{hold}</g>' if hold else ""))
-    g.append(f'<g id="{p}hd">{head(p, expr, hood)}{_back_head(p, op)}</g>')
+    g.append(f'<g id="{p}hd"><g transform="translate(0,6)">{head(p, expr, hood)}{_back_head(p, op)}</g></g>')
     g.append('</g></g></g>')
     return "".join(g)
 

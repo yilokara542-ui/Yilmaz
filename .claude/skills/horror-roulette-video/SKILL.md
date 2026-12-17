@@ -76,6 +76,25 @@ Vorlage: `videos/07_lastnight_e02_v2/` (build.py, KONZEPT-2.0.md mit Analyse, Ko
 
 ### `[FB]` THE LAST NIGHT – Survival-Universum (ab Video 05 = Folge 1 v2, hat Vorrang vor dem Block darunter)
 Vorlage: `videos/06_lastnight_e02/` (Folge 2, neueste; Start am Abstimmungs-Ort) bzw. `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTION.md), Bausteine `videos/_serie/kit.py` + `forest.py` + `cast.py`, Logik `videos/_serie/lastnight/` (universe.py, story.py, Tests).
+- `[FB]` **GLASKUPPEL-LABOR + AUSBRUCH VOR DEM ITEM (ab Folge 2 v3, 17.12.2026, Vorrang vor dem Monster-Roulette mit Karten):**
+  - Monster-Auswahl in `videos/_serie/domelab.py` (`DL.hall`): großes dunkles Labor mit Glaskuppeln für **alle** Monster der Datenbank.
+    - Zuerst die Totale (mindestens 1,5 s ruhig), dann langsame Fahrten aus mehreren Perspektiven.
+    - Monster sind gut erkennbar; einige bewegen sich, einige schauen den Zuschauer an.
+  - Zufallsauswahl als Lichtsignal von Kuppel zu Kuppel:
+    - Piepton pro Sprung, Lampenleiste mit allen IDs, wird langsamer, Beinahe-Treffer, Stopp, roter Kegel, Nahaufnahme.
+    - Jede Kuppel kommt im Pfad mindestens einmal dran. Das Ergebnis stammt immer aus `draw.py`.
+  - Ausbruch direkt nach der Akte:
+    - Reaktion des Monsters, Licht kippt auf Rot, Fehlermeldung des Sicherheitssystems, Schläge mit Rissen, Stille, Zerspringen.
+    - Untersicht für Größe und Bedrohung.
+    - Danach der Held mit „Du hast keine Chance. Aber du kannst versuchen, zu überleben.“
+  - Erst danach die Item-Auswahl.
+  - Monster ohne Zeichnung erscheinen in der Kuppel als Silhouette mit Randlicht und Augen. Das ehrlich in PRODUKTION.md vermerken.
+  - GSAP: `svgOrigin` der Welt-Gruppe nur einmal setzen. Bei `fromTo`-Bewegungen, die später beginnen, `late=True` setzen, sonst greift die Startpose schon ab Bild 0 (Fehler: Held stand in Schrittstellung).
+- `[FB]` **Held v2** (Details in `serie-bibel.md`):
+  - erwachsener, weniger niedlich, geheimnisvolles schmales Gesicht
+  - dunkle ausdrucksstarke Augen, getragene Kleidung
+  - Körpersprache angespannt (Schultern hoch)
+  - Rote Kapuze, 2D-Stil und Silhouette bleiben.
 - `[FB]` **HAUPTFIGUR = THE OUTCAST (ab 17.12.2026, ersetzt den Sleepwalker vollständig, Gesicht der Marke):**
   - **Eine zentrale Definition:** Zeichnung nur in `videos/_serie/outcast.py`, Kanon-Text in `universe.HERO`, Prüfung in `lastnight/test_hero.py`.
     - Verbindliche Vorlage: `_serie/outcast_reference.png` (Front, Seite, Rücken, Ganzkörper, Gesicht, Farben) und `outcast_expressions.png`.
@@ -367,6 +386,23 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-17 – Auftrag „KOMPLETTES VIDEO-FEEDBACK & ÜBERARBEITUNG – HORROR SURVIVAL SERIE“. Inhalt:
+  - Zellenwand durch ein großes dunkles Glaskuppel-Labor ersetzen: Totale, Fahrten, viele große erkennbare Monster.
+  - Zufallsauswahl als springendes Lichtsignal mit Close-up, nachvollziehbar, jede Kuppel möglich.
+  - Filmischer Ausbruch mit Warnlicht, Systemfehler und Zerspringen.
+  - Held erwachsener und geheimnisvoller, mit dunklen Augen, getragener Kleidung und Angst-Körpersprache; rote Kapuze bleibt.
+  - Flüssige, motivierte Kamera; kurze drohende Dialoge („Du hast keine Chance. Aber du kannst versuchen, zu überleben.“).
+  - Sound für Labor, Auswahl, Alarm und Ausbruch, mit Stille vor Schlüsselmomenten.
+  - Unmögliches ehrlich erklären; das Endvideo vollständig prüfen.
+
+  → Regel geändert: Abschnitt 2 (neue Blöcke „GLASKUPPEL-LABOR“ und „Held v2“) und `serie-bibel.md` (Kuppel-Labor, Held-Redesign).
+
+  Gebaut:
+  - `domelab.py`, `outcast.py` v2, neuer Sprecher-Take (1 Generierung)
+  - `videos/08_lastnight_e02_v3/`, beide Enden gerendert
+  - Fix `kit.walk` (`late=True`)
+
+  Ehrlich: 17 von 26 Monstern sind in den Kuppeln Silhouetten, keine fertigen Zeichnungen. SUCCESS liegt mit 82 s über 55–70 s.
 - 2026-12-17 – „MASTER-FEEDBACK-PROMPT – KOMPLETTE VIDEOOPTIMIERUNG“ zu Folge 2.
 
   Inhalt des Feedbacks:

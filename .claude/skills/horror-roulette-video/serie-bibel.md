@@ -67,6 +67,12 @@ Referenzblätter: `_serie/outcast_reference.png`, `outcast_expressions.png`, `ou
 - **Narbe:** senkrecht durch seine RECHTE Augenbraue (im Bild links), Braue geteilt, zwei feine Querstriche wie genäht. Sie ist in jeder Ansicht gleich; in der Seitenansicht nach rechts sichtbar.
 - **Stil:** dunkle 2D-Illustration, feine schwarze Kontur, Zellschatten mit Licht von links oben. Rot leuchtet gegen schwarz-graue Umgebungen. Nie realistisch, nie 3D.
 
+**`[FB]` Redesign v2 (17.12.2026, Folge 2 v3, gilt für alle Folgen):** Rote Kapuze, 2D-Stil und Silhouette bleiben. Neu und verbindlich:
+- erwachsener und geheimnisvoller: schmaleres, kantiges Gesicht, hohle Wangen, längere Nase, Schatten der Kapuze auf der Stirn, Kopf leicht eingezogen, Schultern hochgezogen (Anspannung)
+- dunkle, ausdrucksstarke Augen: Augenhöhlen-Schatten `#8c7672`, große fast schwarze Iris `#0c0a10`, gedämpftes Augenweiß `#cdc6c0`, Mund neutral nach unten
+- getragene Kleidung: Schmutz und Zickzack-Riss am Shirt, ausgefranster Saum und Ärmelbündchen, Riss am linken Ellbogen, abgewetztes Knie, ausgefranster Hosensaum, Kerbe im Kapuzenrand
+- Prüfung: `test_hero.py` (16 Tests), Blätter neu erzeugt. Jede Szene nutzt weiter nur `K.hero_at()`.
+
 **Persönlichkeit:** geheimnisvoll, ruhig, zurückhaltend, beobachtet genau, intelligent, zeigt selten Gefühle, vertraut niemandem leicht, gibt nicht auf. Er schreit nicht. Taucht ein Monster auf, versucht er erst zu verstehen, dann handelt er.
 
 **Ausdrücke:** neutral, misstrauisch, konzentriert, erschrocken, verängstigt, wütend, entschlossen, erschöpft.
@@ -149,6 +155,27 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 ---
 
 ## `[FB]` THE LAST NIGHT – Survival-Universum (ab Folge 1 v2, Video 05; ersetzt Nummerierung und Gegenstände des Abschnitts darunter)
+
+### `[FB]` Glaskuppel-Labor statt Zellenwand (ab Folge 2 v3, 17.12.2026, hat Vorrang vor Roulette-Karten)
+
+Baustein `videos/_serie/domelab.py`, Vorlage `videos/08_lastnight_e02_v3/build.py`.
+
+**Neue Reihenfolge des Anfangs:** Hook → Kuppel-Labor (Totale, Fahrten) → Zufallsauswahl per Lichtsignal → Nahaufnahme + Akte → **Ausbruch** → Held: „Du hast keine Chance. Aber du kannst versuchen, zu überleben.“ → Item-Wand → Notausgang → Wald. Der Ausbruch kommt also **vor** dem Item.
+
+| Zeit (Folge 2 v3) | Teil |
+|---|---|
+| 0,0–2,5 s | Hook: Nahaufnahme Kuppel 001 (SMILER), Rückzug in die Totale |
+| 2,5–5,2 s | Totale aller 28 Plätze (26 Monster, 005 gesperrt, Terminal), Fahrt entlang Galerie 3, Kran zu Galerie 4 |
+| 5,2–10,0 s | Lichtsignal springt von Kuppel zu Kuppel, Piepton pro Sprung, Lampenleiste mit allen IDs unten („WER BRICHT AUS?“), wird langsamer, Kamera folgt, Stopp |
+| 10,0–14,2 s | Nahaufnahme der gezogenen Kuppel, Akte SUBJECT SELECTED, Besonderheit, „Er hat dich gesehen.“ |
+| 14,2–17,9 s | Ausbruch: Lampen sterben, rote Warnleuchten, „EINDÄMMUNG 011: FEHLER / SICHERHEITSSYSTEM AUSGEFALLEN“, drei Schläge mit Rissen, Stille, Zerspringen, Untersicht auf die Arme |
+| 17,9–22,4 s | Held allein im Gang, Drohsatz groß, er rennt los |
+
+**Regeln:**
+- Jede Kuppel kann gewinnen. Der Pfad (`DL.path`) beleuchtet in der ersten Runde jede Kuppel einmal, dann zufällige Sprünge und 4 Beinahe-Treffer bei den Nachbarn. Er endet immer auf der Ziehung aus `draw.py`.
+- In jeder Kuppel ist ein Monster sichtbar. Gezeichnet (cast.py) sind 8 (SMILER, ANTLER, FACELESS, CRAWLER, STRAWMAN, WHISPER, PALE GIRL, UNDERNEATH). Die übrigen 17 erscheinen als Silhouette mit Randlicht und leuchtenden Augen. Einige bewegen sich, einige schauen in die Kamera.
+- Kamera: Welt-Gruppe `{p}w`, `svgOrigin` **nur einmal** mit `at()` setzen. Wird es in jedem Tween neu gesetzt, verschiebt GSAP x/y und die Halle verschwindet.
+- Ton: Labor-Brummen, Piepton pro Sprung, Alarm, Risse, Glas, Monster-Stinger, kurze Stille vor Stopp und vor dem Zerspringen.
 
 ### `[FB]` Zufallssystem und neuer Videoanfang (ab 17.12.2026, hat Vorrang)
 

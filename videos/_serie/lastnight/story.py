@@ -177,15 +177,16 @@ def route(a, b):
 
 
 def intro_beats():
-    """neuer Videoanfang (alle Folgen): Hook → Monster-Roulette → Akte → Item-Roulette → Funktion → Ausbruch.
-    Genau EIN Monster- und EIN Gegenstands-Roulette; das Ergebnis steht vorher fest (draw.py) und wird nur gezeigt."""
+    """Videoanfang (ab Folge 2 v3, [FB] Kuppel-Labor): Hook im Kuppel-Labor → Monster-Auswahl (Suchlicht über alle
+    Kuppeln) → Nahaufnahme/Reaktion → AUSBRUCH → Item-Auswahl → Funktion → Flucht.
+    Genau EINE Monster- und EINE Gegenstands-Auswahl; das Ergebnis steht vorher fest (draw.py) und wird nur gezeigt."""
     return [
         _b("hook", "INTRO", "lab"),
         _b("monster_roulette", "INTRO", "lab", select="monster"),
         _b("subject_selected", "INTRO", "lab"),
-        _b("item_roulette", "INTRO", "lab", select="item"),
-        _b("item_selected", "INTRO", "lab"),
         _b("breakout", "ESCAPE", "lab"),
+        _b("item_roulette", "ESCAPE", "lab", select="item"),
+        _b("item_selected", "ESCAPE", "lab"),
         _b("run_to_exit", "ESCAPE", "exit"),
     ]
 
