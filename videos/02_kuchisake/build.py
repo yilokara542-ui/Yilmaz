@@ -11,6 +11,7 @@ import random
 from pathlib import Path
 
 import art as A
+import film as F
 
 HERE = Path(__file__).parent
 W, H = 1080, 1920
@@ -68,8 +69,8 @@ HOOD = "#d9a441"
 HOOD_D = "#b4842c"
 PANTS = "#2b2f3a"
 RED = "#ff2a2a"
-KO_RED = "#c3161c"
-KO_RED_D = "#8e0f14"
+KO_RED = F.COAT
+KO_RED_D = F.COAT_D
 LAMP = "#ffd98a"
 
 # ----------------------------------------------------------------- helpers
@@ -98,15 +99,14 @@ def scene(start, end, inner, cam=(1.0, 1.08), origin="50% 45%", pan=(0, 0, 0, 0)
         f'data-track-index="1"><div class="cam" id="{sid}c" style="transform-origin:{origin}">'
         f'{svg(inner, bg)}</div></div>')
     x0, y0, x1, y1 = pan
-    hero = 'class="hero"' in inner
-    if hero and cam is not None:
-        # film camera on the character: no zoom, only a slow sideways dolly
-        cam, (x0, y0, x1, y1) = (1.04, 1.04), (18, 0, -18, 0)
     if cam is not None:
         tl.append(f'tl.fromTo("#{sid}c",{{scale:{cam[0]},x:{x0},y:{y0}}},'
                   f'{{scale:{cam[1]},x:{x1},y:{y1},duration:{dur},ease:"sine.inOut"}},{start});')
-    if hero:
-        act(sid, start, end)
+    _attach(sid, start, end)
+    if 'class="gr"' in inner:
+        n = max(0, int(dur / 1.3) - 2)
+        tween(start, f"#{sid} .gr", 1.3, ease="sine.inOut", frm={"skewX": -4, "transformOrigin": "50% 100%"}, skewX=5,
+              yoyo=True, repeat=n, stagger=0.09)
     if shake:
         for i in range(8):
             t = start + i * 0.05
@@ -177,48 +177,173 @@ DEFS = f'''
 VIGN = f'<rect width="{W}" height="{H}" fill="url(#vign)"/>'
 
 
-# ----------------------------------------------------------------- the player character (art.py)
-def kid(expr="neutral", sitting=False):
-    """Player character, origin at the feet, ~830 units tall."""
-    return A.hero_body(expr, sitting)
+# ----------------------------------------------------------------- cutout characters (film.py) + their animation
+_PENDING = []      # (pid, kind) drawn but not yet attached to a scene
+HERO_WIN = {}      # pid -> (start, end) of its scene
+EXPR = {}          # pid -> [(t, name)]
+_EXPR_GROUPS = ("e_n", "e_w", "e_c", "b_n", "b_u", "m_n", "m_w", "m_o", "m_s", "sw")
+_EXPRS = {
+    "neutral": ("e_n", "b_n", "m_n"), "unsure": ("e_n", "b_u", "m_w"), "fear": ("e_n", "b_u", "m_w", "sw"),
+    "shock": ("e_w", "b_u", "m_o", "sw"), "closed": ("e_c", "b_n", "m_n"), "relief": ("e_c", "b_n", "m_s"),
+}
+HP = F.HERO_PIVOT
+MP = F.MON_PIVOT
 
 
-def kid_at(x, y, s, expr="neutral", sitting=False, extra=""):
-    return f'<g transform="translate({x},{y}) scale({s})" {extra}>{kid(expr, sitting)}</g>'
+def _o(pt):
+    return f"{pt[0]} {pt[1]}"
+
+
+def hero_at(x, y, s, expr="neutral", sitting=False):
+    pid = uid("h")
+    _PENDING.append((pid, "hero"))
+    EXPR[pid] = [(-1, expr)]
+    return pid, f'<g transform="translate({x},{y}) scale({s})">{F.hero(pid, expr, sitting)}</g>'
+
+
+def mon_at(x, y, s, mask=True, silhouette=False):
+    pid = uid("m")
+    _PENDING.append((pid, "mon"))
+    return pid, f'<g transform="translate({x},{y}) scale({s})">{F.monster(pid, mask, silhouette)}</g>'
 
 
 def closeup(expr, bg_inner, tint=None):
-    """Head-and-shoulders shot like the reference closeups."""
+    """head-and-shoulders of the same rig; returns (pid, svg)"""
+    pid, h = hero_at(540, 2290, 2.6, expr)
     t = f'<rect width="{W}" height="{H}" fill="{tint}" opacity=".35"/>' if tint else ""
-    return bg_inner + A.hero_closeup(expr) + t + VIGN
+    return pid, bg_inner + h + t + VIGN
+
+
+def bg_world(seed, lamp=True):
+    """background for close-ups: the night field without bus stop and foreground"""
+    p = uid("w")
+    svgw, _ = F.world(p, seed=seed, bus_stop=False, lamp=lamp, lamp_x=640, fg_grass=False)
+    return p, svgw
+
+
+def _attach(sid, start, end):
+    """give every character drawn for this scene its idle life"""
+    while _PENDING:
+        pid, kind = _PENDING.pop(0)
+        dur = end - start
+        if kind == "hero":
+            HERO_WIN[pid] = (start, end)
+            d = 1.2
+            n = max(0, int(dur / d) - 1)
+            tween(start, f"#{pid}bd", d, ease="sine.inOut", frm={"scaleY": 1, "svgOrigin": "0 -215"}, scaleY=1.02, yoyo=True, repeat=n)
+            tween(start, f"#{pid}hd", round(dur, 3), ease="sine.inOut", frm={"rotation": -1.5, "svgOrigin": _o(HP["hd"])}, rotation=1.5)
+        else:
+            d = 1.7
+            n = max(0, int(dur / d) - 1)
+            tween(start, f"#{pid}bd", d, ease="sine.inOut", frm={"scaleY": 1, "svgOrigin": "0 -640"}, scaleY=1.012, yoyo=True, repeat=n)
+            tween(start, f"#{pid}al", d * 1.3, ease="sine.inOut", frm={"rotation": 0, "svgOrigin": _o(MP["al"])}, rotation=3, yoyo=True,
+                  repeat=max(0, int(dur / (d * 1.3)) - 1))
+
+
+def expr(pid, t, name):
+    EXPR[pid].append((t, name))
+    on = _EXPRS[name]
+    for g in _EXPR_GROUPS:
+        at(t, f"#{pid}{g}", opacity=1 if g in on else 0)
+
+
+def _expr_at(pid, t):
+    cur = EXPR[pid][0][1]
+    for tt, n in EXPR[pid]:
+        if tt <= t:
+            cur = n
+    return cur
+
+
+def finish_blinks():
+    """blinks for every hero, only while its eyes are open and no expression change is near"""
+    for pid, (t0, t1) in HERO_WIN.items():
+        t = t0 + 0.7 + (int(pid[1:]) % 3) * 0.35
+        while t < t1 - 0.3:
+            near = any(abs(tt - t) < 0.3 for tt, _ in EXPR[pid][1:])
+            if not near and _expr_at(pid, t) in ("neutral", "unsure", "fear"):
+                at(t, f"#{pid}e_n", opacity=0); at(t, f"#{pid}e_c", opacity=1)
+                at(t + 0.12, f"#{pid}e_n", opacity=1); at(t + 0.12, f"#{pid}e_c", opacity=0)
+            t += 2.6 + (int(pid[1:]) % 4) * 0.3
+
+
+def look(pid, t, dx, dur=0.12):
+    """turn the head: the face slides sideways (cutout style, a little jerky)"""
+    tween(t, f"#{pid}fc", dur, ease="steps(2)", x=dx)
+
+
+def tremble(pid, t0, t1, amp=3):
+    t, k = t0, 0
+    while t < t1:
+        at(t, f"#{pid}", x=amp if k % 2 else -amp)
+        t += 0.05; k += 1
+    at(t1, f"#{pid}", x=0)
+
+
+def lean(pid, t, deg, dur=0.6):
+    tween(t, f"#{pid}bd", dur, ease="power2.out", rotation=deg, svgOrigin="0 -215")
+
+
+def walk(pid, t0, t1, dx, step=0.5, run=False):
+    """alternating legs, swinging arms, body bob, moving forward; stepped easing = cutout feel"""
+    n = max(1, int((t1 - t0) / step))
+    a = 26 if run else 16
+    rep = n - 1
+    tween(t0, f"#{pid}ll", step, ease="steps(4)", frm={"rotation": -a, "svgOrigin": _o(HP["ll"])}, rotation=a, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}lr", step, ease="steps(4)", frm={"rotation": a, "svgOrigin": _o(HP["lr"])}, rotation=-a, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}al", step, ease="steps(4)", frm={"rotation": a * 0.8, "svgOrigin": _o(HP["al"])}, rotation=-a * 0.8, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}ar", step, ease="steps(4)", frm={"rotation": -a * 0.8, "svgOrigin": _o(HP["ar"])}, rotation=a * 0.8, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}", round(t1 - t0, 3), ease="none", frm={"x": 0}, x=dx)
+
+
+def stop_walk(pid, t):
+    for part in ("ll", "lr", "al", "ar"):
+        at(t, f"#{pid}{part}", rotation=0)
+
+
+def mon_walk(pid, t0, t1, dx, step=1.4, ang=24):
+    """very slow, extremely long steps; the legs move independently of the body, which sways"""
+    n = max(1, int((t1 - t0) / step))
+    tween(t0, f"#{pid}ll", step, ease="sine.inOut", frm={"rotation": -ang, "svgOrigin": _o(MP["ll"])}, rotation=ang, yoyo=True, repeat=n - 1)
+    tween(t0, f"#{pid}lr", step, ease="sine.inOut", frm={"rotation": ang, "svgOrigin": _o(MP["lr"])}, rotation=-ang, yoyo=True, repeat=n - 1)
+    tween(t0, f"#{pid}", round(t1 - t0, 3), ease="none", frm={"x": 0}, x=dx)
+
+
+def mon_turn(pid, t, deg, dur=1.6):
+    """slow head turn / tilt towards the hero"""
+    tween(t, f"#{pid}hd", dur, ease="sine.inOut", rotation=deg, svgOrigin=_o(MP["hd"]))
+
+
+def parallax(p, t0, t1, dx, dy=0):
+    """camera dolly: each layer moves at its own speed"""
+    for layer, k in (("sky", 0.08), ("far", 0.3), ("mid", 0.65), ("fg", 1.45)):
+        tween(t0, f"#{p}{layer}", round(t1 - t0, 3), ease="sine.inOut", frm={"x": 0, "y": 0}, x=round(dx * k), y=round(dy * k))
+
+
+def wipe(t):
+    """a tree trunk passes the camera and hides the cut"""
+    wid = uid("wp")
+    scenes.append(f'<div id="{wid}" class="clip" style="z-index:4" data-start="{round(t - 0.3, 3)}" data-duration="0.6" data-track-index="2">'
+                  f'{svg(F.tree_wipe(wid + "t"))}</div>')
+    tween(t - 0.3, f"#{wid}t", 0.6, ease="none", frm={"x": 1150}, x=-1900)
+
+
+def dip(t, d=0.3):
+    """short dark transition around a cut"""
+    did = uid("dp")
+    scenes.append(f'<div id="{did}" class="clip" style="z-index:4;background:#000;opacity:0" data-start="{round(t - d, 3)}" data-duration="{2*d}" data-track-index="2"></div>')
+    tween(t - d, f"#{did}", d, ease="power1.in", frm={"opacity": 0}, opacity=1)
+    tween(t, f"#{did}", d, ease="power1.out", late=True, opacity=0)
 
 
 # ----------------------------------------------------------------- Kuchisake-onna
-def ko_body(mask=True):
-    """Full figure, origin at feet, ~760 tall."""
-    s = []
-    s.append('<path d="M-30,-40 l-6,36 h-22 M30,-40 l6,36 h22" stroke="#111" stroke-width="16" stroke-linecap="round"/>')
-    s.append(f'<path d="M-46,-6 h-24 l-6,10 h34z M46,-6 h24 l6,10 h-34z" fill="{KO_RED}"/>')
-    s.append('<path d="M-150,-60 C-200,-40 -10,-20 0,-50 C10,-20 200,-40 150,-60" fill="#000" opacity=".4"/>')
-    s.append(f'<path d="M-62,-560 L-130,-60 Q0,-30 130,-60 L62,-560 Q0,-590 -62,-560z" fill="{KO_RED}" stroke="#2a0507" stroke-width="6"/>')
-    s.append(f'<path d="M0,-560 L0,-60" stroke="{KO_RED_D}" stroke-width="6"/>')
-    s.append(f'<path d="M-62,-548 L-118,-250 L-92,-238 L-46,-470z M62,-548 L118,-250 L92,-238 L46,-470z" fill="{KO_RED_D}" stroke="#2a0507" stroke-width="5"/>')
-    s.append('<path d="M-104,-240 l-10,56 M-98,-238 l-2,60 M-90,-240 l8,54 M104,-240 l10,56 M98,-238 l2,60 M90,-240 l-8,54" stroke="#e8e4dc" stroke-width="8" stroke-linecap="round"/>')
-    # hair behind
-    s.append('<g class="hd"><path d="M-92,-700 C-120,-560 -110,-420 -80,-360 L80,-360 C110,-420 120,-560 92,-700z" fill="#08080b"/>')
-    s.append('<ellipse cx="0" cy="-660" rx="72" ry="86" fill="#e8e4dc" stroke="#111" stroke-width="5"/>')
-    s.append('<path d="M-80,-700 C-70,-770 70,-770 80,-700 C40,-730 10,-720 0,-700 C-10,-720 -40,-730 -80,-700z" fill="#08080b"/>')
-    s.append('<ellipse cx="-26" cy="-668" rx="10" ry="12" fill="#111"/><ellipse cx="26" cy="-668" rx="10" ry="12" fill="#111"/>')
-    if mask:
-        s.append('<path d="M-60,-646 Q0,-662 60,-646 L52,-596 Q0,-578 -52,-596z" fill="#f4f4f0" stroke="#111" stroke-width="4"/>')
-    else:
-        s.append(f'<path d="M-70,-640 Q0,-600 70,-640" stroke="{KO_RED}" stroke-width="8" fill="none"/>')
-    s.append('<circle class="glow" cx="-24" cy="-670" r="3" fill="#fff"/><circle class="glow" cx="28" cy="-670" r="3" fill="#fff"/></g>')
-    return "".join(s)
+def ko_body(mask=True, pid=None, silhouette=False):
+    """the tall thin woman in the long dark-red coat and wide hat (film.monster), ~720 tall here"""
+    return f'<g transform="scale(0.54)">{F.monster(pid or uid("km"), mask, silhouette)}</g>'
 
 
-def ko_at(x, y, s, mask=True, extra=""):
-    return f'<g transform="translate({x},{y}) scale({s})" {extra}>{ko_body(mask)}</g>'
+def ko_at(x, y, s, mask=True, extra="", pid=None, silhouette=False):
+    return f'<g transform="translate({x},{y}) scale({s})" {extra}>{ko_body(mask, pid, silhouette)}</g>'
 
 
 def ko_face(mask=True, mask_id=None, mouth_id=None, pre="kf"):
@@ -241,8 +366,8 @@ def ko_face(mask=True, mask_id=None, mouth_id=None, pre="kf"):
     f.append('<path d="M-262,-30 C-250,-300 -120,-380 0,-380 C120,-380 250,-300 262,-30 L236,-30 L222,-84 L-222,-84 L-236,-30z" fill="#060609"/>')
     f.append('<path d="M-240,-20 C-290,200 -270,420 -250,520 L-200,520 C-220,380 -230,160 -200,0z M240,-20 C290,200 270,420 250,520 L200,520 C220,380 230,160 200,0z" fill="#060609"/>')
     # eyes: dark sockets, tiny pupils
-    f.append('<ellipse cx="-95" cy="-10" rx="62" ry="50" fill="#3a2a30" opacity=".55"/><ellipse cx="95" cy="-10" rx="62" ry="50" fill="#3a2a30" opacity=".55"/>')
-    f.append('<ellipse cx="-95" cy="-6" rx="40" ry="30" fill="#0b0b0f"/><ellipse cx="95" cy="-6" rx="40" ry="30" fill="#0b0b0f"/>')
+    f.append('<ellipse cx="-95" cy="-10" rx="78" ry="64" fill="#1a1216" opacity=".75"/><ellipse cx="95" cy="-10" rx="78" ry="64" fill="#1a1216" opacity=".75"/>')
+    f.append('<ellipse cx="-95" cy="-6" rx="54" ry="42" fill="#030305"/><ellipse cx="95" cy="-6" rx="54" ry="42" fill="#030305"/>')
     f.append(f'<g id="{pre}ey"><circle cx="-95" cy="-6" r="13" fill="#5a0a0e"/><circle cx="95" cy="-6" r="13" fill="#5a0a0e"/>'
              '<circle cx="-88" cy="-10" r="7" fill="#fff"/><circle cx="102" cy="-10" r="7" fill="#fff"/></g>')
     f.append(f'<g id="{pre}lid"><ellipse cx="-95" cy="-6" rx="54" ry="40" fill="#e0dbd2" stroke="#111" stroke-width="6"/>'
@@ -265,6 +390,10 @@ def ko_face(mask=True, mask_id=None, mouth_id=None, pre="kf"):
                  '<path d="M-235,30 Q0,-10 235,30 L210,250 Q0,320 -210,250z" fill="#f6f6f2" stroke="#111" stroke-width="9"/>'
                  '<path d="M-200,100 Q0,70 200,100 M-205,160 Q0,130 205,160 M-200,215 Q0,200 200,215" stroke="#cfcfc9" stroke-width="6" fill="none"/>'
                  '</g>')
+    # wide dark hat
+    f.append(f'<path d="M-250,-250 C-240,-520 240,-520 250,-250z" fill="{F.HAT}" stroke="#000" stroke-width="10"/>'
+             f'<path d="M-560,-230 Q0,-330 560,-230 Q0,-150 -560,-230z" fill="{F.HAT}" stroke="#000" stroke-width="10"/>'
+             '<path d="M-246,-290 Q0,-320 246,-290" stroke="#3a2a22" stroke-width="22" fill="none"/>')
     f.append('</g></g></g>')
     return "".join(f)
 
@@ -283,19 +412,35 @@ def lamp_pos(i):
 
 def road(prefix, lit=(1, 1, 1, 1, 1, 1), woman=None, woman_mask=True):
     """POV down the empty road. Every lamp gets ids prefix-L{i} for on/off animation."""
-    o = [f'<rect width="{W}" height="{H}" fill="url(#nightsky)"/>']
-    # distant city silhouette + moon
-    o.append('<circle cx="860" cy="260" r="46" fill="#e9eefc" opacity=".85"/><circle cx="860" cy="260" r="140" fill="#9fb3ff" opacity=".08"/>')
     rnd = random.Random(7)
-    x = 0
-    while x < W:
-        w = rnd.randint(50, 120); h = rnd.randint(60, 220)
-        o.append(f'<rect x="{x}" y="{VP[1]-h}" width="{w}" height="{h+4}" fill="#0a0d16"/>')
-        if rnd.random() < .35:
-            o.append(f'<rect x="{x+w//3}" y="{VP[1]-h+30}" width="10" height="14" fill="#ffcf73" opacity=".7"/>')
-        x += w
-    # ground
-    o.append(f'<rect y="{VP[1]}" width="{W}" height="{H-VP[1]}" fill="#0b0e15"/>')
+    o = [f'<g id="{prefix}sky"><rect x="-200" width="{W+400}" height="{H}" fill="url(#nightsky)"/>']
+    for _ in range(55):
+        o.append(f'<circle cx="{rnd.uniform(-150, W+150):.0f}" cy="{rnd.uniform(40, VP[1]-200):.0f}" r="{rnd.choice((1.5, 2, 2.5)):.1f}" fill="#e9eefc" opacity="{rnd.uniform(.3,.9):.2f}"/>')
+    o.append('<circle cx="860" cy="260" r="46" fill="#e9eefc" opacity=".85"/><circle cx="860" cy="260" r="160" fill="#9fb3ff" opacity=".07"/></g>')
+    # distant forest band with a few houses (warm windows)
+    o.append(f'<g id="{prefix}far">')
+    x = -260
+    while x < W + 260:
+        h = rnd.uniform(90, 200); w = rnd.uniform(90, 160)
+        o.append(F._tree(x, VP[1] + 4, h, w, rnd, "#080b14"))
+        x += w * 0.55
+    for hx, hw, hh, wl in ((120, 90, 60, (1, 0)), (760, 110, 70, (1, 1)), (960, 80, 52, (0, 1))):
+        o.append(F._house(hx, VP[1] + 6, hw, hh, wl))
+    o.append('</g>')
+    # fields either side, fences receding to the vanishing point
+    o.append(f'<g id="{prefix}mid">')
+    o.append(f'<rect x="-300" y="{VP[1]}" width="{W+600}" height="{H-VP[1]}" fill="#10201a"/>')
+    for side in (-1, 1):
+        for k in range(9):
+            a = (k / 9) ** 1.8
+            px = VP[0] + side * (40 + 1100 * a)
+            py = VP[1] + 1150 * a * 0.62
+            ph = 10 + 150 * a
+            o.append(f'<rect x="{px - 3 - 6*a:.0f}" y="{py - ph:.0f}" width="{6 + 12*a:.0f}" height="{ph:.0f}" fill="#2a241e"/>')
+        o.append(f'<path d="M{VP[0] + side*40},{VP[1]-8} L{VP[0] + side*1140},{VP[1] + 713 - 120}" stroke="#5a6478" stroke-width="2" opacity=".6"/>'
+                 f'<path d="M{VP[0] + side*40},{VP[1]-4} L{VP[0] + side*1140},{VP[1] + 713 - 60}" stroke="#5a6478" stroke-width="2" opacity=".6"/>')
+    for tx, tb, th in ((-60, 1150, 1100), (1120, 1100, 1000), (150, 900, 520)):
+        o.append(F._tree(tx, tb, th, th * 0.35, rnd, "#05070b"))
     o.append(f'<path d="M{VP[0]-6},{VP[1]} L{VP[0]+6},{VP[1]} L{W+380},{H} L{-380},{H}z" fill="url(#asphalt)"/>')
     # kerb/sidewalk right
     o.append(f'<path d="M{VP[0]+6},{VP[1]} L{VP[0]+14},{VP[1]} L{W+900},{H} L{W+380},{H}z" fill="#2b303d"/>')
@@ -320,7 +465,10 @@ def road(prefix, lit=(1, 1, 1, 1, 1, 1), woman=None, woman_mask=True):
                  f'stroke="#2d323e" stroke-width="{max(3,18*s)}" fill="none" stroke-linecap="round"/>')
         o.append(f'<rect x="{arm-34*s}" y="{top-6*s}" width="{68*s}" height="{20*s}" rx="{6*s}" fill="#3a404d"/>')
         if woman == i:
-            o.append(f'<g id="{prefix}W">{ko_at(arm, by - 4*s, s * 1.05, woman_mask)}</g>')
+            o.append(f'<g id="{prefix}W">{ko_at(arm, by - 4*s, s * 1.4, woman_mask, pid=prefix + "M")}</g>')
+    o.append('</g>')
+    o.append(f'<g id="{prefix}fg">' + F._grass(-200, 260, 1960, 140, 300, 6, rnd, "#0c1a12", "#10231a", width=12)
+             + F._grass(820, 1280, 1960, 140, 300, 6, rnd, "#0c1a12", "#10231a", width=12) + '</g>')
     o.append(VIGN)
     return "".join(o)
 
@@ -431,7 +579,7 @@ def heels(prefix):
     o.append(f'<path d="M180,0 L900,0 L960,520 Q540,600 120,520z" fill="{KO_RED}" stroke="#2a0507" stroke-width="8"/>')
     o.append(f'<path d="M540,0 V560" stroke="{KO_RED_D}" stroke-width="10"/>')
     for k, (x, gid) in enumerate(((410, "a"), (670, "b"))):
-        o.append(f'<g id="{prefix}{gid}"><rect x="{x-38}" y="540" width="76" height="820" fill="#16171d"/>'
+        o.append(f'<g id="{prefix}{gid}"><rect x="{x-17}" y="540" width="34" height="820" fill="#0b0b0e"/>'
                  f'<path d="M{x-46},1350 L{x+40},1350 L{x+150},1420 Q{x+170},1450 {x+140},1460 L{x-20},1460 L{x-30},1420 L{x-46},1560 L{x-62},1560z" '
                  f'fill="{KO_RED}" stroke="#2a0507" stroke-width="6"/></g>')
     o.append(VIGN)
@@ -440,7 +588,7 @@ def heels(prefix):
 
 def hand_on_shoulder(prefix):
     o = [f'<rect width="{W}" height="{H}" fill="#06070b"/>']
-    o.append(A.hero_back())
+    o.append(F.hero_back(prefix + 'b'))
     # the hand
     fingers = ""
     for k, (dx, ln) in enumerate(((0, 300), (60, 340), (120, 330), (180, 280))):
@@ -827,110 +975,162 @@ def face_life(pre, t0, t1, seed, tilt=0, twitch=False, blink=None):
 
 
 def build_story():
-    # 1. wake up at the bus stop: eyelids open
-    s = scene(v(0.0), v(2.2), bus_stop("neutral") +
-              '<rect id="lidT" width="1080" height="960" fill="#000"/><rect id="lidB" y="960" width="1080" height="960" fill="#000"/>',
-              cam=(1.18, 1.05))
-    tween(v(0.05), "#lidT", 0.9, ease="power2.inOut", y=-980)
-    tween(v(0.05), "#lidB", 0.9, ease="power2.inOut", y=980)
-    # 2. the road is empty
-    scene(v(2.2), v(4.0), road("ra"), cam=(1.0, 1.1), origin="50% 40%")
-    # 3. six streetlights: lamps pop on one by one (far to near)
+    # 1. "Du wachst an einer Bushaltestelle auf." - wide shot, zoom out: small boy, big night
+    p = "wa"
+    w, info = F.world(p, seed=3, lamp_x=120, stop_x=330)
+    bx, gy = info["bench"]
+    h1, hs = hero_at(bx, gy, 0.55, "closed", sitting=True)
+    scene(v(0.0), v(2.2), w + hs + VIGN, cam=(2.3, 1.0), origin=f"{bx/10.8:.0f}% {(gy-170)/19.2:.0f}%")
+    parallax(p, v(0.0), v(2.2), -40)
+    expr(h1, v(0.45), "neutral")
+    look(h1, v(1.0), -16); look(h1, v(1.6), 16); look(h1, v(2.05), 0)
+    # 2. "Die Strasse ist leer." - he walks to the road, the camera dollies along (parallax)
+    wipe(v(2.2))
+    p = "wb"
+    w, info = F.world(p, seed=4, bus_stop=False, lamp_x=760)
+    h2, hs = hero_at(300, info["road"] + 14, 0.5, "unsure")
+    scene(v(2.2), v(4.0), w + hs + VIGN, cam=(1.06, 1.06))
+    parallax(p, v(2.2), v(4.0), -260)
+    walk(h2, v(2.2), v(3.6), 230, step=0.42)
+    stop_walk(h2, v(3.6))
+    look(h2, v(3.65), -18)
+    # 3. six streetlights pop on, far to near
     scene(v(4.0), v(6.8), road("rb"), cam=(1.25, 1.12), origin="62% 45%")
+    parallax("rb", v(4.0), v(6.8), -50)
     for i in range(6):
         at(v(4.0), f"#rbL{i}", opacity=0)
         at(v(4.1) + (5 - i) * 0.2, f"#rbL{i}", opacity=1)
     # 4. phone 23:58 / 2 %
-    scene(v(6.8), v(10.8), phone("pa"), cam=(1.0, 1.12), origin="50% 40%")
+    scene(v(6.8), v(10.8), phone("pa"), cam=(1.0, 1.08), origin="50% 40%")
     for k in range(6):
         at(v(9.5) + k * 0.4, "#pabat", opacity=0.15 if k % 2 == 0 else 1)
     # 5. no buses: timetable, last bus gone
-    scene(v(10.8), v(12.1), stop_sign(), cam=(1.0, 1.08))
-    # 6. no cars: kid worried
-    scene(v(12.1), v(13.6), closeup("worried", road("rc")), cam=(1.0, 1.06), origin="50% 40%")
-    # 7. turns to the glass
-    scene(v(13.6), v(15.2), closeup("side", bus_stop("side")), cam=(1.0, 1.05))
-    scene(v(15.2), v(16.8), glass("ga"), cam=(0.75, 1.0), origin="50% 32%")
-    # 8. the warning
+    scene(v(10.8), v(12.1), stop_sign(), cam=(1.0, 1.06))
+    # 6. no cars: close-up, he looks left, right
+    p, bg = bg_world(5)
+    h6, cs = closeup("unsure", bg)
+    scene(v(12.1), v(13.6), cs, cam=None)
+    parallax(p, v(12.1), v(13.6), -80)
+    look(h6, v(12.2), -34); look(h6, v(12.8), 34); look(h6, v(13.35), 0)
+    # 7. "Someone scratched words into the glass" - he turns to the glass, camera slowly closes in on it
+    p = "wd"
+    w, info = F.world(p, seed=6, lamp_x=60, stop_x=230)
+    bx, gy = info["bench"]
+    h7, hs = hero_at(bx - 90, gy, 0.62, "unsure", sitting=True)
+    scene(v(13.6), v(15.2), w + hs + VIGN, cam=(1.0, 1.45), origin="66% 66%")
+    look(h7, v(13.9), 30)
+    lean(h7, v(14.0), 6, 0.8)
+    # 8./9. the warning on the glass (zoom transition lands here)
+    scene(v(15.2), v(16.8), glass("ga"), cam=(0.85, 1.0), origin="50% 32%")
     scene(v(16.8), v(20.0), glass("gb"), cam=(1.15, 1.28), origin="50% 32%")
     at(v(16.8), "#gbt1", opacity=0); at(v(16.8), "#gbt2", opacity=0)
     tween(v(16.88), "#gbt1", 0.5, opacity=0.92)
     tween(v(18.4), "#gbt2", 0.5, opacity=0.92)
     tween(v(16.8), "#gbtorch", 3.0, ease="sine.inOut", frm={"x": -140, "y": -40}, x=40, y=20)
-    # 9. the rest is scraped away
     scene(v(20.0), v(22.2), glass("gc"), cam=(1.3, 1.4), origin="50% 55%", pan=(0, 40, 0, -60))
-    tween(v(20.0), "#gctorch", 2.2, ease="sine.inOut", frm={"y": 200}, y=460)
-    # 10. behind you...
-    scene(v(22.2), v(23.9), closeup("side", road("rd")), cam=(1.0, 1.1), origin="50% 35%")
+    tween(v(20.0), "#gctorch", 1.9, ease="sine.inOut", frm={"y": 200}, y=460)
+    # 10. "Behind you..." - eyes slide to the side, sweat, trembling
+    p, bg = bg_world(7)
+    h10, cs = closeup("unsure", bg)
+    scene(v(22.2), v(23.9), cs, cam=None)
+    parallax(p, v(22.2), v(23.9), 60)
+    expr(h10, v(22.7), "fear")
+    look(h10, v(22.8), 40, dur=0.5)
+    tremble(h10, v(23.0), v(23.9), 2)
     # 11. the last streetlight flickers and goes out
     scene(v(23.9), v(27.0), road("re"), cam=(1.6, 1.75), origin="60% 40%")
+    parallax("re", v(23.9), v(27.0), -30)
     flicker("#reL5", v(23.95), [(0, .2), (.08, 1), (.3, .1), (.36, 1), (.9, .3), (.97, 1), (1.3, .1), (1.36, .7), (1.5, 1)])
     flicker("#reL5", v(25.84), [(0, 0), (.06, .6), (.12, 0)])
-    # 12. five... then you hear it
-    scene(v(27.0), v(29.5), closeup("shock", road("rf", lit=(1, 1, 1, 1, 1, 0))), cam=(1.0, 1.12), origin="50% 38%")
-    # 13. footsteps, slow
-    scene(v(29.5), v(31.8), road("rg", lit=(1, 1, 1, 1, 1, 0)), cam=(1.4, 1.6), origin="56% 40%")
+    # 12. "Five. Then you hear it." - shock
+    p, bg = bg_world(8, lamp=False)
+    h12, cs = closeup("unsure", bg)
+    scene(v(27.0), v(29.5), cs, cam=None)
+    parallax(p, v(27.0), v(29.5), -50)
+    expr(h12, v(28.55), "shock")
+    tremble(h12, v(28.7), v(29.5), 3)
+    # 13. "Footsteps. Slow." - only her legs: extremely long, slow steps (partial reveal)
+    wipe(v(29.5))
+    p = "wf"
+    w, info = F.world(p, seed=9, bus_stop=False, lamp_x=-60)
+    m13, ms = mon_at(-80, info["ground"] - 20, 2.25)
+    scene(v(29.5), v(31.8), w + ms + VIGN, cam=(1.0, 1.0))
+    parallax(p, v(29.5), v(31.8), -60)
+    mon_walk(m13, v(29.5), v(31.8), 520, step=1.15, ang=12)
     # 14. high heels: click... click... click
-    scene(v(31.8), v(35.6), heels("hh"), cam=(1.0, 1.1), origin="50% 70%")
+    scene(v(31.8), v(35.6), heels("hh"), cam=(1.0, 1.08), origin="50% 70%")
     for k, t in enumerate((31.9, 33.12, 34.12, 34.96)):
         sel = "#hha" if k % 2 == 0 else "#hhb"
         tween(v(t) - 0.25, sel, 0.25, ease="power1.in", frm={"y": -60}, late=k >= 2, y=0)
-    # 15. you don't turn around
-    scene(v(35.6), v(37.6), closeup("worried", road("rh", lit=(1, 1, 1, 1, 1, 0))), cam=(1.0, 1.22), origin="50% 36%")
+    # 15. "You don't turn around." - frozen, leaning forward, trembling
+    p, bg = bg_world(10, lamp=False)
+    h15, cs = closeup("fear", bg)
+    scene(v(35.6), v(37.6), cs, cam=None)
+    parallax(p, v(35.6), v(37.6), 40)
+    lean(h15, v(35.7), 4, 1.0)
+    tremble(h15, v(35.8), v(37.6), 2)
     # 16. four
     scene(v(37.6), v(38.5), road("ri", lit=(1, 1, 1, 1, 1, 0)), cam=(1.2, 1.26), shake=True)
     flicker("#riL4", v(37.62), [(0, .3), (.05, 1), (.1, 0)])
-    # 17. under the third light, a woman
+    # 17. under the third light, a woman: first only a silhouette, then she is there
     scene(v(38.5), v(41.2), road("rj", lit=(1, 1, 1, 1, 0, 0), woman=2), cam=(1.1, 1.45), origin="45% 47%")
     at(v(38.5), "#rjW", opacity=0)
     flicker("#rjW", v(39.9), [(0, .7), (.06, 0), (.12, 1)])
-    ko_head("#rjW .hd", v(40.1), v(41.2), 11)
-    # 18. long red coat, white mask (tilt up the figure)
-    s = scene(v(41.2), v(44.8), road("rk", lit=(1, 1, 1, 1, 0, 0), woman=2), cam=None,
-              origin="0% 0%")
-    _, bx, by = lamp_pos(2)
-    fx, fy = bx - 190 * LIGHT_S[2], by
-    # frame the coat first, then pan up to the masked face
+    ko_head("#rjW .hd", v(40.1), v(41.2), 11, amp=8)
+    # 18. long red coat, white mask: the camera tilts up the very tall figure
+    s = scene(v(41.2), v(44.8), road("rk", lit=(1, 1, 1, 1, 0, 0), woman=2), cam=None, origin="0% 0%")
+    sl, bx_, by_ = lamp_pos(2)
+    fx = bx_ - 190 * sl
+    k = 1.4 * 0.54 * sl
     sc = 4.2
-    tl.append(f'tl.fromTo("#{s}c",{{scale:{sc},x:{540-fx*sc},y:{1100-(fy-120)*sc}}},'
-              f'{{x:{540-fx*sc},y:{900-(fy-270)*sc},duration:3.6,ease:"power1.inOut"}},{v(41.2)});')
-    ko_head("#rkW .hd", v(41.2), v(44.8), 12)
-    # 19. she doesn't move
+    y_legs, y_face = by_ - 300 * k, by_ - 1205 * k
+    tl.append(f'tl.fromTo("#{s}c",{{scale:{sc},x:{540-fx*sc},y:{1050-y_legs*sc}}},'
+              f'{{x:{540-fx*sc},y:{880-y_face*sc},duration:3.6,ease:"power1.inOut"}},{v(41.2)});')
+    tween(v(42.6), "#rkMhd", 2.0, ease="sine.inOut", rotation=8, svgOrigin="0 -1150")
+    # 19. she doesn't move - unnaturally still, only the head tilts
     scene(v(44.8), v(46.3), road("rl", lit=(1, 1, 1, 1, 0, 0), woman=2), cam=(1.6, 1.66), origin="44% 46%")
-    at(v(44.8), "#rlW .hd", rotation=16, svgOrigin="0 -585")
-    for k, r in enumerate((24, 8, 18)):
-        at(v(45.6) + k * 0.05, "#rlW .hd", rotation=r, svgOrigin="0 -585")
+    at(v(44.8), "#rlW .hd", rotation=10, svgOrigin="0 -1150")
+    for kk, r in enumerate((16, 6, 12)):
+        at(v(45.6) + kk * 0.05, "#rlW .hd", rotation=r, svgOrigin="0 -1150")
     # 20. you blink
-    s = scene(v(46.3), v(47.3), closeup("neutral", road("rm", lit=(1, 1, 1, 1, 0, 0))) +
-              '<rect id="bT" width="1080" height="960" y="-980" fill="#000"/><rect id="bB" y="1940" width="1080" height="960" fill="#000"/>',
-              cam=(1.05, 1.08))
+    p, bg = bg_world(11)
+    h20, cs = closeup("fear", bg)
+    scene(v(46.3), v(47.3), cs + '<rect id="bT" width="1080" height="960" y="-980" fill="#000"/><rect id="bB" y="1940" width="1080" height="960" fill="#000"/>',
+          cam=None)
+    expr(h20, v(46.38), "closed")
     tween(v(46.44), "#bT", 0.18, ease="power2.in", y=0)
     tween(v(46.44), "#bB", 0.18, ease="power2.in", y=960)
     # 21. three: she's under the second light now
     scene(v(47.3), v(49.9), road("rn", lit=(1, 1, 1, 0, 0, 0), woman=1), cam=(1.35, 1.5), origin="38% 52%", shake=True)
     flicker("#rnL3", v(47.3), [(0, 1), (.08, 0)])
-    ko_head("#rnW .hd", v(47.4), v(49.9), 13, amp=26)
+    ko_head("#rnW .hd", v(47.4), v(49.9), 13, amp=14)
     # 22. you look down, your phone dies
-    scene(v(49.9), v(52.4), phone("pb", pct="1%", time="23:59"), cam=(1.08, 1.18), origin="50% 40%")
+    scene(v(49.9), v(52.4), phone("pb", pct="1%", time="23:59"), cam=(1.08, 1.14), origin="50% 40%")
     flicker("#pbscr", v(51.5), [(0, .3), (.06, 1), (.12, .1), (.2, .8), (.28, 0)])
     # 23. two. one.
     scene(v(52.4), v(53.25), road("ro", lit=(1, 1, 1, 0, 0, 0), woman=1), cam=(1.5, 1.55), origin="38% 52%", shake=True)
     flicker("#roL2", v(52.5), [(0, .3), (.06, 0)])
-    at(v(52.4), "#roW .hd", rotation=-30, svgOrigin="0 -585")
+    at(v(52.4), "#roW .hd", rotation=-18, svgOrigin="0 -1150")
     scene(v(53.25), v(54.2), road("rp", lit=(1, 1, 0, 0, 0, 0)), cam=(1.7, 1.75), origin="45% 55%", shake=True)
     flicker("#rpL1", v(53.28), [(0, .3), (.06, 0)])
     at(v(53.25), "#rpL0", opacity=1)
     # 24. darkness. the footsteps stop.
-    scene(v(54.2), v(56.8), dark_eyes("da"), cam=(1.0, 1.15))
+    dip(v(54.2), 0.2)
+    scene(v(54.2), v(56.8), dark_eyes("da"), cam=(1.0, 1.06))
     flicker("#dae", v(55.0), [(0, 0), (.12, .9)])
     # 25. you breathe out. maybe she's gone. (false relief)
-    s = scene(v(56.8), v(59.7), closeup("relief", f'<rect width="{W}" height="{H}" fill="#0a0f1e"/>', tint="#0a1430") +
-              '<g id="puff" opacity="0"><circle cx="560" cy="1500" r="40" fill="#cfd8ef"/><circle cx="610" cy="1460" r="30" fill="#cfd8ef"/><circle cx="650" cy="1430" r="20" fill="#cfd8ef"/></g>',
-              cam=(1.08, 1.0))
+    h25, cs = closeup("relief", f'<rect width="{W}" height="{H}" fill="#0a0f1e"/>', tint="#0a1430")
+    scene(v(56.8), v(59.7), cs +
+          '<g id="puff" opacity="0"><circle cx="560" cy="1500" r="40" fill="#cfd8ef"/><circle cx="610" cy="1460" r="30" fill="#cfd8ef"/><circle cx="650" cy="1430" r="20" fill="#cfd8ef"/></g>',
+          cam=None)
+    lean(h25, v(57.0), -3, 1.2)
     tween(v(57.2), "#puff", 1.4, ease="sine.out", frm={"opacity": .5, "y": 0}, opacity=0, y=-140)
+    expr(h25, v(58.3), "neutral")
     # 26. then... a cold hand on your shoulder
-    scene(v(59.7), v(62.4), hand_on_shoulder("ho"), cam=(1.0, 1.12), origin="70% 40%", shake=True)
+    scene(v(59.7), v(62.4), hand_on_shoulder("ho"), cam=(1.0, 1.04), origin="70% 40%", shake=True)
     tween(v(60.3), "#hoh", 1.3, ease="power2.out", frm={"x": 420, "y": -380}, x=0, y=0)
+    for kk in range(16):
+        at(v(61.0) + kk * 0.05, "#hobhd", x=3 if kk % 2 else -3)
     # 27. she leans in close
     scene(v(62.4), v(64.0), red_bg() + ko_face(True, pre="fa"), cam=(0.9, 1.05), origin="50% 45%", pan=(380, 0, 0, 0))
     face_life("fa", v(62.4), v(64.0), 21, tilt=-8, blink=v(63.1))
@@ -943,6 +1143,7 @@ def build_story():
     face_life("fc", v(65.8), v(69.0), 23, tilt=-7, twitch=True, blink=v(67.9))
     tween(v(65.8), "#fcm", 2.6, ease="power2.out", frm={"scaleX": 0.82, "scaleY": 0.9, "svgOrigin": "0 100"}, scaleX=1.08, scaleY=1.06)
     # 30. the rest of the words on the glass
+    dip(v(69.0), 0.2)
     scene(v(69.0), v(74.5), glass("gd", reveal=True), cam=(1.2, 1.34), origin="50% 55%")
     tween(v(69.0), "#gdtorch", 2.5, ease="sine.inOut", frm={"y": 0}, y=460)
     tween(v(71.0), "#gdscr", 1.4, ease="none", opacity=0.12)
@@ -952,6 +1153,7 @@ def build_story():
     scene(v(74.5), TOTAL - 0.4, red_bg() + ko_face(False, pre="fd"), cam=(1.55, 1.8), origin="50% 52%", shake=True)
     face_life("fd", v(74.5), TOTAL - 0.4, 24, tilt=9, twitch=True, blink=v(74.5) + 2.2)
     tween(v(74.5), "#fdm", 2.4, ease="sine.inOut", frm={"scaleX": 0.95, "svgOrigin": "0 100"}, scaleX=1.1)
+    finish_blinks()
 
 
 # ----------------------------------------------------------------- assemble
@@ -982,7 +1184,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .cap b{display:inline-block;font-weight:900}
 #film{pointer-events:none;z-index:8;overflow:hidden}
 #grainl{position:absolute;left:0;top:0;width:1260px;height:2100px;background:url(assets/grain.png) repeat;
- mix-blend-mode:overlay;opacity:.55}
+ mix-blend-mode:overlay;opacity:.4}
 #film .lb{position:absolute;left:0;width:1080px;height:72px;background:#000}
 """
 

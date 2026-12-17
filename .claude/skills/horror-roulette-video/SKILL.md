@@ -55,7 +55,7 @@ Festgelegt mit Video 02: Serientitel `[FB]` deutsch **„GRUSEL ZIEHUNG“** (we
 
 `[FB]` **Intro-Animation (Pflicht-Ablauf, 8 s):** Hallenlichter klacken nacheinander an (0–0,5 s) → Titel knallt mit Wackler rein → LED-Anzeige oben zeigt live den Namen unter dem Zeiger → Glücksrad mit horizontaler Bewegungsunschärfe, Zeiger tickt bei jeder Zelle, rote Rundumleuchten drehen sich, Kreaturen atmen/wippen, Augen pulsieren → grüner Blitz + „NUR EIN TRAUM?“ beim Fast-Stopp auf LEER → roter Glitch, Rad rutscht eine Zelle weiter → Boom: Weißblitz, Spot, Kamerawackler, Kreatur springt nach vorn, Name knallt mit Wackler rein.
 
-`[FB]` **Spielfigur schlicht wie im Genre (ersetzt die halbrealistische Figur):** runder weißer Kopf mit leichter bläulicher Schattierung, dicke schwarze Kontur, schwarze Punkt-/Ovalaugen, kleine Brauen-Striche, Strichmund, Schweißtropfen bei Angst, Hals und Beine als schwarze Striche, schwarze Kugelhände. Kleidung eigen und unauffällig: schlichter schiefergrauer Hoodie (Kapuze liegt auf den Schultern, Kordeln, Bauchtasche) und kurze dunkle Haare als flache Kappe. Kein Pyjama, keine Mütze (so sieht die Figur des Referenz-Accounts aus), keine kräftigen Farben, kein Rot. Der Fokus liegt auf den Monstern, die Figur bleibt schlicht. Code: `art.py` (`hero_closeup`, `hero_body`, `hero_back`).
+`[FB]` **Spielfigur nach der Animations-Vorgabe des Nutzers (ersetzt grauen Hoodie und halbrealistische Figur):** großer runder weißer Kopf, kleine schwarze ovale Augen, sehr einfacher Mund, kleine Brauen, **blaue Kleidung mit hellen senkrechten Streifen, dunkelblaue Kopfbedeckung**, schwarze Kugelhände, schwarze Strichbeine, dicke schwarze Konturen. In jeder Szene exakt gleich (ein einziges Rig `film.hero`, auch für Nahaufnahmen, nur skaliert). Hinweis: Damit ähnelt die Figur der des Referenz-Accounts stark; der Nutzer hat das so gewünscht. Eigenständigkeit kommt über Serientitel, Halle, Monster und Geschichten.
 
 Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **Nicht** den Namen „Nightmare Roulette“, die Figur oder das Layout des Referenz-Accounts 1:1 übernehmen, sonst drohen Reupload-/Originalitätsprobleme und keine Rewards. Struktur übernehmen, Look eigen.
 
@@ -83,6 +83,14 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - Auslassungspunkte bei Cliff-Sätzen: „THEN…“, „THE DOOR…“.
 
 ## 5. Bildsprache
+
+`[FB]` **Verbindliche Animations-Vorgabe des Nutzers: `animation-prompt.md` (wörtlich gespeichert). Vor jedem Video lesen.** Kurzfassung und Umsetzung im Code (`film.py` Zeichnungen, Helfer in `build.py`):
+- **Cutout-/Puppet-Animation:** Figuren aus Teilen mit Drehpunkten (`HERO_PIVOT`, `MON_PIVOT`). Hauptfigur: `walk()` (abwechselnde Beine, Armschwung, `steps(4)` für den leicht ruckartigen Handmade-Look), `look()` Kopfdrehung (Gesicht rutscht seitlich), `lean()` nach vorn bei Angst, `tremble()` Zittern, `expr()` Ausdrücke (neutral, unsure, fear mit Schweißtropfen, shock, closed, relief), automatisches Atmen, Kopfwiegen und Blinzeln in jeder Szene.
+- **Monster:** extrem groß und dünn (fast doppelt so groß wie die Figur), sehr lange Beine und Arme, langer dunkler Mantel, breiter dunkler Hut, blasses maskenhaftes Gesicht, tiefschwarze Augenhöhlen. `mon_walk()` sehr langsam, extrem lange Schritte, Beine unabhängig vom Oberkörper; `mon_turn()` langsames Kopfneigen; unnatürlich langes Stillstehen. Zuerst nur Teile (Beine, Silhouette), dann Schwenk am Körper hoch, ganz erst am Ende.
+- **Welt in Ebenen (2.5D-Parallax):** `F.world()`: Himmel mit Sternen und Mond / Wald-Silhouette mit Häusern und warmen Fenstern / Feld, Zaun mit Drähten, hohe Bäume, Straße, Laterne, Haltestelle / Vordergrund-Gras und Äste. `parallax()` bewegt jede Ebene unterschiedlich schnell (0,08 / 0,3 / 0,65 / 1,45). Gras wiegt sich immer (Klasse `gr`).
+- **Kamera:** Weitwinkel mit Zoom-out (Figur klein und verloren), seitliche Kamerafahrten mit Parallax, langsamer Zoom auf Objekte/Monster, Nahaufnahmen, Perspektivwechsel Figur / Umgebung / Monster. Ruhig, kontrolliert.
+- **Übergänge:** Baumstamm fährt durchs Bild (`wipe()`), kurze dunkle Übergänge (`dip()`), Zoom-Übergang (Zoom auf das Glas, Schnitt auf die Nahaufnahme), Schnitte auf Nahaufnahmen. Keine PowerPoint-Übergänge.
+- **Nie ein Standbild:** in jeder Szene bewegen sich Kamera, Gras, Figur oder Monster.
 
 - **Stil:** Flache 2D/2,5D-Vektor-Animation, einfache Low-Poly-Räume, keine Realbilder. Szenen in **First-Person-Kamera** (POV-Blick durch Gang/Feld) im Wechsel mit der **Spielfigur** (simple Strichfigur, runder Kopf, Mütze, gestreifter Pyjama).
 - **Figur:** 3–4 Ausdrücke reichen: neutral, besorgt mit Schweißtropfen, Schock (Mund offen, Hand vorm Mund), Erleichterung. Nahaufnahme des Gesichts bei jeder Gefühlswende. Eigene Figur entwerfen (Abschnitt 2).
@@ -146,7 +154,8 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Eigener Serientitel und eigene Figur, nichts 1:1 vom Referenz-Account
 - [ ] Roulette-Figuren nur gemeinfrei, Folklore oder eigener Archetyp, keine geschützte Film-/Spielfigur `[FB]`
 - [ ] Intro-Animation nach Pflicht-Ablauf (Lichter, Titel-Slam, LED-Anzeige, Unschärfe, Fast-Stopp, Glitch, Boom) `[FB]`
-- [ ] Spielfigur schlicht (runder weißer Kopf, Punktaugen, Strichbeine), grauer Hoodie, nichts lenkt von den Monstern ab `[FB]`
+- [ ] Animation erfüllt `animation-prompt.md`: Parallax-Ebenen, Gras bewegt sich, Figur läuft/dreht Kopf/zittert, Monster langsam und erst in Teilen, filmische Übergänge `[FB]`
+- [ ] Spielfigur identisch in allen Szenen (blau gestreift, dunkelblaue Mütze) `[FB]`
 - [ ] Jedes Monster mit gruseligem Namen, Kopf/Teile bewegen sich (Zucken, Atmen, Extra-Teil) `[FB]`
 - [ ] Untertitel-Snapshot gegen Wort-Zeitstempel geprüft: Wort erscheint beim Sprechen, keine Regie-Tags `[FB]`
 - [ ] Kein Zoom auf die Spielfigur; Kinobalken + Filmkorn drin; Figur atmet/blinzelt `[FB]`
@@ -156,6 +165,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
 
+- 2026-12-17 – Feedback zu Video 02 v5: "Mache die Animation genau wie ich es dir im Anhang erklärt habe." (ausführlicher Animations-Prompt, gespeichert als `animation-prompt.md`) → Regel geändert: Abschnitt 2 (Spielfigur blau gestreift mit dunkelblauer Mütze), Abschnitt 5 (Cutout-Rig, Monster-Design, Parallax-Welt, Kamera, Übergänge), Checkliste. Geschichte und Stimme behalten; Monster (Schlitzfrau) nach Vorgabe umgestaltet: extrem groß, dünn, Hut, dunkelroter Mantel (die Stimme sagt „roter Mantel“).
 - 2026-12-17 – Feedback zu Video 02 v4: "Mache die Zooms zum Charakter weg. Mache die Animation so dass es aussieht als würde man einen film gucken." → Regel geändert: Abschnitt 6 (keine Zooms auf die Figur, Figur spielt selbst, Film-Look mit Balken, Korn, weichen Kamerafahrten), Checkliste.
 - 2026-12-17 – Feedback zu Video 02 v3 (mit Referenzbild der schlichten Genre-Figur): "Mache den Charakter so aber änder die Kleidung, sodass der Fokus auf den Monster liegt und der Charakter schlicht gehalten ist" → Regel geändert: Abschnitt 2 (Spielfigur schlicht im Genre-Stil, eigene unauffällige Kleidung: grauer Hoodie statt Pyjama/Mütze), Checkliste. Ersetzt die Regel „Spielfigur realistischer“.
 - 2026-12-17 – Feedback zu Video 02 v2: "Gebe jeden Monster einen gruseligeren Namen und animieren ihn auch gruseliger. Passe die Untertitel auf die Stimme an. Mache Monster besser und realistischer animiert" → Regel geändert: Abschnitt 2 (gruselige Namen, Animationsregeln für Monster), Abschnitt 4 (Wort-genaue Untertitel, keine Regie-Tags), 8b (Fehlerursache), Checkliste. Ursache der Asynchronität: deutsche Wortzeiten wurden fälschlich durch die Englisch→Deutsch-Umrechnung geschickt.
