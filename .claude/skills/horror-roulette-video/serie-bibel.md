@@ -98,3 +98,64 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 | 15,6–17,7 s | **Kombination**: Monster + Gegenstand zusammen, „ÜBERLEBE DIE NACHT.“, Kamera fährt in den Gegenstand → Geschichte |
 | ca. 17,7–64 s | Geschichte mit HUD oben: links Kombination, rechts Zähler des Gegenstands |
 | letzte 5–6 s | CTA: Frage „WELCHE KOMBINATION HÄTTE DIE BESTEN ÜBERLEBENSCHANCEN?“, alle 6 Monster + 4 Gegenstände, Kasten „SCHREIB DEINE MONSTER-WAFFEN-KOMBI IN DIE KOMMENTARE“, Stimme fragt natürlich nach |
+
+
+---
+
+## `[FB]` THE LAST NIGHT – 03:17 AM (Serie ab Video 04, verbindlich)
+
+**Grundidee:** Unter der Erde liegt ein geheimes Labor (Sektor 03). In nummerierten Glaskuppeln sitzen Monster. Um 03:17 bricht eins aus. Du bist THE SLEEPWALKER. Die Uhr bleibt auf 03:17 stehen.
+
+**Labor-Optik:**
+- Wand #171b26, Boden #0f1118, rote Rundumleuchten
+- grüne Monitore mit „03:17“, Deckenkameras mit roter LED
+- gelb-schwarze Warnstreifen, Schild „SEKTOR 03“
+- Sicherheitstüren mit Tastenfeld
+- Gang in Zentralperspektive (`corridor()` in build.py 04)
+
+**Kuppeln und Akten** (`C.FILES`, `C.LAB_ORDER`):
+
+| ID | Monster | Zeichnung | Fähigkeit | Status nach Folge 1 |
+|---|---|---|---|---|
+| 001 | THE SMILER | `grin` | kann seine Gestalt verändern | gesichert, Gefahr 3/5 |
+| 002 | THE ANTLER | `wraith` | verschmilzt mit Schatten | gesichert, 4/5 |
+| 003 | ??? (leer, Handabdrücke) | – | – | Staffel-Geheimnis |
+| 004 | THE FACELESS | `hollow` | kann lautlos erscheinen | ENTKOMMEN, UNBEKANNT, Schwäche „SPIEGEL?“, Sektor 03 |
+| 005 | THE CRAWLER | `crawler` (neu) | kriecht ungesehen durch die Dunkelheit | gesichert, 4/5 |
+
+Serien-Namen laufen über `C.ALIAS` auf die bestehenden Zeichnungen. WHISPER, STRAWMAN und PALE GIRL bleiben als Reserve für spätere Kuppeln (006+).
+
+**Gegenstände:** BLOOD LANTERN, BROKEN MIRROR, THE TIMEKEEPER (jetzt eine geheimnisvolle **Sanduhr** mit rotem Sand: hält die Zeit an, solange der Sand fällt), FORGOTTEN MASK.
+
+**Zustand über Folgen:**
+- Der Spiegel bekommt pro Blick einen Riss (HUD „RISSE“).
+- Nach Folge 1 hat der Spiegel 3 Risse, und der Sleepwalker sitzt in Kuppel 004.
+
+**Abstimmung:** Das in den Kommentaren meistgenannte Monster bricht in der nächsten Folge aus. Folge 2 bietet SMILER, ANTLER und CRAWLER zur Wahl.
+
+**Staffel 1:**
+1. THE ESCAPE
+2. THE MISSING ROOM
+3. 03:17 AM
+4. THE SECOND MONSTER
+5. THE WRONG FILE
+6. THE CITY
+7. THE SURVIVOR
+8. THE TRUTH
+
+Details stehen in `videos/04_lastnight_e01/PRODUKTION.md`. Auflösung der Staffel: Der Sleepwalker war Insasse 003.
+
+**Versteckte Hinweise:** pro Folge mindestens einer. Immer dabei:
+- 03:17 sichtbar
+- Kuppel 003
+- ein Detail, das nur aufmerksamen Zuschauern auffällt
+
+**Zeitplan Folge 1:**
+- 0–7,95 Ausbruch-Intro
+- 7,85–10,6 Aufgeben
+- 10,45–14,1 Monster-Runde
+- 13,95–16,05 Bestätigung
+- 15,9–21 Gegenstand-Karussell
+- 20,9–23,35 Kombination
+- 23,3–57,45 Story mit Akte
+- 57,3–63,2 Abstimmung

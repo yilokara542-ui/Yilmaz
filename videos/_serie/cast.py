@@ -29,9 +29,26 @@ MONSTERS = {
 ITEMS = {
     "mirror": dict(name="THE BROKEN MIRROR", de="DER ZERBROCHENE SPIEGEL", ability="ZEIGT, WAS HINTER DIR STEHT", accent="#9fd8ee"),
     "lantern": dict(name="THE BLOOD LANTERN", de="DIE BLUTLATERNE", ability="SCHÜTZT DICH, SOLANGE SIE BRENNT", accent="#ff4a2a"),
-    "timekeeper": dict(name="THE TIMEKEEPER", de="DER ZEITWÄCHTER", ability="HÄLT DIE ZEIT AN. DREIMAL.", accent="#e8be55"),
+    "timekeeper": dict(name="THE TIMEKEEPER", de="DIE SANDUHR", ability="HÄLT DIE ZEIT AN, SOLANGE DER SAND FÄLLT.", accent="#e8be55"),
     "mask": dict(name="THE FORGOTTEN MASK", de="DIE VERGESSENE MASKE", ability="MACHT DICH UNSICHTBAR. FAST.", accent="#b07cf0"),
 }
+
+# ---------------- THE LAST NIGHT – 03:17 AM (ab Folge 1 der Serie): feste Namen, IDs, Akten
+ALIAS = {"faceless": "hollow", "antler": "wraith", "smiler": "grin"}       # gleiche Zeichnung, Serienname
+MONSTERS.update({
+    "faceless": dict(name="THE FACELESS", tag="LAUTLOS", ability="KANN LAUTLOS ERSCHEINEN.", accent="#ff2a2a", height=1330),
+    "antler": dict(name="THE ANTLER", tag="SCHATTEN", ability="VERSCHMILZT MIT SCHATTEN.", accent="#4fd8ff", height=1330),
+    "smiler": dict(name="THE SMILER", tag="GESTALTLOS", ability="KANN SEINE GESTALT VERÄNDERN.", accent="#f2f2f2", height=1240),
+    "crawler": dict(name="THE CRAWLER", tag="KRIECHT", ability="KRIECHT UNGESEHEN DURCH DIE DUNKELHEIT.", accent="#b6f06a", height=900),
+})
+# geheime Akten (werden Folge für Folge veröffentlicht; "?" = noch geheim)
+FILES = {
+    "smiler":   dict(id="001", status="GESICHERT",  danger="3/5", weakness="?", origin="?", last="KUPPEL 001"),
+    "antler":   dict(id="002", status="GESICHERT",  danger="4/5", weakness="?", origin="?", last="KUPPEL 002"),
+    "faceless": dict(id="004", status="ENTKOMMEN",  danger="UNBEKANNT", weakness="SPIEGEL?", origin="?", last="SEKTOR 03"),
+    "crawler":  dict(id="005", status="GESICHERT",  danger="4/5", weakness="?", origin="?", last="KUPPEL 005"),
+}
+LAB_ORDER = ["smiler", "antler", "faceless", "crawler"]     # Auswahl Folge 1 (Kuppel 003 ist leer – Geheimnis)
 
 PIVOT = {
     "hollow": {"hd": (0, -1125), "al": (-52, -1062), "ar": (52, -1062), "ll": (-18, -620), "lr": (18, -620), "bd": (0, -620)},
@@ -39,8 +56,12 @@ PIVOT = {
     "wraith": {"hd": (0, -1000), "al": (-50, -960), "ar": (50, -960), "ll": (-20, -570), "lr": (20, -570), "bd": (0, -570)},
     "strawman": {"hd": (0, -890), "al": (-60, -860), "ar": (60, -860), "ll": (-22, -570), "lr": (22, -570), "bd": (0, -570), "ht": (0, -1010)},
     "girl": {"hd": (0, -590), "al": (-44, -555), "ar": (44, -555), "ll": (-24, -280), "lr": (24, -280), "bd": (0, -280), "hr": (0, -760)},
+    "crawler": {"hd": (0, -470), "bd": (0, -470)},
     "grin": {"hd": (0, -1050), "al": (-44, -1020), "ar": (44, -1020), "ll": (-18, -610), "lr": (18, -610), "bd": (0, -610), "sm": (0, -1110)},
 }
+
+for _a, _b in ALIAS.items():
+    PIVOT[_a] = PIVOT[_b]
 
 
 def _glow_eye(cx, cy, r, col, cls="glow"):
@@ -276,7 +297,30 @@ def grin(p):
     return "".join(g)
 
 
+# ------------------------------------------------------------------ 7. THE CRAWLER (THE LAST NIGHT, ID 005)
+CR_HEAD, CR_LEG = "#d9d4c4", "#14141a"
+CRAWLER_LEGS = [(-1, 0), (-1, 1), (-1, 2), (1, 0), (1, 1), (1, 2)]
+
+
+def crawler(p):
+    """ungewöhnliche Kreatur: großer runder blasser Kopf, kleine schwarze Augen, sechs sehr lange dünne Spinnenbeine,
+    Knie hoch über dem Kopf. ids: {p}bd (Kopf + Beinansatz wippt), {p}hd, {p}ey, {p}g0..g5 Beine (Drehpunkt am Ansatz)"""
+    g = [f'<g id="{p}">', '<ellipse cx="0" cy="4" rx="420" ry="16" fill="#000" opacity=".4"/>']
+    for k, (s_, j) in enumerate(CRAWLER_LEGS):
+        sx, kx, ky, fx = s_ * (40 + j * 30), s_ * (190 + j * 95), -800 + j * 70, s_ * (230 + j * 120)
+        g.append(f'<g id="{p}g{k}">{_limb(f"M{sx},-420 L{kx},{ky} L{fx},-6", CR_LEG, 12, 4)}</g>')
+    g.append(f'<g id="{p}bd"><g id="{p}hd" class="hd"><circle cx="0" cy="-470" r="150" fill="{CR_HEAD}" stroke="{INK}" stroke-width="{OL + 1}"/>'
+             f'<g id="{p}ey"><ellipse cx="-44" cy="-480" rx="11" ry="16" fill="{INK}"/><ellipse cx="44" cy="-480" rx="11" ry="16" fill="{INK}"/>'
+             f'<circle cx="-86" cy="-530" r="6" fill="{INK}"/><circle cx="86" cy="-530" r="6" fill="{INK}"/></g>'
+             f'<path d="M-30,-410 L-12,-404 L0,-412 L12,-404 L30,-410" stroke="{INK}" stroke-width="4" fill="none" stroke-linejoin="round"/></g></g>')
+    g.append('</g>')
+    return "".join(g)
+
+
 def monster(kind, p, **kw):
+    if kind == "crawler":
+        return crawler(p)
+    kind = ALIAS.get(kind, kind)
     return {"hollow": hollow, "whisper": whisper, "wraith": wraith, "strawman": strawman, "girl": girl, "grin": grin}[kind](p, **kw)
 
 
@@ -330,26 +374,22 @@ def mirror(p):
 
 
 def timekeeper(p):
-    """THE TIMEKEEPER: goldene Taschenuhr an Kette, Glas gesprungen, Zahnrad im Fenster, Zeiger laufen rückwärts.
-    ids: {p}hh Stundenzeiger, {p}mh Minutenzeiger, {p}gr Zahnrad (Drehpunkt 40,40), {p}gl Lichthof, {p}sw Pendel"""
-    g = [f'<g id="{p}sw">', f'<g id="{p}gl" class="glow"><circle cx="0" cy="20" r="220" fill="#bff2d0" opacity=".10"/></g>']
-    g.append('<path d="M0,-250 ' + " ".join(f"Q{(-1)**k*16},{-250 + k*20 + 10} 0,{-250 + (k+1)*20}" for k in range(4)) + '" stroke="#c9a24a" stroke-width="8" fill="none"/>')
-    g.append(f'<rect x="-20" y="-170" width="40" height="34" rx="8" fill="#b28a36" stroke="{INK}" stroke-width="5"/>'
-             f'<circle cx="0" cy="20" r="150" fill="#c9a24a" stroke="{INK}" stroke-width="7"/>'
-             f'<path d="M60,-110 A150,150 0 0 1 150,20 L120,20 A122,122 0 0 0 50,-90z" fill="#8a6a28"/>'
-             f'<circle cx="0" cy="20" r="122" fill="#efe6cf" stroke="{INK}" stroke-width="5"/>')
-    for k in range(12):
-        a = k * math.pi / 6
-        r0, r1 = (96, 116) if k % 3 else (86, 116)
-        g.append(f'<path d="M{r0*math.sin(a):.0f},{20 - r0*math.cos(a):.0f} L{r1*math.sin(a):.0f},{20 - r1*math.cos(a):.0f}" stroke="{INK}" stroke-width="{7 if k % 3 == 0 else 4}"/>')
-    teeth = "".join(f'<rect x="-6" y="-44" width="12" height="14" fill="#a8823a" transform="rotate({k*45})"/>' for k in range(8))
-    g.append(f'<g transform="translate(40,60)"><circle r="40" fill="#2a2620" stroke="{INK}" stroke-width="4"/>'
-             f'<g id="{p}gr">{teeth}<circle r="32" fill="#a8823a" stroke="{INK}" stroke-width="3"/><circle r="10" fill="#2a2620"/></g></g>')
-    g.append(f'<g id="{p}hh"><path d="M-7,20 L0,-40 L7,20z" fill="{INK}"/></g>'
-             f'<g id="{p}mh"><path d="M-5,20 L0,-88 L5,20z" fill="#8a1218" stroke="{INK}" stroke-width="2"/></g>'
-             f'<circle cx="0" cy="20" r="11" fill="#c9a24a" stroke="{INK}" stroke-width="4"/>'
-             f'<path d="M-90,-50 L-40,0 L-60,40 L-10,90" stroke="#9aa4b4" stroke-width="3" fill="none"/>'
-             f'<path d="M-100,-40 A122,122 0 0 1 -40,-90" stroke="#fff" stroke-width="10" opacity=".45" fill="none"/>')
+    """THE TIMEKEEPER: geheimnisvolle Sanduhr (Nutzer-Vorgabe), dunkles Holzgestell mit Messing, Glas, rot glühender Sand.
+    ids: {p}sw Pendel/Schweben, {p}gl Lichthof, {p}st Sand oben (scaleY, Drehpunkt 0 -20), {p}sb Sand unten (scaleY, Drehpunkt 0 170), {p}ss Sandstrahl"""
+    gc = f"{p}gc"
+    glass = "M-110,-180 C-110,-90 -20,-50 -14,0 C-20,50 -110,90 -110,180 L110,180 C110,90 20,50 14,0 C20,-50 110,-90 110,-180z"
+    g = [f'<g id="{p}sw">', f'<g id="{p}gl" class="glow"><circle cx="0" cy="0" r="230" fill="#ff3a2a" opacity=".10"/></g>']
+    g.append(f'<clipPath id="{gc}"><path d="{glass}"/></clipPath><path d="{glass}" fill="#26303f" opacity=".85"/>'
+             f'<g clip-path="url(#{gc})"><g id="{p}st"><path d="M-110,-110 L110,-110 L0,-10z" fill="#e0342c"/></g>'
+             f'<rect id="{p}ss" x="-4" y="-14" width="8" height="190" fill="#ff5a3a"/>'
+             f'<g id="{p}sb"><path d="M-110,180 L110,180 L0,90z" fill="#e0342c"/></g></g>'
+             f'<path d="{glass}" fill="none" stroke="#cfe2ff" stroke-width="6" opacity=".9"/>'
+             f'<path d="M-80,-160 C-80,-110 -50,-80 -36,-60" stroke="#fff" stroke-width="8" fill="none" opacity=".45" stroke-linecap="round"/>')
+    for y in (-206, 182):
+        g.append(f'<rect x="-150" y="{y}" width="300" height="26" rx="8" fill="#4a3524" stroke="{INK}" stroke-width="6"/>'
+                 f'<rect x="-128" y="{y + 9}" width="256" height="8" fill="#c9a24a"/>')
+    for x in (-136, 136):
+        g.append(f'<rect x="{x - 9}" y="-182" width="18" height="364" fill="#4a3524" stroke="{INK}" stroke-width="5"/>')
     g.append('</g>')
     return "".join(g)
 

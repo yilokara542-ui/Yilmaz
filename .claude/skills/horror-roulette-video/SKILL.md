@@ -30,6 +30,27 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
 
+### `[FB]` Serie THE LAST NIGHT – 03:17 AM (ab Video 04 = Folge 1, verbindlich)
+Universum, Monster-Akten, Staffelplan und Rätsel stehen in `serie-bibel.md` (Abschnitt THE LAST NIGHT). Vorlage: `videos/04_lastnight_e01/` (build.py, mix.py, PRODUKTION.md).
+- `[FB]` **Grundidee nie verändern, nur weiterentwickeln.** Geheimes Untergrund-Labor, nummerierte Glaskuppeln (Nummer, Name, Gefahrenstufe, Fähigkeit), rote Warnlichter, Kameras, Monitore, Türen.
+- `[FB]` **Held immer THE SLEEPWALKER** (`F.sleepwalker()`, roter gestreifter Pyjama), in jeder Szene identisch. Die blaue Figur ist abgelöst.
+- `[FB]` **Fester Ablauf (Richtzeiten, flexibel), 55–70 s:**
+  - 0–3 s: „EIN MONSTER BRICHT AUS.“, weiß mit roten Hervorhebungen, **nicht zu groß** (ca. 80 px).
+  - 3–9 s: Swipe durch die Kuppeln, nie die erste ausbrechen lassen.
+  - Ausbruch: Kopfdrehung, Augen glühen, Risse, Flackern, **Warnsignal** („WARNUNG · KUPPEL 00X · EINDÄMMUNG VERLETZT“ + Alarm + Rotlicht), Zoom, stilisiertes Zerspringen, Monster tritt aus dem Rauch.
+  - **Direkt danach „DU KANNST JETZT SCHON AUFGEBEN.“**: langsamer Zoom aufs Monstergesicht, glühende Augen, dunklerer Hintergrund, Glitch-Text mit Wackeln (RGB-Versatz), tiefer Bass, ca. 2–3 s.
+  - Monster-Auswahl: 4 Kuppeln mit ID, roter Rahmen, Lichteffekt, Bestätigung groß in der Mitte.
+  - Gegenstand-Auswahl **als eigene Szene**: Monster bleibt groß, Kamera fährt zurück, Reihe kommt von unten, **Swipe durch die 4 Gegenstände**, Auswahl + Bestätigung.
+  - Story mit Cliffhanger, kein Gore.
+  - Monster-Akte (getippt).
+  - Abstimmung „WELCHES MONSTER SOLL ALS NÄCHSTES AUSBRECHEN?“.
+- `[FB]` **Beide Wahlen müssen die Story steuern** (z. B. Spiegel = jeder Blick kostet einen Riss, beim dritten zeigt er die Wahrheit).
+- `[FB]` **Jede Folge: mindestens ein versteckter Hinweis + 03:17 sichtbar** (Monitore, Code, Uhr im HUD steht still). Pflicht-Rätsel: leere Kuppel 003.
+- `[FB]` **Zuschauer entscheiden mit:** Abstimmung über das nächste Monster; das meistgenannte bricht in der nächsten Folge aus.
+- `[FB]` **Lieferumfang pro Folge** (PRODUKTION.md): Skript, Szenenplan mit Zeiten, Monster-Designs, Gegenstände, exakte Texte, Sprecher, Animationen, Kamera, SFX, Übergänge, versteckter Hinweis, Cliffhanger, Kommentarfrage, Prompts pro Szene, Kontinuität.
+
+### Video 03 (Vorgänger-Format, weiter gültig wo oben nichts anderes steht)
+
 **Verbindlich ab Video 03 (ersetzt die Roulette-Halle unten):** Ablauf, Figuren und Gegenstände stehen in **`serie-bibel.md`**, vor jedem Video lesen.
 - `[FB]` **Intro „EIN MONSTER BRICHT AUS.“ (ab Video 03 v2, 6–9 s, ersetzt den alten 2-s-Hook):** Satz steht ab Bild 1 groß oben (weiß/rot) und wird gesprochen.
   Dunkle Halle mit **Glaskuppeln** (transparent, sichtbare Reflexe, Sockel mit rotem Lichtstreifen), in jeder Kuppel ein Monster ganz sichtbar und in Bewegung.
@@ -189,6 +210,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-17 – Auftrag „ULTIMATE MASTER PROMPT – THE LAST NIGHT – 03:17 AM“ (Serien-Universum: Untergrund-Labor mit nummerierten Kuppeln, Held Sleepwalker im roten Pyjama, „EIN MONSTER BRICHT AUS.“ nicht zu groß, Ausbruch mit Warnsignal, danach „DU KANNST JETZT SCHON AUFGEBEN.“ als Glitch mit Zoom und Bass, 4 Monster FACELESS/ANTLER/SMILER/CRAWLER mit ID, Akte und Fähigkeit, Gegenstand-Runde als eigene Swipe-Szene mit BLOOD LANTERN/BROKEN MIRROR/TIMEKEEPER als Sanduhr/FORGOTTEN MASK, Monster-Akten, 03:17-Rätsel mit verstecktem Hinweis pro Folge, Zuschauer-Abstimmung, fester Zeitplan, Staffel 1 mit 8 Folgen, 15 Lieferpunkte, „VERÄNDERE NICHT DIE GRUNDIDEE. ENTWICKLE SIE WEITER.“) → Regel geändert: Abschnitt 2 (neuer Unterabschnitt THE LAST NIGHT), `serie-bibel.md` (Universum, Labor-Monster, Akten, Sanduhr, Staffelplan, Rätsel), Cast (CRAWLER neu, Serien-Namen per ALIAS, TIMEKEEPER = Sanduhr). Folge 1 „THE ESCAPE“ (63,2 s) + PRODUKTION.md gebaut.
 - 2026-12-17 – Auftrag: Spielfigur „The Sleepwalker“ im Stil des Original-Referenzvideos (großer runder weißer Kopf, kleine schwarze Ovalaugen, müder neutraler Blick, dünne schwarze Arme/Beine, rot gestreifter Pyjama, rote Schlafmütze mit kleinem Bommel, rote Hausschuhe; flach, saubere Kontur, keine Schatten/Texturen, stehend frontal, dunkler Hintergrund) → Regel ergänzt: `serie-bibel.md` (Abschnitt THE SLEEPWALKER, Rig gleich `hero()`), Figur `F.sleepwalker()` + Bild `videos/_serie/sleepwalker.png`. Noch nicht im Video.
 - 2026-12-17 – Feedback zu Video 03 v1: „ich gebe dir jetzt 6 Designs, erstelle mir genau die Monster“ (großer dünner Humanoid mit weißem gesichtslosem Kopf, schwarzem Anzug, schwarzen Händen; schwebender blasser Kopf mit langen schwarzen Haaren und winzigen roten Augen; großer dünner schwarzer Humanoid mit riesigem Geweih und blauen Augen; dünne Vogelscheuche mit braunem Strohhut und roten Augen; blasses Geistermädchen mit großem rundem weißem Kopf, schwarzen Haaren, weißem Kleid; schwarzer Schatten-Humanoid mit riesigem weißem Lächeln) + Stilregeln (dünne schwarze Kontur, flache Farben, keine Schatten, einfache Formen, ganzer Körper, leicht animierbar) + „INTRO-SZENE: EIN MONSTER BRICHT AUS“ (Glaskuppeln, Swipe, Ausbruch, dann Auswahl, 6–9 s) + Nachtrag: „Lass nicht direkt das erste Monster ausbrechen. Zeige erst zwei oder drei Kuppeln beim Swipen und lasse dann eine unerwartet anfangen zu zerbrechen.“ → Regel geändert: Abschnitt 2 (neues Intro, Ausbruch nie bei der ersten Kuppel, 6 Monster, 3×2-Raster), `serie-bibel.md` (6 Monster: HOLLOW, WHISPER, WRAITH, STRAWMAN, PALE GIRL, GRIN; Stil ohne Schattenflächen; Ablauf). Puppet und Watcher entfernt. Video 03 v2 (69,5 s) gebaut.
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
