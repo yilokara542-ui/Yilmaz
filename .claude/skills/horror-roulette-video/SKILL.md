@@ -44,7 +44,16 @@ Warum es funktioniert: Der Zuschauer erkennt die Serie in 1 Sekunde, das Glücks
 
 `[FB]` Optik so nah wie möglich am Original (Halle, Zellen, Warnstreifen, Spots, Namenskarte, flacher 2D-Stil, Strichfigur, HUD), nur Namen/Figur/Logo eigen.
 
-Festgelegt mit Video 02: Serientitel `[FB]` deutsch **„GRUSEL ZIEHUNG“** (weiß + rot), Unterzeile „WER HOLT DICH HEUTE NACHT?“. Gefahrenstufen „GEFAHR: EXTREM / HOCH / SCHWER“, leere Zelle „LEER – NUR EIN TRAUM“. Spielfigur: runder weißer Kopf, dicke schwarze Kontur, zerzauste schwarze Haare, senfgelber Hoodie mit Kordeln, dunkle Hose. Erzählsprache Deutsch `[FB]`.
+Festgelegt mit Video 02: Serientitel `[FB]` deutsch **„GRUSEL ZIEHUNG“** (weiß + rot), Unterzeile „WER HOLT DICH HEUTE NACHT?“. Gefahrenstufen „GEFAHR: EXTREM / HOCH / SCHWER“, leere Zelle „LEER – NUR EIN TRAUM“. Erzählsprache Deutsch `[FB]`.
+
+`[FB]` **Monster-Auswahl im Roulette: Figuren aus Horrorfilmen und -spielen**, aber rechtlich sicher:
+- Erlaubt: gemeinfreie Filmfiguren (z. B. Graf Orlok aus *Nosferatu* 1922), Folklore/Urban Legends (Krampus, Hachishakusama, Kuchisake-onna, Wendigo …) und **eigene Archetypen** im Geist bekannter Figuren: „DER CLOWN“ (grüne Haare, lila-schwarz gestreift, gelbe Halskrause), „DIE NONNE“ (dämonisch, rote Augen), „DIE OMA“ (Nachthemd, Brille, Nudelholz).
+- Verboten: geschützte Figuren 1:1 oder erkennbar nachgebaut (Pennywise, Valak/The Nun, Granny, Freddy, Chucky, Five-Nights-Figuren …). Auf einem monetarisierten Account drohen Copyright-Strikes und Verlust der Creator Rewards. Merkmale, an denen man das Original eindeutig erkennt (orange Haare + silberner Anzug + Ballon, gelbe Augen der Nonne usw.), weglassen.
+- Figuren in `art.py` zeichnen, mit Schattierung und leuchtenden Augen (Klasse `glow`).
+
+`[FB]` **Intro-Animation (Pflicht-Ablauf, 8 s):** Hallenlichter klacken nacheinander an (0–0,5 s) → Titel knallt mit Wackler rein → LED-Anzeige oben zeigt live den Namen unter dem Zeiger → Glücksrad mit horizontaler Bewegungsunschärfe, Zeiger tickt bei jeder Zelle, rote Rundumleuchten drehen sich, Kreaturen atmen/wippen, Augen pulsieren → grüner Blitz + „NUR EIN TRAUM?“ beim Fast-Stopp auf LEER → roter Glitch, Rad rutscht eine Zelle weiter → Boom: Weißblitz, Spot, Kamerawackler, Kreatur springt nach vorn, Name knallt mit Wackler rein.
+
+`[FB]` **Spielfigur realistischer:** halbrealistischer 2D-Stil mit menschlichen Proportionen (Kiefer, Ohren, Nase, Lippen, Augen mit brauner Iris, Pupille und Glanzlicht, dicke Brauen, Hautschattierung), volle dunkelbraune Haare. Kleidung: grauer Hoodie unter dunkeloliv Bomberjacke, Jeans, weiße Sneaker. Kein Rot an der Figur (Rot ist für Gefahr reserviert). Vorgaben in `videos/02_kuchisake/art.py` (`hero_closeup`, `hero_body`, `hero_back`).
 
 Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **Nicht** den Namen „Nightmare Roulette“, die Figur oder das Layout des Referenz-Accounts 1:1 übernehmen, sonst drohen Reupload-/Originalitätsprobleme und keine Rewards. Struktur übernehmen, Look eigen.
 
@@ -131,12 +140,16 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Keine Stille > 0,8 s, keine Einstellung ohne Bewegung
 - [ ] Endet als Cliffhanger mit Frage/Bild der Kreatur
 - [ ] Eigener Serientitel und eigene Figur, nichts 1:1 vom Referenz-Account
+- [ ] Roulette-Figuren nur gemeinfrei, Folklore oder eigener Archetyp, keine geschützte Film-/Spielfigur `[FB]`
+- [ ] Intro-Animation nach Pflicht-Ablauf (Lichter, Titel-Slam, LED-Anzeige, Unschärfe, Fast-Stopp, Glitch, Boom) `[FB]`
+- [ ] Spielfigur halbrealistisch, Bomberjacke + grauer Hoodie `[FB]`
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
 
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
 
+- 2026-12-17 – Feedback zu Video 02: "Benutze Charakter aus Horror Filme und spielen, wie Granny, pennywise, the nun … Mache den Anfang wo der Monster ausgewählt wird besser animiert … ändere den Charakter und mache ihn realistischer und ändere die Kleidung" → Regel geändert: Abschnitt 2 (Horror-Figuren, aber nur gemeinfrei/Folklore/eigene Archetypen, keine geschützten Figuren; Pflicht-Ablauf der Intro-Animation; realistische Spielfigur mit neuer Kleidung). Video 02 v2 gerendert.
 - 2026-12-17 – Feedback zu Video 02: "Mache den Anfang mit den Monstern länger und ändere das Video komplett auf Deutsch" → Regel geändert: Abschnitt 1 (Aufteilung 8 s Intro, Sprache Deutsch), Abschnitt 2 (Ablauf verlängertes Intro, deutscher Serientitel), 8b (deutsche Stimme), Checkliste.
 
 - 2026-12-17 – Feedback: „Video 70–90 Sekunden, Visuals sehr nah am Original, Thema/Skript ähnlich“ → Regel geändert: Abschnitt 1 Länge 70–90 s, Abschnitt 2 Optik nah am Original + festgelegte Marke, Abschnitt 8b Produktion ergänzt. Video 02 (Kuchisake-onna, 82 s) gebaut.
@@ -144,4 +157,4 @@ Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geä
 
 ## Offene Punkte (beim ersten Video klären)
 
-- Serientitel „GRUSEL ZIEHUNG“ und Figur sind ein Vorschlag, bis der Nutzer zustimmt
+- Serientitel „GRUSEL ZIEHUNG“ ist ein Vorschlag, bis der Nutzer zustimmt

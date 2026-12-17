@@ -10,6 +10,8 @@ import math
 import random
 from pathlib import Path
 
+import art as A
+
 HERE = Path(__file__).parent
 W, H = 1080, 1920
 VO = 8.0            # voiceover starts after the (extended) roulette intro
@@ -142,58 +144,10 @@ DEFS = f'''
 VIGN = f'<rect width="{W}" height="{H}" fill="url(#vign)"/>'
 
 
-# ----------------------------------------------------------------- the player character
-def face(expr):
-    if expr == "relief":
-        eyes = ('<path d="M-60,-690 q16,12 32,0 M28,-690 q16,12 32,0" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/>')
-    elif expr == "shock":
-        eyes = ('<circle cx="-42" cy="-690" r="24" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="-42" cy="-688" r="9" fill="#111"/>'
-                '<circle cx="42" cy="-690" r="24" fill="#fff" stroke="#111" stroke-width="5"/><circle cx="42" cy="-688" r="9" fill="#111"/>')
-    else:
-        dx = -16 if expr == "side" else 0
-        eyes = (f'<ellipse cx="{-42+dx}" cy="-690" rx="11" ry="17" fill="#111"/>'
-                f'<ellipse cx="{42+dx}" cy="-690" rx="11" ry="17" fill="#111"/>')
-    brows = ""
-    if expr in ("worried", "side"):
-        brows = '<path d="M-70,-726 L-22,-742 M22,-742 L70,-726" stroke="#111" stroke-width="7" stroke-linecap="round"/>'
-    if expr == "shock":
-        brows = '<path d="M-72,-748 q28,-14 52,-4 M20,-752 q28,-10 52,4" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/>'
-    mouth = {
-        "neutral": '<path d="M-20,-628 Q0,-622 20,-628" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/>',
-        "worried": '<path d="M-26,-626 q13,-10 26,0 q13,10 26,0" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/>',
-        "side": '<path d="M-26,-626 q13,-10 26,0 q13,10 26,0" stroke="#111" stroke-width="6" fill="none" stroke-linecap="round"/>',
-        "shock": '<ellipse cx="0" cy="-618" rx="26" ry="34" fill="#111"/><ellipse cx="0" cy="-602" rx="14" ry="10" fill="#7a2b33"/>',
-        "relief": '<circle cx="0" cy="-626" r="10" fill="none" stroke="#111" stroke-width="6"/>',
-    }[expr]
-    sweat = ""
-    if expr in ("worried", "side", "shock"):
-        sweat = '<path d="M98,-772 q-16,26 0,34 q16,-8 0,-34z" fill="#9fdcff" stroke="#111" stroke-width="4"/>'
-    return eyes + brows + mouth + sweat
-
-
+# ----------------------------------------------------------------- the player character (art.py)
 def kid(expr="neutral", sitting=False):
     """Player character, origin at the feet, ~830 units tall."""
-    lift = 130 if sitting else 0
-    legs_top = -170 if sitting else -300
-    g = []
-    # legs + shoes
-    g.append(f'<rect x="-58" y="{legs_top}" width="46" height="{-legs_top}" rx="18" fill="{PANTS}" stroke="#111" stroke-width="6"/>')
-    g.append(f'<rect x="12" y="{legs_top}" width="46" height="{-legs_top}" rx="18" fill="{PANTS}" stroke="#111" stroke-width="6"/>')
-    g.append('<ellipse cx="-38" cy="0" rx="40" ry="18" fill="#111"/><ellipse cx="38" cy="0" rx="40" ry="18" fill="#111"/>')
-    up = f'<g transform="translate(0,{lift})">'
-    up += f'<ellipse cx="0" cy="-588" rx="150" ry="66" fill="{HOOD_D}" stroke="#111" stroke-width="6"/>'
-    up += f'<rect x="-152" y="-548" width="48" height="250" rx="22" fill="{HOOD}" stroke="#111" stroke-width="6"/>'
-    up += f'<rect x="104" y="-548" width="48" height="250" rx="22" fill="{HOOD}" stroke="#111" stroke-width="6"/>'
-    up += f'<circle cx="-128" cy="-292" r="25" fill="{SKIN}" stroke="#111" stroke-width="5"/><circle cx="128" cy="-292" r="25" fill="{SKIN}" stroke="#111" stroke-width="5"/>'
-    up += f'<rect x="-112" y="-566" width="224" height="290" rx="42" fill="{HOOD}" stroke="#111" stroke-width="6"/>'
-    up += f'<rect x="-64" y="-390" width="128" height="62" rx="16" fill="{HOOD_D}"/>'
-    up += '<path d="M-26,-560 v70 M26,-560 v70" stroke="#f1ead8" stroke-width="7" stroke-linecap="round"/>'
-    up += f'<circle cx="0" cy="-700" r="132" fill="{SKIN}" stroke="#111" stroke-width="8"/>'
-    # messy dark hair
-    up += ('<path d="M-128,-728 C-130,-830 -40,-856 10,-846 C70,-860 140,-810 130,-726 C110,-760 90,-770 66,-760 '
-           'C60,-790 30,-792 14,-772 C0,-800 -40,-800 -46,-770 C-70,-790 -110,-770 -128,-728z" fill="#1b1e27" stroke="#111" stroke-width="6"/>')
-    up += face(expr) + '</g>'
-    return "".join(g) + up
+    return A.hero_body(expr, sitting)
 
 
 def kid_at(x, y, s, expr="neutral", sitting=False, extra=""):
@@ -203,7 +157,7 @@ def kid_at(x, y, s, expr="neutral", sitting=False, extra=""):
 def closeup(expr, bg_inner, tint=None):
     """Head-and-shoulders shot like the reference closeups."""
     t = f'<rect width="{W}" height="{H}" fill="{tint}" opacity=".35"/>' if tint else ""
-    return bg_inner + kid_at(540, 2560, 2.45, expr) + t + VIGN
+    return bg_inner + A.hero_closeup(expr) + t + VIGN
 
 
 # ----------------------------------------------------------------- Kuchisake-onna
@@ -445,13 +399,7 @@ def heels(prefix):
 
 def hand_on_shoulder(prefix):
     o = [f'<rect width="{W}" height="{H}" fill="#06070b"/>']
-    # back of the kid: hood + shoulder, big
-    o.append(f'<path d="M-100,1920 L-60,1100 Q300,880 700,1000 Q1000,1080 1180,1300 L1180,1920z" fill="{HOOD}" stroke="#111" stroke-width="12"/>')
-    o.append(f'<path d="M160,1060 Q420,900 760,1020 Q640,1200 380,1180 Q220,1170 160,1060z" fill="{HOOD_D}" stroke="#111" stroke-width="10"/>')
-    o.append(f'<path d="M380,1000 L580,1000 L560,1080 L400,1080z" fill="{SKIN}" stroke="#111" stroke-width="10"/>')
-    o.append('<circle cx="480" cy="700" r="330" fill="#1b1e27" stroke="#111" stroke-width="12"/>')
-    o.append('<path d="M300,520 q40,-60 90,-40 M470,430 q50,-50 100,-10 M600,560 q50,-30 80,10" stroke="#2c303b" stroke-width="12" fill="none" stroke-linecap="round"/>')
-    o.append(f'<ellipse cx="150" cy="720" rx="34" ry="60" fill="{SKIN}" stroke="#111" stroke-width="10"/><ellipse cx="810" cy="720" rx="34" ry="60" fill="{SKIN}" stroke="#111" stroke-width="10"/>')
+    o.append(A.hero_back())
     # the hand
     fingers = ""
     for k, (dx, ln) in enumerate(((0, 300), (60, 340), (120, 330), (180, 280))):
@@ -477,53 +425,27 @@ def red_bg():
 
 # ----------------------------------------------------------------- roulette intro
 def creature(kind):
-    if kind == "hachi":
-        return ('<path d="M-70,-40 L-110,-560 Q0,-600 110,-560 L70,-40z" fill="#eeeeea" stroke="#111" stroke-width="6"/>'
-                '<path d="M-60,-560 C-90,-450 -80,-360 -60,-300 L60,-300 C80,-360 90,-450 60,-560z" fill="#0b0b0f"/>'
-                '<ellipse cx="0" cy="-610" rx="56" ry="66" fill="#e8e4dc" stroke="#111" stroke-width="5"/>'
-                '<ellipse cx="0" cy="-660" rx="150" ry="26" fill="#f4f4f0" stroke="#111" stroke-width="5"/>'
-                '<path d="M-60,-662 Q0,-760 60,-662z" fill="#f4f4f0" stroke="#111" stroke-width="5"/>'
-                '<path d="M-56,-620 C-70,-520 -60,-460 -50,-440 M56,-620 C70,-520 60,-460 50,-440" stroke="#0b0b0f" stroke-width="22"/>'
-                '<path d="M-30,-40 V0 M30,-40 V0" stroke="#111" stroke-width="14"/>')
-    if kind == "rake":
-        return ('<path d="M-60,-420 Q0,-470 60,-420 L50,-180 Q0,-160 -50,-180z" fill="#b9b8b2" stroke="#111" stroke-width="6"/>'
-                '<path d="M-50,-200 L-80,0 M50,-200 L80,0" stroke="#b9b8b2" stroke-width="30" stroke-linecap="round"/>'
-                '<path d="M-60,-400 L-150,-160 M60,-400 L150,-160" stroke="#b9b8b2" stroke-width="24" stroke-linecap="round"/>'
-                '<path d="M-150,-160 l-20,60 M-150,-160 l0,64 M-150,-160 l20,60 M150,-160 l-20,60 M150,-160 l0,64 M150,-160 l20,60" stroke="#e8e6df" stroke-width="7" stroke-linecap="round"/>'
-                '<ellipse cx="0" cy="-500" rx="62" ry="72" fill="#c9c8c1" stroke="#111" stroke-width="6"/>'
-                '<ellipse cx="-24" cy="-506" rx="16" ry="22" fill="#000"/><ellipse cx="24" cy="-506" rx="16" ry="22" fill="#000"/>')
-    if kind == "kune":
-        return ('<path d="M-40,0 C-90,-120 30,-200 -20,-320 C-70,-440 60,-520 10,-620 Q40,-660 70,-610 C120,-500 0,-440 50,-320 C100,-200 -20,-120 40,0z" '
-                'fill="#f4f4f0" stroke="#111" stroke-width="6"/>'
-                '<path d="M10,-600 l-70,-60 M40,-560 l80,-70" stroke="#f4f4f0" stroke-width="18" stroke-linecap="round"/>')
-    if kind == "shadow":
-        return ('<path d="M-80,0 L-100,-480 Q0,-520 100,-480 L80,0z" fill="#050507"/>'
-                '<ellipse cx="0" cy="-560" rx="60" ry="70" fill="#050507"/>'
-                '<ellipse cx="0" cy="-620" rx="120" ry="18" fill="#050507"/><rect x="-60" y="-700" width="120" height="84" fill="#050507"/>'
-                f'<circle cx="-20" cy="-560" r="7" fill="{RED}"/><circle cx="20" cy="-560" r="7" fill="{RED}"/>')
-    if kind == "empty":
-        return ('<path d="M-110,-20 C-140,-90 -60,-140 0,-120 C60,-150 140,-90 110,-20z" fill="#f3ead2" stroke="#111" stroke-width="6"/>'
-                '<path d="M-44,-70 q12,8 24,0 M20,-70 q12,8 24,0" stroke="#111" stroke-width="5" fill="none"/>'
-                '<text x="80" y="-150" font-family="Montserrat" font-weight="900" font-size="44" fill="#f3ead2">z</text>'
-                '<text x="112" y="-196" font-family="Montserrat" font-weight="900" font-size="30" fill="#f3ead2">z</text>')
-    if kind == "ko":
-        return ko_body(True)
-    return ""
+    return {"orlok": A.orlok, "clown": A.clown, "nonne": A.nun, "oma": A.granny_type,
+            "krampus": A.krampus, "hachi": A.hachi, "empty": A.empty,
+            "ko": lambda: ko_body(True)}[kind]()
 
 
 _C = {
-    "rake": ("rake", "DER RAKE", "GEFAHR: SCHWER", "#ff7a1a"),
+    "orlok": ("orlok", "GRAF ORLOK", "GEFAHR: EXTREM", RED),
+    "clown": ("clown", "DER CLOWN", "GEFAHR: HOCH", "#9a5cff"),
+    "nonne": ("nonne", "DIE NONNE", "GEFAHR: EXTREM", RED),
+    "oma": ("oma", "DIE OMA", "GEFAHR: SCHWER", "#ff7a1a"),
+    "krampus": ("krampus", "KRAMPUS", "GEFAHR: HOCH", "#9a5cff"),
     "hachi": ("hachi", "HACHISHAKUSAMA", "GEFAHR: EXTREM", RED),
-    "kune": ("kune", "KUNEKUNE", "GEFAHR: HOCH", "#9a5cff"),
-    "shadow": ("shadow", "SCHATTENMANN", "GEFAHR: HOCH", "#9a5cff"),
     "empty": ("empty", "LEER", "NUR EIN TRAUM", "#f2c230"),
     "ko": ("ko", "KUCHISAKE-ONNA", "GEFAHR: EXTREM", RED),
 }
-CAPSULES = [_C[k] for k in ("rake", "hachi", "kune", "shadow", "empty", "hachi", "rake",
-                            "shadow", "empty", "ko", "kune", "hachi")]
+STRIP = ("orlok", "clown", "nonne", "oma", "krampus", "hachi", "clown", "nonne", "empty", "ko", "oma", "orlok")
+CAPSULES = [_C[k] for k in STRIP]
 CAP_W = 420           # spacing between capsule centres
 CAP_EMPTY = 8         # the wheel nearly stops here ("just a dream")
 CAP_TARGET = 9        # Kuchisake-onna
+_SCALE = {"hachi": 0.9, "krampus": 0.82, "clown": 0.95, "oma": 1.0, "empty": 1.0}
 
 
 def capsule(i, kind, label, threat, col):
@@ -531,11 +453,15 @@ def capsule(i, kind, label, threat, col):
     o = [f'<g id="cap{i}">']
     o.append(f'<rect x="{cx-170}" y="560" width="340" height="900" fill="#1c2029" stroke="#0a0b0f" stroke-width="8"/>')
     o.append(f'<rect x="{cx-150}" y="660" width="300" height="720" fill="#272c37"/>')
+    o.append(f'<rect x="{cx-150}" y="660" width="300" height="720" fill="{col}" opacity=".07"/>')
     o.append(f'<rect x="{cx-170}" y="560" width="22" height="900" fill="url(#haz)"/><rect x="{cx+148}" y="560" width="22" height="900" fill="url(#haz)"/>')
     o.append(f'<rect x="{cx-120}" y="600" width="240" height="44" rx="6" fill="#0d0f14" stroke="#3b404c" stroke-width="3"/>')
     o.append(f'<text x="{cx}" y="632" font-family="Montserrat" font-weight="900" font-size="{24 if len(label) < 12 else 18}" text-anchor="middle" fill="{"#7cf2a4" if kind=="empty" else "#c8ccd6"}">{label}</text>')
     o.append(f'<path d="M{cx-150},660 L{cx+150},660 L{cx+150},1380 L{cx-150},1380z" fill="url(#spot)" opacity=".5"/>')
-    o.append(f'<g transform="translate({cx},1340) scale({0.95 if kind not in ("hachi",) else 0.98})">{creature(kind)}</g>')
+    o.append(f'<ellipse cx="{cx}" cy="1345" rx="130" ry="22" fill="#000" opacity=".45"/>')
+    o.append(f'<g transform="translate({cx},1340) scale({_SCALE.get(kind, 0.95)})"><g id="lunge{i}"><g id="bob{i}">{creature(kind)}</g></g></g>')
+    # glass front with a highlight
+    o.append(f'<path d="M{cx-150},660 L{cx-60},660 L{cx-150},900z" fill="#fff" opacity=".06"/>')
     o.append(f'<rect x="{cx-180}" y="1380" width="360" height="90" rx="8" fill="#14171e" stroke="#0a0b0f" stroke-width="6"/>')
     o.append(f'<rect x="{cx-130}" y="1404" width="260" height="42" rx="6" fill="#0b0c10" stroke="{col}" stroke-width="4"/>')
     o.append(f'<text x="{cx}" y="1435" font-family="Montserrat" font-weight="900" font-size="22" text-anchor="middle" fill="{col}">{threat}</text>')
@@ -543,6 +469,27 @@ def capsule(i, kind, label, threat, col):
     o.append(f'<circle cx="{cx}" cy="540" r="10" fill="{"#7cf2a4" if kind=="empty" else RED}"/>')
     o.append('</g>')
     return "".join(o)
+
+
+def _ease(name, p):
+    if name == "sine.in":
+        return 1 - math.cos(p * math.pi / 2)
+    if name == "power3.out":
+        return 1 - (1 - p) ** 3
+    if name == "sine.inOut":
+        return -(math.cos(math.pi * p) - 1) / 2
+    if name == "back.out(1.6)":
+        s = 1.6
+        return 1 + (s + 1) * (p - 1) ** 3 + s * (p - 1) ** 2
+    return p
+
+
+def beacon(bid, x, y):
+    beam = f'<path d="M{x},{y} L{x+340},{y-90} L{x+340},{y+90}z" fill="{RED}" opacity=".28"/>'
+    return (f'<g id="{bid}o" opacity="0"><g id="{bid}">{beam}</g>'
+            f'<circle cx="{x}" cy="{y}" r="60" fill="{RED}" opacity=".25"/>'
+            f'<path d="M{x-26},{y+18} a26,30 0 0 1 52,0z" fill="{RED}" stroke="#300" stroke-width="4"/>'
+            f'<rect x="{x-34}" y="{y+16}" width="68" height="14" rx="4" fill="#2a2d36"/></g>')
 
 
 def intro():
@@ -553,42 +500,140 @@ def intro():
             '<rect y="480" width="1080" height="40" fill="url(#haz)" opacity=".85"/>'
             '<rect y="1470" width="1080" height="450" fill="url(#floorref)"/>')
     for k in range(6):
-        hall += f'<rect x="{k*200+40}" y="380" width="120" height="16" rx="6" fill="#c9d2e6" opacity=".55"/>'
-    strip = f'<g id="strip">{caps}</g>'
-    # mirrored reflection of the strip on the floor
+        hall += (f'<g id="il{k}" opacity="0"><rect x="{k*200+40}" y="380" width="120" height="16" rx="6" fill="#e6ecf8"/>'
+                 f'<ellipse cx="{k*200+100}" cy="400" rx="120" ry="40" fill="#c9d2e6" opacity=".18"/></g>')
+    blur = ('<filter id="mblur" filterUnits="userSpaceOnUse" x="-400" y="0" width="6200" height="1920">'
+            '<feGaussianBlur id="mbd" stdDeviation="0 0"/></filter>')
+    strip = f'<defs>{blur}</defs><g id="strip" filter="url(#mblur)">{caps}</g>'
     refl = f'<g transform="translate(0,2940) scale(1,-1)" opacity=".12"><use href="#strip"/></g>'
-    title = ('<g id="ititle" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             '<text x="540" y="170" font-size="94" fill="#fff">GRUSEL <tspan fill="#ff2a2a">ZIEHUNG</tspan></text>'
+    hd = '<rect id="ihd" width="1080" height="1920" fill="#000" opacity=".92"/>'
+    title = ('<g id="ititle" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
+             '<text x="540" y="170" font-size="94" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke">GRUSEL <tspan fill="#ff2a2a">ZIEHUNG</tspan></text>'
              '<text x="540" y="232" font-size="34" fill="#c8ccd6" letter-spacing="5">WER HOLT DICH HEUTE NACHT?</text></g>')
+    # LED board shows the name that is currently under the pointer
+    names = sorted({c[1] for c in CAPSULES})
+    led = ['<g id="iled" opacity="0"><rect x="250" y="262" width="580" height="74" rx="10" fill="#050608" stroke="#3a3f4c" stroke-width="4"/>']
+    for n in names:
+        nid = "led_" + "".join(ch for ch in n if ch.isalnum())
+        colr = "#7cf2a4" if n == "LEER" else ("#ff4a3a" if n == "KUCHISAKE-ONNA" else "#ffb020")
+        led.append(f'<text id="{nid}" opacity="0" x="540" y="314" font-family="Montserrat" font-weight="900" font-size="40" '
+                   f'letter-spacing="4" text-anchor="middle" fill="{colr}">{n}</text>')
+    led.append('<rect x="254" y="266" width="572" height="66" rx="8" fill="url(#ledscan)" opacity=".5"/></g>')
+    led = "".join(led)
+    led_defs = ('<defs><pattern id="ledscan" width="6" height="6" patternUnits="userSpaceOnUse">'
+                '<rect width="6" height="3" fill="#000"/></pattern></defs>')
+    beacons = beacon("ib1", 60, 500) + beacon("ib2", 1020, 500)
     dim = '<rect id="idim" width="1080" height="1920" fill="#000" opacity="0"/>'
     spot = (f'<g id="ispot" opacity="0"><path d="M470,0 L610,0 L760,1480 L320,1480z" fill="#fff" opacity=".18"/>'
             f'<ellipse cx="540" cy="1480" rx="260" ry="50" fill="#fff" opacity=".25"/></g>')
-    name = ('<g id="iname" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-            f'<text x="540" y="1690" font-size="96" fill="{RED}" stroke="#000" stroke-width="4" paint-order="stroke">KUCHISAKE-ONNA</text>'
-            '<text x="540" y="1760" font-size="40" fill="#fff" letter-spacing="3">DIE FRAU MIT DEM SCHLITZMUND</text></g>')
-    inner = hall + f'<g id="stripwrap">{strip}{refl}</g>' + dim + spot + VIGN + title
-    pointer = f'<path d="M540,1488 l-26,40 h52z" fill="{RED}" stroke="#000" stroke-width="4"/>'
-    inner += pointer
+    dream = ('<g id="idream" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
+             '<text x="540" y="1640" font-size="78" fill="#7cf2a4" stroke="#000" stroke-width="5" paint-order="stroke">NUR EIN TRAUM?</text></g>')
+    green = '<rect id="igreen" width="1080" height="1920" fill="#7cf2a4" opacity="0"/>'
+    redf = f'<rect id="ired" width="1080" height="1920" fill="{RED}" opacity="0"/>'
+    white = '<rect id="iwhite" width="1080" height="1920" fill="#fff" opacity="0"/>'
+    pointer = f'<path id="iptr" d="M540,1488 l-26,40 h52z" fill="{RED}" stroke="#000" stroke-width="4"/>'
+    inner = (led_defs + hall + f'<g id="stripwrap">{strip}{refl}</g>' + dim + spot + beacons + green + redf + hd
+             + VIGN + led + title + pointer + dream + white)
     sid = scene(0, VO, inner, cam=None, bg="#0b0d13")
 
     def xo(i):
         return 540 - (i * CAP_W + 210)
-    # 0-1.2 s: title, hall creeps; 1.2-5.0 s: wheel spins and slows; nearly stops on "just a dream";
-    # 5.6 s: one more click onto the creature; 6.25 s: spotlight + boom
-    at(0, "#stripwrap", x=xo(0) + 40)
-    tween(0, "#stripwrap", 1.2, ease="sine.in", x=xo(0) - 140)
-    tween(1.2, "#stripwrap", 3.8, ease="power3.out", x=xo(CAP_EMPTY) + 60)
-    tween(5.0, "#stripwrap", 0.6, ease="sine.inOut", x=xo(CAP_EMPTY) - 40)
-    tween(5.6, "#stripwrap", 0.6, ease="back.out(1.6)", x=xo(CAP_TARGET))
-    at(6.25, "#idim", opacity=0.45)
+
+    # --- 0-0.6 s: hall lights clunk on one by one, title slams in
+    for k in range(6):
+        at(0.06 + k * 0.08, f"#il{k}", opacity=1)
+        at(0.06 + k * 0.08, "#ihd", opacity=round(0.92 - 0.15 * (k + 1), 2))
+    at(0.6, "#ihd", opacity=0)
+    tween(0.35, "#ititle", 0.28, ease="back.out(2.2)", frm={"opacity": 0, "scale": 2.4, "svgOrigin": "540 190"}, opacity=1, scale=1)
+    for k, dx in enumerate((18, -14, 10, -6, 3, 0)):
+        at(0.63 + k * 0.04, f"#{sid}", x=dx, y=-dx // 2)
+    tween(0.7, "#iled", 0.2, ease="none", frm={"opacity": 0}, opacity=1)
+
+    # --- strip motion (same segments are evaluated below to drive the LED board)
+    segs = [(0.0, 1.2, xo(0) + 40, xo(0) - 140, "sine.in"),
+            (1.2, 5.0, xo(0) - 140, xo(CAP_EMPTY) + 60, "power3.out"),
+            (5.0, 5.6, xo(CAP_EMPTY) + 60, xo(CAP_EMPTY) - 40, "sine.inOut"),
+            (5.6, 6.2, xo(CAP_EMPTY) - 40, xo(CAP_TARGET), "back.out(1.6)")]
+    at(0, "#stripwrap", x=segs[0][2])
+    for t0, t1, a, b, e in segs:
+        tween(t0, "#stripwrap", round(t1 - t0, 3), ease=e, x=b)
+
+    # horizontal motion blur follows the speed
+    tween(1.0, "#mbd", 0.5, ease="power1.in", frm={"attr": {"stdDeviation": "0 0"}}, attr={"stdDeviation": "38 0"})
+    tween(2.0, "#mbd", 2.4, ease="power2.in", late=True, attr={"stdDeviation": "0 0"})
+
+    # LED board + pointer tick at every capsule crossing
+    def centred(t):
+        for t0, t1, a, b, e in segs:
+            if t <= t1:
+                p = (t - t0) / (t1 - t0)
+                x = a + (b - a) * _ease(e, max(0.0, min(1.0, p)))
+                return max(0, min(len(CAPSULES) - 1, round((540 - x - 210) / CAP_W)))
+        return CAP_TARGET
+    cur, last_tick = None, -1
+    for f in range(int(0.7 * 60), int(6.2 * 60) + 1):
+        t = f / 60
+        i = centred(t)
+        if i != cur:
+            nid = "#led_" + "".join(ch for ch in CAPSULES[i][1] if ch.isalnum())
+            if cur is not None:
+                oid = "#led_" + "".join(ch for ch in CAPSULES[cur][1] if ch.isalnum())
+                if oid != nid:
+                    at(t, oid, opacity=0)
+            at(t, nid, opacity=1)
+            if t - last_tick > 0.07:
+                at(t, "#iptr", rotation=-16, svgOrigin="540 1488")
+                at(t + 0.06, "#iptr", rotation=0, svgOrigin="540 1488")
+                last_tick = t
+            cur = i
+
+    # idle life in the capsules: breathing creatures, pulsing eyes
+    for i, c in enumerate(CAPSULES):
+        if c[0] == "empty":
+            continue
+        t0, d = 0.05 * (i % 5), 0.45 + 0.05 * (i % 3)
+        tween(t0, f"#bob{i}", d, ease="sine.inOut", frm={"scaleY": 1, "transformOrigin": "50% 100%"},
+              scaleY=1.035, yoyo=True, repeat=int((VO - 0.4 - t0) / d) // 2 * 2 - 1)
+    tween(0, f"#{sid} .glow", 0.25, ease="sine.inOut", frm={"opacity": 1}, opacity=0.25, yoyo=True, repeat=23)
+
+    # rotating red alarm beacons once the wheel spins
+    tween(1.2, "#ib1o", 0.15, ease="none", frm={"opacity": 0}, opacity=1)
+    tween(1.2, "#ib2o", 0.15, ease="none", frm={"opacity": 0}, opacity=1)
+    tween(1.2, "#ib1", 6.8, ease="none", frm={"rotation": 0, "svgOrigin": "60 500"}, rotation=360 * 9)
+    tween(1.2, "#ib2", 6.8, ease="none", frm={"rotation": 180, "svgOrigin": "1020 500"}, rotation=180 - 360 * 9)
+
+    # --- 5.0-5.6 s: fake-out on "LEER" (green flash), then glitch and one more click
+    flicker("#igreen", 5.0, [(0, 0.28), (0.08, 0.05), (0.14, 0.18), (0.24, 0)])
+    tween(5.05, "#idream", 0.22, ease="back.out(2)", frm={"opacity": 0, "scale": 1.5, "svgOrigin": "540 1620"}, opacity=1, scale=1)
+    flicker("#ired", 5.5, [(0, 0.4), (0.04, 0), (0.08, 0.35), (0.12, 0.05), (0.18, 0.3), (0.24, 0)])
+    for k, dx in enumerate((-26, 22, -14, 30, -8, 0)):
+        at(5.5 + k * 0.04, "#idream", x=dx, opacity=0 if k >= 3 else 1)
+        at(5.5 + k * 0.04, "#stripwrap", y=[0, 8, -6, 4, -2, 0][k])
+
+    # --- 6.25 s: boom: white flash, spotlight slam, shake, the creature lunges, name slams in
+    flicker("#iwhite", 6.25, [(0, 0.85), (0.05, 0.5), (0.1, 0.2), (0.16, 0)])
+    at(6.25, "#idim", opacity=0.5)
     at(6.25, "#ispot", opacity=1)
     flicker("#ispot", 6.25, [(0.05, 0.2), (0.1, 1), (0.16, 0.5), (0.2, 1)])
+    at(6.25, "#ib1o", opacity=0)
+    at(6.25, "#ib2o", opacity=0)
+    for k, dx in enumerate((24, -20, 16, -12, 8, -4, 2, 0)):
+        at(6.27 + k * 0.035, f"#{sid}", x=dx, y=-dx // 2)
+    tween(6.25, f"#lunge{CAP_TARGET}", 0.35, ease="back.out(3)", frm={"scale": 1, "transformOrigin": "50% 100%"}, scale=1.12)
     tween(6.25, f"#{sid}c", 1.5, ease="power2.inOut", frm={"scale": 1, "y": 0}, scale=1.32, y=-120)
-    scenes.append(f'<div id="inamec" class="clip" data-start="6.45" data-duration="{VO - 6.45}" data-track-index="2">{svg(name)}</div>')
-    tween(6.5, "#iname", 0.25, frm={"opacity": 0, "scale": 1.3, "svgOrigin": "540 1700"}, opacity=1, scale=1)
+    scenes.append(f'<div id="inamec" class="clip" data-start="6.45" data-duration="{VO - 6.45}" data-track-index="2">{svg(name_svg())}</div>')
+    tween(6.5, "#iname", 0.22, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.7, "svgOrigin": "540 1700"}, opacity=1, scale=1)
+    for k, dx in enumerate((14, -10, 6, -3, 0)):
+        at(6.72 + k * 0.035, "#inamec", x=dx)
     tween(VO - 0.35, "#inamec", 0.35, ease="none", opacity=0)
     tween(VO - 0.35, f"#{sid}", 0.35, ease="none", opacity=0)
     return sid
+
+
+def name_svg():
+    return ('<g id="iname" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
+            f'<text x="540" y="1690" font-size="96" fill="{RED}" stroke="#000" stroke-width="4" paint-order="stroke">KUCHISAKE-ONNA</text>'
+            '<text x="540" y="1760" font-size="40" fill="#fff" letter-spacing="3" stroke="#000" stroke-width="3" paint-order="stroke">DIE FRAU MIT DEM SCHLITZMUND</text></g>')
 
 
 # ----------------------------------------------------------------- HUD + captions
