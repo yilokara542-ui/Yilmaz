@@ -1590,9 +1590,11 @@ SX0, SY0, SW, SH = 50, 30, 980, 1386
 
 
 def sheet():
-    return (f'<rect x="{SX0 + 10}" y="{SY0 + 14}" width="{SW}" height="{SH}" fill="#000" opacity=".12"/>'
-            f'<rect x="{SX0}" y="{SY0}" width="{SW}" height="{SH}" fill="{PAPER}" stroke="#E2DED6" stroke-width="2"/>'
-            + text(SX0 + SW - 30, SY0 + SH - 24, "A3", 22, "#C9C4BA", 800, "end"))
+    """Feedback 17.12.: ganzes Bild = Collegeblock-Blatt (liniert, roter Rand links, Lochung)."""
+    lines = "".join(f'<line x1="-60" y1="{y}" x2="1140" y2="{y}" stroke="#B9CFE6" stroke-width="2.5"/>' for y in range(-220, 1960, 56))
+    holes = "".join(f'<circle cx="26" cy="{y}" r="13" fill="{DESK}" stroke="#D8D2C6" stroke-width="2"/>' for y in range(-180, 1960, 118))
+    return (f'<rect x="-60" y="-300" width="1200" height="2400" fill="{PAPER}"/>' + lines
+            + '<line x1="70" y1="-300" x2="70" y2="2100" stroke="#E8908A" stroke-width="3"/><line x1="76" y1="-300" x2="76" y2="2100" stroke="#E8908A" stroke-width="2"/>' + holes)
 
 
 def P(pid, d, w=7, col=PEN, static=False):
@@ -1691,7 +1693,7 @@ def check(pid, x, y, s=1.0, col=PG):
 
 
 def scn(sid, t0, t1, inner):
-    scene(sid, t0, t1, sheet() + inner, bg=DESK)
+    scene(sid, t0, t1, sheet() + inner, bg=PAPER)
 
 
 # ================= CUES =================
