@@ -1,0 +1,7 @@
+{
+ "question": "EIN NEUER PUNKT. WOHIN GEHST DU?",
+ "result": "A",
+ "method": "secrets.SystemRandom",
+ "reason": "Abstimmungsergebnis der Kommentare lag nicht vor; Nutzer hatte Zufall als Option angeboten bekommen.",
+ "at": "2026-12-17T22:07:38+00:00"
+}

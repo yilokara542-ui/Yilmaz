@@ -1,0 +1,8 @@
+{
+  "episode": 2,
+  "monster": "underneath",
+  "item": "hourglass",
+  "decisions": {
+    "e2_lure": "A"
+  }
+}

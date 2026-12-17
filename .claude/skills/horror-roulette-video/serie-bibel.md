@@ -330,3 +330,10 @@ Details stehen in `videos/04_lastnight_e01/PRODUKTION.md`. Auflösung der Staffe
 - 20,9–23,35 Kombination
 - 23,3–57,45 Story mit Akte
 - 57,3–63,2 Abstimmung
+
+**`[FB]` KONZEPT 2.0 (17.12.2026, nach dem Master-Feedback zu Folge 2):**
+- **Signatur-Anfang** (`_serie/opening.py`): Alarmgang → Silhouette am Gangende (Kopfruck, Augenpunkte, huscht weg) → Zellentür, Hand schlägt ans Glas → „DU HAST KEINE CHANCE.“ → Glas zerspringt. Das Monster bleibt unbekannt bis zum Scan.
+- **Das Labor würfelt** (`_serie/containment.py`): Der EINDÄMMUNGS-SCAN sucht nach dem Ausbruch die leere Zelle (Zellenwand mit allen Subjekten, Zelle 005 GESPERRT, Ziehung und Seed sichtbar). Die NOTFALL-SPINDE entriegeln einen Gegenstand (alle 28 sichtbar). So ist der Zufall Teil der Welt.
+- **Zelle 005 ist auf jeder Zellenwand gesperrt.** Sie gehört zum Geheimnis des Outcast (Etikett 005). Nie auflösen vor Staffel 2.
+- Outcast 2.0 ist vorgeschlagen (Charakter-Bibel in `videos/07_lastnight_e02_v2/KONZEPT-2.0.md`). Die Zeichnung bleibt, bis der Nutzer entscheidet.
+- Skript v3 für Folge 2: Die Entscheidung hat Kosten (Birne geht aus, Kind bittet um Hilfe), die Sanduhr ist eine Ressource, der Hausschuh ist gesät. Noch nicht aufgenommen.

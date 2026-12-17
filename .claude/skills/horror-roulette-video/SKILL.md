@@ -30,6 +30,50 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
 
+### `[FB]` KONZEPT 2.0 – Signatur-Anfang, Eindämmungs-Scan, Qualitätsregeln (ab 17.12.2026, Vorrang vor allem darunter)
+Vorlage: `videos/07_lastnight_e02_v2/` (build.py, KONZEPT-2.0.md mit Analyse, Konzept, Skript v3, Storyboard, Prompts, Qualitätskontrolle). Bausteine: `_serie/opening.py`, `_serie/containment.py`.
+- `[FB]` **Anfang = `OP.hook()`** (ersetzt die Monster-Nahaufnahme mit roten Augen und Zähnen):
+  1. **Alarmgang ab Bild 1**, kein grauer oder schwarzer Blitz als erstes Bild: Rundumleuchten, Rotlicht-Puls, Nebel, Handkamera-Fahrt in den Gang.
+  2. Am Gangende das **Unbekannte als Silhouette mit Körpersprache**: Atmen, Kopfruck, Augenpunkte, Weghuschen.
+  3. Schnitt auf die Zellentür: Eine Hand schlägt von innen ans Glas.
+  4. „DU HAST KEINE CHANCE.“, Glas zerspringt.
+
+  Nie ein statisches Monsterbild, und die Identität des Monsters bleibt bis zum Scan offen.
+- `[FB]` **Zufall = Teil der Welt** (`CT.wall`, ersetzt das Karten-Roulette `R.reel`):
+  - **EINDÄMMUNGS-SCAN:** Alle Subjekte stehen gleichzeitig in einer Zellenwand, dazu Zelle 005 GESPERRT und ein Kontrollfeld mit Ziehungsnummer und Seed. Der Scanner springt, bremst, streift Nachbarn und trifft die **leere** Zelle. Danach fährt die Kamera in die Zelle.
+  - **NOTFALL-SPINDE:** alle Gegenstände; genau ein Spind öffnet sich.
+  - Der Scan-Weg ist deterministisch aus `reel_seed` und endet immer auf dem gespeicherten Ergebnis.
+  - Kommt ein 29. Eintrag dazu, das Raster erweitern (assert).
+- `[FB]` **Logik vor Effekt:** Was gezeigt wird, muss zur Geschichte passen. Beispiel: Die Kuppel bleibt ganz → die leere Zelle zeigt das intakte Glas und den Spalt im Boden.
+- `[FB]` **Entscheidungen brauchen Kosten auf beiden Seiten.** Keine Antwort darf sich vorher ablesen lassen. Der Gegenstand spielt in der Entscheidung mit (Ressource, Nachteil). Wendungen werden vorher gesät.
+- `[FB]` **Hauptfigur integriert** (Outcast 2.0, Charakter-Bibel in KONZEPT-2.0.md):
+  - Kontaktschatten und Randlicht in der Lichtfarbe der Szene.
+  - Untertitel nie über dem Oberkörper.
+  - In Personenszenen mindestens 45 % Bildhöhe.
+  - 3/4-Ansicht beim Gehen, Angst über den Körper statt über Grimassen.
+  - Das Design wird nur nach Freigabe durch den Nutzer geändert, nie still zwischen Szenen.
+- `[FB]` **Jedes Monster braucht ein Bewegungsprofil:** Fortbewegung, Ruhehaltung, Drohgeste, Geräusch, Persönlichkeit, Gefahr-Signal. Ablauf: andeuten → Teile zeigen → ganz zeigen. Nie einfach erscheinen und verschwinden.
+- `[FB]` **Keine Folien:**
+  - Keine Szene mit nur einem Objekt und Text länger als 2,5 s.
+  - Keine drei Textkarten hintereinander.
+  - HUD nur bei Orts- oder Zustandswechsel einblenden.
+- `[FB]` **Untertitel als Sinneinheiten:**
+  - Trennen am Komma.
+  - Kein Rest aus einem Wort.
+  - Regie-Tags (`[ruhig, …]`) werden schon beim Laden der Wortzeiten entfernt.
+- `[FB]` **Qualitätsregeln 1–10 des Nutzers gelten immer:**
+  1. Keine statischen Szenen, wo Animation sinnvoll ist.
+  2. Keine Charakterwechsel.
+  3. Ein Animationsstil pro Video.
+  4. Keine unpassenden Monster.
+  5. Keine Textblöcke.
+  6. Keine langweiligen Übergänge.
+  7. Keine unlogischen Entscheidungen.
+  8. Keine grundlosen Wiederholungen.
+  9. Keine Präsentationsfolien.
+  10. Alles wirkt wie Teil einer gestalteten Horror-Survival-Welt.
+- `[FB]` **Arbeitsweise bei großen Überarbeitungen:** Analyse → Konzept → Drehbuch → Storyboard → Produktionsplan → Qualitätskontrolle. Ehrlich trennen, was gerendert ist und was nur Plan oder Prompt ist.
+
 ### `[FB]` THE LAST NIGHT – Survival-Universum (ab Video 05 = Folge 1 v2, hat Vorrang vor dem Block darunter)
 Vorlage: `videos/06_lastnight_e02/` (Folge 2, neueste; Start am Abstimmungs-Ort) bzw. `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTION.md), Bausteine `videos/_serie/kit.py` + `forest.py` + `cast.py`, Logik `videos/_serie/lastnight/` (universe.py, story.py, Tests).
 - `[FB]` **HAUPTFIGUR = THE OUTCAST (ab 17.12.2026, ersetzt den Sleepwalker vollständig, Gesicht der Marke):**
@@ -67,8 +111,8 @@ Vorlage: `videos/06_lastnight_e02/` (Folge 2, neueste; Start am Abstimmungs-Ort)
     9. Die Überlebensgeschichte.
 
     Sonst gibt es **keine** Auswahl in der Folge. `story.intro_beats()` liefert genau diese Beats. `test_story` und `test_draw` prüfen das.
-  - **Hook ab Bild 1:** extreme Nahaufnahme eines unbekannten Monsters im Dunkeln (Augen, Zähne), schnelle Kamerafahrt, harter Sound. Dazu „EIN MONSTER IST AUSGEBROCHEN.“ und als Glitch mit Zoom „DU HAST KEINE CHANCE.“. **Kein** Labor-Gang, keine weißen Lichter und kein 03:17-Intro mehr vorweg.
-  - **Monster-Roulette** (`videos/_serie/roulette.py`, `R.reel`):
+  - ~~**Hook ab Bild 1:** extreme Nahaufnahme eines unbekannten Monsters im Dunkeln (Augen, Zähne), schnelle Kamerafahrt, harter Sound. Dazu „EIN MONSTER IST AUSGEBROCHEN.“ und als Glitch mit Zoom „DU HAST KEINE CHANCE.“. **Kein** Labor-Gang, keine weißen Lichter und kein 03:17-Intro mehr vorweg.~~ (abgelöst durch KONZEPT 2.0: Alarmgang + Zellentür)
+  - **Monster-Roulette** (`videos/_serie/roulette.py`, `R.reel`; **abgelöst durch `containment.wall`, KONZEPT 2.0**):
     - Karten **aller** Monster der Datenbank mit ID, Kategorie, Silhouette, Name und Bedrohung, dazu im Hintergrund wechselnde Nahaufnahmen.
     - Tempo: schnell → langsam → **abrupter** Stopp (Kurve wird bei 90 % abgeschnitten), mit Kippen und Perspektivwechsel.
     - Ein Tick bei jeder Karte. Zeige „N SUBJECTS IN DATABASE“.
@@ -292,6 +336,10 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 9. Checkliste vor dem Export
 
+- [ ] Erstes Bild = Alarmgang, kein Blitz/Schwarz; Monster im Hook mit Körpersprache, Identität offen `[FB]`
+- [ ] Zufall als Zellenwand/Spindwand: alle Einträge gleichzeitig sichtbar, Seed sichtbar, Treffer = gespeichertes Ergebnis `[FB]`
+- [ ] Entscheidung mit Kosten auf beiden Seiten, Wendung vorher gesät `[FB]`
+- [ ] Keine Folie > 2,5 s, keine 3 Textkarten hintereinander, Untertitel nicht über dem Helden, kein Regie-Tag `[FB]`
 - [ ] Hook in 2 s („DU HAST 10 SEKUNDEN …“), Countdown sichtbar `[FB]`
 - [ ] Runde 1 Monster und Runde 2 Waffe als getrennte Szenen, Bestätigung groß in der Mitte, Kombination gemeinsam gezeigt `[FB]`
 - [ ] Nur feste Serien-Figuren aus `_serie/cast.py`, identisch in jeder Szene; jedes Monster mit eigener Bewegung `[FB]`
@@ -318,6 +366,32 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
+
+- 2026-12-17 – „MASTER-FEEDBACK-PROMPT – KOMPLETTE VIDEOOPTIMIERUNG“ zu Folge 2.
+
+  Inhalt des Feedbacks:
+  - Video vollständig analysieren.
+  - Anfang neu: Labor-Alarm, Gang, Schatten, kurze Nahaufnahme, bedrohliche Bewegung, „DU HAST KEINE CHANCE.“; kein statisches Monster mit roten Augen und Zähnen.
+  - Hauptfigur komplett überarbeiten, mit Charakter-Bibel; nicht wie ein Fremdkörper.
+  - Monster mit eigener Silhouette, Bewegung, Geräusch und Persönlichkeit.
+  - Zufallssystem als Wiedererkennungsmerkmal: alle Kandidaten sichtbar, glaubwürdig, echt zufällig.
+  - Lebendige Welt.
+  - Skript mit echten Konsequenzen und Logik.
+  - Soundkonzept, Typografie, TikTok-Optimierung, 10 Qualitätsregeln.
+  - Arbeitsweise in 6 Phasen.
+
+  → Regel geändert: Abschnitt 2 (neuer Block „KONZEPT 2.0“ mit Vorrang; alte Hook- und Roulette-Regel als abgelöst markiert) und Checkliste.
+
+  Gebaut:
+  - `opening.py` und `containment.py`.
+  - Folge 2 v2 in `videos/07_lastnight_e02_v2/`: beide Enden gerendert; Zellen-Innenraum; Untertitel als Sinneinheiten.
+  - `KONZEPT-2.0.md` mit allen 6 Phasen.
+
+  Gefunden: In v1 war ein Regie-Tag 2 Bilder lang im Untertitel. Behoben.
+
+  Offen, braucht Entscheidung oder Credits:
+  - Outcast 2.0 oder eine völlig neue Figur.
+  - Skript v3 mit neuer Sprachaufnahme (ca. 600 Credits).
 
 - 2026-12-17 – Auftrag „Mache mir ein komplettes video mit einem neuen monster und neuer story benutze meinen skill“ (Auswahl im Fragebogen: Folge 2 THE LAST NIGHT; die Frage zur Abstimmung blieb unbeantwortet). Kein neues Feedback, also keine neue `[FB]`-Regel.
 
