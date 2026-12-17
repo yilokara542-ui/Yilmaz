@@ -96,9 +96,10 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 - **Neue Einstellung alle 2–4 s** in ruhigen Passagen, **unter 1 s** in Paniksequenzen (Referenz Toilette: ca. 180 Bildwechsel in 2:37 inkl. HUD/Kamera-Zooms).
 - Kein Standbild: jede Einstellung hat leichte Bewegung (langsamer Zoom, Kamerafahrt, Figur atmet, Gras wiegt, Licht flackert).
-- Rhythmus wellenförmig: Ruhe (lange Einstellungen, leere Räume) → Spike (schnelle Schnitte, Zoom aufs Gesicht, Knall) → wieder Ruhe. Mindestens **4–6 Spikes** pro Video, jeder stärker als der vorige.
+- Rhythmus wellenförmig: Ruhe (lange Einstellungen, leere Räume) → Spike (schnelle Schnitte, Kamerawackler, Knall) → wieder Ruhe. Mindestens **4–6 Spikes** pro Video, jeder stärker als der vorige.
 - Vor einem Spike: 1–2 s leerer Raum/Stille in der Stimme (Atmo läuft weiter), dann der Effekt.
-- Schnelle Zooms (Push-In) auf Figurengesicht oder Objekt bei jeder Wende.
+- ~~Schnelle Zooms (Push-In) auf Figurengesicht~~ `[FB]` **Keine Zooms auf die Spielfigur.** Einstellungen mit der Figur: feste Bildgröße, nur eine langsame seitliche Kamerafahrt (Dolly, sine.inOut). Leben kommt aus der Figur selbst: sie atmet, der Kopf neigt sich leicht, sie blinzelt (`act()` in build.py, greift automatisch bei Klasse `hero`). Langsames Heranfahren ist nur noch bei Monstern/Objekten erlaubt.
+- `[FB]` **Film-Look („als würde man einen Film gucken“):** Kinobalken oben/unten (je 72 px), bewegtes Filmkorn über allem (Kachel `assets/grain.png`, 12× pro Sekunde versetzt), Kamerabewegungen immer weich (sine.inOut statt linear), harte Schnitte wie im Film statt Effekt-Übergängen.
 
 ## 7. Sound
 
@@ -148,12 +149,14 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Spielfigur schlicht (runder weißer Kopf, Punktaugen, Strichbeine), grauer Hoodie, nichts lenkt von den Monstern ab `[FB]`
 - [ ] Jedes Monster mit gruseligem Namen, Kopf/Teile bewegen sich (Zucken, Atmen, Extra-Teil) `[FB]`
 - [ ] Untertitel-Snapshot gegen Wort-Zeitstempel geprüft: Wort erscheint beim Sprechen, keine Regie-Tags `[FB]`
+- [ ] Kein Zoom auf die Spielfigur; Kinobalken + Filmkorn drin; Figur atmet/blinzelt `[FB]`
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
 
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
 
+- 2026-12-17 – Feedback zu Video 02 v4: "Mache die Zooms zum Charakter weg. Mache die Animation so dass es aussieht als würde man einen film gucken." → Regel geändert: Abschnitt 6 (keine Zooms auf die Figur, Figur spielt selbst, Film-Look mit Balken, Korn, weichen Kamerafahrten), Checkliste.
 - 2026-12-17 – Feedback zu Video 02 v3 (mit Referenzbild der schlichten Genre-Figur): "Mache den Charakter so aber änder die Kleidung, sodass der Fokus auf den Monster liegt und der Charakter schlicht gehalten ist" → Regel geändert: Abschnitt 2 (Spielfigur schlicht im Genre-Stil, eigene unauffällige Kleidung: grauer Hoodie statt Pyjama/Mütze), Checkliste. Ersetzt die Regel „Spielfigur realistischer“.
 - 2026-12-17 – Feedback zu Video 02 v2: "Gebe jeden Monster einen gruseligeren Namen und animieren ihn auch gruseliger. Passe die Untertitel auf die Stimme an. Mache Monster besser und realistischer animiert" → Regel geändert: Abschnitt 2 (gruselige Namen, Animationsregeln für Monster), Abschnitt 4 (Wort-genaue Untertitel, keine Regie-Tags), 8b (Fehlerursache), Checkliste. Ursache der Asynchronität: deutsche Wortzeiten wurden fälschlich durch die Englisch→Deutsch-Umrechnung geschickt.
 - 2026-12-17 – Feedback zu Video 02: "Benutze Charakter aus Horror Filme und spielen, wie Granny, pennywise, the nun … Mache den Anfang wo der Monster ausgewählt wird besser animiert … ändere den Charakter und mache ihn realistischer und ändere die Kleidung" → Regel geändert: Abschnitt 2 (Horror-Figuren, aber nur gemeinfrei/Folklore/eigene Archetypen, keine geschützten Figuren; Pflicht-Ablauf der Intro-Animation; realistische Spielfigur mit neuer Kleidung). Video 02 v2 gerendert.

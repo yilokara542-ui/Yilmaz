@@ -98,15 +98,38 @@ def scene(start, end, inner, cam=(1.0, 1.08), origin="50% 45%", pan=(0, 0, 0, 0)
         f'data-track-index="1"><div class="cam" id="{sid}c" style="transform-origin:{origin}">'
         f'{svg(inner, bg)}</div></div>')
     x0, y0, x1, y1 = pan
+    hero = 'class="hero"' in inner
+    if hero and cam is not None:
+        # film camera on the character: no zoom, only a slow sideways dolly
+        cam, (x0, y0, x1, y1) = (1.04, 1.04), (18, 0, -18, 0)
     if cam is not None:
-      tl.append(f'tl.fromTo("#{sid}c",{{scale:{cam[0]},x:{x0},y:{y0}}},'
-              f'{{scale:{cam[1]},x:{x1},y:{y1},duration:{dur},ease:"none"}},{start});')
+        tl.append(f'tl.fromTo("#{sid}c",{{scale:{cam[0]},x:{x0},y:{y0}}},'
+                  f'{{scale:{cam[1]},x:{x1},y:{y1},duration:{dur},ease:"sine.inOut"}},{start});')
+    if hero:
+        act(sid, start, end)
     if shake:
         for i in range(8):
             t = start + i * 0.05
             dx = [14, -12, 10, -8, 6, -4, 2, 0][i]
             tl.append(f'tl.set("#{sid}",{{x:{dx},y:{-dx//2}}},{t:.3f});')
     return sid
+
+
+def act(sid, start, end):
+    """the character is alive in every shot: breathes, sways a little, blinks"""
+    dur = end - start
+    d = 1.3
+    n = int(dur / d) - 1
+    if n >= 0:
+        tween(start, f"#{sid} .hbody", d, ease="sine.inOut", frm={"scaleY": 1, "transformOrigin": "50% 100%"},
+              scaleY=1.014, yoyo=True, repeat=n)
+    tween(start, f"#{sid} .hhead", round(dur, 3), ease="sine.inOut", frm={"rotation": -1.6, "y": 0, "transformOrigin": "50% 100%"},
+          rotation=1.6, y=-4)
+    t = start + 0.45 + (_uid[0] % 3) * 0.3
+    while t < end - 0.3:
+        at(t, f"#{sid} .heyes", scaleY=0.12, transformOrigin="50% 50%")
+        at(t + 0.09, f"#{sid} .heyes", scaleY=1, transformOrigin="50% 50%")
+        t += 2.3 + (_uid[0] % 4) * 0.2
 
 
 def at(t, sel, **props):
@@ -928,7 +951,7 @@ def build_story():
     # 31. "Am I pretty?" - hold on her face, then cut
     scene(v(74.5), TOTAL - 0.4, red_bg() + ko_face(False, pre="fd"), cam=(1.55, 1.8), origin="50% 52%", shake=True)
     face_life("fd", v(74.5), TOTAL - 0.4, 24, tilt=9, twitch=True, blink=v(74.5) + 2.2)
-    tween(v(74.5), "#fdm", 2.6, ease="sine.inOut", frm={"scaleX": 0.95, "svgOrigin": "0 100"}, scaleX=1.1)
+    tween(v(74.5), "#fdm", 2.4, ease="sine.inOut", frm={"scaleX": 0.95, "svgOrigin": "0 100"}, scaleX=1.1)
 
 
 # ----------------------------------------------------------------- assemble
@@ -957,13 +980,34 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
  text-shadow:0 5px 0 #000,0 0 18px rgba(0,0,0,.8)}
 .cap .r{color:#ff2a2a}
 .cap b{display:inline-block;font-weight:900}
+#film{pointer-events:none;z-index:8;overflow:hidden}
+#grainl{position:absolute;left:0;top:0;width:1260px;height:2100px;background:url(assets/grain.png) repeat;
+ mix-blend-mode:overlay;opacity:.55}
+#film .lb{position:absolute;left:0;width:1080px;height:72px;background:#000}
 """
+
+
+def film_look():
+    """letterbox bars and moving film grain over the whole film"""
+    import numpy as np
+    from PIL import Image
+    rs = np.random.RandomState(9)
+    n = rs.normal(128, 46, (360, 360)).clip(0, 255).astype("uint8")
+    a = np.full((360, 360), 70, "uint8")
+    Image.fromarray(np.dstack([n, n, n, a]), "RGBA").save(HERE / "assets" / "grain.png")
+    rng = random.Random(3)
+    t = 0.0
+    while t < TOTAL - 0.1:
+        at(t, "#grainl", x=rng.randint(-170, 0), y=rng.randint(-170, 0))
+        t = round(t + 1 / 12, 4)
+    return (f'<div id="film" class="clip" data-start="0" data-duration="{TOTAL}" data-track-index="7">'
+            '<div id="grainl"></div><div class="lb" style="top:0"></div><div class="lb" style="bottom:0"></div></div>')
 
 
 def main():
     intro()
     build_story()
-    hud_html = hud()
+    hud_html = hud() + film_look()
     cap_html = captions()
     # REC dot blink
     for k in range(int((TOTAL - v(4.0)) / 0.6)):

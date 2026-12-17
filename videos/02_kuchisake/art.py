@@ -41,7 +41,7 @@ def _face(cx, cy, r, expr):
     """simple face inside a head of radius r centred on (cx,cy)"""
     k = r / 300
     ex, ey = 130 * k, 30 * k
-    g = []
+    g = ['<g class="heyes">']
     if expr == "relief":
         for s in (-1, 1):
             g.append(f'<path d="M{cx+s*ex-30*k},{cy-ey} q{30*k},{22*k} {60*k},0" stroke="{INK}" stroke-width="{12*k}" fill="none" stroke-linecap="round"/>')
@@ -53,6 +53,7 @@ def _face(cx, cy, r, expr):
         dx = -26 * k if expr == "side" else 0
         for s in (-1, 1):
             g.append(f'<ellipse cx="{cx+s*ex+dx}" cy="{cy-ey}" rx="{22*k}" ry="{34*k}" fill="{INK}"/>')
+    g.append('</g>')
     # brows
     if expr in ("worried", "side"):
         for s in (-1, 1):
@@ -120,17 +121,17 @@ def hero_closeup(expr="neutral"):
     g = []
     g.append(f'<rect x="530" y="1100" width="20" height="120" fill="{INK}"/>')
     g.append(_torso(540, 1190, 560, 900, 12))
-    g.append(_head(540, 830, 300, expr))
-    return "".join(g)
+    return ('<g class="hero"><g class="hbody">' + "".join(g) + '</g><g class="hhead">'
+            + _head(540, 830, 300, expr) + '</g></g>')
 
 
 def hero_back():
     """Back of the head and shoulders (for the hand-on-shoulder shot)."""
     g = [f'<path d="M-100,1920 L-60,1120 Q300,960 700,1020 Q1000,1090 1180,1300 L1180,1920z" fill="{HOOD}" stroke="{INK}" stroke-width="12"/>',
          f'<path d="M160,1080 Q440,960 780,1040 Q700,1220 440,1220 Q230,1210 160,1080z" fill="{HOOD_D}" stroke="{INK}" stroke-width="10"/>',
-         f'<rect x="466" y="980" width="28" height="100" fill="{INK}"/>',
-         _head(480, 700, 330, "neutral", back=True)]
-    return "".join(g)
+         f'<rect x="466" y="980" width="28" height="100" fill="{INK}"/>']
+    return ('<g class="hero"><g class="hbody">' + "".join(g) + '</g><g class="hhead">'
+            + _head(480, 700, 330, "neutral", back=True) + '</g></g>')
 
 
 def hero_body(expr="neutral", sitting=False):
@@ -145,10 +146,10 @@ def hero_body(expr="neutral", sitting=False):
     g.append(f'<ellipse cx="-48" cy="-6" rx="34" ry="14" fill="{INK}"/><ellipse cx="48" cy="-6" rx="34" ry="14" fill="{INK}"/>')
     b = f'<g transform="translate({up and 0},{up})">'
     b += f'<rect x="-8" y="-600" width="16" height="50" fill="{INK}"/>'
-    b += _torso(0, -560, 220, 270, 6)
-    b += _head(0, -705, 132, expr)
+    b += '<g class="hbody">' + _torso(0, -560, 220, 270, 6) + '</g>'
+    b += '<g class="hhead">' + _head(0, -705, 132, expr) + '</g>'
     b += '</g>'
-    return "".join(g) + b
+    return '<g class="hero">' + "".join(g) + b + '</g>'
 
 
 # ------------------------------------------------------------------ roster for the roulette
