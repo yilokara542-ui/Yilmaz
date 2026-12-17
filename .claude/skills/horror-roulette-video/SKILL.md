@@ -31,7 +31,7 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
 
 ### `[FB]` THE LAST NIGHT – Survival-Universum (ab Video 05 = Folge 1 v2, hat Vorrang vor dem Block darunter)
-Vorlage: `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTION.md), Bausteine `videos/_serie/kit.py` + `forest.py` + `cast.py`, Logik `videos/_serie/lastnight/` (universe.py, story.py, Tests).
+Vorlage: `videos/06_lastnight_e02/` (Folge 2, neueste; Start am Abstimmungs-Ort) bzw. `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTION.md), Bausteine `videos/_serie/kit.py` + `forest.py` + `cast.py`, Logik `videos/_serie/lastnight/` (universe.py, story.py, Tests).
 - `[FB]` **HAUPTFIGUR = THE OUTCAST (ab 17.12.2026, ersetzt den Sleepwalker vollständig, Gesicht der Marke):**
   - **Eine zentrale Definition:** Zeichnung nur in `videos/_serie/outcast.py`, Kanon-Text in `universe.HERO`, Prüfung in `lastnight/test_hero.py`.
     - Verbindliche Vorlage: `_serie/outcast_reference.png` (Front, Seite, Rücken, Ganzkörper, Gesicht, Farben) und `outcast_expressions.png`.
@@ -134,7 +134,7 @@ Vorlage: `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTI
   - Nach dem Veröffentlichen einer Folge: `python3 memory.py --record <folge>/episode.json` (kanonischer Weg). Der Speicher wird nur ergänzt, nie überschrieben. Eine abweichende Wahl für eine gespeicherte Folge ist ein Fehler.
   - Zurückkehrende Monster: Die Akte zeigt `RETURNED` und alles bereits Bekannte.
 - `[FB]` **Hinweise verteilen:** Pro Monster werden die Antworten über mehrere Folgen (1–16) enthüllt. Ein Hinweis bekommt nur dann „Folge 1“, wenn er im fertigen Video wirklich zu sehen ist.
-- `[FB]` **Zeichnungen ehrlich kennzeichnen:** Gezeichnet (cast.py) sind 001–004, STRAWMAN, WHISPER und PALE GIRL. Alle anderen haben nur einen Prompt. Ein Monster ohne Zeichnung muss vor seinem ersten Einsatz in cast.py gezeichnet werden (Serien-Stil, Design-Prompt aus `designs.json`).
+- `[FB]` **Zeichnungen ehrlich kennzeichnen:** Gezeichnet (cast.py) sind 001–004, STRAWMAN, WHISPER, PALE GIRL und `[neu, Folge 2]` THE UNDERNEATH (011; im Roulette weiter Silhouette, weil die Ruhepose nur ein Schlitz ist). Alle anderen haben nur einen Prompt. Ein Monster ohne Zeichnung muss vor seinem ersten Einsatz in cast.py gezeichnet werden (Serien-Stil, Design-Prompt aus `designs.json`).
 - `[FB]` **Lieferumfang PRODUKTION.md:** alle 33 Punkte (Geschichte, Skript mit Zeiten, Szenenablauf, Texte, Dialoge, Hinweise, Kommentarfragen, beide Enden, Monster, Held, Wald, Weltkarte als PNG, Orte, Kontinuität, Prompts, Kamera, SFX, Übergänge, Auswahl-Logik, Entscheidungen, Konsequenzen, Überlebens-/Scheiterbedingungen, Testprotokoll).
 
 ### `[FB]` Serie THE LAST NIGHT – 03:17 AM (ab Video 04 = Folge 1, verbindlich)
@@ -318,6 +318,20 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
+
+- 2026-12-17 – Auftrag „Mache mir ein komplettes video mit einem neuen monster und neuer story benutze meinen skill“ (Auswahl im Fragebogen: Folge 2 THE LAST NIGHT; die Frage zur Abstimmung blieb unbeantwortet). Kein neues Feedback, also keine neue `[FB]`-Regel.
+
+  Gebaut: Folge 2 „THE MISSING ROOM“ in `videos/06_lastnight_e02/`.
+  - Echte Ziehung: THE UNDERNEATH + SANDUHR.
+  - Folge-1-Abstimmung per Zufall → Turm; dokumentiert in `vote_e01.json` und `story.VOTES`.
+  - UNDERNEATH in `cast.py` gezeichnet.
+  - Neue Sets in `forest.py`; `story._plan_from_vote` (Start am Abstimmungs-Ort); `NEXT_QUESTION[2]`.
+  - Neuer Ton (1 Stimme, 5 SFX, ca. 626 Credits).
+  - Beide Enden gerendert: SUCCESS 81,8 s, FAILED 68,0 s.
+
+  Ehrlich:
+  - SUCCESS überschreitet die 55–70-s-Regel. Der Pflicht-Anfang braucht allein ca. 27 s. Bei der nächsten Folge Roulette oder Text straffen.
+  - Regel ergänzt: Abschnitt 2 (Liste der gezeichneten Monster, Vorlage Folge 2).
 
 - 2026-12-17 – Auftrag „CHARACTER PROMPT – THE OUTCAST“ (neuer fester Hauptcharakter statt des bisherigen; zweites Charakterdesign der Referenz als Vorlage; junger Mann, blass, zerzauste schwarze Haare mit Strähnen im Gesicht, müde dunkle Augen, dunkelrote Kapuzenjacke mit hochgezogener Kapuze, schwarzes Shirt, dunkle Hose, keine Accessoires, schlank; Persönlichkeit ruhig, misstrauisch, beobachtend, gibt nicht auf, keine Dauer-Panik; Erkennungszeichen Jacke + kleine ungewöhnliche Narbe über einer Braue; Animationen Gehen, Rennen, Umsehen, Zurückweichen, Erschrecken, Verstecken, Untersuchen, Tür öffnen, Umdrehen, Erleichterung; 8 Ausdrücke; dunkler 2D-Illustrationsstil, kein 3D; zentrale Charakterdefinition gegen Abweichungen; ersetzt den alten Protagonisten in allen Szenen; Vergangenheit in kleinen Hinweisen; Character Reference mit Front, Seite, Rücken, Ganzkörper, Gesicht, Ausdrücken; Tests mit verschiedenen Lichtern und Perspektiven).
 

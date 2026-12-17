@@ -7,6 +7,14 @@
     "e1_lure": "B"
    },
    "ending": "SUCCESS"
+  },
+  "2": {
+   "monster": "underneath",
+   "item": "hourglass",
+   "decisions": {
+    "e2_lure": "B"
+   },
+   "ending": "SUCCESS"
   }
  },
  "monsters": {
@@ -208,11 +216,41 @@
     "class": {
      "ep": 1,
      "via": "menu"
+    },
+    "appearance": {
+     "ep": 2,
+     "via": "beat:subject_selected"
+    },
+    "abilities": {
+     "ep": 2,
+     "via": "beat:subject_selected"
+    },
+    "trait": {
+     "ep": 2,
+     "via": "beat:subject_selected"
+    },
+    "first_sighting": {
+     "ep": 2,
+     "via": "beat:breakout"
+    },
+    "weakness": {
+     "ep": 2,
+     "via": "beat:weakness_clue"
+    },
+    "behavior": {
+     "ep": 2,
+     "via": "beat:lure"
+    },
+    "survival": {
+     "ep": 2,
+     "via": "ending:SUCCESS"
     }
    },
    "notes": [],
-   "encounters": [],
-   "status": null,
+   "encounters": [
+    2
+   ],
+   "status": "ESCAPED",
    "lost": []
   },
   "static": {

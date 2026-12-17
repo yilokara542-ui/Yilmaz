@@ -11,6 +11,22 @@
     "monster": 26,
     "item": 28
    }
+  },
+  "2": {
+   "episode": 2,
+   "monster": "underneath",
+   "item": "hourglass",
+   "reel_seed": 1605114963,
+   "method": "secrets.SystemRandom",
+   "pool": {
+    "monster": 26,
+    "item": 28
+   },
+   "candidates": {
+    "monster": 25,
+    "item": 27
+   },
+   "drawn_at": "2026-12-17T22:07:38+00:00"
   }
  }
 }

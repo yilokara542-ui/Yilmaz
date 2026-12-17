@@ -342,3 +342,139 @@ def mother_figure(p, s=1.0):
     return (f'<g id="{p}fg" transform="scale({s})"><path d="M-120,0 L-90,-520 Q0,-600 90,-520 L120,0z" fill="#1b1f2a"/>'
             f'<circle cx="0" cy="-640" r="90" fill="#1b1f2a"/><circle cx="0" cy="-730" r="40" fill="#1b1f2a"/>'
             f'<path d="M-90,-500 L-150,-200 M90,-500 L150,-200" stroke="#1b1f2a" stroke-width="40" stroke-linecap="round"/></g>')
+
+
+# ================================================================== Folge 2: Beobachtungsturm, Keller, fehlender Raum, Tankstelle
+def watchtower(cx, base, s=1.0, pid="wt", lamp=True):
+    """ALTER BEOBACHTUNGSTURM aus der Nähe: Holzbeine mit Streben, Leiter, Kanzel oben (rotes Licht {pid}lp, class tlamp),
+    unten ein Betonsockel mit Kellertür ({pid}dr, Drehpunkt links)"""
+    o = [f'<g transform="translate({cx},{base}) scale({s})">',
+         f'<rect x="-230" y="-200" width="460" height="200" fill="#4a4f5c" stroke="{INK}" stroke-width="8"/>',
+         f'<path d="M-230,-140 H230 M-230,-70 H-90 M90,-70 H230" stroke="#3a3f4c" stroke-width="5"/>',
+         f'<rect x="-70" y="-170" width="140" height="170" fill="#05070b"/>',
+         f'<g id="{pid}dr"><rect x="-70" y="-170" width="140" height="170" fill="#5b4a3a" stroke="{INK}" stroke-width="6"/>'
+         f'<path d="M-70,-120 H70 M-70,-60 H70" stroke="#3a2e24" stroke-width="5"/><circle cx="48" cy="-86" r="8" fill="#9aa0b0"/></g>',
+         f'<text x="0" y="-178" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="22" fill="#c9ccd6">KELLER</text>']
+    for sx in (-1, 1):
+        o.append(f'<path d="M{sx*190},-200 L{sx*80},-1150" stroke="{INK}" stroke-width="30"/><path d="M{sx*190},-200 L{sx*80},-1150" stroke="{WOOD}" stroke-width="20"/>')
+    for k, y in enumerate((-330, -560, -790, -1010)):
+        a = 190 - (y + 200) / -950 * 110
+        b = 190 - (y - 190 + 200) / -950 * 110
+        o.append(f'<path d="M{-a:.0f},{y} L{b:.0f},{y-190} M{a:.0f},{y} L{-b:.0f},{y-190}" stroke="{WOOD_D}" stroke-width="12"/>')
+    o.append(f'<path d="M30,-200 L30,-1150 M80,-200 L80,-1150" stroke="{WOOD_L}" stroke-width="7"/>'
+             + "".join(f'<path d="M30,{y} H80" stroke="{WOOD_L}" stroke-width="6"/>' for y in range(-240, -1150, -60)))
+    o.append(f'<rect x="-170" y="-1330" width="340" height="190" fill="{WOOD}" stroke="{INK}" stroke-width="8"/>'
+             f'<rect x="-130" y="-1300" width="260" height="90" fill="#05070b" stroke="{INK}" stroke-width="5"/>'
+             f'<path d="M-210,-1330 L0,-1450 L210,-1330z" fill="{WOOD_D}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+             + planks(-170, -1210, 340, 70, WOOD, 24, WOOD_D))
+    if lamp:
+        o.append(f'<g id="{pid}lp" class="tlamp"><circle cx="0" cy="-1255" r="110" fill="url(#redglow)"/><circle cx="0" cy="-1255" r="16" fill="{RED}"/></g>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def bulb(x, y, pid, cord=160, lit=True):
+    """nackte Glühbirne am Kabel: {pid} (Pendel, Drehpunkt am Kabelende), {pid}g Lichtschein, {pid}gl Glas"""
+    return (f'<g id="{pid}"><path d="M{x},{y - cord} V{y - 26}" stroke="{INK}" stroke-width="5"/>'
+            f'<rect x="{x - 12}" y="{y - 34}" width="24" height="18" fill="#6a6e7a" stroke="{INK}" stroke-width="3"/>'
+            f'<g id="{pid}g" opacity="{1 if lit else 0}"><circle cx="{x}" cy="{y}" r="300" fill="url(#fwarm)"/><circle cx="{x}" cy="{y}" r="110" fill="url(#fwarm)"/></g>'
+            f'<g id="{pid}gl"><circle cx="{x}" cy="{y}" r="22" fill="{"#fff1c4" if lit else "#3a3a40"}" stroke="{INK}" stroke-width="4"/></g></g>')
+
+
+def cellar_wall(p, seed=3):
+    """Betonkeller: Wand, Boden, Rohre, Feuchtflecken"""
+    rng = random.Random(seed)
+    stains = "".join(f'<ellipse cx="{rng.randint(0, 1080)}" cy="{rng.randint(300, 1300)}" rx="{rng.randint(40, 120)}" ry="{rng.randint(60, 200)}" fill="#20242c" opacity=".5"/>' for _ in range(8))
+    return (f'<rect width="1080" height="1920" fill="#2a2e37"/>{stains}'
+            f'<path d="M0,260 H1080" stroke="#1a1d24" stroke-width="40"/><path d="M0,330 H1080" stroke="#3a3f4c" stroke-width="14"/>'
+            + "".join(f'<path d="M0,{y} H1080" stroke="#22262e" stroke-width="3"/>' for y in range(420, 1500, 140))
+            + f'<rect y="1500" width="1080" height="420" fill="#1a1c21"/><path d="M0,1500 H1080" stroke="{INK}" stroke-width="8"/>')
+
+
+def blueprint(p, x0=110, y0=420, w=860, h=860, gap_hi=True):
+    """Bauplan des Turm-Kellers: Raster aus Sektoren 01..06, Sektor 03 fehlt (leere Lücke, rot umkreist {p}ring)"""
+    o = [f'<g id="{p}"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="#1d3f6e" stroke="#e8ebf2" stroke-width="6"/>'
+         + "".join(f'<path d="M{x0},{y0 + k*40} H{x0 + w}" stroke="#2c5590" stroke-width="2"/>' for k in range(1, h // 40))
+         + "".join(f'<path d="M{x0 + k*40},{y0} V{y0 + h}" stroke="#2c5590" stroke-width="2"/>' for k in range(1, w // 40))
+         + f'<text x="{x0 + 30}" y="{y0 + 60}" font-family="\'Special Elite\'" font-size="34" fill="#e8ebf2">TURM 7 · UNTERGESCHOSS · BAUPLAN</text>']
+    cells = [(0, 0, "01"), (1, 0, "02"), (0, 1, None), (1, 1, "04"), (0, 2, "05"), (1, 2, "06")]
+    cw, ch = (w - 120) / 2, (h - 160) / 3
+    for cx_, cy_, lab in cells:
+        x, y = x0 + 40 + cx_ * (cw + 40), y0 + 100 + cy_ * (ch + 10)
+        if lab:
+            o.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{cw:.0f}" height="{ch:.0f}" fill="none" stroke="#e8ebf2" stroke-width="5"/>'
+                     f'<text x="{x + cw/2:.0f}" y="{y + ch/2 + 14:.0f}" text-anchor="middle" font-family="\'Special Elite\'" font-size="40" fill="#e8ebf2">SEKTOR {lab}</text>')
+        else:
+            o.append(f'<g id="{p}gap"><rect x="{x:.0f}" y="{y:.0f}" width="{cw:.0f}" height="{ch:.0f}" fill="#1d3f6e" stroke="#e8ebf2" stroke-width="3" stroke-dasharray="10 12" opacity=".5"/>'
+                     f'<text x="{x + cw/2:.0f}" y="{y + ch/2 + 14:.0f}" text-anchor="middle" font-family="\'Special Elite\'" font-size="40" fill="#e8ebf2" opacity=".35">SEKTOR 03</text></g>'
+                     f'<g id="{p}ring" opacity="0"><ellipse cx="{x + cw/2:.0f}" cy="{y + ch/2:.0f}" rx="{cw*0.62:.0f}" ry="{ch*0.66:.0f}" fill="none" stroke="{RED}" stroke-width="9" transform="rotate(-6 {x + cw/2:.0f} {y + ch/2:.0f})"/>'
+                     f'<text x="{x + cw/2:.0f}" y="{y + ch + 46:.0f}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="38" fill="{RED}">FEHLT</text></g>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def shelf(p, x, base, w=420, h=820):
+    """Metallregal mit Kartons – steht vor der Tür, die auf keinem Plan steht. id {p}"""
+    o = [f'<g id="{p}"><rect x="{x}" y="{base - h}" width="{w}" height="{h}" fill="none" stroke="#5a5e6e" stroke-width="12"/>']
+    for k in range(4):
+        y = base - h + 40 + k * (h - 60) / 3
+        o.append(f'<path d="M{x},{y:.0f} H{x + w}" stroke="#5a5e6e" stroke-width="12"/>')
+        if k < 3:
+            o.append(f'<rect x="{x + 30 + k*20}" y="{y + 30:.0f}" width="{150}" height="{(h-60)/3 - 40:.0f}" fill="#6a5440" stroke="{INK}" stroke-width="5"/>'
+                     f'<rect x="{x + 210 - k*10}" y="{y + 70:.0f}" width="{140}" height="{(h-60)/3 - 80:.0f}" fill="#5a4636" stroke="{INK}" stroke-width="5"/>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def hidden_door(p, x, base, w=300, h=620):
+    """schmale Stahltür ohne Nummer, Rahmen mit Kreide-Strich; {p}dr Türblatt (Drehpunkt links)"""
+    return (f'<g><rect x="{x - 14}" y="{base - h - 14}" width="{w + 28}" height="{h + 14}" fill="#15171c" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="{x}" y="{base - h}" width="{w}" height="{h}" fill="#000"/>'
+            f'<g id="{p}dr"><rect x="{x}" y="{base - h}" width="{w}" height="{h}" fill="#3b3f4a" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="{x + 40}" y="{base - h + 60}" width="{w - 80}" height="{h * 0.35:.0f}" fill="none" stroke="#2c3038" stroke-width="5"/>'
+            f'<circle cx="{x + w - 40}" cy="{base - h/2:.0f}" r="12" fill="#8a909e" stroke="{INK}" stroke-width="4"/></g></g>')
+
+
+def hoodie_hung(p, x, y, s=1.0, tag="005"):
+    """die ZWEITE Kapuzenjacke am Haken: gleiche Farbe wie seine (#7c1820), Etikett im Kragen ({p}tag)"""
+    H, HS, HH = "#7c1820", "#4f0f17", "#a3303a"
+    return (f'<g id="{p}" transform="translate({x},{y}) scale({s})">'
+            f'<path d="M-10,-20 Q0,-50 14,-24" stroke="#9aa0b0" stroke-width="8" fill="none"/>'
+            f'<path d="M-120,40 Q-40,-40 0,-10 Q40,-40 120,40 L210,330 L170,350 L120,170 L120,520 L-120,520 L-120,170 L-170,350 L-210,330z" fill="{H}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+            f'<path d="M-120,40 Q-130,-60 -60,-90 Q0,-110 60,-90 Q130,-60 120,40 Q60,0 0,10 Q-60,0 -120,40z" fill="{HS}" stroke="{INK}" stroke-width="6"/>'
+            f'<path d="M-50,10 L-50,140 M50,10 L50,140" stroke="#c9ccd6" stroke-width="5"/>'
+            f'<rect x="-95" y="330" width="190" height="80" rx="10" fill="{HS}" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M0,40 V520" stroke="{HS}" stroke-width="5"/><path d="M-110,60 L-100,500" stroke="{HH}" stroke-width="8" opacity=".6"/>'
+            f'<g id="{p}tag"><rect x="-38" y="-2" width="76" height="46" fill="#f2ead2" stroke="{INK}" stroke-width="4"/>'
+            f'<text x="0" y="31" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="26" fill="#1a1a1a">{tag}</text></g></g>')
+
+
+def floorboards(p, y0=1380, gap_x=540, gap_w=180, seed=4):
+    """Holzdielen mit einer dunklen Lücke ({p}gap) – unter der Lücke wartet er"""
+    o = [planks(0, y0, 1080, 1920 - y0, "#3a2e24", 60, "#241c16", horiz=True, seed=seed)]
+    o.append(f'<path id="{p}gap" d="M{gap_x - gap_w/2},{y0 + 150} Q{gap_x},{y0 + 120} {gap_x + gap_w/2},{y0 + 150} Q{gap_x},{y0 + 190} {gap_x - gap_w/2},{y0 + 150}z" fill="#000" stroke="{INK}" stroke-width="5"/>')
+    return "".join(o)
+
+
+def gas_station(cx, base, s=1.0, pid="gs", lit=True):
+    """TANKSTELLE an der Waldstraße: Dach auf Pfeilern mit grellem Licht, zwei Zapfsäulen, kleiner Laden mit Uhr ({pid}clk),
+    beleuchteter Boden ({pid}lf). Der Lichtrand ist sichtbar – dahinter Dunkel und ein Gully ({pid}drain)."""
+    glow = (f'<g id="{pid}lf"><path d="M-520,0 L520,0 L470,-40 L-470,-40z" fill="#fff6d8" opacity=".55"/>'
+            f'<path d="M-560,60 L560,60 L520,0 L-520,0z" fill="#fff6d8" opacity=".35"/>'
+            f'<rect x="-440" y="-560" width="880" height="560" fill="#fff6d8" opacity=".10"/></g>') if lit else ""
+    return (f'<g transform="translate({cx},{base}) scale({s})">'
+            f'<rect x="250" y="-420" width="420" height="420" fill="#2a2e37" stroke="{INK}" stroke-width="8"/>'
+            f'<rect x="290" y="-330" width="200" height="190" fill="{"#e9f3ff" if lit else "#0b0d12"}" stroke="{INK}" stroke-width="6"/>'
+            f'<rect x="520" y="-300" width="110" height="300" fill="#0b0d12" stroke="{INK}" stroke-width="6"/>'
+            f'<g id="{pid}clk"><rect x="300" y="-400" width="180" height="56" rx="6" fill="#0b0c10" stroke="{INK}" stroke-width="4"/>'
+            f'<text id="{pid}clkt" x="390" y="-360" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="36" fill="{RED}">03:16</text></g>'
+            + glow +
+            f'<rect x="-560" y="-640" width="1120" height="80" fill="#d9dde6" stroke="{INK}" stroke-width="8"/>'
+            f'<rect x="-560" y="-580" width="1120" height="20" fill="{RED}"/>'
+            f'<text x="0" y="-588" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="44" fill="#1a1d24">TANKSTELLE · 24 H</text>'
+            + "".join(f'<rect x="{x}" y="-560" width="36" height="560" fill="#9aa0b0" stroke="{INK}" stroke-width="6"/>' for x in (-500, 464))
+            + "".join(f'<g transform="translate({x},0)"><rect x="-50" y="-230" width="100" height="230" rx="8" fill="#c9ccd6" stroke="{INK}" stroke-width="6"/>'
+                      f'<rect x="-34" y="-200" width="68" height="44" fill="#0b2a18"/><path d="M50,-150 q40,0 40,60 v40" stroke="{INK}" stroke-width="8" fill="none"/></g>'
+                      for x in (-220, 60))
+            + (f'<path d="M-440,-560 L-560,0 M440,-560 L560,0" stroke="#fff6d8" stroke-width="6" opacity=".25"/>' if lit else "")
+            + '</g>')

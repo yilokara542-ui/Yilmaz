@@ -53,6 +53,7 @@ BEAT_UNLOCKS = {
     "logbook": ("weakness",),
     "map_zone": ("link_0317",),
     "weakness_clue": ("weakness",),            # jede weitere Folge (story.plan_generic)
+    "see_through_lure": ("trait",),            # Folge 2: der einzelne Hausschuh vor dem Spalt (Besonderheit sichtbar)
     "secret_0317": ("link_0317",),
 }
 STORY_TIMED = {"link_0317": "link_0317"}     # Feld -> Frage in stories.json (Folge der Enthüllung gilt)

@@ -146,7 +146,7 @@ def _o(pt):
 
 
 # Maßstab des Gegenstands in seiner Hand (Serien-Konstante; natürliche Proportionen -> kleiner als beim Sleepwalker)
-HELD = {"mirror": 0.18, "tracker": 0.16, "flashlight": 0.19, "keycard": 0.15}
+HELD = {"mirror": 0.18, "tracker": 0.16, "flashlight": 0.19, "keycard": 0.15, "timekeeper": 0.17}
 MIRROR_HELD = HELD["mirror"]
 
 
@@ -353,6 +353,17 @@ def monster_life(kind, p, t0, t1, seed=1, calm=False):
             at(t, f"#{p}ey", scaleY=0.1, svgOrigin="0 -480")
             at(t + 0.12, f"#{p}ey", scaleY=1, svgOrigin="0 -480")
             t += rr(rng, 1.2, 2.2)
+        return
+    if kind == "underneath":  # nie der Körper: Finger trommeln/tasten, Arme wiegen ruckartig, winzige Augen blinzeln im Spalt
+        for side, sg in (("al", -1), ("ar", 1)):
+            loop(t0 + (0.2 if sg > 0 else 0), t1, f"#{p}{side}", rr(rng, 1.1, 1.5), {"rotation": -3 * sg, "svgOrigin": _o(P[side])}, {"rotation": 4 * sg},
+                 ease="steps(4)" if not calm else "sine.inOut")
+            loop(t0, t1, f"#{p}f{side}", 0.18, {"scaleY": 1, "svgOrigin": f"{sg * 250} -960"}, {"scaleY": 0.82})
+        t = t0 + rr(rng, 0.3, 0.9)
+        while t < t1 - 0.3:
+            at(t, f"#{p}ey", scaleY=0.1, svgOrigin="0 -4")
+            at(t + 0.1, f"#{p}ey", scaleY=1, svgOrigin="0 -4")
+            t += rr(rng, 0.9, 1.8)
         return
     if kind == "hollow":      # slow, silent: barely breathes, head tilts very slowly, long fingers curl, eyes pulse
         loop(t0, t1, f"#{p}bd", 2.2, {"scaleY": 1, "svgOrigin": _o(P["bd"])}, {"scaleY": 1.008})

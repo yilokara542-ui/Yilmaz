@@ -40,6 +40,7 @@ MONSTERS.update({
     "antler": dict(name="THE ANTLER", tag="SCHATTEN", ability="VERSCHMILZT MIT SCHATTEN.", accent="#4fd8ff", height=1330),
     "smiler": dict(name="THE SMILER", tag="GESTALTLOS", ability="KANN SEINE GESTALT VERÄNDERN.", accent="#f2f2f2", height=1240),
     "crawler": dict(name="THE CRAWLER", tag="KRIECHT", ability="KRIECHT UNGESEHEN DURCH DIE DUNKELHEIT.", accent="#b6f06a", height=900),
+    "underneath": dict(name="THE UNDERNEATH", tag="UNTER DIR", ability="WARTET UNTER JEDEM BODEN.", accent="#6a7186", height=1000),
 })
 # geheime Akten (werden Folge für Folge veröffentlicht; "?" = noch geheim)
 FILES = {
@@ -57,6 +58,7 @@ PIVOT = {
     "strawman": {"hd": (0, -890), "al": (-60, -860), "ar": (60, -860), "ll": (-22, -570), "lr": (22, -570), "bd": (0, -570), "ht": (0, -1010)},
     "girl": {"hd": (0, -590), "al": (-44, -555), "ar": (44, -555), "ll": (-24, -280), "lr": (24, -280), "bd": (0, -280), "hr": (0, -760)},
     "crawler": {"hd": (0, -470), "bd": (0, -470)},
+    "underneath": {"hd": (0, -8), "bd": (0, 0), "al": (-70, -6), "ar": (70, -6)},
     "grin": {"hd": (0, -1050), "al": (-44, -1020), "ar": (44, -1020), "ll": (-18, -610), "lr": (18, -610), "bd": (0, -610), "sm": (0, -1110)},
 }
 
@@ -342,9 +344,64 @@ def crawler(p):
     return "".join(g)
 
 
+# THE UNDERNEATH (011, Folge 2): man sieht nie den Körper – nur einen schwarzen Spalt im Boden, zwei winzige weiße
+# Augen darin und zwei extrem lange graue Arme mit zu vielen Gelenken und weißen Fingerspitzen (designs.json „underneath“).
+UN_ARM, UN_ARM_D, UN_TIP = "#6a7186", "#4a5064", "#f6f6f2"
+# Gelenke eines Arms (rechte Seite, x wird links gespiegelt): Zickzack, 7 Gelenke, ca. 1000 hoch
+UN_JOINTS = [(70, -6), (150, -150), (90, -300), (190, -430), (120, -590), (230, -720), (170, -860), (250, -960)]
+
+
+def _un_arm(p, side, sx):
+    pts = [(sx * x, y) for x, y in UN_JOINTS]
+    d = "M" + " L".join(f"{x},{y}" for x, y in pts)
+    o = [f'<g id="{p}{side}">', f'<path d="{d}" stroke="{INK}" stroke-width="34" fill="none" stroke-linejoin="round" stroke-linecap="round"/>',
+         f'<path d="{d}" stroke="{UN_ARM}" stroke-width="24" fill="none" stroke-linejoin="round" stroke-linecap="round"/>']
+    for x, y in pts[1:-1]:                                   # zu viele Gelenke: dunkle Knoten
+        o.append(f'<circle cx="{x}" cy="{y}" r="15" fill="{UN_ARM_D}" stroke="{INK}" stroke-width="4"/>')
+    hx, hy = pts[-1]
+    o.append(f'<g id="{p}f{side}">')                       # Finger: lang, dünn, weiße Spitzen
+    for k, ln in enumerate((80, 118, 132, 112, 76)):          # ungleich lang, gekrümmt wie Krallen
+        a = math.radians(-128 + k * 19 if sx > 0 else -52 - k * 19)
+        fx, fy = hx + math.cos(a) * ln, hy + math.sin(a) * ln
+        cx_, cy_ = hx + math.cos(a - 0.5 * sx) * ln * 0.75, hy + math.sin(a - 0.5 * sx) * ln * 0.75
+        f = f"M{hx},{hy} Q{cx_:.0f},{cy_:.0f} {fx:.0f},{fy:.0f}"
+        o.append(f'<path d="{f}" stroke="{INK}" stroke-width="15" fill="none" stroke-linecap="round"/>'
+                 f'<path d="{f}" stroke="{UN_ARM}" stroke-width="8" fill="none" stroke-linecap="round"/>'
+                 f'<circle cx="{fx:.0f}" cy="{fy:.0f}" r="7" fill="{UN_TIP}" stroke="{INK}" stroke-width="3"/>')
+    o.append(f'<circle cx="{hx}" cy="{hy}" r="20" fill="{UN_ARM}" stroke="{INK}" stroke-width="5"/></g></g>')
+    return "".join(o)
+
+
+def underneath(p, slit=True, slipper=False):
+    """Ursprung = Mitte des Spalts im Boden (0,0). ids: {p}, {p}gap Spalt, {p}ey Augen (Blinzeln), {p}al/{p}ar Arme
+    (scaleY 0 am Drehpunkt = ganz im Spalt), {p}fal/{p}far Finger, {p}sl der einzelne Hausschuh (Besonderheit)"""
+    g = [f'<g id="{p}">']
+    g.append(_un_arm(p, "al", -1) + _un_arm(p, "ar", 1))
+    if slit:
+        g.append(f'<g id="{p}gap"><path d="M-170,-6 Q0,-40 170,-6 Q0,26 -170,-6z" fill="#000" stroke="{INK}" stroke-width="6"/>'
+                 f'<g id="{p}ey"><ellipse cx="-26" cy="-4" rx="9" ry="6" fill="#f6f6f2"/><ellipse cx="26" cy="-4" rx="9" ry="6" fill="#f6f6f2"/></g></g>')
+    if slipper:
+        g.append(slipper_svg(f"{p}sl", -260, 0))
+    g.append('</g>')
+    return "".join(g)
+
+
+def slipper_svg(sid, x, y, s=1.0, wet=True):
+    """ein einzelner Kinderhausschuh (Seitenansicht, hellblau, nass) – steht vor jedem Spalt, unter dem er wartet"""
+    return (f'<g id="{sid}" transform="translate({x},{y}) scale({s})">'
+            f'<path d="M-78,0 L82,0 Q92,-6 84,-14 L-70,-14 Q-84,-8 -78,0z" fill="#e8e2d4" stroke="{INK}" stroke-width="5"/>'
+            f'<path d="M-72,-14 Q-76,-44 -48,-50 L-10,-52 Q-4,-30 30,-30 L40,-30 Q80,-34 84,-14z" fill="#a9c6e8" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+            f'<path d="M-10,-52 Q14,-34 40,-30" fill="none" stroke="#6f8db3" stroke-width="5"/>'
+            f'<circle cx="54" cy="-36" r="9" fill="#f6f6f2" stroke="{INK}" stroke-width="3"/>'
+            + (f'<path d="M-90,8 q60,10 190,0" stroke="#7d93ad" stroke-width="6" fill="none" opacity=".7"/>'
+               f'<circle cx="-30" cy="-24" r="4" fill="#e8f2ff" opacity=".8"/>' if wet else "") + '</g>')
+
+
 def monster(kind, p, **kw):
     if kind == "crawler":
         return crawler(p)
+    if kind == "underneath":
+        return underneath(p, **kw)
     kind = ALIAS.get(kind, kind)
     return {"hollow": hollow, "whisper": whisper, "wraith": wraith, "strawman": strawman, "girl": girl, "grin": grin}[kind](p, **kw)
 

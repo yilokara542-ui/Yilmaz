@@ -262,6 +262,17 @@ Der Gegen-Einsatz für alle 16 Paare steht in `universe.COUNTER`.
 - Folge 2 startet am Turm (A) oder am unterirdischen Zugang (B).
 - Das ältere Rätsel „leere Kuppel 003“ und die Sanduhr ruhen. Die Kuppel-Reihe 005+ ist für Staffel 2 reserviert (der Sleepwalker = SUBJECT 005).
 
+**Folge 2 „THE MISSING ROOM“ (UNDERNEATH 011 + SANDUHR, produziert 17.12.2026, `videos/06_lastnight_e02/`):**
+- Ziehung echt zufällig (`draws.json`). Die Abstimmung aus Folge 1 war mangels Kommentaren per Zufall entschieden: **A = Beobachtungsturm** (`story.VOTES[1]`).
+- Start am Turm (`story.start_loc`, harter Schnitt vom Labor). Im Keller fehlt auf dem Bauplan Sektor 03; dort ist eine Tür, die auf keinem Plan steht (`SECRET_ROOM[2]`). Im fehlenden Raum hängt eine **zweite dunkelrote Kapuzenjacke mit Etikett „005“** (Vergangenheits-Hinweis 2), die Uhr zeigt 03:17. An der Wand steht mit Kreide: „Er greift nie ins Licht.“
+- Entscheidung „Bückst du dich, oder bleibst du im Licht?“
+  - B: Hausschuh erkannt → Birne platzt → Sanduhr-Stopp (3 → 2 STOPPS) → Tankstelle, die Arme enden am Lichtrand → SUCCESS → Tankstellenuhr 03:16 → 03:17.
+  - A: gebückt → Finger am Knöchel → FAILED.
+- THE UNDERNEATH ist jetzt in `cast.py` gezeichnet (`underneath`, `slipper_svg`): Schlitz mit weißen Augen, lange graue Gliederarme, weiße Krallen, nasser hellblauer Kinderhausschuh. Im Roulette bleibt er Silhouette.
+- Memory (Weg B gespeichert): UNDERNEATH hat Besonderheit, Schwäche und Überlebensstrategie frei; GEHEIMNIS, SPUREN und 03:17-VERBINDUNG sind offen.
+- Kommentarfrage für Folge 3: „GEHST DU IN DIE TANKSTELLE ODER ZURÜCK AUF DIE STRASSE?“ (`NEXT_QUESTION[2]`: A → Tankstelle, B → Waldstraße).
+- Die Sanduhr hat noch 2 STOPPS, falls sie zurückkehrt.
+
 ## `[FB]` THE LAST NIGHT – 03:17 AM (Serie ab Video 04, verbindlich)
 
 **Grundidee:** Unter der Erde liegt ein geheimes Labor (Sektor 03). In nummerierten Glaskuppeln sitzen Monster. Um 03:17 bricht eins aus. Du bist THE SLEEPWALKER. Die Uhr bleibt auf 03:17 stehen.

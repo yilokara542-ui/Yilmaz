@@ -25,6 +25,7 @@ Erzeugt von `mem_doc.py`. Daten: `db/memory.json` (Besonderheit, Spuren, Geheimn
 | Beat `logbook` (gewähltes Monster) | SCHWÄCHE |
 | Beat `map_zone` (gewähltes Monster) | 03:17-AM-VERBINDUNG |
 | Beat `weakness_clue` (gewähltes Monster) | SCHWÄCHE |
+| Beat `see_through_lure` (gewähltes Monster) | BESONDERHEIT |
 | Beat `secret_0317` (gewähltes Monster) | 03:17-AM-VERBINDUNG |
 | Gegenstand im Einsatz + passende Enthüllung | Feld laut `item_reveals` (Text als Beobachtung gespeichert) |
 | versteckter Hinweis (stories.json) in dieser Folge, am besuchten Ort | SPUREN |
@@ -112,6 +113,7 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 ## 4. Zuschauer-Stand (Serien-Speicher)
 
 - **Folge 1:** THE FACELESS + ORTUNGSGERÄT, Entscheidungen {'e1_lure': 'B'}, Ende **SUCCESS** (kanonischer Weg)
+- **Folge 2:** THE UNDERNEATH + SANDUHR, Entscheidungen {'e2_lure': 'B'}, Ende **SUCCESS** (kanonischer Weg)
 
 ### THE SMILER · 001 — Status: nur gesichtet (Menü)
 
@@ -266,22 +268,22 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 | 03:17-AM-VERBINDUNG | UNBEKANNT | — |
 | ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
 
-### THE UNDERNEATH · 011 — Status: nur gesichtet (Menü)
+### THE UNDERNEATH · 011 — Status: ESCAPED
 
 | Feld | Stand | seit Folge |
 |---|---|---|
 | NAME | THE UNDERNEATH · ID 011 | 1 |
 | KLASSIFIZIERUNG | Schattenwesen · GEFAHR 3/5 (HOCH) | 1 |
-| ERSCHEINUNG | UNBEKANNT | — |
-| BESONDERHEIT | UNBEKANNT | — |
-| VERHALTEN | UNBEKANNT | — |
-| FÄHIGKEITEN | UNBEKANNT | — |
-| SCHWÄCHE | UNBEKANNT | — |
+| ERSCHEINUNG | man sieht nie den Körper: nur zwei extrem lange graue Arme mit zu vielen Gelenken und weißen Fingerspitzen, die aus dunklen Spalten unter Betten, Böden und Stegen greifen; dazwischen zwei winzige Augen | 2 |
+| BESONDERHEIT | Vor jedem Spalt, unter dem er wartet, steht ein einzelner Hausschuh. | 2 |
+| VERHALTEN | Lässt dich zu Boden-Verstecken laufen (unter Betten, Stege) – genau dort ist er. | 2 |
+| FÄHIGKEITEN | WARTET UNTER JEDEM BODEN | 2 |
+| SCHWÄCHE | Er kann nie ganz herauskommen und greift nicht in Licht. Ein erhellter Boden ist sicher. | 2 |
 | SPUREN | UNBEKANNT | — |
-| ERSTE SICHTUNG | UNBEKANNT | — |
+| ERSTE SICHTUNG | Ausbruch aus Kuppel 011 um 03:17 AM · Revier: unter dem Bootshaus und dem Steg, unter Hüttenböden | 2 |
 | GEHEIMNIS | UNBEKANNT | — |
 | 03:17-AM-VERBINDUNG | UNBEKANNT | — |
-| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | Bleib auf erhelltem Boden. | 2 |
 
 ### THE STATIC · 012 — Status: nur gesichtet (Menü)
 

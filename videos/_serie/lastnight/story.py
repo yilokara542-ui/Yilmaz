@@ -41,8 +41,29 @@ DECISIONS = {
 # Frage an die Kommentare (entscheidet den Weg von Folge 2)
 NEXT_QUESTION = {
     1: dict(question="EIN NEUER PUNKT. WOHIN GEHST DU?", A="ZUM BEOBACHTUNGSTURM", B="IN ZONE 03:17",
-            effect={"A": "Folge 2 beginnt am Beobachtungsturm (Ort: tower).", "B": "Folge 2 beginnt am unterirdischen Zugang (Ort: underground)."}),
+            effect={"A": "Folge 2 beginnt am Beobachtungsturm (Ort: tower).", "B": "Folge 2 beginnt am unterirdischen Zugang (Ort: underground)."},
+            start={"A": "tower", "B": "underground"}),
+    2: dict(question="GEHST DU IN DIE TANKSTELLE ODER ZURÜCK AUF DIE STRASSE?", A="IN DIE TANKSTELLE", B="ZURÜCK AUF DIE STRASSE",
+            effect={"A": "Folge 3 beginnt in der Tankstelle (Ort: gas).", "B": "Folge 3 beginnt auf der Waldstraße (Ort: road)."},
+            start={"A": "gas", "B": "road"}),
 }
+# Ergebnis der Kommentar-Frage einer Folge (bestimmt den Startort der nächsten). Ehrlich markiert, wie es zustande kam.
+VOTES = {
+    1: dict(result="A", method="secrets.SystemRandom",
+            note="Das Kommentar-Ergebnis von Folge 1 lag bei der Produktion von Folge 2 nicht vor; der Nutzer hatte Zufall "
+                 "als Option angeboten bekommen. Gezogen am 17.12.2026 (videos/06_lastnight_e02/vote_e01.json)."),
+}
+# Kanon-Geheimnis einer Folge (universe.SEASON): ein eigener SECRET-Beat am Startort, für jedes Monster gleich
+SECRET_ROOM = {
+    2: dict(id="missing_room", clue="Bauplan mit Lücke bei Sektor 03 – eine Tür, die auf keinem Plan steht; die Uhr im Raum steht auf 03:17",
+            past=2),
+}
+
+
+def start_loc(ep):
+    """Startort einer Folge aus der Abstimmung der Vorfolge (None = Folge 1: Notausgang -> Nebelwald)"""
+    v, q = VOTES.get(ep - 1), NEXT_QUESTION.get(ep - 1)
+    return q["start"][v["result"]] if v and q else None
 
 
 @dataclass
@@ -177,6 +198,9 @@ def plan_generic(st):
     pl = PLOT[m]
     role = item_role(m, i)
     use = f"{D.ITEMS[i]['name']}: {role['how']}"
+    start = start_loc(st.episode)
+    if start:
+        return _plan_from_vote(st, start, pl, role, use)
     beats = intro_beats() + [
         _b("forest_arrival", "ESCAPE", "fog_forest"),
         _b("item_first_use", "ESCAPE", "fog_forest", item_use=use, item_role=role["role"]),
@@ -210,6 +234,46 @@ def plan_generic(st):
     beats.append(_b("ending", "END", here, ending="SUCCESS"))
     beats.append(_b("another_subject", "END", here))
     beats.append(_b("vote", "END", here))
+    return beats
+
+
+def _plan_from_vote(st, start, pl, role, use):
+    """Folge ab 2: die Geschichte beginnt dort, wohin die Abstimmung der Vorfolge den Outcast geschickt hat.
+    Nach dem Labor-Übergang (das gezogene Monster entkommt) folgt ein Schnitt (cut=True) zum Outcast am Startort.
+    Das Kanon-Geheimnis der Folge (SECRET_ROOM) und der Schwächen-Hinweis liegen am Startort – der Hinweis ist also in
+    BEIDEN Enden zu sehen (Regel früh, Auflösung am Ende). Der Text des Hinweises kommt unverändert aus plot.json."""
+    i, ep = st.item, st.episode
+    sec = SECRET_ROOM.get(ep)
+    beats = intro_beats() + [
+        _b("arrival", "SURVIVAL", start, cut=True),
+        _b("item_first_use", "SURVIVAL", start, item_use=use, item_role=role["role"]),
+    ]
+    if sec:
+        beats.append(_b(sec["id"], "SECRET", start, clue=sec["clue"], past=U.HERO["past_clues"][sec["past"]]))
+    else:
+        beats.append(_b("secret_0317", "SECRET", start, clue="03:17 – derselbe Zeitstempel wie beim Ausbruch"))
+    beats += [
+        _b("weakness_clue", "SECRET", start, clue=pl["weakness_clue"]["text"]),
+        _b("lure", "SURVIVAL", start, lure=pl["lure"]["say"]),
+        _b("decision_lure", "SURVIVAL", start, decision=lure_id(ep)),
+    ]
+    choice = st.decisions.get(lure_id(ep))
+    if choice is None:
+        raise RuntimeError(f"Entscheidung {lure_id(ep)} fehlt im Zustand.")
+    if choice == "A":
+        return beats + [_b("follow_lure", "SURVIVAL", start, consequence=pl["lure"]["follow"]),
+                        _b("caught", "SURVIVAL", start),
+                        _b("ending", "END", start, ending="FAILED"),
+                        _b("vote", "END", start)]
+    beats += [_b("see_through_lure", "SURVIVAL", start),
+              _b("hunt", "HUNT", start, item_use=f"{D.ITEMS[i]['name']} im Einsatz auf der Flucht ({role['role']})")]
+    here = start
+    for loc in route(here, pl["counter"]["loc"])[1:]:
+        beats.append(_b("travel", "HUNT", loc))
+        here = loc
+    beats.append(_b("counter", "FINAL", here, how=pl["counter"]["how"],
+                    item_use=f"{D.ITEMS[i]['name']} hilft beim Plan" + (" – und entscheidet ihn" if role["role"] == "defeat" else "")))
+    beats += [_b("ending", "END", here, ending="SUCCESS"), _b("another_subject", "END", here), _b("vote", "END", here)]
     return beats
 
 

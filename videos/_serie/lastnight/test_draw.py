@@ -112,6 +112,9 @@ class EveryCombination(unittest.TestCase):
             self.assertEqual(sum(b.get("select") == "item" for b in beats), 1, tag)
             self.assertLess(ids.index("item_roulette"), ids.index("breakout"), tag)
             for a, b in zip(beats, beats[1:]):
+                if b.get("cut"):          # Schnitt vom Labor-Übergang zum Outcast am Startort der Abstimmung
+                    self.assertEqual(b["loc"], S.start_loc(st.episode), tag)
+                    continue
                 self.assertTrue(U.connected(a["loc"], b["loc"]), (tag, a["loc"], b["loc"]))
             end, _ = S.resolve_ending(st)
             self.assertEqual([b["ending"] for b in beats if b.get("ending")], [end], tag)
