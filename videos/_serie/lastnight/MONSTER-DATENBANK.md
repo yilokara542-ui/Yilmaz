@@ -54,7 +54,7 @@
 | | |
 |---|---|
 | Aussehen | schwarzer, sehr dünner Schatten-Mensch, überlange Arme und Finger, riesiges weißes Grinsen mit Zähnen, winzige weiße Augen |
-| Größe | ca. 2,4× so groß wie der Sleepwalker |
+| Größe | ca. 2,4× so groß wie der Outcast |
 | Fähigkeit | **ERSCHEINT AUF KAMERAS, WO ER NICHT IST.** Erscheint auf kameras, wo er nicht ist. |
 | Schwäche | Er kann sich nicht bewegen, solange ihn ein Mensch mit eigenen Augen ansieht – nur Bildschirme lügen. |
 | Bewegung | Kopf zuckt ruckartig, Lächeln wird zu breit, lange Glieder schwanken; bewegt sich nur, wenn niemand hinsieht |
@@ -85,7 +85,7 @@
 
 **Bild-Prompt:**
 
-> THE SMILER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: very thin black shadow humanoid, slightly hunched; size: 2.4× the Sleepwalker; head face: small oval head, a huge white grin with many teeth across the whole face; eyes: two tiny white dot eyes; limbs: extremely long stick arms and fingers, long thin legs; surface: flat matte black; colors: #121219 body, #f6f6f2 teeth; features: grin slightly too wide, TV-static glitch at the edges when seen on a monitor; pose: head tilted, arms hanging to the knees; silhouette: tall black stick figure with a white crescent
+> THE SMILER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: very thin black shadow humanoid, slightly hunched; size: 2.4× the Outcast; head face: small oval head, a huge white grin with many teeth across the whole face; eyes: two tiny white dot eyes; limbs: extremely long stick arms and fingers, long thin legs; surface: flat matte black; colors: #121219 body, #f6f6f2 teeth; features: grin slightly too wide, TV-static glitch at the edges when seen on a monitor; pose: head tilted, arms hanging to the knees; silhouette: tall black stick figure with a white crescent
 
 ### 002 · THE ANTLER (FOREST CREATURES)  · Kanon
 
@@ -123,7 +123,7 @@
 
 **Bild-Prompt:**
 
-> THE ANTLER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: tall thin black humanoid, crouched hunter; size: 2.5× plus antlers; head face: narrow black head, no mouth; eyes: two glowing ice-blue eyes; limbs: very long arms with claws, long legs; surface: flat black; colors: #1c1c25 body, #ddd3bb antlers, #4fd8ff eyes; features: huge branching bone-colored antlers; pose: frozen, listening, head turned to a sound; silhouette: antler crown above a thin body
+> THE ANTLER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: tall thin black humanoid, crouched hunter; size: 2.5× plus antlers; head face: narrow black head, no mouth; eyes: two glowing ice-blue eyes; limbs: very long arms with claws, long legs; surface: flat black; colors: #1c1c25 body, #ddd3bb antlers, #4fd8ff eyes; features: huge branching bone-colored antlers; pose: frozen, listening, head turned to a sound; silhouette: antler crown above a thin body
 
 ### 003 · THE FACELESS (MIMIC CREATURES)  · Kanon
 
@@ -161,14 +161,14 @@
 
 **Bild-Prompt:**
 
-> THE FACELESS – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: very tall thin man in a black suit; size: 2.6× the Sleepwalker; head face: smooth white egg-shaped head with no face; eyes: none; two red eyes glow only while hunting; limbs: long thin arms to the knees, black hands with long fingers; surface: flat suit fabric; colors: #262630 suit, #f4f3ee head, white shirt, black tie, #ff2a2a eyes; features: white shirt and black tie; pose: standing perfectly still, head tilted slowly; silhouette: tall suit with an egg head
+> THE FACELESS – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: very tall thin man in a black suit; size: 2.6× the Outcast; head face: smooth white egg-shaped head with no face; eyes: none; two red eyes glow only while hunting; limbs: long thin arms to the knees, black hands with long fingers; surface: flat suit fabric; colors: #262630 suit, #f4f3ee head, white shirt, black tie, #ff2a2a eyes; features: white shirt and black tie; pose: standing perfectly still, head tilted slowly; silhouette: tall suit with an egg head
 
 ### 004 · THE CRAWLER (UNDERGROUND CREATURES)  · Kanon
 
 | | |
 |---|---|
 | Aussehen | großer runder blasser Kopf, kleine schwarze Augen, sechs sehr lange dünne Spinnenbeine, Knie hoch über dem Kopf |
-| Größe | Kopf so groß wie der Sleepwalker, Beine 3× so lang |
+| Größe | Kopf so groß wie der Outcast, Beine 3× so lang |
 | Fähigkeit | **KRIECHT DURCH JEDE ENGSTELLE UND TAUCHT ÜBERALL AUF.** Kriecht durch jede engstelle und taucht überall auf. |
 | Schwäche | Er meidet offenes Wasser – seine Beine finden dort keinen Halt. |
 | Bewegung | Beine wellen nacheinander, Kopf wippt; zwängt sich durch Rohre, Lüftungsschächte, Spalten |
@@ -199,7 +199,7 @@
 
 **Bild-Prompt:**
 
-> THE CRAWLER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: no torso, a big round pale head on six legs; size: head as big as the Sleepwalker, legs 3× as long; head face: round pale head, small mouth line; eyes: two small black eyes; limbs: six very long thin spider legs, knees high above the head; surface: pale smooth skin; colors: #e8e2d4 head, black legs, #b6f06a accent; features: knees higher than the head; pose: squeezing out of a pipe; silhouette: round head in a spiky leg cage
+> THE CRAWLER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: no torso, a big round pale head on six legs; size: head as big as the Outcast, legs 3× as long; head face: round pale head, small mouth line; eyes: two small black eyes; limbs: six very long thin spider legs, knees high above the head; surface: pale smooth skin; colors: #e8e2d4 head, black legs, #b6f06a accent; features: knees higher than the head; pose: squeezing out of a pipe; silhouette: round head in a spiky leg cage
 
 ### 006 · THE STRAWMAN (FOREST CREATURES)
 
@@ -236,7 +236,7 @@
 
 **Bild-Prompt:**
 
-> THE STRAWMAN – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: thin scarecrow; size: 2× the Sleepwalker, 2.3× with hat; head face: burlap sack head with zig-zag stitched mouth; eyes: two red glowing eyes; limbs: long thin arms with straw hands, legs ending in straw; surface: burlap, patched cloth; colors: #cdb689 sack, #7a5530 hat, #4f5f42 shirt, #e2c565 straw, red eyes; features: old brown straw hat, patches on the green shirt; pose: stiff as if on a pole, arms out, head snapped sideways; silhouette: wide hat and a T-shape
+> THE STRAWMAN – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: thin scarecrow; size: 2× the Outcast, 2.3× with hat; head face: burlap sack head with zig-zag stitched mouth; eyes: two red glowing eyes; limbs: long thin arms with straw hands, legs ending in straw; surface: burlap, patched cloth; colors: #cdb689 sack, #7a5530 hat, #4f5f42 shirt, #e2c565 straw, red eyes; features: old brown straw hat, patches on the green shirt; pose: stiff as if on a pole, arms out, head snapped sideways; silhouette: wide hat and a T-shape
 
 ### 007 · THE ELDER (FOREST CREATURES)
 
@@ -273,14 +273,14 @@
 
 **Bild-Prompt:**
 
-> THE ELDER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: ancient hollow oak tree; size: 6× the Sleepwalker; head face: a big face carved into the bark, open mouth as a hollow; eyes: two glowing amber eyes deep in knot holes; limbs: roots like long fingers creeping over the ground, branches like arms; surface: bark drawn as simple flat stripes; colors: #3a2e24 bark, #5a4a36 roots, #ffb02a eyes, moss #4f5f42; features: no leaves, roots reaching toward the viewer; pose: motionless tree, roots mid-crawl; silhouette: wide oak with a face
+> THE ELDER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: ancient hollow oak tree; size: 6× the Outcast; head face: a big face carved into the bark, open mouth as a hollow; eyes: two glowing amber eyes deep in knot holes; limbs: roots like long fingers creeping over the ground, branches like arms; surface: bark drawn as simple flat stripes; colors: #3a2e24 bark, #5a4a36 roots, #ffb02a eyes, moss #4f5f42; features: no leaves, roots reaching toward the viewer; pose: motionless tree, roots mid-crawl; silhouette: wide oak with a face
 
 ### 008 · THE BRANCH HOUNDS (FOREST CREATURES)
 
 | | |
 |---|---|
 | Aussehen | drei magere Hunde aus verflochtenen schwarzen Ästen, je nur drei Beine, keine Augen, nur eine lange Schnauze mit Moos; der Anführer trägt ein rostiges Halsband mit Marke |
-| Größe | je etwa so hoch wie der Sleepwalker bis zur Brust |
+| Größe | je etwa so hoch wie der Outcast bis zur Brust |
 | Fähigkeit | **JAGEN IM RUDEL NACH GERUCH.** Sie folgen deinem Geruch über jede Strecke und kreisen dich von drei Seiten ein. Nie alle drei gleichzeitig sichtbar. |
 | Schwäche | Wasser und starker Geruch löschen deine Spur. Ohne den Anführer (Halsband) laufen die anderen ziellos. |
 | Bewegung | hinkender Dreibein-Galopp, Köpfe dicht am Boden, schnüffeln ruckartig, Äste knacken beim Laufen |
@@ -310,7 +310,7 @@
 
 **Bild-Prompt:**
 
-> THE BRANCH HOUNDS – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: three skinny dogs made of woven black branches; size: each up to the Sleepwalker's chest; head face: long snout with moss, no mouth; eyes: no eyes; limbs: only three legs each, twig claws; surface: flat black branch strips; colors: #1f1a16 branches, #4f5f42 moss, rusty collar #a57a4a; features: the leader wears a rusty collar with a tag; pose: noses to the ground, circling; silhouette: three three-legged dog shapes
+> THE BRANCH HOUNDS – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: three skinny dogs made of woven black branches; size: each up to the Outcast's chest; head face: long snout with moss, no mouth; eyes: no eyes; limbs: only three legs each, twig claws; surface: flat black branch strips; colors: #1f1a16 branches, #4f5f42 moss, rusty collar #a57a4a; features: the leader wears a rusty collar with a tag; pose: noses to the ground, circling; silhouette: three three-legged dog shapes
 
 ### 009 · THE SHADOW (SHADOW CREATURES)
 
@@ -348,7 +348,7 @@
 
 **Bild-Prompt:**
 
-> THE SHADOW – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: a flat pitch-black human silhouette with no thickness; size: 1.5–3× (as big as the shadow it is in); head face: plain black head; eyes: two small white dot eyes; limbs: arms and legs stretched like a long evening shadow; surface: pure flat black, frayed flickering edge; colors: #05060a body, white eyes; features: lies on the floor and walls like a shadow; no shadow of its own; pose: bending around a corner; silhouette: elongated human shadow
+> THE SHADOW – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: a flat pitch-black human silhouette with no thickness; size: 1.5–3× (as big as the shadow it is in); head face: plain black head; eyes: two small white dot eyes; limbs: arms and legs stretched like a long evening shadow; surface: pure flat black, frayed flickering edge; colors: #05060a body, white eyes; features: lies on the floor and walls like a shadow; no shadow of its own; pose: bending around a corner; silhouette: elongated human shadow
 
 ### 010 · THE WICK (SHADOW CREATURES)
 
@@ -386,14 +386,14 @@
 
 **Bild-Prompt:**
 
-> THE WICK – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: gaunt black figure in a long coat; size: 2.2× the Sleepwalker; head face: a burned-down candle stump instead of a head; eyes: none; the extinguished wick glows red for a moment; limbs: thin long arms with pale fingers, coat to the ground; surface: flat coat, drips of white wax; colors: #14141a coat, #f2ead2 wax, #ffe28a glow; features: wax dripping onto the shoulders, wisps of smoke; pose: leaning forward, one hand reaching toward a lamp; silhouette: tall coat with a candle head
+> THE WICK – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: gaunt black figure in a long coat; size: 2.2× the Outcast; head face: a burned-down candle stump instead of a head; eyes: none; the extinguished wick glows red for a moment; limbs: thin long arms with pale fingers, coat to the ground; surface: flat coat, drips of white wax; colors: #14141a coat, #f2ead2 wax, #ffe28a glow; features: wax dripping onto the shoulders, wisps of smoke; pose: leaning forward, one hand reaching toward a lamp; silhouette: tall coat with a candle head
 
 ### 011 · THE UNDERNEATH (SHADOW CREATURES)
 
 | | |
 |---|---|
 | Aussehen | man sieht nie den Körper: nur zwei extrem lange graue Arme mit zu vielen Gelenken und weißen Fingerspitzen, die aus dunklen Spalten unter Betten, Böden und Stegen greifen; dazwischen zwei winzige Augen |
-| Größe | Arme ca. 3× so lang wie der Sleepwalker |
+| Größe | Arme ca. 3× so lang wie der Outcast |
 | Fähigkeit | **WARTET UNTER JEDEM BODEN.** Er lebt im Dunkel unter Betten, Dielen, Stegen und Treppen und greift nach Knöcheln, die zu nah an einer Kante stehen. |
 | Schwäche | Er kann nie ganz herauskommen und greift nicht in Licht. Ein erhellter Boden ist sicher. |
 | Bewegung | Finger tasten trippelnd vor, Arme falten sich ruckartig aus, ziehen sich blitzschnell zurück |
@@ -424,7 +424,7 @@
 
 **Bild-Prompt:**
 
-> THE UNDERNEATH – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: never shown; only two arms coming out of a dark gap; size: arms 3× the Sleepwalker's height; head face: a dark gap; eyes: two tiny white eyes in the dark gap; limbs: two very long grey arms with too many joints, white fingertips; surface: flat grey; colors: #6a7186 arms, #f6f6f2 fingertips, black gap; features: arms fold out from under beds, jetties and floorboards; pose: fingers tapping toward a slipper; silhouette: two zig-zag arms from a black slit
+> THE UNDERNEATH – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: never shown; only two arms coming out of a dark gap; size: arms 3× the Outcast's height; head face: a dark gap; eyes: two tiny white eyes in the dark gap; limbs: two very long grey arms with too many joints, white fingertips; surface: flat grey; colors: #6a7186 arms, #f6f6f2 fingertips, black gap; features: arms fold out from under beds, jetties and floorboards; pose: fingers tapping toward a slipper; silhouette: two zig-zag arms from a black slit
 
 ### 012 · THE STATIC (EXPERIMENTAL CREATURES)
 
@@ -461,7 +461,7 @@
 
 **Bild-Prompt:**
 
-> THE STATIC – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: humanoid made of grey TV static in horizontal stripes; size: 2× the Sleepwalker; head face: an old CRT television as a head; eyes: one single eye in the static on the screen; limbs: arms with cables hanging out like veins, cable plugs as fingers; surface: flat grey stripes; colors: #8a909e static, #8ad8ff glow, black cables; features: sparks at the cable ends, lamps flicker near him; pose: one hand reaching toward a device; silhouette: TV head on a striped body
+> THE STATIC – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: humanoid made of grey TV static in horizontal stripes; size: 2× the Outcast; head face: an old CRT television as a head; eyes: one single eye in the static on the screen; limbs: arms with cables hanging out like veins, cable plugs as fingers; surface: flat grey stripes; colors: #8a909e static, #8ad8ff glow, black cables; features: sparks at the cable ends, lamps flicker near him; pose: one hand reaching toward a device; silhouette: TV head on a striped body
 
 ### 013 · THE SWARM (EXPERIMENTAL CREATURES)
 
@@ -499,14 +499,14 @@
 
 **Bild-Prompt:**
 
-> THE SWARM – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: a human shape made of thousands of pale moths; size: 1.8×, can spread across a room; head face: a moving cloud, no fixed face; eyes: two moths with green lab-marker dots circling where eyes would be; limbs: arms forming and dissolving; surface: many small flat moth shapes; colors: #d8d28a moths, #5dff9a markers; features: the edge is always breaking apart into moths; pose: reaching forward while dissolving; silhouette: fuzzy human outline
+> THE SWARM – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: a human shape made of thousands of pale moths; size: 1.8×, can spread across a room; head face: a moving cloud, no fixed face; eyes: two moths with green lab-marker dots circling where eyes would be; limbs: arms forming and dissolving; surface: many small flat moth shapes; colors: #d8d28a moths, #5dff9a markers; features: the edge is always breaking apart into moths; pose: reaching forward while dissolving; silhouette: fuzzy human outline
 
 ### 014 · THE TWINS (EXPERIMENTAL CREATURES)
 
 | | |
 |---|---|
 | Aussehen | zwei identische kleine graue Gestalten in Krankenhaushemden mit Barcode auf der Stirn, durch ein langes grünes Kabel zwischen ihren Hinterköpfen verbunden; runde schwarze Augen, kein Mund |
-| Größe | je ca. 0,8× so groß wie der Sleepwalker |
+| Größe | je ca. 0,8× so groß wie der Outcast |
 | Fähigkeit | **WAS EINER SIEHT, WEISS DER ANDERE.** Zwei Körper, ein Blick. Sie treiben dich von zwei Seiten in die Mitte; einer lockt, einer wartet. |
 | Schwäche | Wird das Kabel getrennt oder durch Wasser unterbrochen, verlieren beide die Orientierung und rufen nacheinander. |
 | Bewegung | laufen exakt synchron, Köpfe drehen sich gleichzeitig, das Kabel spannt und schlackert |
@@ -536,14 +536,14 @@
 
 **Bild-Prompt:**
 
-> THE TWINS – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: two identical small grey figures in hospital gowns; size: each 0.8× the Sleepwalker; head face: round grey heads with a barcode on the forehead, no mouth; eyes: round black eyes; limbs: thin short arms and legs; surface: flat gown fabric; colors: #9aa0b0 skin, #e8ebf2 gowns, #5dff9a cable; features: a long green cable connects the backs of their heads; pose: standing apart, heads tilted at the exact same angle; silhouette: two small figures joined by a curve
+> THE TWINS – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: two identical small grey figures in hospital gowns; size: each 0.8× the Outcast; head face: round grey heads with a barcode on the forehead, no mouth; eyes: round black eyes; limbs: thin short arms and legs; surface: flat gown fabric; colors: #9aa0b0 skin, #e8ebf2 gowns, #5dff9a cable; features: a long green cable connects the backs of their heads; pose: standing apart, heads tilted at the exact same angle; silhouette: two small figures joined by a curve
 
 ### 015 · THE DEER (MIMIC CREATURES)
 
 | | |
 |---|---|
 | Aussehen | ein schlankes helles Reh mit großen dunklen Augen – aber die Knie biegen sich wie Menschenknie und die Augen stehen nach vorn wie bei einem Menschen; sein Schatten ist ein Mensch auf allen vieren |
-| Größe | ca. 1,3× so groß (Schulterhöhe wie der Sleepwalker) |
+| Größe | ca. 1,3× so groß (Schulterhöhe wie der Outcast) |
 | Fähigkeit | **KOMMT NÄHER, SOLANGE DU STILL STEHST.** Es sieht aus wie ein harmloses Reh. Jedes Mal, wenn du stehen bleibst, ist es ein Stück näher – und ein Reh bringt jeden dazu, stehen zu bleiben. Solange du dich bewegst, rührt es sich nicht. |
 | Schwäche | Sein Schatten lügt nicht: im Licht wirft es immer den Schatten eines Menschen auf allen vieren. Wer das erkennt und weitergeht, lässt es zurück. |
 | Bewegung | grast ruhig, hebt den Kopf zu langsam, Beine knicken menschlich ein; beim Angriff steht es auf zwei Beinen auf |
@@ -574,7 +574,7 @@
 
 **Bild-Prompt:**
 
-> THE DEER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: slender pale deer; size: 1.3× (shoulder at the Sleepwalker's height); head face: deer head, but eyes face forward like a human's; eyes: big dark human-like eyes; limbs: deer legs with knees bending the wrong way like human knees; surface: flat fur colour, no texture; colors: #e3c9a0 fur, #2a2119 eyes and nose; features: its shadow is a human on all fours; pose: grazing, head raised too slowly; silhouette: deer whose shadow is a person
+> THE DEER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: slender pale deer; size: 1.3× (shoulder at the Outcast's height); head face: deer head, but eyes face forward like a human's; eyes: big dark human-like eyes; limbs: deer legs with knees bending the wrong way like human knees; surface: flat fur colour, no texture; colors: #e3c9a0 fur, #2a2119 eyes and nose; features: its shadow is a human on all fours; pose: grazing, head raised too slowly; silhouette: deer whose shadow is a person
 
 ### 016 · THE GUEST (MIMIC CREATURES)
 
@@ -611,14 +611,14 @@
 
 **Bild-Prompt:**
 
-> THE GUEST – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: a friendly human copy (e.g. the ranger in a green jacket); size: 1.7× (adult human); head face: normal simple cartoon face with a smile that is held too long; eyes: eyes that never blink; limbs: normal arms and legs, hands always clasped politely; surface: flat clothing; revealed: grey clay-like smooth face melting down; colors: #4f5f42 jacket, #ffd0a0 skin, grey #8a8a8a when revealed; features: head tilts one degree too far; pose: standing at a door, polite, smiling; silhouette: an ordinary person (the danger is that it looks normal)
+> THE GUEST – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: a friendly human copy (e.g. the ranger in a green jacket); size: 1.7× (adult human); head face: normal simple cartoon face with a smile that is held too long; eyes: eyes that never blink; limbs: normal arms and legs, hands always clasped politely; surface: flat clothing; revealed: grey clay-like smooth face melting down; colors: #4f5f42 jacket, #ffd0a0 skin, grey #8a8a8a when revealed; features: head tilts one degree too far; pose: standing at a door, polite, smiling; silhouette: an ordinary person (the danger is that it looks normal)
 
 ### 017 · THE ECHO (MIMIC CREATURES)
 
 | | |
 |---|---|
 | Aussehen | eine dürre, graue Gestalt mit riesigen ohrmuschelförmigen Ohren statt eines Gesichts, Körper wie aus Schallwellen-Ringen; kauert auf Felsen |
-| Größe | ca. 1,6× so groß, kauernd so hoch wie der Sleepwalker |
+| Größe | ca. 1,6× so groß, kauernd so hoch wie der Outcast |
 | Fähigkeit | **WIEDERHOLT JEDES GERÄUSCH – AUS DER FALSCHEN RICHTUNG.** Alles, was du machst, kommt drei Sekunden später von der anderen Seite zurück. Du verlierst die Richtung – und andere Monster folgen dem Echo zu dir. |
 | Schwäche | Er muss wiederholen. Wer ihm absichtlich ein Geräusch gibt, weiß genau, wo das Echo – und damit er – herkommt. |
 | Bewegung | kauert, Ohren drehen sich wie Satellitenschüsseln, springt lautlos von Fels zu Fels |
@@ -648,14 +648,14 @@
 
 **Bild-Prompt:**
 
-> THE ECHO – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: thin grey crouching figure made of sound-wave rings; size: 1.6×, crouched as tall as the Sleepwalker; head face: two huge ear shapes instead of a face; eyes: none; limbs: long thin arms, crouching legs, long toes gripping rock; surface: concentric flat ring lines; colors: #8a8a9e body, #c7a6ff rings; features: ears rotate like satellite dishes; pose: crouched on a rock, listening; silhouette: crouched figure with two big ears
+> THE ECHO – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: thin grey crouching figure made of sound-wave rings; size: 1.6×, crouched as tall as the Outcast; head face: two huge ear shapes instead of a face; eyes: none; limbs: long thin arms, crouching legs, long toes gripping rock; surface: concentric flat ring lines; colors: #8a8a9e body, #c7a6ff rings; features: ears rotate like satellite dishes; pose: crouched on a rock, listening; silhouette: crouched figure with two big ears
 
 ### 018 · THE BURROW (UNDERGROUND CREATURES)
 
 | | |
 |---|---|
 | Aussehen | ein riesiger blasser, blinder Wurm-Körper mit einem runden Maul voller stumpfer Steinzähne; nur der Kopf bricht aus der Erde, Ringe aus Erde fallen ab; tastende Borsten |
-| Größe | Kopf ca. 1,5× so breit wie der Sleepwalker, Körper unsichtbar unter der Erde |
+| Größe | Kopf ca. 1,5× so breit wie der Outcast, Körper unsichtbar unter der Erde |
 | Fähigkeit | **SPÜRT DEIN GEWICHT AUF DEM BODEN.** Er fühlt jeden Schritt über Erde und schießt von unten hoch. Du siehst nur, wie sich der Boden hebt. |
 | Schwäche | Er gräbt nicht durch Stein, Beton oder Holzbohlen – und Höhe ist sicher. |
 | Bewegung | Bodenwelle läuft auf dich zu, Erde wölbt sich, Kopf schießt hoch und taucht wieder ab |
@@ -686,7 +686,7 @@
 
 **Bild-Prompt:**
 
-> THE BURROW – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: huge pale blind worm, only the head above ground; size: head 1.5× as wide as the Sleepwalker; head face: round mouth full of blunt stone teeth; eyes: none, feeler bristles instead; limbs: no limbs, bristles; surface: flat pale rings, soil crumbs falling; colors: #e8d8c8 body, #5a4a36 soil, #c9a36a accent; features: the ground bulges in a wave before it appears; pose: bursting out of the ground; silhouette: round mouth on a pillar of earth
+> THE BURROW – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: huge pale blind worm, only the head above ground; size: head 1.5× as wide as the Outcast; head face: round mouth full of blunt stone teeth; eyes: none, feeler bristles instead; limbs: no limbs, bristles; surface: flat pale rings, soil crumbs falling; colors: #e8d8c8 body, #5a4a36 soil, #c9a36a accent; features: the ground bulges in a wave before it appears; pose: bursting out of the ground; silhouette: round mouth on a pillar of earth
 
 ### 019 · THE MINER (UNDERGROUND CREATURES)
 
@@ -723,7 +723,7 @@
 
 **Bild-Prompt:**
 
-> THE MINER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: hunched miner in torn work clothes; size: 1.8×, hunched; head face: under the rusty helmet only blackness; eyes: two reflections of the helmet lamp; limbs: long arms, one drags a pickaxe; surface: flat torn fabric, rust; colors: #4a4a3a clothes, #8a5a30 rust, #ffd35a lamp; features: yellow helmet lamp with a cone of light; pose: bent forward, lamp sweeping; silhouette: hunched figure with a light cone
+> THE MINER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: hunched miner in torn work clothes; size: 1.8×, hunched; head face: under the rusty helmet only blackness; eyes: two reflections of the helmet lamp; limbs: long arms, one drags a pickaxe; surface: flat torn fabric, rust; colors: #4a4a3a clothes, #8a5a30 rust, #ffd35a lamp; features: yellow helmet lamp with a cone of light; pose: bent forward, lamp sweeping; silhouette: hunched figure with a light cone
 
 ### 020 · THE DROWNED (WATER CREATURES)
 
@@ -760,7 +760,7 @@
 
 **Bild-Prompt:**
 
-> THE DROWNED – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: bloated bluish figure; size: 1.7× the Sleepwalker; head face: pale blue face, long hair with algae; eyes: white empty eyes; limbs: long arms, water running from the sleeves; surface: flat wet blue-green, drips; colors: #2f4a5a skin, #1d2a22 algae, #4f9fd8 accent; features: usually seen only as a reflection in water; pose: rising vertically out of water without ripples; silhouette: figure with dripping long hair
+> THE DROWNED – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: bloated bluish figure; size: 1.7× the Outcast; head face: pale blue face, long hair with algae; eyes: white empty eyes; limbs: long arms, water running from the sleeves; surface: flat wet blue-green, drips; colors: #2f4a5a skin, #1d2a22 algae, #4f9fd8 accent; features: usually seen only as a reflection in water; pose: rising vertically out of water without ripples; silhouette: figure with dripping long hair
 
 ### 021 · THE FERRYMAN (WATER CREATURES)
 
@@ -797,14 +797,14 @@
 
 **Bild-Prompt:**
 
-> THE FERRYMAN – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: very tall narrow figure in a long grey hooded cloak standing in a black boat; size: 2.4× (standing in the boat); head face: face hidden in the hood's shadow; eyes: two pale glints; limbs: bone-white hands on a long oar; surface: flat cloak; colors: #6a7080 cloak, #1a1a1a boat, #9dff7a lantern; features: lantern with green light on a pole; pose: perfectly still, oar in the water; silhouette: hooded column in a boat
+> THE FERRYMAN – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: very tall narrow figure in a long grey hooded cloak standing in a black boat; size: 2.4× (standing in the boat); head face: face hidden in the hood's shadow; eyes: two pale glints; limbs: bone-white hands on a long oar; surface: flat cloak; colors: #6a7080 cloak, #1a1a1a boat, #9dff7a lantern; features: lantern with green light on a pole; pose: perfectly still, oar in the water; silhouette: hooded column in a boat
 
 ### 022 · THE WISP (WATER CREATURES)
 
 | | |
 |---|---|
 | Aussehen | kleine schwebende grüne Lichtkugeln über dem Moorwasser; erst nah sieht man, dass sie an langen dünnen, durchsichtigen Fäden hängen, die zu einem schlammigen Maul unter der Oberfläche führen |
-| Größe | Lichter faustgroß, das Maul darunter 2× so breit wie der Sleepwalker |
+| Größe | Lichter faustgroß, das Maul darunter 2× so breit wie der Outcast |
 | Fähigkeit | **LOCKT DICH MIT LICHTERN VOM WEG.** Die Lichter sehen aus wie Taschenlampen oder Fenster und führen dich ins Moor, wo der Boden nachgibt. |
 | Schwäche | Ein Kompass spielt in ihrer Nähe verrückt – wer markiert, woher er kam, findet sicher zurück. |
 | Bewegung | Lichter tanzen in Gruppen, weichen zurück, wenn man folgt; Fäden zittern |
@@ -834,14 +834,14 @@
 
 **Bild-Prompt:**
 
-> THE WISP – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: small floating green lights above bog water; size: lights fist-sized, the mouth below 2× as wide as the Sleepwalker; head face: a muddy mouth under the water surface; eyes: the lights themselves look like eyes from afar; limbs: long thin transparent threads from the lights down to the mouth; surface: flat glow circles, muddy water; colors: #9dff7a lights, #2a3020 mud; features: lights look like torches or windows; pose: lights dancing away from the viewer; silhouette: dots of light on strings
+> THE WISP – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: small floating green lights above bog water; size: lights fist-sized, the mouth below 2× as wide as the Outcast; head face: a muddy mouth under the water surface; eyes: the lights themselves look like eyes from afar; limbs: long thin transparent threads from the lights down to the mouth; surface: flat glow circles, muddy water; colors: #9dff7a lights, #2a3020 mud; features: lights look like torches or windows; pose: lights dancing away from the viewer; silhouette: dots of light on strings
 
 ### 023 · THE WHISPER (ANCIENT CREATURES)
 
 | | |
 |---|---|
 | Aussehen | schwebender blasser Kopf ohne Körper, lange glatte schwarze Haare mit Mittelscheitel, Strähnen hängen spitz nach unten, winzige rote Augen, rätselhaftes schiefes Lächeln (Nutzer-Design) |
-| Größe | Kopf etwas größer als der Kopf des Sleepwalkers, schwebt auf Augenhöhe |
+| Größe | Kopf etwas größer als der Kopf des Outcasts, schwebt auf Augenhöhe |
 | Fähigkeit | **FLÜSTERT DEINEN NAMEN. DREH DICH NIE UM.** Er ist immer genau hinter dir. Wer sich umdreht, wenn er flüstert, sieht ihm in die Augen – und kann sich nicht mehr bewegen. |
 | Schwäche | Er kann nur hinter dir sein: Wer mit dem Rücken zu einer Wand oder einem Baum steht, ist sicher. |
 | Bewegung | schwebt auf und ab, Haare treiben wie unter Wasser, Kopf neigt sich, Augen pulsieren |
@@ -871,7 +871,7 @@
 
 **Bild-Prompt:**
 
-> THE WHISPER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: floating pale head without a body; size: head slightly larger than the Sleepwalker's head, floating at eye level; head face: pale face with a crooked enigmatic smile; eyes: tiny red eyes; limbs: none; long hair strands hang down like legs; surface: flat; colors: #ece8de skin, #0d0d12 hair, red eyes, #ff5fa2 accent; features: long straight black hair with a centre parting, pointed strands; pose: floating just behind someone's shoulder; silhouette: head with hanging spikes of hair
+> THE WHISPER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: floating pale head without a body; size: head slightly larger than the Outcast's head, floating at eye level; head face: pale face with a crooked enigmatic smile; eyes: tiny red eyes; limbs: none; long hair strands hang down like legs; surface: flat; colors: #ece8de skin, #0d0d12 hair, red eyes, #ff5fa2 accent; features: long straight black hair with a centre parting, pointed strands; pose: floating just behind someone's shoulder; silhouette: head with hanging spikes of hair
 
 ### 024 · THE BELLMAN (ANCIENT CREATURES)
 
@@ -908,14 +908,14 @@
 
 **Bild-Prompt:**
 
-> THE BELLMAN – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: giant figure in a faded brown monk's robe; size: 2.8× the Sleepwalker; head face: a green-patina bronze bell instead of a head, engraved numbers; eyes: none; limbs: long sleeves hide the arms, a rope with the clapper hangs to the ground; surface: flat robe, flat bronze; colors: #6a4a30 robe, #8aa080 patina, #c8a050 bronze; features: engraved numbers 1–17 around the bell; pose: standing motionless, robe still swinging; silhouette: robe with a bell head
+> THE BELLMAN – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: giant figure in a faded brown monk's robe; size: 2.8× the Outcast; head face: a green-patina bronze bell instead of a head, engraved numbers; eyes: none; limbs: long sleeves hide the arms, a rope with the clapper hangs to the ground; surface: flat robe, flat bronze; colors: #6a4a30 robe, #8aa080 patina, #c8a050 bronze; features: engraved numbers 1–17 around the bell; pose: standing motionless, robe still swinging; silhouette: robe with a bell head
 
 ### 025 · THE PALE GIRL (UNKNOWN SUBJECTS)
 
 | | |
 |---|---|
 | Aussehen | Geistermädchen: großer runder weißer Kopf, lange schwarze Haare mit Pony, kleine schwarze Punktaugen, schlichtes weißes Kleid, dünne blasse Arme und Beine (Nutzer-Design) |
-| Größe | ca. 0,9× so groß wie der Sleepwalker |
+| Größe | ca. 0,9× so groß wie der Outcast |
 | Fähigkeit | **ZÄHLT BIS ZEHN. DANN SUCHT SIE DICH.** Sie spielt Verstecken. Wenn sie bei zehn ist, weiß sie, wo jeder ist, der nicht richtig versteckt ist. |
 | Schwäche | Sie hält sich an die Spielregeln: Wer vor ihr den Anschlagbaum berührt und 'Eins, zwei, drei – ich bin frei' ruft, ist für diese Runde frei. |
 | Bewegung | neigt den großen Kopf sehr weit, blinzelt langsam, wiegt sich wie ein wartendes Kind; rennt nie, ist aber plötzlich da |
@@ -945,7 +945,7 @@
 
 **Bild-Prompt:**
 
-> THE PALE GIRL – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: small ghost girl in a plain white dress; size: 0.9× the Sleepwalker; head face: big round white head, small mouth; eyes: small black dot eyes; limbs: thin pale arms and legs, bare feet; surface: flat; colors: #f6f6f2 head and dress, #0d0d12 hair, #a8d8ff accent; features: long black hair with a fringe; pose: head tilted very far, swaying like a waiting child, hands over the eyes while counting; silhouette: big round head on a small dress
+> THE PALE GIRL – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: small ghost girl in a plain white dress; size: 0.9× the Outcast; head face: big round white head, small mouth; eyes: small black dot eyes; limbs: thin pale arms and legs, bare feet; surface: flat; colors: #f6f6f2 head and dress, #0d0d12 hair, #a8d8ff accent; features: long black hair with a fringe; pose: head tilted very far, swaying like a waiting child, hands over the eyes while counting; silhouette: big round head on a small dress
 
 ### 026 · THE MINUTE (UNKNOWN SUBJECTS)
 
@@ -982,22 +982,22 @@
 
 **Bild-Prompt:**
 
-> THE MINUTE – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: tall black figure whose body is a transparent clock case; size: 2.3× the Sleepwalker; head face: an empty clock face without hands; eyes: none; limbs: thin black arms and legs like clock hands; surface: flat glass case, flat gears inside; colors: #111 body, #e8be55 gears, #ff2a2a display; features: digital display on the chest always showing 03:17; pose: standing completely still, gears turning; silhouette: grandfather-clock shape with arms
+> THE MINUTE – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: tall black figure whose body is a transparent clock case; size: 2.3× the Outcast; head face: an empty clock face without hands; eyes: none; limbs: thin black arms and legs like clock hands; surface: flat glass case, flat gears inside; colors: #111 body, #e8be55 gears, #ff2a2a display; features: digital display on the chest always showing 03:17; pose: standing completely still, gears turning; silhouette: grandfather-clock shape with arms
 
 ### 027 · THE OTHER (UNKNOWN SUBJECTS)
 
 | | |
 |---|---|
-| Aussehen | sieht aus wie ein ausgeblichener Sleepwalker: gleiche runde weiße Kopfform, aber grauer gestreifter Pyjama, graue Mütze ohne Bommel, die schwarzen Augen weit offen und ohne Lider, er blinzelt nie (eigene Figur, verändert den Helden nicht) |
-| Größe | genau so groß wie der Sleepwalker |
+| Aussehen | sieht aus wie ein ausgeblichener Outcast: gleiche Statur, aber eine graue Kapuzenjacke statt der roten, Kapuze auf, aschgraue Haut, die Augen weit offen und ohne Lider, er blinzelt nie; die Narbe sitzt in der LINKEN Braue – gespiegelt (eigene Figur, verändert den Helden nicht) |
+| Größe | genau so groß wie der Outcast |
 | Fähigkeit | **IST SCHON DORT, WO DU IN 17 SEKUNDEN SEIN WIRST.** Er kennt deinen nächsten Schritt, weil er ihn schon einmal gegangen ist. Jedes Versteck, das du wählst, kennt er. |
 | Schwäche | Er tut nur, was du tun würdest. Etwas völlig Unvernünftiges, das du nie tun würdest, kann er nicht vorhersehen. |
 | Bewegung | spiegelt deine Haltung mit leichter Verzögerung, steht still mit hängenden Armen, kippt den Kopf genau wie du |
-| Sounds | deine eigene Atmung, doppelt · Schlurfen von Hausschuhen · ein Wecker, der um 03:17 klingelt |
+| Sounds | deine eigene Atmung, doppelt · Schritte genau in deinem Rhythmus · ein Wecker, der um 03:17 klingelt |
 | Jagdweise | Wartet an dem Ort, an den du fliehen wirst. Je logischer du handelst, desto sicherer findet er dich. |
-| Erster Auftritt | Der Held kommt zu seinem Versteck. Darin sitzt schon jemand im grauen Pyjama – und schaut ihn an. |
+| Erster Auftritt | Der Held kommt zu seinem Versteck. Darin sitzt schon jemand in einer grauen Kapuzenjacke – und schaut ihn an. |
 | Ort in der Natur | LABOR B-7 – leere Kuppel im Labor B-7, später überall |
-| Versteckter Hinweis | eine graue Schlafmütze ohne Bommel in der leeren Kuppel (LABOR B-7, Folge 2) |
+| Versteckter Hinweis | eine graue Kapuzenjacke, ordentlich gefaltet, in der leeren Kuppel (LABOR B-7, Folge 2) |
 | Animationen | Ruhe: spiegelt die Haltung des Helden mit Verzögerung · Jagd: steht an jedem Ziel schon da · Schwäche: die Münze fällt; er öffnet den Mund – zum ersten Mal überrascht |
 
 **Geschichte** (Folge = wann der Zuschauer es erfährt):
@@ -1019,7 +1019,7 @@
 
 **Bild-Prompt:**
 
-> THE OTHER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE SLEEPWALKER for scale: round white head, small tired black oval eyes, red pajamas with white stripes, red striped sleep cap with pink pom-pom, red slippers; body: a faded copy of the Sleepwalker's body type (its own character, the hero stays unchanged); size: exactly 1× the Sleepwalker; head face: same round white head, straight mouth; eyes: black eyes wide open with no eyelids, never blinking; limbs: same thin black arms and legs, grey slippers; surface: flat; colors: grey striped pajamas #8a8a8a / #d0d0d0, grey cap without pom-pom; features: a hospital wristband with the number 0317; pose: standing still, arms hanging, head tilted exactly like the viewer; silhouette: the hero's silhouette, but the cap has no pom-pom
+> THE OTHER – flat 2D cartoon, same series as THE LAST NIGHT – 03:17 AM, simple geometric shapes, thick black outlines (8-12 px), flat colors, no shading, no gradients on the body, no texture noise, minimal face, dark desaturated night background, full body, front 3/4 view, 9:16 vertical, NO photorealism, NO 3D, NO anime, NO gore; standing next to THE OUTCAST for scale: slim young man, natural proportions, dark red hoodie with the hood up, messy black hair falling into his face, pale skin, tired dark eyes, small scar through his right eyebrow, black shirt, dark trousers; body: a faded copy of the Outcast's slim body (its own character, the hero stays unchanged); size: exactly 1× the Outcast; head face: the same face shape under the hood, ash-grey skin, straight mouth; eyes: dark eyes wide open with no eyelids, never blinking; limbs: same slim arms and legs, grey sneakers; surface: flat, washed out; colors: grey hoodie #8a8a8a with the hood up, grey trousers, ash skin #b8b8b4; features: the scar sits in the LEFT eyebrow – mirrored; a hospital wristband with the number 0317; pose: standing still, arms hanging, head tilted exactly like the viewer; silhouette: the hero's hooded silhouette, but grey and perfectly still
 
 ## Survival-Inventar
 
@@ -1347,7 +1347,7 @@ Umgebung: WALDSTRASSE: auf der Straße verteilt bricht jede Geruchsspur ab
 ## Hinweise je Folge (verteilt)
 
 - **Folge 1:**  (10 Enthüllungen)
-- **Folge 2:** ANTLER: zerbrochene Jagdhochsitze mit Kratzspuren in 2,5 m Höhe · FACELESS: auf dem Tonband 'RANGER · BAND 7' ist leise eine zweite Stimme zu hören, wenn man es langsamer abspielt · ELDER: Wanderwegschild 'RUNDWEG' zeigt in zwei Richtungen auf denselben Baum · BRANCH HOUNDS: leere Hundezwinger mit Laborwappen hinter dem Rangerhaus · UNDERNEATH: Kinderzeichnung unter dem Steg: zwei Arme, darunter '3:17' · SWARM: grün markierte Motten an der Turmlampe · ECHO: Graffiti 'NICHT RUFEN' an einem Felsen unter dem Turm · MINER: rostige Grubenlampe mit Gravur '1902' im unterirdischen Zugang · DROWNED: Bootshaus-Logbuch, letzte Zeile 03:17 · WISP: Wanderschuh im Schlamm, Taschenlampe daneben noch an · WHISPER: in den Brunnenrand geritzte Namen – der letzte ist deiner · OTHER: eine graue Schlafmütze ohne Bommel in der leeren Kuppel (30 Enthüllungen)
+- **Folge 2:** ANTLER: zerbrochene Jagdhochsitze mit Kratzspuren in 2,5 m Höhe · FACELESS: auf dem Tonband 'RANGER · BAND 7' ist leise eine zweite Stimme zu hören, wenn man es langsamer abspielt · ELDER: Wanderwegschild 'RUNDWEG' zeigt in zwei Richtungen auf denselben Baum · BRANCH HOUNDS: leere Hundezwinger mit Laborwappen hinter dem Rangerhaus · UNDERNEATH: Kinderzeichnung unter dem Steg: zwei Arme, darunter '3:17' · SWARM: grün markierte Motten an der Turmlampe · ECHO: Graffiti 'NICHT RUFEN' an einem Felsen unter dem Turm · MINER: rostige Grubenlampe mit Gravur '1902' im unterirdischen Zugang · DROWNED: Bootshaus-Logbuch, letzte Zeile 03:17 · WISP: Wanderschuh im Schlamm, Taschenlampe daneben noch an · WHISPER: in den Brunnenrand geritzte Namen – der letzte ist deiner · OTHER: eine graue Kapuzenjacke, ordentlich gefaltet, in der leeren Kuppel (30 Enthüllungen)
 - **Folge 3:** SMILER: Kassette 'TANKE 14.10.1987' im Überwachungsraum · CRAWLER: Kratzspuren in Form von '317' in einem Rohr · STRAWMAN: Die Wetterfahne der Tankstelle zeigt immer auf das Feld, und unter der Hutkrempe steckt eine Laborplakette '006' · STATIC: Stromzähler der Tankstelle steht auf 0317 · DEER: stehengebliebene Armbanduhr im Gras beim umgestürzten Baum · BURROW: abgesackte Stelle der Waldstraße mit Warnbake 'BAUSTELLE 018' · FERRYMAN: alte Münzen auf dem Steg, alle von 1987 · MINUTE: die HUD-Uhr springt einmal kurz auf 03:16 und zurück (20 Enthüllungen)
 - **Folge 4:** SHADOW: Stempelkarte eines Nachtwächters 'AUS: 03:17' am Hüttenbrett · WICK: ein Kerzenstumpf mit Laboretikett '010' im Rangerhaus-Fenster (12 Enthüllungen)
 - **Folge 5:** TWINS: Kinderhemd mit Barcode '014-A' am Zaun des Komplexes · PALE GIRL: Kreide-Hüpfspiel im Komplex, Feld 10 mit '03:17' beschriftet (12 Enthüllungen)

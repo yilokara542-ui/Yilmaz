@@ -936,12 +936,12 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 
 - **NAME:** THE OTHER · ID 027
 - **KLASSIFIZIERUNG:** Unbekannte Objekte · GEFAHR 5/5 (TÖDLICH)
-- **ERSCHEINUNG:** sieht aus wie ein ausgeblichener Sleepwalker: gleiche runde weiße Kopfform, aber grauer gestreifter Pyjama, graue Mütze ohne Bommel, die schwarzen Augen weit offen und ohne Lider, er blinzelt nie (eigene Figur, verändert den Helden nicht)
+- **ERSCHEINUNG:** sieht aus wie ein ausgeblichener Outcast: gleiche Statur, aber eine graue Kapuzenjacke statt der roten, Kapuze auf, aschgraue Haut, die Augen weit offen und ohne Lider, er blinzelt nie; die Narbe sitzt in der LINKEN Braue – gespiegelt (eigene Figur, verändert den Helden nicht)
 - **BESONDERHEIT:** Er trägt eine Schramme an der Wange, die du erst in der nächsten Folge bekommen wirst.
 - **VERHALTEN:** Wartet an dem Ort, an den du fliehen wirst. Je logischer du handelst, desto sicherer findet er dich.
 - **FÄHIGKEITEN:** IST SCHON DORT, WO DU IN 17 SEKUNDEN SEIN WIRST
 - **SCHWÄCHE:** Er tut nur, was du tun würdest. Etwas völlig Unvernünftiges, das du nie tun würdest, kann er nicht vorhersehen.
-- **SPUREN:** deine eigenen Fußspuren, die schon da sind · dein Atem auf einer Scheibe, bevor du ankommst · eine graue Schlafmütze ohne Bommel in der leeren Kuppel
+- **SPUREN:** deine eigenen Fußspuren, die schon da sind · dein Atem auf einer Scheibe, bevor du ankommst · eine graue Kapuzenjacke, ordentlich gefaltet, in der leeren Kuppel
 - **ERSTE SICHTUNG:** Ausbruch aus Kuppel 027 um 03:17 AM · Revier: leere Kuppel im Labor B-7, später überall
 - **GEHEIMNIS:** Er ist das, was von dir übrig bleibt, wenn du die Nacht nicht überlebst.
 - **03:17-AM-VERBINDUNG:** Sein Armband trägt die Nummer 0317. Deins trägt 005.

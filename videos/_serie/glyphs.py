@@ -186,13 +186,15 @@ def m_minute(p, a):
 
 
 def m_other(p, a):
-    return (f'<ellipse cx="0" cy="-560" rx="150" ry="140" fill="#8a8a8a" opacity=".85"/>'
-            f'<path d="M-150,-600 Q0,-760 150,-600z" fill="#6a6a6a"/>'
-            f'<path d="M-90,-420 L90,-420 L110,-120 L-110,-120z" fill="#8a8a8a" opacity=".85"/>'
-            + "".join(f'<rect x="-100" y="{-400 + k * 50}" width="200" height="16" fill="#d0d0d0" opacity=".5"/>' for k in range(5))
-            + f'<path d="M-50,-120 L-50,0 M50,-120 L50,0" stroke="#8a8a8a" stroke-width="40"/>'
-            f'<ellipse cx="-50" cy="-560" rx="14" ry="22" fill="#000"/><ellipse cx="50" cy="-560" rx="14" ry="22" fill="#000"/>'
-            f'<path d="M80,-520 l40,-20" stroke="{a}" stroke-width="6"/>')
+    """THE OTHER: grauer Doppelgänger des Outcast – Kapuzen-Silhouette, lidlose Augen, Narbe gespiegelt"""
+    return (f'<path d="M-150,-540 C-160,-800 160,-800 150,-540 C146,-470 120,-420 90,-400 L-90,-400 C-120,-420 -146,-470 -150,-540z" fill="#7a7a7a"/>'
+            f'<path d="M-96,-560 C-100,-700 100,-700 96,-560 C92,-490 70,-440 0,-430 C-70,-440 -92,-490 -96,-560z" fill="#b8b8b4"/>'
+            f'<path d="M-100,-600 L-80,-660 L-50,-610 L-20,-670 L10,-612 L40,-668 L70,-608 L100,-640 L96,-700 L-96,-700z" fill="#2a2a2e"/>'
+            f'<path d="M-120,-400 L120,-400 L136,-120 L-136,-120z" fill="#7a7a7a"/>'
+            f'<path d="M-46,-120 L-46,0 M46,-120 L46,0" stroke="#5a5a5e" stroke-width="44"/>'
+            f'<ellipse cx="-42" cy="-560" rx="20" ry="20" fill="#f0f0ec"/><ellipse cx="42" cy="-560" rx="20" ry="20" fill="#f0f0ec"/>'
+            f'<circle cx="-42" cy="-560" r="8" fill="#000"/><circle cx="42" cy="-560" r="8" fill="#000"/>'
+            f'<path d="M46,-612 L52,-582" stroke="{a}" stroke-width="7"/>')
 
 
 def m_unknown(p, a):

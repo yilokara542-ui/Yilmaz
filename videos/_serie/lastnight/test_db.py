@@ -45,7 +45,7 @@ class Quality(unittest.TestCase):
 
     def test_prompt_is_complete_text(self):
         p = D.prompt("strawman")
-        for part in ("NO photorealism", "THE SLEEPWALKER", "silhouette"):
+        for part in ("NO photorealism", "THE OUTCAST", "silhouette"):
             self.assertIn(part, p)
 
 

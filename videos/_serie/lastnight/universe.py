@@ -1,21 +1,59 @@
 """THE LAST NIGHT – 03:17 AM: das feste Universum (Single Source of Truth für Build, Tests und Doku).
 
-Zeichnungen kommen aus videos/_serie/cast.py (Monster, Gegenstände) und film.py (THE SLEEPWALKER).
+Zeichnungen kommen aus videos/_serie/cast.py (Monster, Gegenstände) und outcast.py (THE OUTCAST, Protagonist).
 Hier stehen nur Daten: Monster-Akten mit Schwäche, Gegenstände mit Funktion, Orte mit Karte, Staffel.
 """
 
-# ------------------------------------------------------------------ Hauptfigur (feste Referenz)
+# ------------------------------------------------------------------ Hauptfigur (feste Referenz) – THE OUTCAST
+# Zentrale Charakterdefinition. Zeichnung: videos/_serie/outcast.py (einzige Quelle), Referenzblätter:
+# _serie/outcast_reference.png, outcast_expressions.png, outcast_lighttest.png. Test: test_hero.py.
+# THE SLEEPWALKER (film.sleepwalker) ist abgelöst und wird in keiner neuen Szene mehr benutzt.
 HERO = dict(
-    name="THE SLEEPWALKER",
-    draw="film.sleepwalker",
-    look="großer runder weißer Kopf, kleine schwarze ovale Augen mit müden Lidern, kleiner Mund; roter Schlafanzug (#d0313b) "
-         "mit hellen Streifen (#f6d4d2), kurze gestreifte Ärmel, dunkelrote Kragenspitzen, drei rosa Knöpfe; rote Schlafmütze "
-         "(gestreift, weich zur Seite gekippt, dunkelrotes Band, kleiner rosa Bommel); dünne schwarze Arme und Beine, runde "
-         "schwarze Hände; rote Hausschuhe mit hellem Rand; dicke schwarze Kontur, keine Schatten",
+    name="THE OUTCAST",
+    draw="outcast.outcast",
+    replaces="THE SLEEPWALKER",
+    look="junger Mann, schlank, natürliche Proportionen (Kopf = 1/7 der Höhe); helle, leicht blasse Haut (#e6dcd3); "
+         "zerzauste schwarze Haare, spitze Strähnen fallen ins Gesicht, eine lange Strähne über seinem LINKEN Auge; "
+         "dunkle, müde Augen, halb bedeckte Iris, leichte Augenringe; ernster, geheimnisvoller Ausdruck; "
+         "dunkelrote Kapuzenjacke (#7c1820) mit hochgezogener Kapuze, offen, graue Kordeln; schwarzes Shirt darunter; "
+         "schlichte dunkle Hose (#1e2028), schwarze Schuhe; keine Accessoires",
+    signature=["dunkelrote Kapuzenjacke, Kapuze meist auf",
+               "kleine Narbe senkrecht durch seine RECHTE Augenbraue (Bild links), mit zwei feinen Querstrichen, Braue geteilt"],
+    never=["andere Frisur", "andere Augenfarbe", "andere Gesichtsform", "andere Kleidung oder Kleidungsfarbe",
+           "andere Körperproportionen", "Narbe auf der anderen Seite oder fehlend", "realistischer oder 3D-Stil"],
+    style="dunkle 2D-Illustration, feine schwarze Kontur, Zellschatten (Licht von links oben), dunkle Farben, rote Lichtakzente",
+    personality=["geheimnisvoll", "ruhig und zurückhaltend", "beobachtet genau", "intelligent und aufmerksam",
+                 "zeigt Gefühle selten", "vertraut niemandem leicht", "gibt nicht sofort auf"],
+    behaviour="schreit nicht und gerät nicht ständig in Panik: erst verstehen (Umsehen, Untersuchen), dann handeln",
     scale_rule="nur als Ganzes skalieren, nie Proportionen ändern; Nahaufnahmen = dieselbe Figur größer",
-    expressions={"neutral": "Augen halb offen, gerader Mund", "unsure": "Brauen schräg, Wellenmund", "fear": "Brauen hoch, Wellenmund, Schweißtropfen",
-                 "shock": "Augen weit, runder Mund, Schweißtropfen", "closed": "Augen zu (Blinzeln, Aufwachen, Luft anhalten)",
-                 "relief": "Augen zu, kleines Lächeln"},
+    expressions={"neutral": "ruhig, halb offene Augen, gerader Mund", "suspicious": "Augen schmal, eine Braue hoch, Mundwinkel schief",
+                 "focused": "Augen schmal, Brauen tief und gerade, Lippen gepresst", "shock": "Augen weit, kleine Pupillen, Mund offen",
+                 "fear": "Brauen innen hoch, Mund angespannt offen, Schweißtropfen", "angry": "Brauen innen tief, Zähne zusammen",
+                 "determined": "fester Blick, Brauen tief, Lippen gepresst", "exhausted": "schwere Lider, dunkle Ringe, atmet durch den Mund",
+                 "unsure": "Brauen innen hoch, schiefer Mund", "closed": "Augen zu (Blinzeln)", "relief": "Augen zu, Mund entspannt"},
+    moves={"walk/run": "K.walk", "umsehen": "K.look_around", "zurückweichen": "K.back_away", "erschrecken": "K.startle",
+           "verstecken": "K.hide", "beobachten": "K.peek", "untersuchen": "K.inspect", "Tür öffnen": "K.reach",
+           "umdrehen bei Geräusch": "K.turn_around", "Erleichterung": "K.relief"},
+    # NUR PROMPT für externe Bild-/Animations-Tools (damit wurde nichts erzeugt). Jeder neue Prompt beginnt mit diesem Block.
+    prompt=("THE OUTCAST, the fixed protagonist of the series THE LAST NIGHT – 03:17 AM: slim young man with natural proportions, "
+            "pale light skin, messy black hair with pointed strands falling into his face (one long strand over his left eye), "
+            "dark tired eyes with half-covered irises, serious mysterious expression, a small vertical scar through his RIGHT eyebrow "
+            "(the brow is split, two tiny stitch marks), dark red zip hoodie (#7c1820) with the hood up, black t-shirt underneath, "
+            "plain dark trousers, black sneakers, no accessories. Dark 2D illustration, fine black outlines, cel shading with light "
+            "from the upper left, dark desaturated surroundings with red light accents, misty horror atmosphere, 9:16. "
+            "Keep exactly the same face, hair, scar, clothes and proportions in every shot. NOT realistic, NOT 3D, NOT anime chibi."),
+    # Seine Vergangenheit: in jeder Folge EIN kleiner Hinweis, warum er mit dem Labor verbunden ist. Nie alles auf einmal.
+    # Auflösung frühestens in Staffel 2. Folge 8 deutet nur an.
+    past_clues={
+        1: "Der Notausgang öffnet sich ohne Karte. Das Türpanel zeigt kurz: „WILLKOMMEN ZURÜCK“. (im Video, 30,25 s)",
+        2: "Im fehlenden Raum hängt eine zweite dunkelrote Kapuzenjacke. Auf dem Etikett nur: „005“.",
+        3: "Ein Überwachungsbild der Tankstelle, 10 Jahre alt: ein Junge mit derselben Narbe in der Braue.",
+        4: "Das Ortungsgerät zeigt einen dritten Punkt – genau dort, wo er selbst steht.",
+        5: "Akte SUBJECT 005: Foto mit Narbe, Name geschwärzt, Status „ENTKOMMEN – ERINNERUNG GELÖSCHT“.",
+        6: "In der Stadt ein altes Vermisstenplakat. Das Gesicht ist abgerissen, die Kapuzenjacke nicht.",
+        7: "Der Ranger: „Du bist schon einmal entkommen. Daher die Narbe.“",
+        8: "Die Narbe ist dort, wo ein Chip entfernt wurde. Wer ihn entfernt hat, bleibt offen (Staffel 2).",
+    },
 )
 
 # ------------------------------------------------------------------ die vier Monster (Kuppeln 001-004)
@@ -131,13 +169,13 @@ SEASON = [
          clue="Logbuch des Rangers: letzter Eintrag 03:17; Karte mit ZONE 03:17; der Ausbruch war geplant (Notiz „Kuppel öffnen 03:17 – Befehl Dr. W.“).",
          next="Neuer Punkt auf dem Ortungsgerät: ANOTHER SUBJECT IS AWAKE."),
     dict(n=2, title="THE MISSING ROOM", where="Beobachtungsturm ODER See → unterirdischer Zugang (Kommentar-Entscheidung)",
-         beat="Ein Raum, der auf keinem Bauplan steht. Darin: deine Schlafmütze. Die zweite.", clue="Bauplan mit Lücke bei Sektor 03."),
+         beat="Ein Raum, der auf keinem Bauplan steht. Darin: deine Kapuzenjacke. Die zweite.", clue="Bauplan mit Lücke bei Sektor 03."),
     dict(n=3, title="03:17 AM", where="Tankstelle, Waldstraße", beat="Alle Uhren bleiben stehen. Die Minute wiederholt sich.",
          clue="Kassenbon der Tankstelle: 03:17, Datum von vor 10 Jahren."),
     dict(n=4, title="THE SECOND MONSTER", where="Wald, Hütte", beat="Das Abstimmungs-Monster ist frei – jetzt jagen dich zwei.",
          clue="Beide Chips senden dieselbe Kennung: 0317."),
-    dict(n=5, title="THE WRONG FILE", where="Versteckter Forschungskomplex", beat="Eine Akte mit deinem Gesicht: SUBJECT 005 – THE SLEEPWALKER.",
-         clue="Status: „SCHLAFWANDELT – ERINNERUNG GELÖSCHT“."),
+    dict(n=5, title="THE WRONG FILE", where="Versteckter Forschungskomplex", beat="Eine Akte mit deinem Gesicht: SUBJECT 005 – THE OUTCAST.",
+         clue="Status: „ENTKOMMEN – ERINNERUNG GELÖSCHT“."),
     dict(n=6, title="THE CITY", where="Waldstraße → verlassene Stadt", beat="Eine Stadt, in der alle Uhren 03:17 zeigen.",
          clue="Plakat des Labors: „WIR SCHENKEN IHNEN EINE LETZTE NACHT.“"),
     dict(n=7, title="THE SURVIVOR", where="Beobachtungsturm", beat="Der Ranger lebt. Er kennt die Wahrheit über das Labor.",

@@ -409,3 +409,47 @@ Entfernt wurden: Labor-Gang mit weißen Lichtern und 03:17, „DU KANNST JETZT S
 - `hyperframes check`: 0 Fehler in beiden Enden.
 
 **Ton-Fehler gefunden und behoben:** Mit dem neuen Anfang lag die erste Tonspur bei 10,95 s. ffmpeg übernahm diesen Versatz, und `atrim` schnitt den Mix deshalb bei 61,25 s statt bei 72,2 s ab. Ende A wäre ab 61 s stumm gewesen. Lösung: `asetpts=N/SR/TB` vor dem Schnitt in `mix.py`. Beide Enden wurden mit dem korrigierten Mix gerendert.
+
+---
+
+## 30. Neue Hauptfigur THE OUTCAST (Update 17.12.2026)
+
+**Ehrlich vorweg:**
+- Der Auftrag nennt „das zweite Charakterdesign aus meiner Referenz“ als Vorlage. Ein Bild kam mit der Nachricht aber nicht an. Die Figur ist deshalb **genau nach der Textbeschreibung** entworfen.
+- Sobald das Referenzbild da ist, gleiche ich `outcast.py` daran ab (eine Datei, alle Szenen ziehen automatisch mit).
+- Für die Figur wurden keine ElevenLabs-Credits verbraucht; der Ton ist unverändert.
+
+**Was gebaut ist (alles echt im Video, kein Prompt):**
+- `_serie/outcast.py`: die einzige Zeichnung der Figur.
+  - Front-Rig mit denselben IDs wie zuvor; dadurch hat er den Sleepwalker in **allen** Szenen ersetzt.
+  - Eingebaute Rückansicht zum Umdrehen, Seitenansicht und POV-Ärmel.
+  - 11 Ausdrücke, darunter die 8 verlangten.
+- Referenzblätter (verbindlich):
+  - `_serie/outcast_reference.png`: Front, Seite, Rücken, Ganzkörper mit Gegenstand, Gesicht groß, Erkennungszeichen, Farbpalette.
+  - `_serie/outcast_expressions.png`: die 8 Ausdrücke.
+  - `_serie/outcast_lighttest.png`: Labor mit rotem Alarm (Totale), Wald mit Mondlicht, Taschenlampe (halbnah), Tracker-Licht (nah von unten), Rückansicht, Profil im Dunkeln.
+- Bewegungs-Set in `kit.py` und wo es in Folge 1 vorkommt:
+
+| Bewegung | Wo in Folge 1 |
+|---|---|
+| Umsehen (`look_around`) | 33,6 s, Nebel |
+| Erleichterung (`relief`) | „geschafft“ |
+| Tür öffnen (`reach`) | 30,05 s |
+| Umdrehen bei Geräusch (`turn_around`) | 40,75 s, man sieht ihn von hinten zum Faceless schauen |
+| Erschrecken (`startle`) | „Namen“ |
+| Untersuchen (`inspect`) | 60,5 s, Rangerhaus |
+| Zurückweichen (`back_away`) | Hütte verschlossen |
+| Entschlossen | „Plan“ am See |
+| Gehen und Rennen | überall, mit kleineren Schrittwinkeln für die langen Beine |
+| Verstecken und Beobachten (`hide`, `peek`) | gebaut und getestet, in Folge 1 noch nicht eingesetzt |
+
+  Haare, Kapuzenrand und Kordeln bewegen sich leicht mit.
+- **Vergangenheit, Hinweis Folge 1:** Am Notausgang springt das Türpanel ohne Karte von „ZUTRITT GESPERRT“ auf „WILLKOMMEN ZURÜCK“ (30,25 s, kurz lesbar). Die Hinweise für die Folgen 2–8 stehen in `universe.HERO["past_clues"]`; die Auflösung bleibt offen.
+- **Datenbank:**
+  - Größenvergleiche und Bild-Prompts beziehen sich jetzt auf den Outcast.
+  - THE OTHER (027) ist sein grauer Doppelgänger mit gespiegelter Narbe.
+  - Folge 2 enthält jetzt „die zweite Kapuzenjacke“, Folge 5 „SUBJECT 005 – THE OUTCAST“.
+- **Prompt für andere KI-Tools** (`universe.HERO["prompt"]`, englisch): **nur ein Prompt, damit wurde nichts erzeugt.**
+- **Tests:**
+  - `test_hero.py` mit 16 Tests: Ausdrücke, Rig-IDs, Narbe und Farben in jeder Ansicht, Proportionen, keine alte Figur in kit/build, ein kleiner Hinweis pro Folge.
+  - Insgesamt 72 Tests grün; `hyperframes check` mit 0 Fehlern; beide Enden neu gerendert.

@@ -32,6 +32,28 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 ### `[FB]` THE LAST NIGHT – Survival-Universum (ab Video 05 = Folge 1 v2, hat Vorrang vor dem Block darunter)
 Vorlage: `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTION.md), Bausteine `videos/_serie/kit.py` + `forest.py` + `cast.py`, Logik `videos/_serie/lastnight/` (universe.py, story.py, Tests).
+- `[FB]` **HAUPTFIGUR = THE OUTCAST (ab 17.12.2026, ersetzt den Sleepwalker vollständig, Gesicht der Marke):**
+  - **Eine zentrale Definition:** Zeichnung nur in `videos/_serie/outcast.py`, Kanon-Text in `universe.HERO`, Prüfung in `lastnight/test_hero.py`.
+    - Verbindliche Vorlage: `_serie/outcast_reference.png` (Front, Seite, Rücken, Ganzkörper, Gesicht, Farben) und `outcast_expressions.png`.
+    - Neu erzeugen mit `python3 videos/_serie/outcast_sheet.py`.
+    - Jede Szene benutzt `K.hero_at()`. Keine zweite Zeichnung der Figur.
+  - **Aussehen (nie ändern):**
+    - junger Mann, schlank, natürliche Proportionen
+    - blasse Haut, zerzauste schwarze Haare mit Strähnen im Gesicht (lange Strähne über seinem linken Auge)
+    - müde, dunkle Augen
+    - **dunkelrote Kapuzenjacke (#7c1820), Kapuze meist auf**, schwarzes Shirt, dunkle Hose, schwarze Schuhe, keine Accessoires
+    - **Narbe senkrecht durch seine RECHTE Braue** (Bild links, zwei Querstriche)
+    - Keine anderen Frisuren, Augenfarben, Gesichtsformen, Kleidung oder Proportionen und kein Stilwechsel (dunkle 2D-Illustration, feine Kontur, Zellschatten).
+  - **Verhalten:** ruhig, beobachtend, misstrauisch. Er schreit nicht und gerät nicht ständig in Panik: erst verstehen (`K.look_around`, `K.inspect`), dann handeln.
+  - **Ausdrücke:** neutral, suspicious, focused, shock, fear, angry, determined, exhausted (plus unsure/closed/relief). Subtil halten.
+  - **Bewegungs-Set** in `kit.py`:
+    - `walk` (auch rennen), `look_around`, `back_away`, `startle`, `hide`/`peek`/`stand_up`
+    - `inspect`, `reach` (Tür; deg > 0 = vom Körper weg), `turn_around` (Rückansicht im selben Rig), `relief`
+    - Haare, Kapuzenrand und Kordeln bewegen sich automatisch leicht mit.
+    - Lange Beine: kleine Schrittwinkel (sonst Spagat).
+  - **Gegenstände in der Hand:** klein (`K.HELD`, ca. 0,16). Der POV-Arm ist der rote Ärmel mit blasser Hand (`K.hand_from_bottom`).
+  - **Vergangenheit:** pro Folge genau EIN kleiner Hinweis aus `universe.HERO["past_clues"]`. Nie alles auf einmal, die Auflösung erst in Staffel 2. Folge 1: Der Notausgang erkennt ihn („WILLKOMMEN ZURÜCK“).
+  - **Ehrlich bleiben:** Ein Referenzbild kam mit dem Auftrag nicht an. Die Figur ist aus der Textbeschreibung gebaut. Kommt das Bild, gleiche `outcast.py` daran ab und erzeuge die Blätter neu.
 - `[FB]` **NEUER VIDEOANFANG + ZUFALLS-ROULETTES (gilt ab 17.12.2026, hat Vorrang vor allen Reihenfolge- und Menü-Regeln darunter):**
   - **Reihenfolge, fest:**
     1. Sofortige Horror-Hook.
@@ -118,7 +140,7 @@ Vorlage: `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTI
 ### `[FB]` Serie THE LAST NIGHT – 03:17 AM (ab Video 04 = Folge 1, verbindlich)
 Universum, Monster-Akten, Staffelplan und Rätsel stehen in `serie-bibel.md` (Abschnitt THE LAST NIGHT). Vorlage: `videos/04_lastnight_e01/` (build.py, mix.py, PRODUKTION.md).
 - `[FB]` **Grundidee nie verändern, nur weiterentwickeln.** Geheimes Untergrund-Labor, nummerierte Glaskuppeln (Nummer, Name, Gefahrenstufe, Fähigkeit), rote Warnlichter, Kameras, Monitore, Türen.
-- `[FB]` **Held immer THE SLEEPWALKER** (`F.sleepwalker()`, roter gestreifter Pyjama), in jeder Szene identisch. Die blaue Figur ist abgelöst.
+- `[FB]` **(abgelöst durch THE OUTCAST, siehe oben)** ~~Held immer THE SLEEPWALKER~~
 - `[FB]` **Fester Ablauf (Richtzeiten, flexibel), 55–70 s:**
   - 0–3 s: „EIN MONSTER BRICHT AUS.“, weiß mit roten Hervorhebungen, **nicht zu groß** (ca. 80 px).
   - 3–9 s: Swipe durch die Kuppeln, nie die erste ausbrechen lassen.
@@ -297,6 +319,20 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-17 – Auftrag „CHARACTER PROMPT – THE OUTCAST“ (neuer fester Hauptcharakter statt des bisherigen; zweites Charakterdesign der Referenz als Vorlage; junger Mann, blass, zerzauste schwarze Haare mit Strähnen im Gesicht, müde dunkle Augen, dunkelrote Kapuzenjacke mit hochgezogener Kapuze, schwarzes Shirt, dunkle Hose, keine Accessoires, schlank; Persönlichkeit ruhig, misstrauisch, beobachtend, gibt nicht auf, keine Dauer-Panik; Erkennungszeichen Jacke + kleine ungewöhnliche Narbe über einer Braue; Animationen Gehen, Rennen, Umsehen, Zurückweichen, Erschrecken, Verstecken, Untersuchen, Tür öffnen, Umdrehen, Erleichterung; 8 Ausdrücke; dunkler 2D-Illustrationsstil, kein 3D; zentrale Charakterdefinition gegen Abweichungen; ersetzt den alten Protagonisten in allen Szenen; Vergangenheit in kleinen Hinweisen; Character Reference mit Front, Seite, Rücken, Ganzkörper, Gesicht, Ausdrücken; Tests mit verschiedenen Lichtern und Perspektiven).
+
+  → Regel geändert: Abschnitt 2 (neuer Block „HAUPTFIGUR = THE OUTCAST“, Sleepwalker-Regel als abgelöst markiert) und `serie-bibel.md` (Abschnitt THE OUTCAST, Sleepwalker als abgelöst markiert).
+
+  Gebaut:
+  - `outcast.py` (Rig mit Rückansicht, Seitenansicht, POV-Ärmel)
+  - `outcast_sheet.py` → 3 Referenzblätter (Referenz, Ausdrücke, Licht-/Perspektiv-Test)
+  - 9 neue Bewegungen in `kit.py`
+  - `universe.HERO` neu mit `past_clues` 1–8
+  - `test_hero.py` (16 Tests)
+  - Datenbank-Bezüge vom Sleepwalker auf den Outcast umgestellt (Größenvergleiche, Bild-Prompts, THE OTHER als grauer Doppelgänger mit gespiegelter Narbe)
+  - Folge 1 mit dem Outcast neu gerendert (Bewegungen eingebaut, Hinweis „WILLKOMMEN ZURÜCK“)
+
+  Ehrlich: Das Referenzbild lag nicht bei, die Figur ist aus dem Text entworfen.
 - 2026-12-17 – Auftrag „UPDATE-PROMPT: NEUER VIDEOANFANG & ZUFÄLLIGE MONSTER-AUSWAHL“ und die Punkte 8–12 des Nutzers. Inhalt:
   - Alten Labor-Gang-Anfang entfernen. Sofortige Hook mit extremer Nahaufnahme eines unbekannten Monsters, schneller Kamera und starkem Sound, dazu „EIN MONSTER IST AUSGEBROCHEN.“ und „DU HAST KEINE CHANCE.“.
   - Monster-Roulette über die gesamte Datenbank (Silhouetten, Nahaufnahmen, Namen, Klassen; schnell → langsam → abrupter Stopp), danach „SUBJECT SELECTED“ mit Besonderheit und STATUS.

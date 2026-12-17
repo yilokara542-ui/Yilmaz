@@ -470,11 +470,21 @@ def b_run_to_exit():
             f'<rect x="360" y="440" width="360" height="80" rx="8" fill="#0b2a18" stroke="{INK}" stroke-width="6"/>'
             f'<text x="540" y="494" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="42" fill="{GREEN}">NOTAUSGANG</text>'
             f'<circle cx="540" cy="480" r="220" fill="url(#fgreen)" opacity=".35"/>'
-            f'<g transform="translate(900,620)">{K.beacon(0, 0, 26)}</g><g transform="translate(180,620)">{K.beacon(0, 0, 26)}</g>')
+            f'<g transform="translate(900,620)">{K.beacon(0, 0, 26)}</g><g transform="translate(180,620)">{K.beacon(0, 0, 26)}</g>'
+            # OUTCAST-Hinweis 1: kein Ausweis, keine Karte – die Tür erkennt IHN ("WILLKOMMEN ZURÜCK", nur kurz lesbar)
+            f'<rect x="772" y="820" width="150" height="104" rx="10" fill="#0b0c10" stroke="{INK}" stroke-width="6"/>'
+            f'<g id="kpr" font-family="Montserrat" font-weight="900" text-anchor="middle"><rect x="784" y="832" width="126" height="80" rx="6" fill="#2a0608"/>'
+            f'<text x="847" y="866" font-size="19" fill="{RED}">ZUTRITT</text><text x="847" y="894" font-size="19" fill="{RED}">GESPERRT</text></g>'
+            f'<g id="kpg" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle"><rect x="784" y="832" width="126" height="80" rx="6" fill="#07301a"/>'
+            f'<text x="847" y="862" font-size="17" fill="{GREEN}">WILLKOMMEN</text><text x="847" y="888" font-size="17" fill="{GREEN}">ZURÜCK</text>'
+            f'<text x="847" y="906" font-size="11" fill="{GREEN}" opacity=".8">ID: — —</text></g>')
     hp2, hh2 = hero(-120, 1740, 0.95, "fear")
     sid = scene(29.2, t1, wall + f'<g id="w{hp2}">{hh2}</g>' + VIGN, cam=(1.0, 1.08))
     loop(29.2, t1, f"#{sid} .bcn", 0.4, {"opacity": 0.3}, {"opacity": 1})
-    K.walk(hp2, 29.2, 30.4, 660, step=0.2, run=True)
+    K.walk(hp2, 29.2, 30.1, 660, step=0.2, run=True)
+    K.reach(hp2, 30.05, "ar", deg=62, hold=0.3)
+    at(30.25, "#kpr", opacity=0); at(30.25, "#kpg", opacity=1)
+    TICKS.append((30.25, "beep"))
     tween(30.5, "#exd", 0.3, ease="power3.out", scaleX=0.1, svgOrigin="750 1000")
     flash(30.6, COLD, 0.4, 0.35)
     TICKS.extend([(29.25, "beat"), (30.5, "stamp")])
@@ -499,8 +509,8 @@ def b_forest_arrival():
     hp, hh = hero(540, 1720, 0.95, "fear")
     sid, p = forest_scene(33.3, t1, f'<g id="w{hp}">{hh}</g>', seed=3, cam=(1.12, 1.0), origin="50% 70%", fog_amp=90)
     K.walk(hp, 33.6, 35.6, 0, step=0.6)
-    K.look(hp, wt("nebel", 33.0), -30); K.look(hp, wt("stille", 33.0), 30); K.look(hp, wt("stille", 33.0) + 0.5, 0)
-    K.expr(hp, wt("geschafft", 35.0) - 0.3, "relief")
+    K.look_around(hp, wt("nebel", 33.0), wt("geschafft", 35.0) - 0.4)
+    K.relief(hp, wt("geschafft", 35.0) - 0.3)
     rustle(f"#{p}b0", 35.0)
     TICKS.append((35.0, "rustle"))
 
@@ -521,7 +531,7 @@ def b_item_ping():
     sid, p = forest_scene(40.7, t1, Fo.bunker(540, 1290, 0.38, did="bk2") + fw + f'<g id="w{hp}">{hh}</g>', seed=4, cam=(1.0, 1.1), origin="50% 55%")
     loop(40.7, t1, f"#{fp}ey .glow", 0.4, {"opacity": 0.2}, {"opacity": 0.9})
     tween(40.7, f"#{fp}hd", 1.0, ease="sine.inOut", rotation=-10, svgOrigin=_o(MPV["hd"]))
-    K.look(hp, 40.75, -40)
+    K.turn_around(hp, 40.75)
     TICKS.append((40.75, "sting"))
 
 
@@ -535,7 +545,7 @@ def b_lure():
     sid, p = forest_scene(t0, t1, ghost + waves + f'<g id="w{hp}">{hh}</g>', seed=6, cam=(1.0, 1.08), origin="40% 60%", fog_amp=120)
     tn = wt("namen", 41.0)
     K.look(hp, tn - 0.3, -40)
-    K.expr(hp, tn, "shock")
+    K.startle(hp, tn)
     K.expr(hp, wt("mutter", 42.0), "unsure")
     for k, (a, b, f, kind) in enumerate(MOTHER):
         if kind == "call":
@@ -631,7 +641,7 @@ def b_hidden_box():
     beat("hidden_box", t0, t1)
     hp, hh = hero(700, 1600, 0.95, "unsure")
     sid = scene(t0, 62.0, Fo.ranger_int("ri1") + hh + VIGN, cam=(1.0, 1.08), origin="45% 80%")
-    K.look(hp, t0 + 0.2, -30)
+    K.inspect(hp, t0 + 0.05, 61.95)
     tb = wt("boden", 60.0)
     for k in range(3):
         TICKS.append((t0 + 0.1 + k * 0.3, "beep"))
@@ -752,6 +762,7 @@ def b_hut_locked():
     for k in range(5):
         TICKS.append((tn + k * 0.28, "beep"))
     K.look(hp, tn, -40)
+    K.back_away(hp, tn + 0.2, t1, -90)
 
 
 # ================================================================= B 20  the shortcut under the fallen tree
@@ -779,7 +790,7 @@ def b_lake_plan():
     sid = scene(t0, t1, Fo.lake("lk1") + hh + VIGN, cam=(1.0, 1.12), origin="55% 55%")
     fog_drift(sid, t0, t1, 60)
     K.look(hp, wt("steg", 92.0), -30)
-    K.expr(hp, wt("plan", 93.0) - 0.4, "neutral")
+    K.expr(hp, wt("plan", 93.0) - 0.4, "determined")
     loop(wt("steg", 92.0), t1, "#lk1j5", 0.25, {"opacity": 1}, {"opacity": 0.6}, ease="steps(1)")
 
 

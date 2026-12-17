@@ -12,6 +12,7 @@ _HERE = Path(__file__).parent
 sys.path.insert(0, str(_HERE))
 import cast as C   # noqa: E402
 import film as F   # noqa: E402
+import outcast as O   # noqa: E402  THE OUTCAST: einzige Zeichnung des Protagonisten
 
 W, H = 1080, 1920
 RED = "#ff2a2a"
@@ -131,36 +132,36 @@ def redpool(x, y, r, cls="rl"):
     return f'<circle class="{cls}" cx="{x}" cy="{y}" r="{r}" fill="url(#redpool)" style="mix-blend-mode:screen"/>'
 
 
-# ----------------------------------------------------------------- hero rig (shared film.hero) + idle life
+# ----------------------------------------------------------------- hero rig: THE OUTCAST (outcast.py) + Bewegungen
 _PENDING = []
 HERO_WIN, EXPR = {}, {}
-_EXPR_GROUPS = ("e_n", "e_w", "e_c", "b_n", "b_u", "m_n", "m_w", "m_o", "m_s", "sw")
-_EXPRS = {"neutral": ("e_n", "b_n", "m_n"), "unsure": ("e_n", "b_u", "m_w"), "fear": ("e_n", "b_u", "m_w", "sw"),
-          "shock": ("e_w", "b_u", "m_o", "sw"), "closed": ("e_c", "b_n", "m_n"), "relief": ("e_c", "b_n", "m_s")}
-HP = F.HERO_PIVOT
+_EXPR_GROUPS = O.GROUPS
+_EXPRS = O.EXPRS
+HP = O.PIVOT
+BODY = f"{O.PIVOT['bd'][0]} {O.PIVOT['bd'][1]}"
 
 
 def _o(pt):
     return f"{pt[0]} {pt[1]}"
 
 
-MIRROR_HELD = 0.32   # mirror scale in the Sleepwalker's hand (series constant)
+# Maßstab des Gegenstands in seiner Hand (Serien-Konstante; natürliche Proportionen -> kleiner als beim Sleepwalker)
+HELD = {"mirror": 0.18, "tracker": 0.16, "flashlight": 0.19, "keycard": 0.15}
+MIRROR_HELD = HELD["mirror"]
 
 
-HELD = {"mirror": 0.32, "tracker": 0.3, "flashlight": 0.34, "keycard": 0.26}   # Maßstab in der Hand (Serien-Konstante)
-
-
-def hero_at(x, y, s, expr="neutral", sitting=False, mirror=False, item=None):
-    """THE SLEEPWALKER (series hero). item: Gegenstand in der rechten Hand, Gruppe {pid}hm, Zeichnung {pid}M"""
+def hero_at(x, y, s, expr="neutral", sitting=False, mirror=False, item=None, back=False):
+    """THE OUTCAST (Serien-Protagonist). item: Gegenstand in der rechten Hand, Gruppe {pid}hm, Zeichnung {pid}M.
+    back=True: von hinten (Rückansicht im selben Rig, siehe turn_around)."""
     pid = uid("h")
     _PENDING.append(pid)
     EXPR[pid] = [(-1, expr)]
     hold = ""
     item = item or ("mirror" if mirror else None)
     if item:
-        sc = HELD[item]
-        hold = f'<g id="{pid}hm"><g transform="translate(0,{-190 * sc:.0f}) scale({sc})">{C.item(item, pid + "M")}</g></g>'
-    svgh = f'<g transform="translate({x},{y}) scale({s})">{F.sleepwalker(pid, expr, sitting, hold=hold)}</g>'
+        sc = HELD.get(item, 0.16)
+        hold = f'<g id="{pid}hm"><g transform="translate(0,{-150 * sc:.0f}) scale({sc})">{C.item(item, pid + "M")}</g></g>'
+    svgh = f'<g transform="translate({x},{y}) scale({s})">{O.outcast(pid, expr, sitting, hold=hold, back=back)}</g>'
     return pid, svgh
 
 
@@ -169,9 +170,13 @@ def _attach(sid, start, end):
         pid = _PENDING.pop(0)
         dur = end - start
         HERO_WIN[pid] = (start, end)
-        n = max(0, int(dur / 1.2) - 1)
-        tween(start, f"#{pid}bd", 1.2, ease="sine.inOut", frm={"scaleY": 1, "svgOrigin": "0 -215"}, scaleY=1.02, yoyo=True, repeat=n)
-        tween(start, f"#{pid}hd", round(dur, 3), ease="sine.inOut", frm={"rotation": -1.5, "svgOrigin": _o(HP["hd"])}, rotation=1.5)
+        n = max(0, int(dur / 1.4) - 1)
+        # Atmen, leichtes Kopfwiegen; Haare, Kapuzenrand und Kordeln bewegen sich etwas mit
+        tween(start, f"#{pid}bd", 1.4, ease="sine.inOut", frm={"scaleY": 1, "svgOrigin": BODY}, scaleY=1.012, yoyo=True, repeat=n)
+        tween(start, f"#{pid}hd", round(dur, 3), ease="sine.inOut", frm={"rotation": -1.2, "svgOrigin": _o(HP["hd"])}, rotation=1.2)
+        loop(start, end, f"#{pid}hr", 1.9, {"skewX": -2, "svgOrigin": "0 -720"}, {"skewX": 2.5})
+        loop(start + 0.3, end, f"#{pid}hood", 2.3, {"scale": 1, "svgOrigin": "0 -600"}, {"scale": 1.008})
+        loop(start + 0.1, end, f"#{pid}ds", 1.3, {"rotation": -3, "svgOrigin": "0 -590"}, {"rotation": 3})
 
 
 def expr(pid, t, name):
@@ -194,14 +199,16 @@ def finish_blinks():
         t = t0 + 0.6 + (int(pid[1:]) % 3) * 0.35
         while t < t1 - 0.3:
             near = any(abs(tt - t) < 0.3 for tt, _ in EXPR[pid][1:])
-            if not near and _expr_at(pid, t) in ("neutral", "unsure", "fear"):
+            if not near and _expr_at(pid, t) in O.BLINKABLE:
                 at(t, f"#{pid}e_n", opacity=0); at(t, f"#{pid}e_c", opacity=1)
                 at(t + 0.12, f"#{pid}e_n", opacity=1); at(t + 0.12, f"#{pid}e_c", opacity=0)
-            t += 2.4 + (int(pid[1:]) % 4) * 0.3
+            t += 2.6 + (int(pid[1:]) % 4) * 0.3
 
 
 def look(pid, t, dx, dur=0.12):
-    tween(t, f"#{pid}fc", dur, ease="steps(2)", x=dx)
+    """Blick zur Seite: Gesicht wandert ein wenig, der Kopf dreht mit (dx wie früher, ±40 = ganz zur Seite)"""
+    tween(t, f"#{pid}fc", dur, ease="steps(2)", x=round(dx * 0.22, 1))
+    tween(t, f"#{pid}hd", max(dur, 0.25), ease="power2.out", rotation=round(dx * 0.12, 1), svgOrigin=_o(HP["hd"]))
 
 
 def tremble(pid, t0, t1, amp=3):
@@ -213,22 +220,104 @@ def tremble(pid, t0, t1, amp=3):
 
 
 def lean(pid, t, deg, dur=0.6):
-    tween(t, f"#{pid}bd", dur, ease="power2.out", rotation=deg, svgOrigin="0 -215")
+    tween(t, f"#{pid}bd", dur, ease="power2.out", rotation=deg, svgOrigin=BODY)
 
 
 def walk(pid, t0, t1, dx, step=0.5, run=False, carry=True):
+    """Gehen/Rennen: Beine und Arme schwingen gegenläufig, beim Rennen Oberkörper vor, Körper federt"""
     n = max(1, int((t1 - t0) / step))
-    a = 28 if run else 16
+    a = 19 if run else 11          # lange Beine: kleine Winkel, sonst Spagat
     rep = n - 1
-    tween(t0, f"#{pid}ll", step, ease="steps(4)", frm={"rotation": -a, "svgOrigin": _o(HP["ll"])}, rotation=a, yoyo=True, repeat=rep)
-    tween(t0, f"#{pid}lr", step, ease="steps(4)", frm={"rotation": a, "svgOrigin": _o(HP["lr"])}, rotation=-a, yoyo=True, repeat=rep)
-    tween(t0, f"#{pid}al", step, ease="steps(4)", frm={"rotation": a * 0.8, "svgOrigin": _o(HP["al"])}, rotation=-a * 0.8, yoyo=True, repeat=rep)
-    # the mirror arm only swings a little
-    ka = 0.25 if carry else 0.8
-    tween(t0, f"#{pid}ar", step, ease="steps(4)", frm={"rotation": -a * ka, "svgOrigin": _o(HP["ar"])}, rotation=a * ka, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}ll", step, ease="sine.inOut", frm={"rotation": -a, "svgOrigin": _o(HP["ll"])}, rotation=a, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}lr", step, ease="sine.inOut", frm={"rotation": a, "svgOrigin": _o(HP["lr"])}, rotation=-a, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}al", step, ease="sine.inOut", frm={"rotation": a * 0.9, "svgOrigin": _o(HP["al"])}, rotation=-a * 0.9, yoyo=True, repeat=rep)
+    ka = 0.3 if carry else 0.9          # der Arm mit dem Gegenstand schwingt nur wenig
+    tween(t0, f"#{pid}ar", step, ease="sine.inOut", frm={"rotation": -a * ka, "svgOrigin": _o(HP["ar"])}, rotation=a * ka, yoyo=True, repeat=rep)
+    tween(t0, f"#{pid}bd", step / 2, ease="sine.inOut", frm={"y": 0}, y=-6 if run else -3, yoyo=True, repeat=n * 2 - 1)
     if run:
-        lean(pid, t0, 8, 0.2)
+        lean(pid, t0, 7, 0.2)
+        tween(t0, f"#{pid}hood", 0.3, ease="power1.out", rotation=-4, svgOrigin="0 -600")
     tween(t0, f"#{pid}", round(t1 - t0, 3), ease="none", frm={"x": 0}, x=dx)
+
+
+# ---- Bewegungs-Set THE OUTCAST (Nutzer-Liste: umsehen, zurückweichen, erschrecken, verstecken/beobachten,
+#      untersuchen, Tür öffnen, umdrehen bei Geräusch, Erleichterung). Ruhig und glaubwürdig, nie übertrieben.
+def look_around(pid, t0, t1):
+    """vorsichtiges Umsehen: links – Pause – rechts – Pause – zurück; misstrauischer Blick"""
+    d = (t1 - t0) / 5
+    expr(pid, t0, "suspicious")
+    look(pid, t0, -36, 0.3); look(pid, t0 + 2 * d, 34, 0.35); look(pid, t0 + 4 * d, 0, 0.3)
+
+
+def back_away(pid, t0, t1, dx=-120):
+    """langsames Zurückweichen: kleine Schritte, Oberkörper leicht zurück, Blick bleibt vorn"""
+    walk(pid, t0, t1, dx, step=0.55)
+    lean(pid, t0, -4, 0.5)
+    tween(t1, f"#{pid}bd", 0.4, ease="power2.out", rotation=0, svgOrigin=BODY)
+
+
+def startle(pid, t, back=-14):
+    """erschrockenes Reagieren: kurzes Zusammenzucken nach oben, Schultern hoch, Arme leicht vor den Körper"""
+    expr(pid, t, "shock")
+    tween(t, f"#{pid}bd", 0.09, ease="power3.out", y=-14, scaleY=1.03, svgOrigin=BODY)
+    tween(t + 0.09, f"#{pid}bd", 0.35, ease="power2.out", y=0, scaleY=1, rotation=back * 0.3, svgOrigin=BODY)
+    tween(t, f"#{pid}al", 0.15, ease="power2.out", rotation=back, svgOrigin=_o(HP["al"]))
+    tween(t, f"#{pid}ar", 0.15, ease="power2.out", rotation=-back, svgOrigin=_o(HP["ar"]))
+    tween(t + 0.6, f"#{pid}al", 0.5, ease="sine.inOut", rotation=0, svgOrigin=_o(HP["al"]))
+    tween(t + 0.6, f"#{pid}ar", 0.5, ease="sine.inOut", rotation=0, svgOrigin=_o(HP["ar"]))
+
+
+def hide(pid, t, dur=0.45):
+    """Verstecken: in die Hocke, Kopf eingezogen"""
+    tween(t, f"#{pid}", dur, ease="power2.out", scaleY=0.78, svgOrigin="0 0")
+    tween(t, f"#{pid}hd", dur, ease="power2.out", y=18)
+
+
+def peek(pid, t, deg=-10, dur=0.5):
+    """Beobachten aus dem Versteck: Oberkörper zur Seite, konzentrierter Blick"""
+    expr(pid, t, "focused")
+    lean(pid, t, deg, dur)
+
+
+def stand_up(pid, t, dur=0.5):
+    tween(t, f"#{pid}", dur, ease="power2.inOut", scaleY=1, svgOrigin="0 0")
+    tween(t, f"#{pid}hd", dur, ease="power2.inOut", y=0)
+    lean(pid, t, 0, dur)
+
+
+def inspect(pid, t0, t1):
+    """Gegenstand untersuchen: rechte Hand hebt ihn vor die Brust, Kopf neigt sich, konzentriert"""
+    expr(pid, t0, "focused")
+    tween(t0, f"#{pid}ar", 0.5, ease="power2.out", rotation=34, svgOrigin=_o(HP["ar"]))   # Hand mit Gegenstand vor den Bauch
+    tween(t0, f"#{pid}hd", 0.5, ease="power2.out", rotation=6, y=4, svgOrigin=_o(HP["hd"]))
+    tween(t1 - 0.4, f"#{pid}ar", 0.4, ease="sine.inOut", rotation=0, svgOrigin=_o(HP["ar"]))
+    tween(t1 - 0.4, f"#{pid}hd", 0.4, ease="sine.inOut", rotation=0, y=0, svgOrigin=_o(HP["hd"]))
+
+
+def reach(pid, t, side="al", deg=70, hold=0.6):
+    """Tür öffnen / nach etwas greifen: Arm seitlich nach außen-oben (deg > 0 = vom Körper weg), kurz halten, zurück"""
+    sgn = 1 if side == "al" else -1
+    tween(t, f"#{pid}{side}", 0.35, ease="power2.out", rotation=deg * sgn, svgOrigin=_o(HP[side]))
+    lean(pid, t, -4 * sgn, 0.35)
+    tween(t + 0.35 + hold, f"#{pid}{side}", 0.4, ease="sine.inOut", rotation=0, svgOrigin=_o(HP[side]))
+    lean(pid, t + 0.35 + hold, 0, 0.4)
+
+
+def turn_around(pid, t, to_back=True, dur=0.36):
+    """sich umdrehen (z. B. bei einem Geräusch): Figur wird schmal, Vorder-/Rückansicht wechseln, wieder breit"""
+    h = dur / 2
+    tween(t, f"#{pid}", h, ease="power2.in", scaleX=0.12, svgOrigin="0 0")
+    for g in ("bkh", "bkt"):
+        at(t + h, f"#{pid}{g}", opacity=1 if to_back else 0)
+    tween(t + h, f"#{pid}", h, ease="power2.out", scaleX=1, svgOrigin="0 0")
+
+
+def relief(pid, t):
+    """Erleichterung: Augen zu, Schultern sinken mit einem langen Ausatmen, dann ruhig"""
+    expr(pid, t, "relief")
+    tween(t, f"#{pid}bd", 0.25, ease="power2.out", scaleY=1.025, svgOrigin=BODY)
+    tween(t + 0.25, f"#{pid}bd", 0.9, ease="sine.inOut", scaleY=0.975, y=4, svgOrigin=BODY)
+    tween(t + 1.15, f"#{pid}bd", 0.6, ease="sine.inOut", scaleY=1, y=0, svgOrigin=BODY)
 
 
 def parallax(p, t0, t1, dx, dy=0):
@@ -686,16 +775,8 @@ def glass_dome(did, cx, base, w, h, content="", plate_txt=None, plate_col="#e8eb
 
 
 def hand_from_bottom(x, y, s=1.0, ang=0, hid=None):
-    """the Sleepwalker's arm entering the frame: red striped sleeve + black round hand (series look)"""
-    stripes = "".join(f'<rect x="{xx}" y="0" width="12" height="1200" fill="{F.SW_STRIPE}"/>' for xx in (-52, -22, 8, 38))
-    cid = uid("slc")
-    return (f'<g id="{hid or uid("hn")}"><g transform="translate({x},{y}) rotate({ang}) scale({s})">'
-            f'<rect x="-14" y="-40" width="28" height="200" fill="{INK}"/>'
-            f'<clipPath id="{cid}"><path d="M-70,120 L70,120 L80,1200 L-80,1200z"/></clipPath>'
-            f'<path d="M-70,120 L70,120 L80,1200 L-80,1200z" fill="{F.SW_RED}"/><g clip-path="url(#{cid})">{stripes}</g>'
-            f'<path d="M-70,120 L70,120 L80,1200 L-80,1200z" fill="none" stroke="{INK}" stroke-width="8"/>'
-            f'<rect x="-74" y="112" width="148" height="34" rx="10" fill="{F.SW_RED_D}" stroke="{INK}" stroke-width="7"/>'
-            f'<circle cx="0" cy="-30" r="58" fill="{INK}"/></g></g>')
+    """sein Arm von unten ins Bild (POV): dunkelroter Kapuzenjacken-Ärmel, blasse Hand (outcast.sleeve_from_bottom)"""
+    return O.sleeve_from_bottom(x, y, s, ang, hid=hid or uid("hn"), clip_id=uid("slc"))
 
 
 CSS = """

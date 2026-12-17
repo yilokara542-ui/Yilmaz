@@ -43,7 +43,7 @@ Code: `C.item(kind, prefix)`, Bewegung `item_life()`.
 `F.hero()`: großer runder weißer Kopf, blau gestreifte Kleidung, dunkelblaue Mütze, schwarze Hände und Beine.
 Trägt den gewählten Gegenstand in der rechten Hand (`hold=`; Laterne in Skala 0,42).
 
-### `[FB]` THE SLEEPWALKER (zweite Spielfigur, Nutzer-Design 17.12.2026)
+### ~~THE SLEEPWALKER~~ (abgelöst am 17.12.2026 durch THE OUTCAST – nur noch Archiv)
 
 `F.sleepwalker()` in `videos/_serie/film.py`, Bild: `videos/_serie/sleepwalker.png` (neu: `python3 videos/_serie/sleepwalker_sheet.py`).
 Großer runder weißer Kopf (ohne Schattierung), kleine schwarze Ovalaugen mit schweren Lidern (müde), leichte Augenringe, gerader Mund,
@@ -52,6 +52,52 @@ dünne schwarze Arme und Beine, schwarze runde Hände, **rot gestreifter Pyjama*
 **rote Hausschuhe** mit hellem Rand. Flach, saubere schwarze Kontur, keine Schatten.
 Gleiche Rig-Ids und Drehpunkte wie `F.hero()` (`HERO_PIVOT`, Ausdrücke neutral/unsure/fear/shock/closed/relief, `hold=` für Gegenstände): in jeder Szene 1:1 austauschbar.
 Noch in keinem Video eingesetzt.
+
+### `[FB]` THE OUTCAST – Protagonist und Gesicht der Serie (ab 17.12.2026, ersetzt alle früheren Spielfiguren)
+
+**Quelle:** `videos/_serie/outcast.py` (einzige Zeichnung), Kanon `lastnight/universe.py` → `HERO`, Test `lastnight/test_hero.py`.
+Referenzblätter: `_serie/outcast_reference.png`, `outcast_expressions.png`, `outcast_lighttest.png` (neu: `python3 videos/_serie/outcast_sheet.py`).
+
+**Aussehen:**
+- junger Mann, schlank, natürliche Proportionen (Gesicht ca. 1/7 der Höhe, Figur 760 Einheiten hoch)
+- blasse Haut `#e6dcd3`
+- zerzauste schwarze Haare, spitze Strähnen fallen ins Gesicht, eine lange über seinem linken Auge
+- dunkle, müde Augen mit halb bedeckter Iris und leichten Augenringen; ernster Blick
+- **Dunkelrote Kapuzenjacke `#7c1820`**, offen, Kapuze meist auf, graue Kordeln. Darunter schwarzes Shirt, dunkle Hose `#1e2028`, schwarze Schuhe, keine Accessoires.
+- **Narbe:** senkrecht durch seine RECHTE Augenbraue (im Bild links), Braue geteilt, zwei feine Querstriche wie genäht. Sie ist in jeder Ansicht gleich; in der Seitenansicht nach rechts sichtbar.
+- **Stil:** dunkle 2D-Illustration, feine schwarze Kontur, Zellschatten mit Licht von links oben. Rot leuchtet gegen schwarz-graue Umgebungen. Nie realistisch, nie 3D.
+
+**Persönlichkeit:** geheimnisvoll, ruhig, zurückhaltend, beobachtet genau, intelligent, zeigt selten Gefühle, vertraut niemandem leicht, gibt nicht auf. Er schreit nicht. Taucht ein Monster auf, versucht er erst zu verstehen, dann handelt er.
+
+**Ausdrücke:** neutral, misstrauisch, konzentriert, erschrocken, verängstigt, wütend, entschlossen, erschöpft.
+
+**Bewegungen** (`kit.py`):
+
+| Bewegung | Funktion |
+|---|---|
+| Gehen und Rennen | `walk` |
+| Umsehen | `look_around` |
+| Zurückweichen | `back_away` |
+| Erschrecken | `startle` |
+| Verstecken und Beobachten | `hide`, `peek` |
+| Untersuchen | `inspect` |
+| Tür öffnen | `reach` |
+| Umdrehen | `turn_around` |
+| Erleichterung | `relief` |
+
+**Vergangenheit (pro Folge ein kleiner Hinweis, Auflösung erst in Staffel 2):**
+1. Der Notausgang erkennt ihn: „WILLKOMMEN ZURÜCK“.
+2. Zweite rote Jacke mit Etikett „005“.
+3. Altes Tankstellen-Foto: ein Junge mit derselben Narbe.
+4. Ein dritter Punkt auf dem Tracker, dort wo er steht.
+5. Akte SUBJECT 005: „ENTKOMMEN – ERINNERUNG GELÖSCHT“.
+6. Vermisstenplakat ohne Gesicht, aber mit der Jacke.
+7. Der Ranger: „Daher die Narbe.“
+8. Die Narbe ist dort, wo ein Chip entfernt wurde. Wer ihn entfernt hat, bleibt offen.
+
+Damit ist **SUBJECT 005 = THE OUTCAST** (bisher der Sleepwalker).
+
+**THE OTHER (027)** ist sein grauer Doppelgänger: graue Kapuzenjacke, lidlose Augen, Narbe **gespiegelt** in der linken Braue.
 
 ## Wie die Kombination die Geschichte steuert (Pflicht)
 
@@ -178,7 +224,7 @@ Der Gegen-Einsatz für alle 16 Paare steht in `universe.COUNTER`.
   - WATER: DROWNED, FERRYMAN, WISP
   - ANCIENT: WHISPER, BELLMAN
   - UNKNOWN: PALE GIRL, MINUTE, OTHER
-- IDs 006–027. **005 ist reserviert** (SUBJECT 005 = der Sleepwalker, Folge 5).
+- IDs 006–027. **005 ist reserviert** (SUBJECT 005 = THE OUTCAST, Folge 5).
 - Die Nutzer-Designs STRAWMAN, WHISPER und PALE GIRL sind jetzt 006, 023 und 025 (Zeichnungen unverändert). HOLLOW = FACELESS, WRAITH = ANTLER, GRIN = SMILER.
 - **Gegenstands-Kategorien:**
   - Observation: Nachtsichtkamera, Wärmescanner, Sofortbildkamera, Fernglas, Ortungsgerät
