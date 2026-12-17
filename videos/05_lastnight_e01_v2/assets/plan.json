@@ -4,12 +4,12 @@
   "monster": "faceless",
   "item": "tracker",
   "decisions": {
-   "e1_lure": "A"
+   "e1_lure": "B"
   }
  },
- "ending": "FAILED",
- "reason": "Du bist dem Köder gefolgt: du folgst der stimme.",
- "total": 72.2,
+ "ending": "SUCCESS",
+ "reason": "Schwäche entdeckt (Er muss jeder Stimme folgen, die er hört – auch einer Aufnahme.) und mit ORTUNGSGERÄT genutzt.",
+ "total": 126.0,
  "beats": [
   {
    "id": "corridor_317",
@@ -116,40 +116,147 @@
    ]
   },
   {
-   "id": "follow_lure",
+   "id": "see_through_lure",
    "phase": "SURVIVAL",
    "loc": "fog_forest",
+   "item_use": "Punkt und Stimme kommen von derselben Seite",
    "t": [
     53.8,
-    57.9
+    58.0
    ]
   },
   {
-   "id": "caught",
+   "id": "ranger_house",
    "phase": "SURVIVAL",
-   "loc": "fog_forest",
+   "loc": "ranger",
    "t": [
-    57.9,
-    63.5
+    58.0,
+    60.5
+   ]
+  },
+  {
+   "id": "hidden_box",
+   "phase": "SURVIVAL",
+   "loc": "ranger",
+   "item_use": "piept über dem versteckten Fach",
+   "t": [
+    60.5,
+    66.9
+   ]
+  },
+  {
+   "id": "logbook",
+   "phase": "SURVIVAL",
+   "loc": "ranger",
+   "clue": "Schwäche: folgt jeder Stimme; 03:17",
+   "t": [
+    66.9,
+    74.0
+   ]
+  },
+  {
+   "id": "map_zone",
+   "phase": "SECRET",
+   "loc": "ranger",
+   "clue": "ZONE 03:17 – DO NOT ENTER; Ausbruch war geplant",
+   "t": [
+    74.0,
+    78.9
+   ]
+  },
+  {
+   "id": "at_the_door",
+   "phase": "HUNT",
+   "loc": "ranger",
+   "item_use": "Punkt steht an der Tür",
+   "t": [
+    78.9,
+    83.1
+   ]
+  },
+  {
+   "id": "chase",
+   "phase": "HUNT",
+   "loc": "hut",
+   "t": [
+    83.1,
+    85.25
+   ]
+  },
+  {
+   "id": "hut_locked",
+   "phase": "HUNT",
+   "loc": "hut",
+   "t": [
+    85.25,
+    88.35
+   ]
+  },
+  {
+   "id": "shortcut",
+   "phase": "HUNT",
+   "loc": "fallen_tree",
+   "t": [
+    88.35,
+    92.25
+   ]
+  },
+  {
+   "id": "lake_plan",
+   "phase": "FINAL",
+   "loc": "lake",
+   "t": [
+    92.25,
+    95.85
+   ]
+  },
+  {
+   "id": "trap",
+   "phase": "FINAL",
+   "loc": "lake",
+   "item_use": "Punkt zeigt, wann er auf dem Steg ist",
+   "t": [
+    95.85,
+    108.25
+   ]
+  },
+  {
+   "id": "jetty_breaks",
+   "phase": "FINAL",
+   "loc": "lake",
+   "t": [
+    108.25,
+    112.15
    ]
   },
   {
    "id": "ending",
    "phase": "END",
-   "loc": "fog_forest",
-   "ending": "FAILED",
+   "loc": "lake",
+   "ending": "SUCCESS",
    "t": [
-    63.5,
-    68.6
+    112.15,
+    115.7
+   ]
+  },
+  {
+   "id": "another_subject",
+   "phase": "END",
+   "loc": "lake",
+   "item_use": "neuer Punkt: ANOTHER SUBJECT IS AWAKE",
+   "clue": "neuer Punkt beim Turm",
+   "t": [
+    115.7,
+    120.55
    ]
   },
   {
    "id": "vote",
    "phase": "END",
-   "loc": "fog_forest",
+   "loc": "lake",
    "t": [
-    68.6,
-    72.2
+    120.55,
+    126.0
    ]
   }
  ],
@@ -196,24 +303,24 @@
     48.6
    ],
    [
-    92.0,
-    96.25,
+    26.2,
+    52.85,
     53.8
    ],
    [
-    96.4,
-    99.35,
-    59.5
+    52.85,
+    71.6,
+    83.1
    ],
    [
-    99.4,
-    104.35,
-    63.5
+    71.6,
+    81.85,
+    103.85
    ],
    [
-    104.4,
-    107.3,
-    68.6
+    81.85,
+    91.7,
+    115.7
    ]
   ],
   "take1": [
@@ -247,13 +354,16 @@
     "call"
    ],
    [
-    0.2,
-    1.05,
-    58.25,
-    "whisper"
+    4.25,
+    6.7,
+    80.6,
+    "door"
    ]
   ],
-  "tape": []
+  "tape": [
+   102.0,
+   102.95
+  ]
  },
  "sfx": [
   [
@@ -353,35 +463,155 @@
    ""
   ],
   [
-   "sfx_bush.mp3",
+   "sfx_run.mp3",
    0,
-   null,
-   55.0,
+   1.2,
+   56.9,
+   -3,
+   ",afade=t=out:st=0.9:d=0.3"
+  ],
+  [
+   "sfx_run.mp3",
+   1.2,
+   3.0,
+   58.0,
+   -4,
+   ",afade=t=out:st=1.4:d=0.4"
+  ],
+  [
+   "sfx_door.mp3",
    0,
+   1.5,
+   59.4,
+   -2,
+   ""
+  ],
+  [
+   "sfx_rattle.mp3",
+   0,
+   3.0,
+   80.45,
+   2,
    ""
   ],
   [
    "sfx_faceless.mp3",
    0,
+   1.2,
+   82.0,
+   -2,
+   ""
+  ],
+  [
+   "sfx_exit.mp3",
+   0,
+   0.8,
+   83.05,
+   -6,
+   ""
+  ],
+  [
+   "sfx_run.mp3",
+   0,
+   2.2,
+   83.1,
+   -2,
+   ""
+  ],
+  [
+   "sfx_faceless.mp3",
+   0,
+   1.2,
+   84.2,
+   0,
+   ""
+  ],
+  [
+   "sfx_rattle.mp3",
+   0,
+   1.0,
+   85.84,
+   0,
+   ""
+  ],
+  [
+   "sfx_run.mp3",
+   0,
+   2.7,
+   88.35,
+   -3,
+   ""
+  ],
+  [
+   "sfx_faceless.mp3",
+   0,
+   1.5,
+   91.0,
+   0,
+   ""
+  ],
+  [
+   "sfx_tape.mp3",
+   0,
+   1.0,
+   96.56,
+   0,
+   ""
+  ],
+  [
+   "sfx_tape.mp3",
+   1.2,
+   3.0,
+   99.59,
+   0,
+   ""
+  ],
+  [
+   "vo_story.mp3",
+   67.05,
+   67.8,
+   102.0,
+   -1,
+   ",highpass=f=500,lowpass=f=3200,aecho=0.8:0.5:60:0.35"
+  ],
+  [
+   "vo_story.mp3",
+   67.05,
+   67.8,
+   102.95,
+   -1,
+   ",highpass=f=500,lowpass=f=3200,aecho=0.8:0.5:60:0.35"
+  ],
+  [
+   "sfx_faceless.mp3",
+   0,
    2.5,
-   59.95,
+   105.4,
+   -2,
+   ""
+  ],
+  [
+   "sfx_jetty.mp3",
+   0,
+   null,
+   108.64,
    4,
    ""
   ],
   [
-   "sfx_sting4.mp3",
+   "sfx_sting1.mp3",
    0,
    null,
-   61.61,
-   2,
+   112.55,
+   -6,
    ""
   ],
   [
-   "sfx_sting3.mp3",
+   "sfx_sting2.mp3",
    0,
    null,
-   63.6,
-   -4,
+   118.6,
+   -2,
    ""
   ],
   [
@@ -394,11 +624,11 @@
   ],
   [
    "vo_mother.mp3",
-   0.2,
-   1.05,
-   58.25,
+   4.25,
+   6.7,
+   80.6,
    3,
-   ",asetrate=48000*0.9,aresample=48000,aecho=0.8:0.6:40:0.4"
+   ",lowpass=f=1800,asetrate=48000*0.94,aresample=48000"
   ]
  ],
  "forest_from": 31.4
