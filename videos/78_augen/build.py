@@ -9,13 +9,48 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../../branding/strich"))
 from strich import *  # noqa
 import strich as _st
-_st.LW = 28  # Feedback Video 59 + 78: noch dickere Striche bei den Figuren
+_st.LW = 28  # Feedback Video 59 + 78: dickere SCHWARZE Striche (weiße Figuren s. stick())
 _stick_orig = _st.stick
 
 
 def stick(*a, **k):
-    o = re.sub(r'(<circle cx="0" cy="-418" r="58"[^>]*?)stroke-width="(7|11)"', r'\1stroke-width="16"', _stick_orig(*a, **k))
-    return re.sub(r'<circle cx="(-?\d+)" cy="(-?\d+)" r="7" fill=', r'<circle cx="\1" cy="\2" r="13" fill=', o)   # Feedback 78: dickere Gelenke
+    """Feedback 78 v2: nur SCHWARZE Striche dicker (LW 28, Kopf-Kontur 16); weiße Figuren (dunkle Szenen) bleiben bei LW 19."""
+    white = k.get("white", False)
+    _st.LW = 19 if white else 28
+    o = _stick_orig(*a, **k)
+    _st.LW = 28
+    if white:
+        return o
+    o = re.sub(r'(<circle cx="0" cy="-418" r="58"[^>]*?)stroke-width="(7|11)"', r'\1stroke-width="16"', o)
+    return re.sub(r'<circle cx="(-?\d+)" cy="(-?\d+)" r="7" fill=', r'<circle cx="\1" cy="\2" r="13" fill=', o)
+
+
+_face_orig = _st.face
+
+
+def _face_new(mood, cx=0, cy=0, col=INK, k=1.0):
+    """Feedback 78 v2: andere Augen – große weiße Augen mit schwarzer Pupille + Glanzpunkt statt Punkt-Augen."""
+    o = _face_orig(mood, cx, cy, col, k)
+    if mood in ("laugh", "smug", "dumb"):
+        return o
+    ex = 19 * k; ey = cy - 8 * k
+    if mood == "shock":
+        o = o.split("<ellipse", 1)[1]; o = "<ellipse" + o
+        rx, ry, pr = 13 * k, 15 * k, 4 * k
+    else:
+        dots = f'<circle cx="{cx-ex}" cy="{ey}" r="{5.5*k}" fill="{col}"/><circle cx="{cx+ex}" cy="{ey}" r="{5.5*k}" fill="{col}"/>'
+        o = o.replace(dots, "", 1)
+        rx, ry, pr = 11 * k, 14 * k, 6.5 * k
+    dy = 3 * k if mood == "sad" else 0
+    eyes = "".join(f'<ellipse cx="{cx+s*ex:.1f}" cy="{ey:.1f}" rx="{rx:.1f}" ry="{ry:.1f}" fill="#ffffff" stroke="{col}" stroke-width="{3.5*k:.1f}"/>'
+                   f'<circle cx="{cx+s*ex+2*k:.1f}" cy="{ey+2*k+dy:.1f}" r="{pr:.1f}" fill="{col}"/><circle cx="{cx+s*ex+4*k:.1f}" cy="{ey-1*k+dy:.1f}" r="{1.8*k:.1f}" fill="#ffffff"/>' for s in (-1, 1))
+    if mood == "sad":
+        eyes += "".join(f'<path d="M {cx+s*ex-12*k:.1f} {ey-16*k-(s*4*k):.1f} L {cx+s*ex+12*k:.1f} {ey-16*k+(s*4*k):.1f}" stroke="{col}" stroke-width="{3.5*k:.1f}" stroke-linecap="round"/>' for s in (-1, 1))
+    return eyes + o
+
+
+_st.face = _face_new
+face = _face_new
 
 
 
