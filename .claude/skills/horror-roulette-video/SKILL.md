@@ -23,11 +23,12 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 |---|---|
 | Seitenverhältnis | 9:16, 1080×1920 rendern (Referenzen: 576×1024), 30 fps |
 | Gesamtlänge | `[FB]` **70–90 s** (Vorgabe des Nutzers, gilt vor der Analyse). Referenzen liefen 2:37–3:08; nie unter 1 min (Creator Rewards). Bei 70–90 s: ca. 160–180 Wörter Sprechertext, 4 s Intro, 1–2 s Halten am Schluss. |
-| Aufteilung | ca. 4 s Roulette-Intro → ca. 2,5–3 min Geschichte → Schluss abrupt im Höhepunkt |
+| Aufteilung | `[FB]` ca. **8 s Roulette-Intro** → Geschichte → Schluss abrupt im Höhepunkt |
+| Sprache | `[FB]` **Komplett Deutsch**: Stimme, Untertitel und jeder Text im Bild (HUD, Schilder, Handy, Warnung, Zellen-Schilder). Nur Eigennamen der Legenden bleiben (Kuchisake-onna, Hachishakusama). |
 | Ton | durchgehend Ton, keine Stille über 0,8 s bis zum Ende (Referenzen: keine einzige Stille vor der Endkarte). Lautheit ca. −11 bis −13 dB Mittelwert. |
 | Faceless | Kein echtes Gesicht. Eine gezeichnete Spielfigur steht für „du“. |
 
-## 2. Einstieg: das Roulette (Sekunde 0–4)
+## 2. Einstieg: das Roulette (Sekunde 0–8) `[FB]` länger als im Original
 
 Der Einstieg ist in allen 3 Referenzen identisch und ist das Wiedererkennungsmerkmal der Serie:
 
@@ -35,13 +36,15 @@ Der Einstieg ist in allen 3 Referenzen identisch und ist das Wiedererkennungsmer
 2. Die Fahrt **bremst ab wie ein Glücksrad**, kurz vorbeiziehen am „sicheren“ Feld, dann bleibt sie auf der Kreatur des Tages stehen.
 3. **2,5–3,9 s:** Spot geht an, Kamera zoomt auf die Zelle, großer roter Name + weiße Unterzeile unten („TEKE TEKE – JAPANESE URBAN LEGEND“, „AKA MANTO – THE RED CLOAK“, „EL SILBÓN – THE WHISTLER“).
 4. **Dauerhafte Kopfzeile** im Intro: Serientitel (weiß + rot) und kleine Frage darunter („WHO IS IT TONIGHT?“).
-5. **Ab 3,9 s:** Harter Schnitt/Abblende in die Geschichte, erster Satz immer **„You wake up …“** / „Du wachst auf …“.
+5. **Ab 3,9 s:** Harter Schnitt/Abblende in die Geschichte, erster Satz immer **„Du wachst … auf“**.
+
+`[FB]` **Verlängertes Intro (8 s):** 0–1,5 s Titel + Halle; 1,5–4,5 s Glücksrad fährt an 8–10 Zellen vorbei (Monster gut erkennbar, Namensschilder lesbar); 4,5–5,6 s fast-Stopp auf „LEER – NUR EIN TRAUM“ (Täuschung); 5,6–6,3 s rutscht eine Zelle weiter auf die Kreatur; 6,3 s Spot + Boom; 6,6–8 s Name groß in Rot, Unterzeile; ab 8 s Geschichte.
 
 Warum es funktioniert: Der Zuschauer erkennt die Serie in 1 Sekunde, das Glücksrad erzeugt sofort Neugier („wer ist es heute?“), und die Kreatur ist **gezeigt, aber noch nicht erklärt**, sodass man bis zum Auftauchen dranbleibt.
 
 `[FB]` Optik so nah wie möglich am Original (Halle, Zellen, Warnstreifen, Spots, Namenskarte, flacher 2D-Stil, Strichfigur, HUD), nur Namen/Figur/Logo eigen.
 
-Festgelegt mit Video 02: Serientitel **„DREAD DRAW“** (weiß + rot), Unterzeile „WHO COMES FOR YOU TONIGHT?“. Spielfigur: runder weißer Kopf, dicke schwarze Kontur, zerzauste schwarze Haare, senfgelber Hoodie mit Kordeln, dunkle Hose. Erzählsprache Englisch.
+Festgelegt mit Video 02: Serientitel `[FB]` deutsch **„GRUSEL ZIEHUNG“** (weiß + rot), Unterzeile „WER HOLT DICH HEUTE NACHT?“. Gefahrenstufen „GEFAHR: EXTREM / HOCH / SCHWER“, leere Zelle „LEER – NUR EIN TRAUM“. Spielfigur: runder weißer Kopf, dicke schwarze Kontur, zerzauste schwarze Haare, senfgelber Hoodie mit Kordeln, dunkle Hose. Erzählsprache Deutsch `[FB]`.
 
 Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **Nicht** den Namen „Nightmare Roulette“, die Figur oder das Layout des Referenz-Accounts 1:1 übernehmen, sonst drohen Reupload-/Originalitätsprobleme und keine Rewards. Struktur übernehmen, Look eigen.
 
@@ -107,7 +110,8 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 - **Vorlage:** `videos/02_kuchisake/` kopieren. `build.py` erzeugt `index.html` (HyperFrames): Szenen als Inline-SVG, Bewegung per GSAP, alle Zeiten aus `assets/words.json`. `mix.sh` mischt den Ton mit FFmpeg.
 - **Blender wird nicht gebraucht:** Der Stil ist flach 2D, SVG in HyperFrames reicht und ist schneller zu ändern. Blender nur, wenn echte 3D-Kamerafahrten durch Räume gewünscht sind.
-- **Stimme:** ElevenLabs `eleven_v4`, Stimme „Mike/Stillwater – Deep Calm Narration“ (voice_id `PovLkSo8643uWB3D1H0S`). Erste Zeile mit `[calm, quiet, slow horror narration]`, letzte Zeile der Kreatur mit `[whispering]`. ~170 Wörter ≈ 75 s.
+- **Stimme:** ElevenLabs `eleven_v4`, deutsche Stimme „Viktor – Audiobook Narrator“ (voice_id `UWIS1FSyElVr3TaO2JYD`, tief, Thriller). Erste Zeile mit `[ruhig, leise, langsame Horror-Erzählung]`, letzte Zeile der Kreatur mit `[flüsternd]`. ~165 deutsche Wörter ≈ 75–80 s. (Englische Fassung: „Mike/Stillwater“, `PovLkSo8643uWB3D1H0S`.)
+- **Zeitplan aus der Sprache:** `build.py` richtet alle Szenen an Satzanfängen der Transkription aus (Satz-für-Satz-Zuordnung). Neues Skript daher mit gleicher Satzzahl pro Zeile wie das Vorlage-Skript schreiben oder die Szenenliste neu setzen.
 - **Wortzeiten:** ElevenLabs-Transkription (`eleven_scribe_v1`) des gewählten Takes, Download `words.json`. Untertitel und Schnitte daran ausrichten.
 - **Soundeffekte:** ElevenLabs `eleven_text_to_sound_v3`: Atmo-Loop (30 s), Lichtflackern + Klonk, langsame Absätze, Schock-Stinger, Roulette-Ticken + Spot-Boom. Varianten nach Lautstärkeverlauf auswählen.
 - **Netz:** cdn.jsdelivr.net ist gesperrt → GSAP und Schriften (Montserrat 800/900, Special Elite) lokal in `assets/` (über npm geholt).
@@ -116,7 +120,8 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 9. Checkliste vor dem Export
 
-- [ ] Roulette-Intro ≤ 4 s, Kreatur + Name + Unterzeile sichtbar, „You wake up“ bei ca. 4 s
+- [ ] Roulette-Intro ca. 8 s mit Fast-Stopp auf „Nur ein Traum“, Kreatur + Name + Unterzeile sichtbar, „Du wachst … auf“ bei ca. 8 s `[FB]`
+- [ ] Alles auf Deutsch: Stimme, Untertitel, HUD, Schilder, Handy, Warnung `[FB]`
 - [ ] Länge 70–90 s `[FB]`
 - [ ] Regel/Warnung bis spätestens 30 % der Laufzeit, Auflösung der Regel am Ende
 - [ ] Mindestens 4 Spikes, jeder stärker; falsche Entwarnung vor dem Finale
@@ -132,10 +137,11 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
 
+- 2026-12-17 – Feedback zu Video 02: "Mache den Anfang mit den Monstern länger und ändere das Video komplett auf Deutsch" → Regel geändert: Abschnitt 1 (Aufteilung 8 s Intro, Sprache Deutsch), Abschnitt 2 (Ablauf verlängertes Intro, deutscher Serientitel), 8b (deutsche Stimme), Checkliste.
+
 - 2026-12-17 – Feedback: „Video 70–90 Sekunden, Visuals sehr nah am Original, Thema/Skript ähnlich“ → Regel geändert: Abschnitt 1 Länge 70–90 s, Abschnitt 2 Optik nah am Original + festgelegte Marke, Abschnitt 8b Produktion ergänzt. Video 02 (Kuchisake-onna, 82 s) gebaut.
 - 2026-12-17 – Regelwerk aus 3 Referenzvideos angelegt (Teke Teke / Bahnsteig, Aka Manto / Schultoilette, El Silbón / Feld). Noch kein Nutzer-Feedback.
 
 ## Offene Punkte (beim ersten Video klären)
 
-- Sprache: vorläufig Englisch (Nutzer hat noch nicht entschieden)
-- Serientitel „DREAD DRAW“ und Figur sind ein Vorschlag, bis der Nutzer zustimmt
+- Serientitel „GRUSEL ZIEHUNG“ und Figur sind ein Vorschlag, bis der Nutzer zustimmt

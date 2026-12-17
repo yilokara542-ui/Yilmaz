@@ -12,15 +12,40 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 W, H = 1080, 1920
-VO = 4.2            # voiceover starts after the roulette intro
-TOTAL = 82.4        # film length in seconds
+VO = 8.0            # voiceover starts after the (extended) roulette intro
+VO_FILE = "vo_de_take1.mp3"
 
-words = [w for w in json.load(open(HERE / "assets/words.json"))["words"]
-         if w.get("type") == "word" and not w["text"].startswith("[")]
+
+def load_words(name):
+    return [w for w in json.load(open(HERE / "assets" / name))["words"]
+            if w.get("type") == "word" and not w["text"].startswith("[")]
+
+
+def sentence_starts(ws):
+    """start time of every sentence (a word ending in . or ? but not in an ellipsis)"""
+    out, new = [], True
+    for w in ws:
+        if new:
+            out.append(w["start"])
+        t = w["text"].rstrip('"“”')
+        new = t.endswith((".", "?")) and not t.endswith(("...", "…"))
+    return out
+
+
+words_en = load_words("words_en.json")   # the shots were timed on the English take
+words = load_words("words_de.json")      # the film plays the German take
+_a, _b = sentence_starts(words_en), sentence_starts(words)
+assert len(_a) == len(_b), (len(_a), len(_b))
+ANCH = list(zip(_a, _b)) + [(words_en[-1]["end"], words[-1]["end"])]
+TOTAL = round(VO + words[-1]["end"] + 1.9, 2)   # hold the last frame ~1.5 s, then black
 
 
 def v(t):
-    """voiceover time -> film time"""
+    """English-take time -> film time on the German take (piecewise linear per sentence)"""
+    for (a0, b0), (a1, b1) in zip(ANCH, ANCH[1:]):
+        if t <= a1 or (a1, b1) == ANCH[-1]:
+            m = b0 + (t - a0) * (b1 - b0) / max(1e-6, a1 - a0)
+            return round(m + VO, 3)
     return round(t + VO, 3)
 
 
@@ -341,8 +366,8 @@ def stop_sign():
     o.append('<rect x="190" y="420" width="700" height="980" rx="30" fill="#c9ced8" stroke="#111" stroke-width="10"/>')
     o.append('<circle cx="540" cy="600" r="120" fill="#1d3f8a" stroke="#111" stroke-width="8"/>'
              '<text x="540" y="648" font-family="Montserrat" font-weight="900" font-size="130" text-anchor="middle" fill="#fff">9</text>')
-    o.append('<text x="540" y="800" font-family="Montserrat" font-weight="900" font-size="56" text-anchor="middle" fill="#1a1d26">ROUTE 9</text>')
-    rows = [("22:40", "#1a1d26"), ("23:10", "#1a1d26"), ("23:40", "#1a1d26"), ("LAST BUS", RED)]
+    o.append('<text x="540" y="800" font-family="Montserrat" font-weight="900" font-size="56" text-anchor="middle" fill="#1a1d26">LINIE 9</text>')
+    rows = [("22:40", "#1a1d26"), ("23:10", "#1a1d26"), ("23:40", "#1a1d26"), ("LETZTER BUS", RED)]
     for k, (t, c) in enumerate(rows):
         y = 930 + k * 100
         o.append(f'<rect x="260" y="{y-62}" width="560" height="80" rx="10" fill="#e4e7ee"/>')
@@ -358,11 +383,11 @@ def phone(prefix, pct="2%", time="23:58"):
     o.append(f'<g id="{prefix}scr"><rect x="280" y="392" width="540" height="1156" rx="58" fill="#1d4fd6"/>'
              '<rect x="280" y="392" width="540" height="1156" rx="58" fill="#0a1a55" opacity=".45"/>'
              f'<text x="550" y="720" font-family="Montserrat" font-weight="800" font-size="150" text-anchor="middle" fill="#fff">{time}</text>'
-             '<text x="550" y="790" font-family="Montserrat" font-weight="800" font-size="34" text-anchor="middle" fill="#dfe6ff">Thursday 17 December</text>'
+             '<text x="550" y="790" font-family="Montserrat" font-weight="800" font-size="34" text-anchor="middle" fill="#dfe6ff">Donnerstag, 17. Dezember</text>'
              f'<g id="{prefix}bat"><rect x="690" y="430" width="70" height="34" rx="8" fill="none" stroke="{RED}" stroke-width="5"/>'
              f'<rect x="760" y="440" width="7" height="14" fill="{RED}"/><rect x="696" y="436" width="8" height="22" fill="{RED}"/>'
              f'<text x="672" y="460" font-family="Montserrat" font-weight="900" font-size="30" text-anchor="end" fill="{RED}">{pct}</text></g>'
-             '<text x="550" y="1460" font-family="Montserrat" font-weight="800" font-size="28" text-anchor="middle" fill="#dfe6ff" opacity=".7">No service</text></g>')
+             '<text x="550" y="1460" font-family="Montserrat" font-weight="800" font-size="28" text-anchor="middle" fill="#dfe6ff" opacity=".7">Kein Netz</text></g>')
     # hand
     o.append('<path d="M180,1900 C170,1500 220,1300 290,1250 L330,1600 C360,1700 420,1760 520,1780 L640,1920z" fill="#1b1e27"/>')
     o.append('<path d="M850,1100 C930,1110 960,1180 930,1240 C900,1300 860,1300 840,1280z M850,1300 C930,1310 950,1380 920,1430 L850,1440z" fill="#1b1e27"/>')
@@ -385,16 +410,16 @@ def glass(prefix, reveal=False):
     o.append('<rect x="60" y="120" width="960" height="1680" fill="url(#glass)" stroke="#3b4656" stroke-width="18"/>')
     o.append(scratch_lines(rnd, 80, 140, 920, 1640, 60, 2, .25))
     o.append(f'<g id="{prefix}t1" font-family="Special Elite" font-size="90" fill="#eef4f8" text-anchor="middle" opacity=".92">'
-             '<text x="540" y="560">IF SHE ASKS,</text></g>')
+             '<text x="540" y="560">WENN SIE FRAGT,</text></g>')
     o.append(f'<g id="{prefix}t2" font-family="Special Elite" font-size="90" fill="#eef4f8" text-anchor="middle" opacity=".92">'
-             '<text x="540" y="700">DON\'T SAY NO</text></g>')
+             '<text x="540" y="700">SAG NICHT NEIN</text></g>')
     # scraped area
     o.append(f'<g id="{prefix}scr">' + scratch_lines(random.Random(5), 140, 860, 800, 420, 140, 9, .55) + '</g>')
     if reveal:
         o.append(f'<g id="{prefix}r1" font-family="Special Elite" font-size="110" fill="#ffffff" text-anchor="middle" opacity="0">'
-                 '<text x="540" y="1010">DON\'T SAY</text></g>')
+                 '<text x="540" y="1010">SAG AUCH</text></g>')
         o.append(f'<g id="{prefix}r2" font-family="Special Elite" font-size="124" fill="{RED}" text-anchor="middle" opacity="0">'
-                 '<text x="540" y="1170">YES EITHER</text></g>')
+                 '<text x="540" y="1170">NICHT JA</text></g>')
     o.append(f'<ellipse id="{prefix}torch" cx="540" cy="640" rx="620" ry="620" fill="url(#torch)"/>')
     o.append(VIGN)
     return "".join(o)
@@ -486,18 +511,19 @@ def creature(kind):
     return ""
 
 
-CAPSULES = [
-    ("rake", "THE RAKE", "THREAT: SEVERE", "#ff7a1a"),
-    ("hachi", "HACHISHAKUSAMA", "THREAT: EXTREME", RED),
-    ("kune", "KUNEKUNE", "THREAT: HIGH", "#9a5cff"),
-    ("empty", "EMPTY", "JUST A DREAM", "#f2c230"),
-    ("ko", "KUCHISAKE-ONNA", "THREAT: EXTREME", RED),
-    ("shadow", "SHADOW MAN", "THREAT: HIGH", "#9a5cff"),
-    ("empty", "EMPTY", "JUST A DREAM", "#f2c230"),
-    ("hachi", "HACHISHAKUSAMA", "THREAT: EXTREME", RED),
-]
+_C = {
+    "rake": ("rake", "DER RAKE", "GEFAHR: SCHWER", "#ff7a1a"),
+    "hachi": ("hachi", "HACHISHAKUSAMA", "GEFAHR: EXTREM", RED),
+    "kune": ("kune", "KUNEKUNE", "GEFAHR: HOCH", "#9a5cff"),
+    "shadow": ("shadow", "SCHATTENMANN", "GEFAHR: HOCH", "#9a5cff"),
+    "empty": ("empty", "LEER", "NUR EIN TRAUM", "#f2c230"),
+    "ko": ("ko", "KUCHISAKE-ONNA", "GEFAHR: EXTREM", RED),
+}
+CAPSULES = [_C[k] for k in ("rake", "hachi", "kune", "shadow", "empty", "hachi", "rake",
+                            "shadow", "empty", "ko", "kune", "hachi")]
 CAP_W = 420           # spacing between capsule centres
-CAP_TARGET = 4        # Kuchisake-onna
+CAP_EMPTY = 8         # the wheel nearly stops here ("just a dream")
+CAP_TARGET = 9        # Kuchisake-onna
 
 
 def capsule(i, kind, label, threat, col):
@@ -532,29 +558,36 @@ def intro():
     # mirrored reflection of the strip on the floor
     refl = f'<g transform="translate(0,2940) scale(1,-1)" opacity=".12"><use href="#strip"/></g>'
     title = ('<g id="ititle" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             '<text x="540" y="170" font-size="104" fill="#fff">DREAD <tspan fill="#ff2a2a">DRAW</tspan></text>'
-             '<text x="540" y="232" font-size="34" fill="#c8ccd6" letter-spacing="6">WHO COMES FOR YOU TONIGHT?</text></g>')
+             '<text x="540" y="170" font-size="94" fill="#fff">GRUSEL <tspan fill="#ff2a2a">ZIEHUNG</tspan></text>'
+             '<text x="540" y="232" font-size="34" fill="#c8ccd6" letter-spacing="5">WER HOLT DICH HEUTE NACHT?</text></g>')
     dim = '<rect id="idim" width="1080" height="1920" fill="#000" opacity="0"/>'
     spot = (f'<g id="ispot" opacity="0"><path d="M470,0 L610,0 L760,1480 L320,1480z" fill="#fff" opacity=".18"/>'
             f'<ellipse cx="540" cy="1480" rx="260" ry="50" fill="#fff" opacity=".25"/></g>')
     name = ('<g id="iname" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
             f'<text x="540" y="1690" font-size="96" fill="{RED}" stroke="#000" stroke-width="4" paint-order="stroke">KUCHISAKE-ONNA</text>'
-            '<text x="540" y="1760" font-size="40" fill="#fff" letter-spacing="4">THE SLIT-MOUTHED WOMAN</text></g>')
+            '<text x="540" y="1760" font-size="40" fill="#fff" letter-spacing="3">DIE FRAU MIT DEM SCHLITZMUND</text></g>')
     inner = hall + f'<g id="stripwrap">{strip}{refl}</g>' + dim + spot + VIGN + title
-    sid = scene(0, 4.2, inner, cam=None, bg="#0b0d13")
-    # wheel: start with capsule 0 centred, decelerate onto the target
-    x_start = 540 - (0 * CAP_W + 210)
-    x_end = 540 - (CAP_TARGET * CAP_W + 210)
-    tween(0.0, "#stripwrap", 2.55, ease="power3.out", frm={"x": x_start + 2 * CAP_W}, x=x_end)
-    # put the dim layer above the other capsules but below the target via spotlight
-    at(2.62, "#idim", opacity=0.45)
-    at(2.62, "#ispot", opacity=1)
-    flicker("#ispot", 2.62, [(0.05, 0.2), (0.1, 1), (0.16, 0.5), (0.2, 1)])
-    tween(2.62, f"#{sid}c", 1.4, ease="power2.inOut", frm={"scale": 1, "y": 0}, scale=1.32, y=-120)
-    scenes.append(f'<div id="inamec" class="clip" data-start="2.8" data-duration="1.4" data-track-index="2">{svg(name)}</div>')
-    tween(2.85, "#iname", 0.25, frm={"opacity": 0, "scale": 1.3, "svgOrigin": "540 1700"}, opacity=1, scale=1)
-    tween(3.85, "#inamec", 0.35, ease="none", opacity=0)
-    tween(3.85, f"#{sid}", 0.35, ease="none", opacity=0)
+    pointer = f'<path d="M540,1488 l-26,40 h52z" fill="{RED}" stroke="#000" stroke-width="4"/>'
+    inner += pointer
+    sid = scene(0, VO, inner, cam=None, bg="#0b0d13")
+
+    def xo(i):
+        return 540 - (i * CAP_W + 210)
+    # 0-1.2 s: title, hall creeps; 1.2-5.0 s: wheel spins and slows; nearly stops on "just a dream";
+    # 5.6 s: one more click onto the creature; 6.25 s: spotlight + boom
+    at(0, "#stripwrap", x=xo(0) + 40)
+    tween(0, "#stripwrap", 1.2, ease="sine.in", x=xo(0) - 140)
+    tween(1.2, "#stripwrap", 3.8, ease="power3.out", x=xo(CAP_EMPTY) + 60)
+    tween(5.0, "#stripwrap", 0.6, ease="sine.inOut", x=xo(CAP_EMPTY) - 40)
+    tween(5.6, "#stripwrap", 0.6, ease="back.out(1.6)", x=xo(CAP_TARGET))
+    at(6.25, "#idim", opacity=0.45)
+    at(6.25, "#ispot", opacity=1)
+    flicker("#ispot", 6.25, [(0.05, 0.2), (0.1, 1), (0.16, 0.5), (0.2, 1)])
+    tween(6.25, f"#{sid}c", 1.5, ease="power2.inOut", frm={"scale": 1, "y": 0}, scale=1.32, y=-120)
+    scenes.append(f'<div id="inamec" class="clip" data-start="6.45" data-duration="{VO - 6.45}" data-track-index="2">{svg(name)}</div>')
+    tween(6.5, "#iname", 0.25, frm={"opacity": 0, "scale": 1.3, "svgOrigin": "540 1700"}, opacity=1, scale=1)
+    tween(VO - 0.35, "#inamec", 0.35, ease="none", opacity=0)
+    tween(VO - 0.35, f"#{sid}", 0.35, ease="none", opacity=0)
     return sid
 
 
@@ -563,7 +596,7 @@ def hud():
     vals = [(v(4.0), "6/6"), (v(25.84), "5/6"), (v(37.64), "4/6"), (v(47.32), "3/6"),
             (v(52.52), "2/6"), (v(53.28), "1/6"), (v(54.2), "0/6")]
     html = [f'<div id="hud" class="clip" data-start="{v(4.0)}" data-duration="{round(TOTAL - v(4.0) - 0.4, 3)}" data-track-index="3">'
-            '<div class="hl">ROUTE 9 · <span id="clkA">23:58</span><span id="clkB" style="display:none">23:59</span></div><div class="hr" id="hr">LIGHTS ']
+            '<div class="hl">LINIE 9 · <span id="clkA">23:58</span><span id="clkB" style="display:none">23:59</span></div><div class="hr" id="hr">LICHTER ']
     for k, (t, val) in enumerate(vals):
         html.append(f'<span class="hv" id="hv{k}">{val}</span>')
     html.append('</div><div class="rec"><span class="dot"></span>REC</div></div>')
@@ -577,9 +610,9 @@ def hud():
     return "".join(html)
 
 
-HIGHLIGHT = set("""bus stop empty streetlights percent buses cars scratched glass no scraped last flickers out five
-footsteps heels click four third red coat mask move blink three second dies two one darkness stop gone cold hand
-close smile ears read yes pretty""".split())
+HIGHLIGHT = set("""bushaltestelle leer laternen mitternacht prozent bus auto glas geritzt nein weggekratzt letzte
+flackert aus fünf schritte langsam absätze klack vier dritten frau roter maske bewegt blinzelst drei zweiten
+handy zwei eins dunkelheit hören atmest weg kalte schulter nah rutscht lächeln ohren lesen ja hübsch""".split())
 
 
 def captions():
@@ -604,7 +637,7 @@ def captions():
         parts = []
         for w in g:
             t = w["text"].upper().replace('"', "")
-            key = w["text"].lower().strip('".,?!').replace("...", "")
+            key = w["text"].lower().replace("...", "").strip('".,?!:\u201c\u201d\u2026')
             if (not red_done) and key in HIGHLIGHT:
                 parts.append(f'<span class="r">{t}</span>'); red_done = True
             else:
@@ -771,8 +804,8 @@ def main():
     hud_html = hud()
     cap_html = captions()
     # REC dot blink
-    for k in range(int((TOTAL - 8.2) / 0.6)):
-        at(8.2 + k * 0.6, "#hud .dot", opacity=0.15 if k % 2 else 1)
+    for k in range(int((TOTAL - v(4.0)) / 0.6)):
+        at(v(4.0) + k * 0.6, "#hud .dot", opacity=0.15 if k % 2 else 1)
     html = f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
 <head>
@@ -804,5 +837,54 @@ tl.seek(0);
     print("scenes", len(scenes), "tweens", len(tl), "bytes", len(html))
 
 
+def mix():
+    """assets/mix.m4a: voice + ambience + effects, cue times from the same v() map as the pictures."""
+    import subprocess
+    ms = lambda t: int(round(t * 1000))
+    cues = [  # (file, trim_start, trim_end, gain_dB, film_time)
+        ("sfx_roulette4.mp3", 0.5, 10, 2, 0.0),                      # ticks while spinning, boom at 6.25 s
+        ("sfx_light1.mp3", 4.08, 7.5, 4, v(23.92)),                   # flicker ... clunk on "goes out"
+        ("sfx_light2.mp3", 3.85, 6.5, 4, v(37.64) - 0.4),
+        ("sfx_light3.mp3", 6.6, 9.0, 4, v(47.32) - 0.4),
+        ("sfx_light1.mp3", 5.6, 8.0, 4, v(52.52) - 0.4),
+        ("sfx_light2.mp3", 3.85, 6.5, 4, v(53.28) - 0.4),
+        ("sfx_light3.mp3", 6.6, 9.0, 6, v(54.2) - 0.4),
+        ("sfx_sting2.mp3", 0, 3, -6, v(39.9)),                        # she appears
+        ("sfx_sting1.mp3", 0, 3, -1, v(59.76)),                       # hand on the shoulder
+        ("sfx_sting3.mp3", 0, 3, 0, v(65.9)),                         # the smile
+        ("sfx_sting4.mp3", 0, 3, 0, v(74.5)),                         # "am I pretty?"
+    ]
+    heels1 = (v(29.3), v(40.3))           # footsteps approach, stop when she stands still
+    heels2 = (v(49.95), v(55.84))         # closer in the dark, stop on "the footsteps stop"
+    amb_dip, amb_back = v(54.0), v(59.7)
+    ins = ["-i", f"assets/{VO_FILE}", "-stream_loop", "4", "-i", "assets/sfx_amb4.mp3"]
+    fl = [f"[0]volume=6dB,adelay={ms(VO)}|{ms(VO)}[vo]",
+          f"[1]atrim=0:{TOTAL},asetpts=PTS-STARTPTS,"
+          f"volume='if(lt(t,{amb_dip - VO + 0.3:.2f}),1,if(lt(t,{amb_back - VO + 0.3:.2f}),0.18,0.7))':eval=frame,"
+          f"afade=t=in:d=1.5,adelay={ms(VO - 0.3)}|{ms(VO - 0.3)},volume=6dB[amb]"]
+    labels = ["[vo]", "[amb]"]
+    n = 2
+    for k, (f, a, b, g, t) in enumerate(cues):
+        ins += ["-i", f"assets/{f}"]
+        fl.append(f"[{n}]atrim={a}:{b},asetpts=PTS-STARTPTS,volume={g}dB,adelay={ms(t)}|{ms(t)}[c{k}]")
+        labels.append(f"[c{k}]"); n += 1
+    for k, ((t0, t1), g) in enumerate(((heels1, 8), (heels2, 10))):
+        ins += ["-i", "assets/sfx_heels4.mp3"]
+        d = round(t1 - t0, 2)
+        fl.append(f"[{n}]atrim=0:{d},asetpts=PTS-STARTPTS,afade=t=out:st={max(0, d - 0.6)}:d=0.6,"
+                  f"volume={g}dB,adelay={ms(t0)}|{ms(t0)}[h{k}]")
+        labels.append(f"[h{k}]"); n += 1
+    fl.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0:duration=longest,"
+              f"atrim=0:{TOTAL},afade=t=out:st={TOTAL - 0.45}:d=0.4,"
+              "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]")
+    cmd = ["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fl),
+           "-map", "[out]", "-c:a", "aac", "-b:a", "192k", "assets/mix.m4a"]
+    subprocess.run(cmd, check=True, cwd=HERE)
+    print("mix ok", TOTAL)
+
+
 if __name__ == "__main__":
+    import sys
     main()
+    if "--mix" in sys.argv:
+        mix()
