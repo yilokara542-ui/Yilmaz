@@ -21,14 +21,23 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 | Punkt | Regel |
 |---|---|
-| Seitenverhältnis | 9:16, 1080×1920 rendern (Referenzen: 576×1024), 30 fps |
-| Gesamtlänge | `[FB]` **70–90 s** (Vorgabe des Nutzers, gilt vor der Analyse). Referenzen liefen 2:37–3:08; nie unter 1 min (Creator Rewards). Bei 70–90 s: ca. 160–180 Wörter Sprechertext, 4 s Intro, 1–2 s Halten am Schluss. |
-| Aufteilung | `[FB]` ca. **8 s Roulette-Intro** → Geschichte → Schluss abrupt im Höhepunkt |
-| Sprache | `[FB]` **Komplett Deutsch**: Stimme, Untertitel und jeder Text im Bild (HUD, Schilder, Handy, Warnung, Zellen-Schilder). Nur Eigennamen der Legenden bleiben (Kuchisake-onna, Hachishakusama). |
+| Seitenverhältnis | 9:16, 1080×1920 rendern, 30 fps, `[FB]` **keine schwarzen Balken**. Sichere Zonen: Wichtiges zwischen y 150 und 1600, rechts ab x 950 ab y 900 frei (TikTok-Buttons), unten ab y 1600 frei |
+| Gesamtlänge | `[FB]` **55–70 s** (neue Vorgabe 17.12., ersetzt 70–90 s). Geschichte ca. 105–110 Wörter (Viktor ≈ 45 s), dazu 14 s Auswahl und 5–6 s CTA. ~~70–90 s~~ Referenzen liefen 2:37–3:08; nie unter 1 min (Creator Rewards). Bei 70–90 s: ca. 160–180 Wörter Sprechertext, 4 s Intro, 1–2 s Halten am Schluss. |
+| Aufteilung | `[FB]` **2 s Hook → 2 Auswahlrunden (Monster, dann Waffe) bis ca. 14 s → Geschichte → Cliffhanger → CTA** (Ablauf: `serie-bibel.md`) |
+| Sprache | `[FB]` **Komplett Deutsch**: Stimme, Untertitel und jeder Text im Bild (HUD, Schilder, Handy, Warnung, Zellen-Schilder). Nur Eigennamen bleiben: `[FB]` die festen Serien-Namen **THE HOLLOW / THE WRAITH / THE PUPPET / THE WATCHER** und **THE BLOOD LANTERN / THE BROKEN MIRROR / THE TIMEKEEPER / THE FORGOTTEN MASK** (vom Nutzer so benannt), Beschreibungen darunter deutsch. |
 | Ton | durchgehend Ton, keine Stille über 0,8 s bis zum Ende (Referenzen: keine einzige Stille vor der Endkarte). Lautheit ca. −11 bis −13 dB Mittelwert. |
 | Faceless | Kein echtes Gesicht. Eine gezeichnete Spielfigur steht für „du“. |
 
-## 2. Einstieg: das Roulette (Sekunde 0–8) `[FB]` länger als im Original
+## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
+
+**Verbindlich ab Video 03 (ersetzt die Roulette-Halle unten):** Ablauf, Figuren und Gegenstände stehen in **`serie-bibel.md`**, vor jedem Video lesen.
+- Hook in den ersten 2 s: „DU HAST 10 SEKUNDEN. WÄHLE DEIN MONSTER UND SEINE WAFFE.“ (Text + Stimme), kein langsames Intro.
+- Zwei getrennte Auswahlszenen, gleich hochwertig animiert: Runde 1 Monster (4 Karten, roter Rahmen + Lichtschein, Tick-Sound, großes Infofeld mit Fähigkeit), Bestätigung (Monster groß in der Mitte, Name, Stempel), Runde 2 Waffe (eigene Szene, Reihe fährt von unten rein), Kombination gemeinsam zeigen.
+- Sichtbarer 10-Sekunden-Countdown während der Auswahl.
+- **Nur die 4 festen Monster und 4 Gegenstände** aus `videos/_serie/cast.py`. Keine Zombies, Vampire, Standard-Geister, keine neuen Designs pro Video. Jedes Monster hat eigene Silhouette, Palette und Bewegung (Bibel).
+- Die gewählte Kombination steuert die Geschichte (Regel des Monsters × Mechanik des Gegenstands, Tabelle in der Bibel) und ist die ganze Geschichte sichtbar (HUD links, Zähler rechts, Gegenstand in der Hand).
+
+### Archiv: Roulette-Halle (Videos 01–02, abgelöst)
 
 Der Einstieg ist in allen 3 Referenzen identisch und ist das Wiedererkennungsmerkmal der Serie:
 
@@ -76,7 +85,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 4. Untertitel (Text auf dem Bild)
 
-- **1–4 Wörter pro Einblendung**, wechselt ca. jede 0,7–1,2 s, synchron zur Stimme. `[FB]` **Jedes Wort erscheint genau in dem Moment, in dem es gesprochen wird** (Wort-Zeitstempel aus der Transkription der fertigen Stimme, keine Umrechnung). Regie-Tags in eckigen Klammern (z. B. „[flüsternd]“) gehören nie in die Untertitel. Ganzer Text in GROSSBUCHSTABEN, fett, serifenlos, weiß mit dünnem schwarzem Rand/Schatten.
+- `[FB]` **Ganze Sinneinheiten statt Einzelwörter** (ab Video 03): ein kurzer Satz pro Einblendung, längere Sätze (>5 Wörter) in zwei Hälften, einzelne Wörter nur, wenn sie allein Sinn ergeben („STILLE.“), zwei Ein-Wort-Sätze zusammen („GROSS. DÜNN.“). Groß (76 px), weiß, **max. 2 Schlüsselwörter rot**, das gerade gesprochene Wort ploppt kurz auf. Position y ≈ 1215–1400, max. 820 px breit. ~~1–4 Wörter pro Einblendung~~, wechselt synchron zur Stimme. `[FB]` **Jedes Wort erscheint genau in dem Moment, in dem es gesprochen wird** (Wort-Zeitstempel aus der Transkription der fertigen Stimme, keine Umrechnung). Regie-Tags in eckigen Klammern (z. B. „[flüsternd]“) gehören nie in die Untertitel. Ganzer Text in GROSSBUCHSTABEN, fett, serifenlos, weiß mit dünnem schwarzem Rand/Schatten.
 - Position: unteres Drittel, mittig, ca. 75–80 % Bildhöhe. Nie verdeckt von TikTok-UI (rechte Spalte frei lassen).
 - **1 Schlüsselwort pro Einblendung in Rot** (Gefahr, Ort, Sinneseindruck): „OLD **FENCE** POST“, „ONE **WINDOW LIT**“, „**RED** PAPER“, „HER **ELBOWS**“. Farbe passend zum Inhalt ist erlaubt („OR **BLUE** PAPER?“ in Blau).
 - Zitate/gelesene Schrift in Anführungszeichen: „"TAPPING DON'T RUN"“.
@@ -107,14 +116,16 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - Rhythmus wellenförmig: Ruhe (lange Einstellungen, leere Räume) → Spike (schnelle Schnitte, Kamerawackler, Knall) → wieder Ruhe. Mindestens **4–6 Spikes** pro Video, jeder stärker als der vorige.
 - Vor einem Spike: 1–2 s leerer Raum/Stille in der Stimme (Atmo läuft weiter), dann der Effekt.
 - ~~Schnelle Zooms (Push-In) auf Figurengesicht~~ `[FB]` **Keine Zooms auf die Spielfigur.** Einstellungen mit der Figur: feste Bildgröße, nur eine langsame seitliche Kamerafahrt (Dolly, sine.inOut). Leben kommt aus der Figur selbst: sie atmet, der Kopf neigt sich leicht, sie blinzelt (`act()` in build.py, greift automatisch bei Klasse `hero`). Langsames Heranfahren ist nur noch bei Monstern/Objekten erlaubt.
-- `[FB]` **Film-Look („als würde man einen Film gucken“):** Kinobalken oben/unten (je 72 px), bewegtes Filmkorn über allem (Kachel `assets/grain.png`, 12× pro Sekunde versetzt), Kamerabewegungen immer weich (sine.inOut statt linear), harte Schnitte wie im Film statt Effekt-Übergängen.
+- `[FB]` **Keine schwarzen Balken mehr** (Vorgabe 17.12., ersetzt die Kinobalken). **Keine übermäßig dunklen Szenen:** Nachthimmel heller (`#0d1430` → `#34436e`), Mondlicht-Schicht, rotes Laternenlicht auf der Figur; ganz schwarz nur als kurzer Effekt (< 0,8 s).
+- `[FB]` **Film-Look („als würde man einen Film gucken“):** ~~Kinobalken oben/unten (je 72 px)~~, bewegtes Filmkorn über allem (Kachel `assets/grain.png`, 12× pro Sekunde versetzt), Kamerabewegungen immer weich (sine.inOut statt linear), harte Schnitte wie im Film statt Effekt-Übergängen.
 
 ## 7. Sound
 
 - Durchgehender Atmo-Teppich passend zum Ort (Wind/Grillen, Neonbrummen/Tropfen, Gleise/Wind) + leiser Drone.
 - Diegetische Schlüsselgeräusche tragen die Geschichte: Pfeifen, Klopfen, Kratzen, Tür-Knall, Schritte. Das Geräusch der Kreatur wird **früh angedeutet** und kommt am Ende laut zurück.
 - „Stille als Effekt“: Atmo bricht weg („No crickets.“, „Dies the sound“) kurz vor dem Höhepunkt.
-- Hits/Stingers auf Schnitt-Spikes, nie Dauer-Musik, die die Stimme überdeckt.
+- Hits/Stingers auf Schnitt-Spikes.
+- `[FB]` **Ab Video 03:** dunkle Hintergrundmusik (Drone-Loop `music_drone.mp3`) **ca. 18–20 dB unter der Stimme**, in der Auswahl lauter, bei „Stille“ weg. Auswahl-Sounds (Tick pro Rahmen-Sprung, Countdown-Piepen, Landungs-Hit, Stempel, Whoosh bei Szenenwechsel) werden in `mix.py` synthetisch genau auf die Bildzeiten (`assets/ticks.json`) gesetzt. Tiefe Bass-Hits bei wichtigen Momenten.
 
 ## 8. Spannungsbogen bis zum Ende (Watchtime)
 
@@ -123,10 +134,15 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 3. **Sichtbarer Countdown/Zähler** (Akku, Kabinen gecheckt, Zählen der Schritte), damit der Zuschauer spürt, dass es auf ein Ende zuläuft.
 4. **Falsche Entwarnung** etwa bei 60–75 %: „You breathe out.“, „Fresh air.“, „Just grass.“ → direkt danach die stärkste Eskalation.
 5. **Kreatur voll zeigen erst in den letzten 10–20 %.**
-6. **Ende = Cliffhanger, kein Abschluss:** Das Video endet im Moment der Begegnung, bevor man erfährt, ob „du“ überlebst. Letzte Zeile ist oft die Frage der Kreatur oder eine Feststellung („Red paper … or blue paper?“, „They twitch.“, „Told me …“). Danach sofort Ende, kein Outro, kein „Folge für Teil 2“-Gerede in der Geschichte.
+6. `[FB]` **Ende = Cliffhanger, danach CTA (ab Video 03):** nach dem letzten Bild der Kreatur 5–6 s Aufforderung: Frage „WELCHE KOMBINATION HÄTTE DIE BESTEN ÜBERLEBENSCHANCEN?“, alle Monster und Gegenstände zur Auswahl, Kasten „SCHREIB DEINE MONSTER-WAFFEN-KOMBI IN DIE KOMMENTARE“; die Stimme fragt natürlich („Welche Kombination hätte dich gerettet? Schreib sie in die Kommentare.“), keine Werbe-Sprache.
+   Alt: **Ende = Cliffhanger, kein Abschluss:** Das Video endet im Moment der Begegnung, bevor man erfährt, ob „du“ überlebst. Letzte Zeile ist oft die Frage der Kreatur oder eine Feststellung („Red paper … or blue paper?“, „They twitch.“, „Told me …“). Danach sofort Ende, kein Outro, kein „Folge für Teil 2“-Gerede in der Geschichte.
 7. Die Schluss-Frage ist zugleich **Kommentar-Köder**: Zuschauer schreiben ihre Antwort („blue!“), das treibt Kommentare.
 
 ## 8b. Produktion (Werkzeugkette, erprobt mit Video 02)
+
+`[FB]` **Ab Video 03 ist `videos/03_hollow_laterne/` die Vorlage:** `build.py` (Auswahlrunden, Geschichte, HUD, CTA), `mix.py` (Ton), Serien-Cast aus `videos/_serie/`.
+- Eine einzige Sprachaufnahme für alles (Hook, Namen, Geschichte, CTA), `generations_count` 1. Die Wortzeiten kommen direkt mit der Aufnahme. In `SEGS` wird sie in Blöcke geschnitten und im Film platziert; Story-Zeiten im Code als Take-Zeit `S(t)`.
+- Spannungsbogen der Geschichte: Einstieg → Umgebung → erste Begegnung → Monster kommt näher → Wendepunkt (Regel verstanden) → Höhepunkt → Cliffhanger; keine Wiederholungen, jede Einstellung neue Information.
 
 - **Vorlage:** `videos/02_kuchisake/` kopieren. `build.py` erzeugt `index.html` (HyperFrames): Szenen als Inline-SVG, Bewegung per GSAP, alle Zeiten aus `assets/words.json`. `mix.sh` mischt den Ton mit FFmpeg.
 - **Blender wird nicht gebraucht:** Der Stil ist flach 2D, SVG in HyperFrames reicht und ist schneller zu ändern. Blender nur, wenn echte 3D-Kamerafahrten durch Räume gewünscht sind.
@@ -141,29 +157,36 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 9. Checkliste vor dem Export
 
-- [ ] Roulette-Intro ca. 8 s mit Fast-Stopp auf „Nur ein Traum“, Kreatur + Name + Unterzeile sichtbar, „Du wachst … auf“ bei ca. 8 s `[FB]`
+- [ ] Hook in 2 s („DU HAST 10 SEKUNDEN …“), Countdown sichtbar `[FB]`
+- [ ] Runde 1 Monster und Runde 2 Waffe als getrennte Szenen, Bestätigung groß in der Mitte, Kombination gemeinsam gezeigt `[FB]`
+- [ ] Nur feste Serien-Figuren aus `_serie/cast.py`, identisch in jeder Szene; jedes Monster mit eigener Bewegung `[FB]`
+- [ ] Kombination steuert die Geschichte und ist sichtbar (HUD, Gegenstand in der Hand, Zähler) `[FB]`
+- [ ] Keine schwarzen Balken, keine zu dunklen Szenen, Wichtiges in sicheren Zonen `[FB]`
+- [ ] CTA mit Kommentar-Aufforderung und offener Frage am Ende `[FB]`
+- [ ] Musik unter der Stimme, Auswahl-Sounds, Bass-Hits `[FB]`
 - [ ] Alles auf Deutsch: Stimme, Untertitel, HUD, Schilder, Handy, Warnung `[FB]`
-- [ ] Länge 70–90 s `[FB]`
+- [ ] Länge 55–70 s `[FB]`
 - [ ] Regel/Warnung bis spätestens 30 % der Laufzeit, Auflösung der Regel am Ende
 - [ ] Mindestens 4 Spikes, jeder stärker; falsche Entwarnung vor dem Finale
 - [ ] Kreatur erst im letzten Fünftel ganz gezeigt
 - [ ] HUD-Zähler ändert sich sichtbar
-- [ ] Untertitel 1–4 Wörter, Großbuchstaben, 1 rotes Schlüsselwort, nichts unter der TikTok-UI
+- [ ] Untertitel als ganze Sinneinheiten, groß, weiß + max. 2 rote Schlüsselwörter, nichts unter der TikTok-UI `[FB]`
 - [ ] Keine Stille > 0,8 s, keine Einstellung ohne Bewegung
 - [ ] Endet als Cliffhanger mit Frage/Bild der Kreatur
 - [ ] Eigener Serientitel und eigene Figur, nichts 1:1 vom Referenz-Account
 - [ ] Roulette-Figuren nur gemeinfrei, Folklore oder eigener Archetyp, keine geschützte Film-/Spielfigur `[FB]`
-- [ ] Intro-Animation nach Pflicht-Ablauf (Lichter, Titel-Slam, LED-Anzeige, Unschärfe, Fast-Stopp, Glitch, Boom) `[FB]`
 - [ ] Animation erfüllt `animation-prompt.md`: Parallax-Ebenen, Gras bewegt sich, Figur läuft/dreht Kopf/zittert, Monster langsam und erst in Teilen, filmische Übergänge `[FB]`
 - [ ] Spielfigur identisch in allen Szenen (blau gestreift, dunkelblaue Mütze) `[FB]`
 - [ ] Jedes Monster mit gruseligem Namen, Kopf/Teile bewegen sich (Zucken, Atmen, Extra-Teil) `[FB]`
 - [ ] Untertitel-Snapshot gegen Wort-Zeitstempel geprüft: Wort erscheint beim Sprechen, keine Regie-Tags `[FB]`
-- [ ] Kein Zoom auf die Spielfigur; Kinobalken + Filmkorn drin; Figur atmet/blinzelt `[FB]`
+- [ ] Kein Zoom auf die Spielfigur; Filmkorn drin (keine Balken); Figur atmet/blinzelt `[FB]`
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
 
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
+
+- 2026-12-17 – Feedback zu Video 02 v6: „NEUES CHARAKTERDESIGN – KOMPLETTE VISUELLE ÜBERARBEITUNG“ (4 eigene Monster THE HOLLOW / WRAITH / PUPPET / WATCHER, zweite Auswahlrunde mit 4 Gegenständen, Kombination beeinflusst die Handlung, wiedererkennbar über alle Folgen) + Auftrag „WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT“ (Hook in 2 s, 55–70 s, keine schwarzen Balken, sichere Zonen, große Untertitel weiß/rot ohne Einzelwörter, Musik + Auswahl-Sounds, Spannungsbogen, CTA + offene Frage, Qualitätskontrolle) → Regel geändert: neue Datei `serie-bibel.md` (Figuren, Paletten, Bewegungen, Gegenstände, Kombinations-Tabelle, Ablauf), Serien-Cast in `videos/_serie/`, Abschnitte 1, 2 (neues Format, Roulette archiviert), 4, 6, 7, 8 (CTA nach Cliffhanger), 8b, Checkliste. Video 03 (THE HOLLOW + THE BLOOD LANTERN, 66 s) gebaut.
 
 - 2026-12-17 – Feedback zu Video 02 v5: "Mache die Animation genau wie ich es dir im Anhang erklärt habe." (ausführlicher Animations-Prompt, gespeichert als `animation-prompt.md`) → Regel geändert: Abschnitt 2 (Spielfigur blau gestreift mit dunkelblauer Mütze), Abschnitt 5 (Cutout-Rig, Monster-Design, Parallax-Welt, Kamera, Übergänge), Checkliste. Geschichte und Stimme behalten; Monster (Schlitzfrau) nach Vorgabe umgestaltet: extrem groß, dünn, Hut, dunkelroter Mantel (die Stimme sagt „roter Mantel“).
 - 2026-12-17 – Feedback zu Video 02 v4: "Mache die Zooms zum Charakter weg. Mache die Animation so dass es aussieht als würde man einen film gucken." → Regel geändert: Abschnitt 6 (keine Zooms auf die Figur, Figur spielt selbst, Film-Look mit Balken, Korn, weichen Kamerafahrten), Checkliste.
