@@ -1,0 +1,126 @@
+---
+name: horror-roulette-video
+description: Regeln für die faceless TikTok-Horrorvideos des Accounts (animierte Du-Perspektive-Gruselgeschichten mit Roulette-Einstieg, Urban Legends, SCP, Kreaturen). Laden, sobald ein Skript, Storyboard, Hook, Voiceover, Szenenplan oder Render (HyperFrames, Blender, FFmpeg) für ein Video dieses Accounts entsteht oder überarbeitet wird. Laden, wenn der Nutzer Feedback zu einem Video gibt, und das Feedback dann in diese Datei einarbeiten.
+---
+
+# Horror-Roulette-Videos: Regelwerk
+
+Diese Datei ist das Gedächtnis des Accounts. Jedes Video wird gegen diese Regeln gebaut und geprüft.
+Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Feedback des Nutzers.
+
+## 0. Pflege dieser Datei (immer zuerst lesen)
+
+- Gibt der Nutzer Feedback („zu langsam“, „Hook schwach“, „mehr davon“), arbeite es **sofort** hier ein, bevor das nächste Video entsteht:
+  1. Die betroffene Regel in Abschnitt 1–9 ändern oder ergänzen, nicht nur anhängen. Widerspricht Feedback einer Analyse-Regel, gewinnt das Feedback.
+  2. Einen Eintrag im **Feedback-Log** (Abschnitt 10) mit Datum, Zitat/Kern des Feedbacks und geänderter Regel anlegen.
+  3. Regeln aus Feedback mit `[FB]` markieren, damit klar ist, dass sie vom Nutzer kommen und Vorrang haben.
+- Danach committen und pushen, damit die Regeln die Sitzung überleben.
+- Regeln konkret halten (Zahlen, Sekunden, Wortanzahl), keine vagen Wünsche.
+
+## 1. Format und Länge
+
+| Punkt | Regel |
+|---|---|
+| Seitenverhältnis | 9:16, 1080×1920 rendern (Referenzen: 576×1024), 30 fps |
+| Gesamtlänge | **2:40–3:10 min** (Referenzen: 2:37, 3:08, 3:08 ohne TikTok-Endkarte). Unter 1 min nie: das Format lebt von der langen Spannungskurve und zählt so für Creator Rewards (über 1 min). |
+| Aufteilung | ca. 4 s Roulette-Intro → ca. 2,5–3 min Geschichte → Schluss abrupt im Höhepunkt |
+| Ton | durchgehend Ton, keine Stille über 0,8 s bis zum Ende (Referenzen: keine einzige Stille vor der Endkarte). Lautheit ca. −11 bis −13 dB Mittelwert. |
+| Faceless | Kein echtes Gesicht. Eine gezeichnete Spielfigur steht für „du“. |
+
+## 2. Einstieg: das Roulette (Sekunde 0–4)
+
+Der Einstieg ist in allen 3 Referenzen identisch und ist das Wiedererkennungsmerkmal der Serie:
+
+1. **0,0–2,5 s:** Horizontale Kamerafahrt über eine Reihe beleuchteter Zellen/Kapseln in einer Hochsicherheits-Halle (Gelb-Schwarz-Warnstreifen, Spots von oben, Bodenspiegelung). In jeder Zelle eine Kreatur mit Namensschild und Gefahrenstufe („THREAT: EXTREME“, „SEVERE“, „HIGH“). Eine Zelle ist „EMPTY“ / „JUST A DREAM“ mit einem schlafenden Wesen: das ist der Hoffnungsschimmer, dass heute nichts passiert.
+2. Die Fahrt **bremst ab wie ein Glücksrad**, kurz vorbeiziehen am „sicheren“ Feld, dann bleibt sie auf der Kreatur des Tages stehen.
+3. **2,5–3,9 s:** Spot geht an, Kamera zoomt auf die Zelle, großer roter Name + weiße Unterzeile unten („TEKE TEKE – JAPANESE URBAN LEGEND“, „AKA MANTO – THE RED CLOAK“, „EL SILBÓN – THE WHISTLER“).
+4. **Dauerhafte Kopfzeile** im Intro: Serientitel (weiß + rot) und kleine Frage darunter („WHO IS IT TONIGHT?“).
+5. **Ab 3,9 s:** Harter Schnitt/Abblende in die Geschichte, erster Satz immer **„You wake up …“** / „Du wachst auf …“.
+
+Warum es funktioniert: Der Zuschauer erkennt die Serie in 1 Sekunde, das Glücksrad erzeugt sofort Neugier („wer ist es heute?“), und die Kreatur ist **gezeigt, aber noch nicht erklärt**, sodass man bis zum Auftauchen dranbleibt.
+
+Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **Nicht** den Namen „Nightmare Roulette“, die Figur oder das Layout des Referenz-Accounts 1:1 übernehmen, sonst drohen Reupload-/Originalitätsprobleme und keine Rewards. Struktur übernehmen, Look eigen.
+
+## 3. Erzählperspektive und Skript
+
+- **Zweite Person, Präsens:** „You wake up in long grass.“ Der Zuschauer ist die Figur.
+- **Sehr kurze Sätze**, oft Satzfragmente: „One window lit.“ „Just grass.“ „You run.“ Zählen und Einwortsätze bauen Takt: „One.“ … „Nine.“ … „Fifteen.“
+- Sprechtempo ruhig und gleichmäßig, ca. **2–2,5 Wörter/s**, tiefe, ruhige Erzählerstimme (Flüstertonlage, nie hektisch). Ein Video ≈ 350–450 Wörter.
+- Jede Geschichte folgt dem Schema **Ort → Regel → Bruch der Ruhe → Eskalation → Begegnung**:
+  1. **Aufwachen an einem alltäglichen, leeren Ort** (Feld bei Nacht, Schultoilette nach Schulschluss, Bahnsteig kurz nach Mitternacht). Sofort 1 konkretes Problem: Licht kommt nicht näher, Handy 4 %, alle sind weg.
+  2. **Die Warnung/Regel** wird früh (ca. 10–30 % der Laufzeit) gefunden, eingeritzt oder geschrieben, mit Detail, das halb unlesbar ist: „When he sounds far …“ (Rest abgewetzt), „When he asks, don't pick a colour“, „If you hear tapping, don't run. She asks one question. Answer it.“ → Der Zuschauer kennt die Regel und wartet darauf, dass sie gebraucht wird.
+  3. **Kleine Anomalien**, die man noch wegerklären kann: Geräusch, „a fox probably“, Schritte, etwas wird gezogen.
+  4. **Eskalation in Stufen**, jede Stufe näher/lauter/schneller: Geräusch hält Schritt, Tür kracht, Klopfen wird schneller („It's getting faster“), Akku 4 % → 3 %.
+  5. **Fehlentscheidung oder Zwang:** „You run.“ / „You don't stop.“ / „Your legs give …“ – die Figur bricht die Regel oder kann sie nicht einhalten.
+  6. **Begegnung + Pointe:** Die Regel kehrt zurück und wird erst jetzt ganz verstanden (Teil-Wahrheit von Schritt 2 wird aufgelöst: „When he sounds far … he's close.“). Kreatur wird voll gezeigt.
+- Folklore-Details der Kreatur in die Handlung einbauen (Teke Teke: Oberkörper, Ellbogen, Schuluniform, „my legs?“; Aka Manto: Toilette, rotes/blaues Papier; El Silbón: Pfeifen, Knochensack, Zählen). Kein Lexikon-Vortrag, nur über Handlung.
+- **Ein Satz endet oft im nächsten Schnitt** („Then …“ / „And up …“ / „Into the trees.“): Satzbrüche über Schnitte hinweg ziehen weiter.
+
+## 4. Untertitel (Text auf dem Bild)
+
+- **1–4 Wörter pro Einblendung**, wechselt ca. jede 0,7–1,2 s, synchron zur Stimme. Ganzer Text in GROSSBUCHSTABEN, fett, serifenlos, weiß mit dünnem schwarzem Rand/Schatten.
+- Position: unteres Drittel, mittig, ca. 75–80 % Bildhöhe. Nie verdeckt von TikTok-UI (rechte Spalte frei lassen).
+- **1 Schlüsselwort pro Einblendung in Rot** (Gefahr, Ort, Sinneseindruck): „OLD **FENCE** POST“, „ONE **WINDOW LIT**“, „**RED** PAPER“, „HER **ELBOWS**“. Farbe passend zum Inhalt ist erlaubt („OR **BLUE** PAPER?“ in Blau).
+- Zitate/gelesene Schrift in Anführungszeichen: „"TAPPING DON'T RUN"“.
+- Auslassungspunkte bei Cliff-Sätzen: „THEN…“, „THE DOOR…“.
+
+## 5. Bildsprache
+
+- **Stil:** Flache 2D/2,5D-Vektor-Animation, einfache Low-Poly-Räume, keine Realbilder. Szenen in **First-Person-Kamera** (POV-Blick durch Gang/Feld) im Wechsel mit der **Spielfigur** (simple Strichfigur, runder Kopf, Mütze, gestreifter Pyjama).
+- **Figur:** 3–4 Ausdrücke reichen: neutral, besorgt mit Schweißtropfen, Schock (Mund offen, Hand vorm Mund), Erleichterung. Nahaufnahme des Gesichts bei jeder Gefühlswende. Eigene Figur entwerfen (Abschnitt 2).
+- **Farbe pro Geschichte = eine Hauptfarbe:** Nachtfeld: Dunkelblau/Grün; Toilette: kaltes Blau/Türkis; Bahnsteig: Ziegelrot/Schwarz mit Gelb. Rot ist reserviert für Gefahr (Kreatur, Akku, Schlüsselwörter).
+- **Licht:** Kleine Lichtquelle in viel Dunkel (Mond, ein Fenster, Neonröhre, Notausgang-Schild). Vignette. Beim Höhepunkt rotes Glühen hinter der Kreatur.
+- **HUD-Elemente für Spannung** (pro Geschichte eines): Kopfzeile oben links mit Ort/Uhrzeit („PLATFORM 2 – 00:41“, „STALL 5 OF 5“), oben rechts ein Zähler, der hochläuft/schrumpft („CHECKED 0/4 → 4/4“, Akku 4 % → 3 %), Überwachungskamera-Einblendung („CAM 2 – TOILETS B“, REC, Timecode). Der Zähler muss sich im Verlauf sichtbar ändern.
+- **Kreatur:** Am Anfang nur im Roulette, in der Geschichte **lange nur Teile** zeigen: Schatten, Umhang am Boden, Füße unter der Tür, Hände/Finger, Beine, Silhouette in Kamera. **Ganz** erst im letzten Drittel, frontal, groß, zentriert, symmetrisch.
+- **Schriftbilder** (eingeritzte Warnung, Holzwand, Zettel) als eigene bildfüllende Einstellung mit Taschenlampen-Lichtkegel, Text verwittert.
+
+## 6. Tempo und Schnitt
+
+- **Neue Einstellung alle 2–4 s** in ruhigen Passagen, **unter 1 s** in Paniksequenzen (Referenz Toilette: ca. 180 Bildwechsel in 2:37 inkl. HUD/Kamera-Zooms).
+- Kein Standbild: jede Einstellung hat leichte Bewegung (langsamer Zoom, Kamerafahrt, Figur atmet, Gras wiegt, Licht flackert).
+- Rhythmus wellenförmig: Ruhe (lange Einstellungen, leere Räume) → Spike (schnelle Schnitte, Zoom aufs Gesicht, Knall) → wieder Ruhe. Mindestens **4–6 Spikes** pro Video, jeder stärker als der vorige.
+- Vor einem Spike: 1–2 s leerer Raum/Stille in der Stimme (Atmo läuft weiter), dann der Effekt.
+- Schnelle Zooms (Push-In) auf Figurengesicht oder Objekt bei jeder Wende.
+
+## 7. Sound
+
+- Durchgehender Atmo-Teppich passend zum Ort (Wind/Grillen, Neonbrummen/Tropfen, Gleise/Wind) + leiser Drone.
+- Diegetische Schlüsselgeräusche tragen die Geschichte: Pfeifen, Klopfen, Kratzen, Tür-Knall, Schritte. Das Geräusch der Kreatur wird **früh angedeutet** und kommt am Ende laut zurück.
+- „Stille als Effekt“: Atmo bricht weg („No crickets.“, „Dies the sound“) kurz vor dem Höhepunkt.
+- Hits/Stingers auf Schnitt-Spikes, nie Dauer-Musik, die die Stimme überdeckt.
+
+## 8. Spannungsbogen bis zum Ende (Watchtime)
+
+1. **Offene Frage ab Sekunde 1:** Wer ist es heute? → beantwortet, aber: Was macht die Kreatur?
+2. **Regel als Versprechen:** Sobald die Warnung gelesen ist, wartet der Zuschauer auf den Moment, in dem sie zählt. Halb lesbare Regel = zweite offene Frage.
+3. **Sichtbarer Countdown/Zähler** (Akku, Kabinen gecheckt, Zählen der Schritte), damit der Zuschauer spürt, dass es auf ein Ende zuläuft.
+4. **Falsche Entwarnung** etwa bei 60–75 %: „You breathe out.“, „Fresh air.“, „Just grass.“ → direkt danach die stärkste Eskalation.
+5. **Kreatur voll zeigen erst in den letzten 10–20 %.**
+6. **Ende = Cliffhanger, kein Abschluss:** Das Video endet im Moment der Begegnung, bevor man erfährt, ob „du“ überlebst. Letzte Zeile ist oft die Frage der Kreatur oder eine Feststellung („Red paper … or blue paper?“, „They twitch.“, „Told me …“). Danach sofort Ende, kein Outro, kein „Folge für Teil 2“-Gerede in der Geschichte.
+7. Die Schluss-Frage ist zugleich **Kommentar-Köder**: Zuschauer schreiben ihre Antwort („blue!“), das treibt Kommentare.
+
+## 9. Checkliste vor dem Export
+
+- [ ] Roulette-Intro ≤ 4 s, Kreatur + Name + Unterzeile sichtbar, „You wake up“ bei ca. 4 s
+- [ ] Länge 2:40–3:10 min
+- [ ] Regel/Warnung bis spätestens 30 % der Laufzeit, Auflösung der Regel am Ende
+- [ ] Mindestens 4 Spikes, jeder stärker; falsche Entwarnung vor dem Finale
+- [ ] Kreatur erst im letzten Fünftel ganz gezeigt
+- [ ] HUD-Zähler ändert sich sichtbar
+- [ ] Untertitel 1–4 Wörter, Großbuchstaben, 1 rotes Schlüsselwort, nichts unter der TikTok-UI
+- [ ] Keine Stille > 0,8 s, keine Einstellung ohne Bewegung
+- [ ] Endet als Cliffhanger mit Frage/Bild der Kreatur
+- [ ] Eigener Serientitel und eigene Figur, nichts 1:1 vom Referenz-Account
+- [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
+
+## 10. Feedback-Log
+
+Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
+
+- 2026-12-17 – Regelwerk aus 3 Referenzvideos angelegt (Teke Teke / Bahnsteig, Aka Manto / Schultoilette, El Silbón / Feld). Noch kein Nutzer-Feedback.
+
+## Offene Punkte (beim ersten Video klären)
+
+- Sprache der Videos: Englisch wie die Referenzen oder Deutsch für DACH?
+- Eigener Serientitel, Figur und Logo
+- Stimme (eigene Aufnahme oder Text-to-Speech, z. B. ElevenLabs) und Werkzeugkette (HyperFrames für Text/HUD/Schnitt, Blender für Räume und Figur, FFmpeg für Export)
