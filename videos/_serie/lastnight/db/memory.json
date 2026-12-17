@@ -1,0 +1,735 @@
+{
+ "_doc": "Monster Memory: Besonderheit (einzigartig), Spuren, Geheimnis, Überlebensstrategie, Status; item_reveals = [Gegenstand, Monster, Feld, Text]. Kanon-Felder stehen in monsters.json/universe.py und werden hier NICHT wiederholt.",
+ "monsters": {
+  "smiler": {
+   "trait": "Auf jeder neuen Aufnahme hat sein Grinsen einen Zahn mehr – zähl sie, und du weißt, wie oft er dich schon gesehen hat.",
+   "trait_tag": "ONE MORE TOOTH",
+   "trait_show": {
+    "type": "anim",
+    "how": "Standbild-Vergleich: zwei Kamera-Frames nebeneinander, im zweiten blitzt ein zusätzlicher Zahn auf; Zahl-Overlay zählt hoch."
+   },
+   "traces": [
+    "Speicherkarten, auf denen nur noch Zähne zu sehen sind",
+    "Kamera-Linsen von innen beschlagen, als hätte jemand dagegen geatmet"
+   ],
+   "secret": "Die Zähne gehören den Wachleuten, die ihn 1987 gefilmt haben.",
+   "survival": "Sieh ihn mit eigenen Augen an, nie über einen Bildschirm – und geh rückwärts.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "CAMERA GHOST",
+    "weakness": "HUMAN EYES"
+   }
+  },
+  "antler": {
+   "trait": "In seinem Geweih hängen verlorene Dinge von Menschen – bei jeder Begegnung ein neues.",
+   "trait_tag": "LOST THINGS IN ITS ANTLERS",
+   "trait_show": {
+    "type": "scene",
+    "how": "Ein Ast schwingt ins Licht: im Geweih baumelt ein Schlüsselbund, beim nächsten Auftritt zusätzlich ein Kinderschuh."
+   },
+   "traces": [
+    "Schlüssel und Schnürsenkel hoch oben in Ästen",
+    "abgeschabte Rinde in Geweihhöhe"
+   ],
+   "secret": "Das neueste Ding in seinem Geweih gehört immer der Person, die als Nächstes verschwindet.",
+   "survival": "Bleib völlig still. Wirf ein Geräusch weit weg von dir.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "PERFECT HEARING",
+    "weakness": "STILLNESS"
+   }
+  },
+  "faceless": {
+   "trait": "Wenn er mit einer geliehenen Stimme spricht, drückt sich das Gesicht dieser Person für eine Sekunde von innen gegen seinen leeren Kopf.",
+   "trait_tag": "BORROWED FACE",
+   "trait_show": {
+    "type": "anim",
+    "how": "Während die Mutter-Stimme ruft, wölben sich Augenbögen, Nase und Mund aus dem glatten weißen Kopf – dann wird er wieder glatt."
+   },
+   "traces": [
+    "Waldboden ohne Fußspuren dort, wo die Stimme herkam",
+    "ein Handabdruck von innen in beschlagenem Glas"
+   ],
+   "secret": "Jede Stimme, die er stiehlt, verliert ihr Besitzer – für immer.",
+   "survival": "Spiel ihm eine Aufnahme vor und geh in die Gegenrichtung.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "VOICE IMITATION",
+    "weakness": "FOLLOWS EVERY VOICE"
+   }
+  },
+  "crawler": {
+   "trait": "Sein Kopf bleibt immer aufrecht – selbst wenn er kopfüber an der Decke hängt.",
+   "trait_tag": "UPRIGHT HEAD",
+   "trait_show": {
+    "type": "anim",
+    "how": "Er kriecht an der Decke, der Körper dreht sich 180°, der Kopf dreht sich mit einem Knacken zurück und bleibt waagerecht."
+   },
+   "traces": [
+    "Kratzspuren an Decken, nie am Boden",
+    "verbogene Lüftungsgitter von innen"
+   ],
+   "secret": "Er war ein Mensch, der sich weigerte, den Blick abzuwenden.",
+   "survival": "Lauf über offenes Wasser oder steh hinein.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "SQUEEZES THROUGH ANYTHING",
+    "weakness": "OPEN WATER"
+   }
+  },
+  "strawman": {
+   "trait": "Aus seinem Stroh fallen Zettel mit den Namen von Vermissten.",
+   "trait_tag": "NAMES IN THE STRAW",
+   "trait_show": {
+    "type": "scene",
+    "how": "Ein Windstoß – Halme fallen, dazwischen ein gefalteter Zettel, der sich im Licht öffnet: ein Name, ein Datum."
+   },
+   "traces": [
+    "vergilbte Zettel im Feld, alle von 1987",
+    "Krähen, die nie auf ihm landen"
+   ],
+   "secret": "Auf dem letzten Zettel steht ein Name, der noch nicht vermisst wird.",
+   "survival": "Warte auf Windstille und mach das Stroh nass.",
+   "status": "CONTAINED?",
+   "tags": {
+    "ability": "NEVER WHERE YOU SAW HIM",
+    "weakness": "NO WIND"
+   }
+  },
+  "elder": {
+   "trait": "Die Zeichen in seiner Rinde erscheinen kurz darauf an Bäumen in deiner Nähe – auch das Labor-Logo.",
+   "trait_tag": "CARVED SIGNS",
+   "trait_show": {
+    "type": "anim",
+    "how": "Ein Baum neben dir: Rinde reißt von selbst auf, ein Zeichen brennt sich ein – derselbe Kreis wie auf der Labortür."
+   },
+   "traces": [
+    "frisch geschnitzte Zeichen ohne Splitter am Boden",
+    "Bäume, die über Nacht ihren Standort gewechselt haben"
+   ],
+   "secret": "Das Labor wurde in seinen Wald gebaut – er hat das Logo zuerst getragen.",
+   "survival": "Geh nur über Stein, Asphalt oder Holzstege.",
+   "status": "ACTIVE",
+   "tags": {
+    "ability": "FOREST MOVES FOR IT",
+    "weakness": "ONLY SEES SOIL"
+   }
+  },
+  "hounds": {
+   "trait": "Ihre Pfotenabdrücke erscheinen VOR ihnen – dort, wo sie gleich sein werden.",
+   "trait_tag": "PAWPRINTS AHEAD",
+   "trait_show": {
+    "type": "anim",
+    "how": "Im Schlamm drücken sich Abdrücke ein, ganz ohne Tier – Sekunden später rennt das Rudel genau darüber."
+   },
+   "traces": [
+    "Pfotenspuren, die vor deiner eigenen Spur beginnen",
+    "abgebrochene Äste in Hüfthöhe"
+   ],
+   "secret": "Die Spuren führen immer zu dem Ort, an dem du gleich sein wirst.",
+   "survival": "Lauf durch Wasser, nimm dem Anführer das Halsband.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "PACK HUNTERS",
+    "weakness": "WATER & SCENT"
+   }
+  },
+  "shadow": {
+   "trait": "Er hat keinen Körper – aber ein Spiegelbild: in Fenstern steht der Nachtwächter von damals.",
+   "trait_tag": "REFLECTION WITHOUT BODY",
+   "trait_show": {
+    "type": "scene",
+    "how": "Ein Fenster spiegelt die Hütte: im Glas steht ein Mann mit Mütze und Taschenlampe, im Raum ist nur ein Schatten."
+   },
+   "traces": [
+    "Schatten, die in die falsche Richtung fallen",
+    "eine Wachmannsmütze an einem Haken, staubfrei"
+   ],
+   "secret": "Der Nachtwächter hat die Kuppel nie verlassen. Sein Schatten schon.",
+   "survival": "Licht direkt von oben oder völlige Dunkelheit.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "LIVES IN SHADOWS",
+    "weakness": "OVERHEAD LIGHT"
+   }
+  },
+  "wick": {
+   "trait": "Der Rauch jedes gelöschten Lichts schreibt ein Wort – oft '317'.",
+   "trait_tag": "SMOKE WORDS",
+   "trait_show": {
+    "type": "anim",
+    "how": "Eine Kerze erlischt, der Rauchfaden krümmt sich zu den Ziffern 3-1-7 und verweht."
+   },
+   "traces": [
+    "Rußspuren an der Decke in Schriftform",
+    "Streichholzschachteln, alle leer, alle feucht"
+   ],
+   "secret": "Die Rauchwörter sind die letzten Worte der Menschen, deren Licht er gelöscht hat.",
+   "survival": "Leuchtstäbe – kaltes Licht kann er nicht löschen.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "KILLS ALL LIGHT",
+    "weakness": "COLD LIGHT"
+   }
+  },
+  "underneath": {
+   "trait": "Vor jedem Spalt, unter dem er wartet, steht ein einzelner Hausschuh.",
+   "trait_tag": "ONE SLIPPER",
+   "trait_show": {
+    "type": "scene",
+    "how": "Ein Steg, Kamera kippt nach unten: vor der Lücke zwischen den Brettern steht ein nasser Kinderhausschuh."
+   },
+   "traces": [
+    "einzelne Hausschuhe an Ufern und Türschwellen",
+    "nasse Fingerspuren unter Brettern"
+   ],
+   "secret": "Der zweite Hausschuh ist bei ihm unten.",
+   "survival": "Bleib auf erhelltem Boden.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "WAITS BELOW",
+    "weakness": "LIT FLOOR"
+   }
+  },
+  "static": {
+   "trait": "Alle Bildschirme in seiner Nähe zeigen dasselbe Standbild eines Kinderzimmers von 1987.",
+   "trait_tag": "1987 BEDROOM",
+   "trait_show": {
+    "type": "anim",
+    "how": "Funkgerät-Display, Kamera, Ortungsgerät flackern – überall dasselbe Zimmer: Bett, Teddy, Kalender 'OKT 1987'."
+   },
+   "traces": [
+    "durchgebrannte Sicherungen",
+    "Haare stehen in seiner Nähe ab"
+   ],
+   "secret": "Das Zimmer gehört dem ersten Versuchskind des Labors.",
+   "survival": "Führe ihn zu einem geerdeten Mast oder Zaun.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "DRAWN TO DEVICES",
+    "weakness": "GROUNDED METAL"
+   }
+  },
+  "swarm": {
+   "trait": "Die Motten fliegen in Buchstabenform und schreiben Wörter in die Luft.",
+   "trait_tag": "MOTH LETTERS",
+   "trait_show": {
+    "type": "anim",
+    "how": "Der Schwarm zieht über den Himmel und bildet für zwei Sekunden das Wort 'LAUF'."
+   },
+   "traces": [
+    "Mottenstaub in Buchstabenform an Fenstern",
+    "Löcher in Stoffen in Wortmustern"
+   ],
+   "secret": "Was die Motten schreiben, hat ihnen ein Mensch beigebracht, der im Turm eingesperrt war.",
+   "survival": "UV-Licht – sie vergessen ihre Form.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "SPLITS & REFORMS",
+    "weakness": "UV LIGHT"
+   }
+  },
+  "twins": {
+   "trait": "Das Kabel zwischen ihnen pulsiert in DEINEM Herzschlag.",
+   "trait_tag": "YOUR HEARTBEAT",
+   "trait_show": {
+    "type": "sound",
+    "how": "Das Kabel leuchtet in Stößen; der Ton des Herzschlags im Mix synchron mit dem Pulsieren – schneller, je näher sie kommen."
+   },
+   "traces": [
+    "zwei identische Fußspuren, immer exakt gleich weit auseinander",
+    "Kabelabrieb an Türrahmen"
+   ],
+   "secret": "Das Kabel ist das Ende eines EKGs aus dem Labor.",
+   "survival": "Trenn das Kabel oder bring Wasser dazwischen.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "SHARED SIGHT",
+    "weakness": "CUT THE CABLE"
+   }
+  },
+  "deer": {
+   "trait": "An seinem Hals hängt eine Glocke, die nie klingelt – außer wenn du stehen bleibst.",
+   "trait_tag": "SILENT BELL",
+   "trait_show": {
+    "type": "sound",
+    "how": "Stille, der Held hält an: ein einzelnes helles Glöckchen. Er läuft weiter: Stille."
+   },
+   "traces": [
+    "Hufspuren, die zu Handabdrücken werden",
+    "eine Glocke ohne Klöppel auf einem Baumstumpf"
+   ],
+   "secret": "Die Glocke gehörte zum Hund des Rangers.",
+   "survival": "Erkenne den menschlichen Schatten und geh weiter.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "COMES CLOSER WHEN STILL",
+    "weakness": "HUMAN SHADOW"
+   }
+  },
+  "guest": {
+   "trait": "Er bringt immer ein Geschenk mit – etwas, das du einmal verloren hast.",
+   "trait_tag": "GIFT FROM YOUR PAST",
+   "trait_show": {
+    "type": "scene",
+    "how": "Vor der Tür liegt ein eingewickeltes Päckchen; darin der Kinderschlüsselanhänger des Helden."
+   },
+   "traces": [
+    "Geschenkband an Türgriffen",
+    "Teetassen für zwei, eine noch warm"
+   ],
+   "secret": "Er bekommt die Geschenke von dem, der sie dir damals genommen hat.",
+   "survival": "Stell eine Frage, die nur der Echte beantworten kann.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "COPIES LAST FACE",
+    "weakness": "SECRET QUESTION"
+   }
+  },
+  "echo": {
+   "trait": "Er wiederholt jedes Geräusch – nur das Wort 'Hilfe' nie.",
+   "trait_tag": "NEVER SAYS HELP",
+   "trait_show": {
+    "type": "sound",
+    "how": "Du rufst 'Hallo' – Echo antwortet 'Hallo'. Du rufst 'Hilfe' – absolute Stille."
+   },
+   "traces": [
+    "Vögel, die mit Menschenstimmen singen",
+    "ein Kassettenrekorder ohne Band, warm"
+   ],
+   "secret": "'Hilfe' war das letzte Wort, das er selbst sagte, bevor er zum Echo wurde.",
+   "survival": "Gib ihm absichtlich ein Geräusch und orte ihn daran.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "WRONG-DIRECTION SOUNDS",
+    "weakness": "MUST REPEAT"
+   }
+  },
+  "burrow": {
+   "trait": "Entlang seines Weges wächst eine Linie weißer Pilze – in Minuten.",
+   "trait_tag": "WHITE MUSHROOM LINE",
+   "trait_show": {
+    "type": "anim",
+    "how": "Zeitraffer am Boden: eine Kette weißer Pilze sprießt in einer Linie auf den Helden zu."
+   },
+   "traces": [
+    "Pilzringe um Stellen, an denen jemand stand",
+    "Erdhügel, die ausatmen"
+   ],
+   "secret": "Die Pilze sind sein Nervensystem – er fühlt durch sie.",
+   "survival": "Steig auf Stein, Beton, Holz oder nach oben.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "FEELS YOUR WEIGHT",
+    "weakness": "STONE & HEIGHT"
+   }
+  },
+  "miner": {
+   "trait": "Er singt ein Bergmannslied; jede Strophe nennt einen Namen – die letzte deinen.",
+   "trait_tag": "NAMES IN THE SONG",
+   "trait_show": {
+    "type": "sound",
+    "how": "Gesang aus dem Schacht, Strophen mit Namen; als Untertitel erscheint am Ende der Name 'DU'."
+   },
+   "traces": [
+    "Ruß-Handabdrücke an Leitern",
+    "Grubenlampe brennt ohne Öl"
+   ],
+   "secret": "Die Namen sind die Bergleute, die 1952 nicht herauskamen – und ihr Nachfolger.",
+   "survival": "Bleib im Lampenkegel stehen, sieh nicht hinein.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "KNOWS EVERY TUNNEL",
+    "weakness": "LAMP BEAM"
+   }
+  },
+  "drowned": {
+   "trait": "Ihr Spiegelbild im Wasser ist trocken – ein lebendes Mädchen von 1987.",
+   "trait_tag": "DRY REFLECTION",
+   "trait_show": {
+    "type": "anim",
+    "how": "Sie beugt sich übers Wasser: oben nasses Haar, unten im Spiegel ein lächelndes Mädchen mit Haarspange."
+   },
+   "traces": [
+    "nasse Fußspuren, die an der Uferlinie enden",
+    "Seerosen in Pfützen"
+   ],
+   "secret": "Das Mädchen im Spiegelbild wartet noch darauf, gerettet zu werden.",
+   "survival": "Bleib auf trockenem Boden, zieh eine trockene Linie.",
+   "status": "MISSING (LAKE)",
+   "tags": {
+    "ability": "MOVES THROUGH WATER",
+    "weakness": "DRY GROUND"
+   }
+  },
+  "ferryman": {
+   "trait": "Seine Laterne wirft die Silhouetten aller früheren Passagiere an die Bootswand.",
+   "trait_tag": "PASSENGER SILHOUETTES",
+   "trait_show": {
+    "type": "anim",
+    "how": "Laternenlicht auf dem Boot: dutzende Schatten sitzen dicht an dicht – das Boot ist leer."
+   },
+   "traces": [
+    "nasse Münzen auf dem Steg",
+    "Ruderspuren auf windstillem Wasser"
+   ],
+   "secret": "Einer der Schatten gehört jemandem, der noch lebt.",
+   "survival": "Bezahl mit einer alten Münze.",
+   "status": "ACTIVE",
+   "tags": {
+    "ability": "FERRY FOR A PRICE",
+    "weakness": "KEEPS HIS WORD"
+   }
+  },
+  "wisp": {
+   "trait": "Jedes seiner Lichter ist eine echte verlorene Taschenlampe – mit einem Namen darauf.",
+   "trait_tag": "NAMED FLASHLIGHTS",
+   "trait_show": {
+    "type": "scene",
+    "how": "Ein Licht kommt nah: es ist eine alte Taschenlampe, auf dem Gehäuse eingeritzt 'TOM'."
+   },
+   "traces": [
+    "Batterien im Schilf",
+    "Kompassnadeln, die sich drehen"
+   ],
+   "secret": "Er sammelt die Lampen der Suchtrupps.",
+   "survival": "Markiere, woher du kamst; dem Kompass nicht trauen.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "LURES WITH LIGHTS",
+    "weakness": "MARK YOUR PATH"
+   }
+  },
+  "whisper": {
+   "trait": "Sein Haar wird jedes Mal länger, wenn sich jemand umdreht.",
+   "trait_tag": "HAIR GROWS",
+   "trait_show": {
+    "type": "anim",
+    "how": "Am Rand des Bildes schiebt sich eine Strähne nach vorn – jedes Mal, wenn der Held den Kopf dreht, wächst sie sichtbar."
+   },
+   "traces": [
+    "lange schwarze Haare um Türklinken",
+    "Flüstern in leeren Räumen"
+   ],
+   "secret": "Sein Haar besteht aus den Blicken derer, die sich umgedreht haben.",
+   "survival": "Rücken an Wand oder Baum.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "WHISPERS YOUR NAME",
+    "weakness": "BACK TO A WALL"
+   }
+  },
+  "bellman": {
+   "trait": "Zwischen seinen Glockenschlägen herrscht totale Stille – kein Wind, keine Grillen.",
+   "trait_tag": "DEAD SILENCE",
+   "trait_show": {
+    "type": "sound",
+    "how": "Nach jedem Schlag wird der Mix komplett stumm, auch die Atmo; Blätter frieren im Bild ein."
+   },
+   "traces": [
+    "Glockenstaub (Grünspan) auf Blättern",
+    "Vögel liegen still, aber lebendig"
+   ],
+   "secret": "Er läutet für jeden, der in der Zone gestorben ist – noch nie zu Ende.",
+   "survival": "Läute eine andere Glocke dazwischen.",
+   "status": "ACTIVE",
+   "tags": {
+    "ability": "EACH TOLL CLOSER",
+    "weakness": "MISCOUNTS"
+   }
+  },
+  "pale_girl": {
+   "trait": "Wenn sie zählt, zählt eine erwachsene Frauenstimme mit – ihre Mutter.",
+   "trait_tag": "MOTHER COUNTS ALONG",
+   "trait_show": {
+    "type": "sound",
+    "how": "Kinderstimme 'eins, zwei…' und leicht versetzt dazu eine Frauenstimme; nur sie bricht bei 'sieben' ab."
+   },
+   "traces": [
+    "Kreidezahlen an Bäumen",
+    "ein Teddy mit verbundenen Augen"
+   ],
+   "secret": "Ihre Mutter war Laborärztin und hat nie aufgehört, sie zu suchen.",
+   "survival": "Berühr den Anschlagbaum und ruf den Spruch.",
+   "status": "ESCAPED",
+   "tags": {
+    "ability": "COUNTS TO TEN",
+    "weakness": "GAME RULES"
+   }
+  },
+  "minute": {
+   "trait": "Mit jeder Schleife fehlt ein kleines Detail der Welt.",
+   "trait_tag": "MISSING DETAIL",
+   "trait_show": {
+    "type": "scene",
+    "how": "Gleiche Einstellung zweimal: beim zweiten Mal fehlt der Mond, beim dritten das Schild."
+   },
+   "traces": [
+    "Uhren ohne Minutenzeiger",
+    "Fußspuren, die sich selbst kreuzen"
+   ],
+   "secret": "Was fehlt, landet in der Minute vor 03:17.",
+   "survival": "Zeitgeber von außen; den Kreis genau beim Neubeginn verlassen.",
+   "status": "ACTIVE",
+   "tags": {
+    "ability": "TIME LOOP 03:17",
+    "weakness": "OUTSIDE TIMEKEEPER"
+   }
+  },
+  "other": {
+   "trait": "Er trägt eine Schramme an der Wange, die du erst in der nächsten Folge bekommen wirst.",
+   "trait_tag": "SCAR FROM TOMORROW",
+   "trait_show": {
+    "type": "scene",
+    "how": "Großaufnahme: der Andere dreht sich, frische Schramme auf der Wange; Folgen später bekommt der Held genau diese."
+   },
+   "traces": [
+    "deine eigenen Fußspuren, die schon da sind",
+    "dein Atem auf einer Scheibe, bevor du ankommst"
+   ],
+   "secret": "Er ist das, was von dir übrig bleibt, wenn du die Nacht nicht überlebst.",
+   "survival": "Tu etwas, das du nie tun würdest.",
+   "status": "UNKNOWN",
+   "tags": {
+    "ability": "17 SECONDS AHEAD",
+    "weakness": "UNPREDICTABLE"
+   }
+  }
+ },
+ "item_reveals": [
+  [
+   "flashlight",
+   "shadow",
+   "traces",
+   "Im Lichtkegel fällt dein eigener Schatten zweimal – einer bewegt sich nicht mit."
+  ],
+  [
+   "flashlight",
+   "wick",
+   "trait",
+   "Die Lampe erlischt – und ihr Rauch schreibt '317'."
+  ],
+  [
+   "mirror",
+   "faceless",
+   "secret",
+   "Im Spiegel hat er ein Gesicht: deins."
+  ],
+  [
+   "mirror",
+   "whisper",
+   "trait",
+   "Im Spiegel siehst du hinter dir sein Haar – es wächst, während du hinsiehst."
+  ],
+  [
+   "keycard",
+   "static",
+   "link_0317",
+   "Jeder Leser, den das Modul öffnet, zeigt kurz: 03:17 – ZIMMER 1987."
+  ],
+  [
+   "tracker",
+   "faceless",
+   "traces",
+   "Der Punkt steht dort, wo die Stimme war – nie da, wo er spricht."
+  ],
+  [
+   "tracker",
+   "other",
+   "link_0317",
+   "Sein Signal kommt immer 17 Sekunden zu früh."
+  ],
+  [
+   "night_camera",
+   "smiler",
+   "trait",
+   "Auf der grünen Aufnahme zählst du die Zähne: einer mehr als vorhin."
+  ],
+  [
+   "night_camera",
+   "crawler",
+   "trait",
+   "Im Nachtbild: Der Körper hängt an der Decke, der Kopf bleibt aufrecht."
+  ],
+  [
+   "thermal",
+   "faceless",
+   "traces",
+   "Er hat keine Wärme – nur dort, wo das Gesicht durchdrückt, leuchtet es kurz rot."
+  ],
+  [
+   "thermal",
+   "drowned",
+   "secret",
+   "Ihr Spiegelbild im Wasser ist warm. Sie selbst nicht."
+  ],
+  [
+   "polaroid",
+   "guest",
+   "secret",
+   "Auf dem Foto hält er dein verlorenes Geschenk – und hinter ihm steht ein zweiter."
+  ],
+  [
+   "polaroid",
+   "deer",
+   "appearance",
+   "Das Foto zeigt einen Menschen auf allen vieren mit einer Glocke um den Hals."
+  ],
+  [
+   "binoculars",
+   "hounds",
+   "trait",
+   "Durchs Fernglas siehst du ihre Spuren entstehen – bevor sie da sind."
+  ],
+  [
+   "binoculars",
+   "antler",
+   "trait",
+   "Im Geweih hängt etwas Neues: ein Schlüsselbund mit deinem Anhänger."
+  ],
+  [
+   "compass",
+   "wisp",
+   "traces",
+   "Die Nadel zeigt auf eine Lampe mit Namen – nicht nach Norden."
+  ],
+  [
+   "chalk",
+   "minute",
+   "trait",
+   "Deine Kreidepfeile verschwinden mit jeder Schleife – einer nach dem anderen."
+  ],
+  [
+   "rope",
+   "underneath",
+   "traces",
+   "Das Seil kommt nass zurück – mit einem Hausschuh am Haken."
+  ],
+  [
+   "radio",
+   "static",
+   "trait",
+   "Auf dem Display: ein Kinderzimmer, Kalender OKT 1987."
+  ],
+  [
+   "radio",
+   "miner",
+   "secret",
+   "Auf Kanal 3 singen Bergleute – 1952 verschüttet."
+  ],
+  [
+   "recorder",
+   "faceless",
+   "trait",
+   "Langsam abgespielt: unter der Mutter-Stimme eine zweite, fremde Stimme."
+  ],
+  [
+   "recorder",
+   "echo",
+   "trait",
+   "Auf dem Band fehlt jedes 'Hilfe' – nur Rauschen an dieser Stelle."
+  ],
+  [
+   "whistle",
+   "bellman",
+   "trait",
+   "Nach deinem Pfiff: kein Echo, kein Wind – totale Stille."
+  ],
+  [
+   "first_aid",
+   "other",
+   "secret",
+   "Im Kasten fehlt genau ein Pflaster – er hat es schon benutzt."
+  ],
+  [
+   "smelling_salts",
+   "pale_girl",
+   "trait",
+   "Wach geworden hörst du eine zweite, erwachsene Stimme mitzählen."
+  ],
+  [
+   "stay_awake",
+   "deer",
+   "trait",
+   "Wach genug, um es zu hören: die Glocke klingt nur, wenn du stehst."
+  ],
+  [
+   "uv_lamp",
+   "swarm",
+   "trait",
+   "Unter UV leuchten Mottenbuchstaben am Fenster: L-A-U-F."
+  ],
+  [
+   "uv_lamp",
+   "elder",
+   "link_0317",
+   "Unter UV: das Labor-Logo in seiner Rinde – mit '0317' darunter."
+  ],
+  [
+   "time_watch",
+   "faceless",
+   "link_0317",
+   "Jedes Mal, wenn er eine Stimme stiehlt, springt der Zeiger auf 03:17."
+  ],
+  [
+   "time_watch",
+   "minute",
+   "secret",
+   "Die Uhr zählt, was fehlt: 17 Dinge bis jetzt."
+  ],
+  [
+   "canary",
+   "burrow",
+   "traces",
+   "Der Vogel verstummt über einer Linie weißer Pilze."
+  ],
+  [
+   "coin",
+   "ferryman",
+   "trait",
+   "Bezahlt: Im Laternenlicht siehst du alle Passagiere vor dir."
+  ],
+  [
+   "blood_lantern",
+   "wick",
+   "secret",
+   "Rotes Licht kann er nicht löschen – der Rauch schreibt einen Namen."
+  ],
+  [
+   "hourglass",
+   "minute",
+   "link_0317",
+   "Im stehenden Sand: die Minute beginnt immer bei 03:16:59."
+  ],
+  [
+   "mask",
+   "guest",
+   "trait",
+   "Mit der Maske bringt er dir kein Geschenk – er erkennt dich nicht."
+  ],
+  [
+   "tuning_fork",
+   "twins",
+   "trait",
+   "Die Stimmgabel bringt das Kabel aus dem Takt – dein Herzschlag stolpert mit."
+  ],
+  [
+   "glow_sticks",
+   "wick",
+   "weakness",
+   "Kaltes Licht bleibt – und er weicht zurück."
+  ],
+  [
+   "flare",
+   "strawman",
+   "trait",
+   "Im roten Rauch fallen Zettel aus ihm – Namen von Vermissten."
+  ],
+  [
+   "camphor",
+   "hounds",
+   "weakness",
+   "Der Geruch – die Spuren vor ihnen verschwinden."
+  ]
+ ]
+}

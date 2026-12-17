@@ -353,3 +353,20 @@ Es **fehlen** pro Paar:
 2. Szenen-Bausteine `b_<beat>` für die paar-spezifischen Beats (z. B. Spiegel-Blick, Taschenlampen-Spuren, Kamera-Abschaltung),
 3. passende SFX.
 `build.py` bricht bei einer fehlenden Kombination mit einer klaren Meldung ab, statt ein falsches Video zu bauen.
+
+## 28. Monster Memory in Folge 1
+
+Daten und Logik stehen in `_serie/lastnight/memory.py`, `db/memory.json` und `save/memory.json`. Übersicht: `_serie/lastnight/MONSTER-MEMORY.md`. Der Build liest den Speicherstand vor der Folge (`Memory.before(1)` = leer) und berechnet daraus den Stand danach. Nichts davon ist fest im Code verdrahtet.
+
+| Zeit (Film) | Was | Quelle |
+|---|---|---|
+| 14,45–15,9 s | **Forschungsakte** nach „GEWÄHLT“, Zeilen werden getippt: SUBJECT THE FACELESS · ID 003 · STATUS ESCAPED · THREAT LEVEL UNKNOWN · ABILITY VOICE IMITATION · SPECIAL TRAIT ??? (blinkt) · WEAKNESS UNKNOWN · LAST SEEN 03:17 AM. Am Ende schließt sie glitchend, dann folgt der Ausbruch. | `memory.card()` |
+| 45,15–45,98 s | **Besonderheit BORROWED FACE**: Schnitt auf seinen Kopf. Während die Mutter-Stimme ruft, drückt sich ihr Gesicht von innen gegen den glatten Kopf und sinkt dann wieder weg (in beiden Wegen). | `cast.hollow_imprint`, `trait_show` |
+| 59,95–60,6 s (nur A) | Sie dreht sich um: Der Kopf trägt noch ihren Gesichtsabdruck, er sinkt weg, dann glühen die roten Augen. | dito |
+| 113,7–115,7 s (B) | **MONSTER MEMORY UPDATED**: ✔ BESONDERHEIT BORROWED FACE, ✔ SCHWÄCHE FOLLOWS EVERY VOICE, ✔ 03:17-VERBINDUNG, ✔ ÜBERLEBENSSTRATEGIE, ? GEHEIMNIS ??? | `memory.update_lines()` |
+| 65,9–68,6 s (A) | **MONSTER MEMORY UPDATED**: ✔ BESONDERHEIT, ✖ SCHWÄCHE UNBEKANNT, ✖ 03:17 UNBEKANNT, ✖ ÜBERLEBENSSTRATEGIE NICHT GEBORGEN, ? GEHEIMNIS | dito |
+
+- Das Ortungsgerät enthüllt bei FACELESS die SPUREN: „Der Punkt steht dort, wo die Stimme war – nie da, wo er spricht.“ Das zeigen die Lockruf-Szene und die FAILED-Erklärung.
+- Gespeichert ist der kanonische Weg B (`python3 memory.py --record episode.json`). Folge 2 liest diesen Stand. Wählen die Zuschauer dort ein Monster, das schon da war, zeigt die Akte `RETURNED` und alles Bekannte.
+- Ehrlich: Die Akte steht etwa 1,4 s vollständig im Bild. Länger geht nicht, ohne den Sprechertext zu verschieben (der Ausbruchs-Text beginnt bei 16,85 s). Zum Lesen muss man pausieren. Die ausführliche Fassung ist die Endkarte (2–2,7 s).
+- Eine neue Tonaufnahme war nicht nötig. Die neuen Momente nutzen vorhandene Klänge (whoosh, sting, type).

@@ -119,7 +119,30 @@ def hollow(p, eyes=False):
     return "".join(g)
 
 
-def hollow_face(p, crack=True):
+def hollow_imprint(p, s=1.0):
+    """Besonderheit THE FACELESS (Monster Memory): ein geliehenes Gesicht drückt sich von INNEN gegen den glatten Kopf.
+    Koordinaten wie hollow_face (Kopf 300x420 um 0,0); s skaliert für andere Köpfe. id {p}im (opacity/scale animieren).
+    Nur Licht und Schatten auf Kopffarbe – keine Linien: es ist kein Gesicht, nur dessen Abdruck."""
+    sh, hi = "#b9b6ae", "#ffffff"
+    return (f'<g id="{p}im" opacity="0" transform="scale({s})"><defs><filter id="{p}bl" x="-50%" y="-50%" width="200%" height="200%">'
+            f'<feGaussianBlur stdDeviation="9"/></filter></defs><g filter="url(#{p}bl)">'
+            # Augenhöhlen + Brauenbögen (Licht von oben)
+            f'<ellipse cx="-110" cy="-50" rx="74" ry="40" fill="{sh}"/><ellipse cx="110" cy="-50" rx="74" ry="40" fill="{sh}"/>'
+            f'<path d="M-190,-110 Q-110,-150 -40,-108" stroke="{hi}" stroke-width="26" fill="none"/>'
+            f'<path d="M190,-110 Q110,-150 40,-108" stroke="{hi}" stroke-width="26" fill="none"/>'
+            f'<ellipse cx="-110" cy="-44" rx="30" ry="22" fill="#d8d5cd"/><ellipse cx="110" cy="-44" rx="30" ry="22" fill="#d8d5cd"/>'
+            # Nase: heller Grat, Schatten rechts, Nasenflügel
+            f'<path d="M0,-80 L0,80" stroke="{hi}" stroke-width="24"/><path d="M16,-50 Q30,40 28,92" stroke="{sh}" stroke-width="16" fill="none"/>'
+            f'<ellipse cx="-24" cy="104" rx="22" ry="12" fill="{sh}"/><ellipse cx="24" cy="104" rx="22" ry="12" fill="{sh}"/>'
+            # Wangenknochen
+            f'<ellipse cx="-165" cy="60" rx="40" ry="56" fill="{sh}" opacity=".35"/><ellipse cx="165" cy="60" rx="40" ry="56" fill="{sh}" opacity=".35"/>'
+            # Mund (leicht geöffnet – er spricht gerade mit ihrer Stimme) + Kinn
+            f'<path d="M-80,196 Q0,170 80,196 Q0,232 -80,196z" fill="#a5a299"/><path d="M-70,180 Q0,160 70,180" stroke="{hi}" stroke-width="14" fill="none"/>'
+            f'<ellipse cx="0" cy="300" rx="70" ry="34" fill="{hi}"/><path d="M-60,250 Q0,262 60,250" stroke="{sh}" stroke-width="16" fill="none"/>'
+            '</g></g>')
+
+
+def hollow_face(p, crack=True, imprint=False):
     """Nahaufnahme: glatter weißer Kopf ohne Gesicht, Mitte (0,0), ca. 600x840; darunter Anzug + Krawatte.
     ids: {p}br Atmen, {p}hd Kopf, {p}pu rote Augen (verschieben = Blick folgt), {p}gw Augenglühen, {p}ck/{p}ck2 Risse (stroke-dasharray)"""
     g = [f'<g id="{p}br"><path d="M-260,420 Q0,370 260,420 L420,1100 L-420,1100z" fill="{HOL_SUIT}" stroke="{INK}" stroke-width="10"/>'
@@ -127,6 +150,8 @@ def hollow_face(p, crack=True):
          f'<path d="M-22,420 L22,420 L32,640 L0,700 L-32,640z" fill="{INK}"/>'
          f'<rect x="-42" y="300" width="84" height="140" fill="{HOL_HEAD}" stroke="{INK}" stroke-width="10"/>'
          f'<g id="{p}hd"><ellipse cx="0" cy="0" rx="300" ry="420" fill="{HOL_HEAD}" stroke="{INK}" stroke-width="12"/>']
+    if imprint:                      # Monster Memory: geliehenes Gesicht von innen ({p}im)
+        g.append(hollow_imprint(p))
     g.append(f'<g id="{p}gw" opacity="0"><circle cx="-115" cy="-48" r="90" fill="{RED}" opacity=".22"/><circle cx="115" cy="-48" r="90" fill="{RED}" opacity=".22"/></g>'
              f'<g id="{p}pu"><ellipse cx="-115" cy="-48" rx="30" ry="18" fill="{RED}"/><ellipse cx="115" cy="-48" rx="30" ry="18" fill="{RED}"/>'
              '<circle cx="-124" cy="-54" r="6" fill="#fff" opacity=".9"/><circle cx="106" cy="-54" r="6" fill="#fff" opacity=".9"/></g>')

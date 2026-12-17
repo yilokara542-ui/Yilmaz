@@ -1,0 +1,135 @@
+{
+ "episodes": {
+  "1": {
+   "monster": "faceless",
+   "item": "tracker",
+   "decisions": {
+    "e1_lure": "B"
+   },
+   "ending": "SUCCESS"
+  }
+ },
+ "monsters": {
+  "smiler": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "appearance": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "antler": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "appearance": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  },
+  "faceless": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "appearance": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "abilities": {
+     "ep": 1,
+     "via": "beat:select_monster"
+    },
+    "first_sighting": {
+     "ep": 1,
+     "via": "beat:breakout"
+    },
+    "trait": {
+     "ep": 1,
+     "via": "beat:lure"
+    },
+    "behavior": {
+     "ep": 1,
+     "via": "beat:lure"
+    },
+    "weakness": {
+     "ep": 1,
+     "via": "beat:logbook"
+    },
+    "link_0317": {
+     "ep": 1,
+     "via": "beat:map_zone"
+    },
+    "traces": {
+     "ep": 1,
+     "via": "item:tracker"
+    },
+    "survival": {
+     "ep": 1,
+     "via": "ending:SUCCESS"
+    }
+   },
+   "notes": [
+    {
+     "ep": 1,
+     "field": "traces",
+     "via": "item:tracker",
+     "text": "Der Punkt steht dort, wo die Stimme war – nie da, wo er spricht."
+    }
+   ],
+   "encounters": [
+    1
+   ],
+   "status": "ESCAPED",
+   "lost": []
+  },
+  "crawler": {
+   "fields": {
+    "name": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "class": {
+     "ep": 1,
+     "via": "menu"
+    },
+    "appearance": {
+     "ep": 1,
+     "via": "menu"
+    }
+   },
+   "notes": [],
+   "encounters": [],
+   "status": null,
+   "lost": []
+  }
+ }
+}

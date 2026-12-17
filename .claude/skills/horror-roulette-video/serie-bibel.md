@@ -161,6 +161,21 @@ Der Gegen-Einsatz für alle 16 Paare steht in `universe.COUNTER`.
   - THE MINUTE ist der Ursprung der Zone
   - THE OTHER trägt die 0317, du die 005
 
+**`[FB]` Monster Memory – das Gedächtnis der Monster (Leitsatz: „JEDES MONSTER HAT EIN GEHEIMNIS. ABER NICHT JEDER ÜBERLEBT, UM ES ZU ENTDECKEN.“):**
+- Quellen: `lastnight/memory.py`, `db/memory.json`, Serien-Speicher `save/memory.json`. Übersicht in `lastnight/MONSTER-MEMORY.md`.
+- Jede Akte hat 12 Felder: NAME, KLASSIFIZIERUNG, ERSCHEINUNG, BESONDERHEIT, VERHALTEN, FÄHIGKEITEN, SCHWÄCHE, SPUREN, ERSTE SICHTUNG, GEHEIMNIS, 03:17-AM-VERBINDUNG, ÜBERLEBENSSTRATEGIE.
+- Jedes der 26 Monster hat eine **einzigartige Besonderheit**, die kein Tempo, keine Stärke und keine Unsichtbarkeit ist und sich von der Fähigkeit unterscheidet. Beispiele:
+  - FACELESS: BORROWED FACE – das Gesicht der nachgeahmten Person drückt sich von innen gegen den leeren Kopf.
+  - SMILER: ein Zahn mehr pro Aufnahme.
+  - DEER: Glocke, die nur klingt, wenn du stehst.
+  - ECHO: sagt nie „Hilfe“.
+  - OTHER: trägt die Schramme, die du erst nächste Folge bekommst.
+- Alle 28 Gegenstände enthüllen etwas (39 Enthüllungen). Beispiele: die NACHTSICHTKAMERA zeigt den zusätzlichen Zahn, das DIKTIERGERÄT eine zweite Stimme, der WÄRMESCANNER die kalte Spur, der SPIEGEL das Geheimnis, die STOPPUHR die 03:17-Verbindung.
+- Stand nach Folge 1 (kanonischer Weg B):
+  - FACELESS hat 11 von 12 Feldern freigeschaltet; das GEHEIMNIS ist offen.
+  - SMILER, ANTLER und CRAWLER: nur Name, Klasse und Aussehen.
+  - Status FACELESS: ESCAPED. Er ist im See versunken, aber nicht geborgen; er kann zurückkehren und erscheint dann auf der Akte als RETURNED.
+
 **Folge 1 (FACELESS + ORTUNGSGERÄT):**
 - Entscheidung „Stimme oder Gerät?“
   - B: Rangerhaus → Logbuch (Schwäche) → Karte (ZONE 03:17, „KUPPEL ÖFFNEN 03:17 – BEFEHL DR. W.“) → Tonband-Falle am morschen Steg → SUCCESS → neuer Punkt beim Turm.

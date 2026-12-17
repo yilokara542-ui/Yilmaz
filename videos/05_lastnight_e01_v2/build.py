@@ -28,6 +28,7 @@ import film as F         # noqa: E402
 import forest as Fo      # noqa: E402
 import universe as U     # noqa: E402
 import story as ST       # noqa: E402
+import memory as MM      # noqa: E402  Monster Memory (Serien-Speicher, nie zufällig)
 
 at, tween, loop, flicker, shake, scene, overlay, flash, blackout, uid = (K.at, K.tween, K.loop, K.flicker, K.shake, K.scene,
                                                                        K.overlay, K.flash, K.blackout, K.uid)
@@ -50,6 +51,12 @@ M = U.MONSTERS[MON]
 I = U.ITEMS[ITEM]
 PATH = STATE.decisions["e1_lure"]
 MPV = C.PIVOT["faceless"]
+# Monster Memory: Stand VOR dieser Folge (aus dem Serien-Speicher) und danach (aus genau diesem Verlauf)
+MEM_BEFORE = MM.Memory.load().before(STATE.episode)
+MEM_AFTER = MM.apply_episode(MEM_BEFORE, STATE, ENDING)
+MEM_CARD = MM.card(MON, MEM_BEFORE, STATE.episode)
+MEM_NEW, MEM_LOCKED = MM.update_lines(MON, MEM_BEFORE, MEM_AFTER)
+TRAIT = MM.TRAITS[MON]
 
 # ----------------------------------------------------------------- voice placement (take time -> film time)
 # story take assets/vo_story.mp3 (word times assets/words_story.json), old take assets/vo_take1.mp3 (words_take1.json)
@@ -358,20 +365,43 @@ def b_select_monster():
     tn = T1(5.2)
     rays = "".join(f'<path d="M540,900 L{540 + 1600*math.cos(a):.0f},{900 + 1600*math.sin(a):.0f} L{540 + 1600*math.cos(a + 0.12):.0f},{900 + 1600*math.sin(a + 0.12):.0f}z" fill="{RED}" opacity=".07"/>'
                    for a in [k * math.pi / 9 for k in range(18)])
-    inner = (f'<rect width="{W}" height="{H}" fill="#060508"/><circle cx="540" cy="900" r="950" fill="url(#redglow)" opacity=".55"/><g id="cfr">{rays}</g>'
-             f'<g id="cfm"><g transform="translate(540,1560) scale(0.94)">{C.monster(MON, "cfH", eyes=True)}</g></g>'
+    # Monster Memory: kurze Forschungsakte (Stand vor der Folge – bei der ersten Begegnung fast alles gesperrt)
+    rows = MEM_CARD[1:]
+    fy = 300
+    card = [f'<g id="mcard" opacity="0"><rect x="70" y="{fy}" width="940" height="{86 + len(rows)*50}" rx="10" fill="#0b0c10" fill-opacity=".93" stroke="{RED}" stroke-width="5"/>'
+            f'<rect x="70" y="{fy}" width="940" height="62" rx="10" fill="{RED}"/>'
+            f'<text x="98" y="{fy + 44}" font-family="Montserrat" font-weight="900" font-size="34" letter-spacing="4" fill="#000">{MEM_CARD[0][0]}</text>'
+            f'<text x="982" y="{fy + 44}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="26" fill="#000">FILE {M["id"]}</text>']
+    for k, (lab, val) in enumerate(rows):
+        y = fy + 112 + k * 50
+        unk = val in ("UNKNOWN", "???")
+        col = RED if unk else ("#fff" if lab != "SUBJECT" else RED)
+        card.append(f'<g id="mr{k}" opacity="0"><text x="102" y="{y}" font-family="\'Special Elite\'" font-size="30" fill="#8a90a0">{lab}:</text>'
+                    f'<text x="420" y="{y}" font-family="Montserrat" font-weight="900" font-size="34" fill="{col}">{val}</text></g>')
+    card.append('</g>')
+    inner = (f'<rect width="{W}" height="{H}" fill="#060508"/><circle cx="540" cy="1100" r="950" fill="url(#redglow)" opacity=".55"/><g id="cfr">{rays}</g>'
+             f'<g id="cfm"><g transform="translate(540,1830) scale(0.72)">{C.monster(MON, "cfH", eyes=True)}</g></g>'
              f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             f'<text id="cfn" x="540" y="228" font-size="96" fill="{RED}" stroke="#000" stroke-width="6" paint-order="stroke" opacity="0">{M["name"]}</text>'
-             f'<text id="cfa" x="540" y="292" font-size="36" font-weight="800" fill="#fff" opacity="0">{M["ability"].rstrip(".")}</text>'
-             f'<text id="cfi" x="540" y="340" font-size="26" font-weight="800" letter-spacing="3" fill="#9aa0b0" opacity="0">ID {M["id"]} · GEFAHR: HOCH · SCHWÄCHE: UNBEKANNT</text></g>'
-             + stamp("cfs", "GEWÄHLT", 1342) + VIGN)
-    sid = scene(t0c, t1c, inner, cam=(1.0, 1.07), origin="50% 30%", bg="#060508")
-    tween(t0c, "#cfm", 0.45, ease="back.out(1.6)", frm={"scale": 0.42, "y": -260, "opacity": 0.3, "svgOrigin": "540 1560"}, scale=1, y=0, opacity=1)
-    tween(t0c, "#cfr", t1c - t0c, ease="none", frm={"rotation": 0, "svgOrigin": "540 900"}, rotation=25)
+             f'<text id="cfn" x="540" y="228" font-size="96" fill="{RED}" stroke="#000" stroke-width="6" paint-order="stroke" opacity="0">{M["name"]}</text></g>'
+             + "".join(card) + stamp("cfs", "GEWÄHLT", 1420) + VIGN)
+    sid = scene(t0c, t1c, inner, cam=(1.0, 1.05), origin="50% 30%", bg="#060508")
+    tween(t0c, "#cfm", 0.45, ease="back.out(1.6)", frm={"scale": 0.42, "y": -260, "opacity": 0.3, "svgOrigin": "540 1830"}, scale=1, y=0, opacity=1)
+    tween(t0c, "#cfr", t1c - t0c, ease="none", frm={"rotation": 0, "svgOrigin": "540 1100"}, rotation=25)
     pop("#cfn", tn, "540 200", 1.8)
-    tween(tn + 0.3, "#cfa", 0.3, frm={"opacity": 0, "y": 20}, opacity=1, y=0)
-    tween(tn + 0.45, "#cfi", 0.3, frm={"opacity": 0, "y": 20}, opacity=1, y=0)
-    stamp_in("cfs", tn + 0.6, 1342, sid)
+    tc = tn + 0.15
+    tween(tc, "#mcard", 0.15, ease="power2.out", frm={"opacity": 0, "scaleY": 0.05, "svgOrigin": "540 300"}, opacity=1, scaleY=1)
+    for k in range(len(rows)):
+        tc_k = tc + 0.15 + k * 0.06
+        at(tc_k, f"#mr{k}", opacity=1)
+        if k % 2 == 0:
+            TICKS.append((tc_k, "type"))
+    tl = tc + 0.15 + len(rows) * 0.06
+    loop(tl, t1c - 0.2, "#mr5 text:last-child", 0.25, {"opacity": 1}, {"opacity": 0.35}, ease="steps(1)")   # ??? blinkt
+    stamp_in("cfs", tl + 0.05, 1420, sid)
+    # Akte schließt sich glitchend, dann beginnt die Geschichte
+    for k, dx in enumerate((14, -18, 10, 0)):
+        at(t1c - 0.24 + k * 0.05, "#mcard", x=dx)
+    tween(t1c - 0.12, "#mcard", 0.1, ease="power2.in", scaleY=0.02, opacity=0, svgOrigin="540 520")
     K.monster_life(MON, "cfH", t0c, t1c, seed=4)
     TICKS.extend([(t0c, "whoosh"), (tn, "boom")])
 
@@ -632,6 +662,19 @@ def b_lure():
         if kind == "call":
             for tt in (f + 0.24, f + 1.2, f + 2.5):
                 tween(tt, f"#{sid} .lw", 0.8, ease="power1.out", frm={"opacity": 0.8, "x": 0}, opacity=0, x=-60, stagger=0.1)
+    # BESONDERHEIT (Monster Memory), sichtbar statt nur Text: während SIE ruft, drückt sich ihr Gesicht
+    # von innen gegen seinen leeren Kopf – eine Sekunde, dann wieder glatt.
+    ti0, ti1 = 45.15, 45.98
+    fi = (f'<rect width="{W}" height="{H}" fill="#07080b"/><circle cx="540" cy="760" r="900" fill="url(#redglow)" opacity=".18"/>'
+          f'<g id="lfiz"><g transform="translate(540,900) scale(1.12)">{C.hollow_face("lfi", crack=False, imprint=True)}</g></g>'
+          + Fo.fog_bands(31, 1200, 1900, 3, 0.25) + VIGN)
+    overlay(ti0, ti1, svg(fi), z=5)
+    at(ti0, "#lfipu", opacity=0); at(ti0, "#lfigw", opacity=0)
+    tween(ti0, "#lfiz", ti1 - ti0, ease="none", frm={"scale": 1.0, "svgOrigin": "540 800"}, scale=1.08)
+    tween(ti0 + 0.12, "#lfiim", 0.28, ease="power2.out", frm={"opacity": 0, "scale": 0.9, "svgOrigin": "0 0"}, opacity=1, scale=1.0)
+    tween(ti1 - 0.3, "#lfiim", 0.26, ease="power2.in", opacity=0, scale=0.94, svgOrigin="0 0")
+    shake("#lfiz", ti0 + 0.14, 6, 4)
+    TICKS.extend([(ti0, "whoosh"), (ti0 + 0.12, "sting")])
     flicker("#lrv", 46.0, [(0, 0.35), (0.15, 0), (0.3, 0.25), (0.5, 0)])
     K.tremble(hp, 46.2, 48.4, 2)
 
@@ -976,20 +1019,61 @@ def ending_screen(t0, t1, success, reason_lines):
     return sid
 
 
+def memory_update(t0, t1, y0):
+    """Endkarte 'MONSTER MEMORY UPDATED': was diese Folge freigeschaltet hat (aus memory.py, nie erfunden).
+    SUCCESS: Felder mit Haken, Geheimnis bleibt gesperrt. FAILED: Überlebensstrategie NICHT GEBORGEN."""
+    want = ["BESONDERHEIT", "SCHWÄCHE", "03:17-AM-VERBINDUNG", "ÜBERLEBENSSTRATEGIE"]
+    got = dict(MEM_NEW)
+    rows = []
+    for lab in want:
+        if got.get(lab) is True:
+            val = TRAIT["trait_tag"] if lab == "BESONDERHEIT" else ("FREIGESCHALTET" if lab != "SCHWÄCHE" else TRAIT["tags"]["weakness"])
+            rows.append((lab, val, GREEN, "✔"))
+        elif lab == "ÜBERLEBENSSTRATEGIE" and got.get(lab, 0) is None:
+            rows.append((lab, MM.NOT_RECOVERED, RED, "✖"))
+        else:
+            rows.append((lab, MM.LOCKED, RED, "✖"))
+    if "GEHEIMNIS" in MEM_LOCKED:
+        rows.append(("GEHEIMNIS", "???", "#8a90a0", "?"))
+    h = 96 + len(rows) * 62
+    o = [f'<g id="mu" opacity="0"><rect x="60" y="{y0}" width="960" height="{h}" rx="12" fill="#0b0c10" fill-opacity=".95" stroke="#5a5e6e" stroke-width="4"/>'
+         f'<text x="96" y="{y0 + 56}" font-family="Montserrat" font-weight="900" font-size="34" letter-spacing="2" fill="#fff">MONSTER MEMORY <tspan fill="{RED}">UPDATED</tspan></text>'
+         f'<text x="984" y="{y0 + 56}" text-anchor="end" font-family="\'Special Elite\'" font-size="26" fill="#8a90a0">FILE {M["id"]}</text>']
+    for k, (lab, val, col, mark) in enumerate(rows):
+        y = y0 + 118 + k * 62
+        icon = {"✔": f'<path d="M100,{y - 14} l12,14 l24,-30" stroke="{col}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+                "✖": f'<path d="M102,{y - 30} l28,28 m0,-28 l-28,28" stroke="{col}" stroke-width="8" stroke-linecap="round"/>'}.get(
+            mark, f'<text x="104" y="{y}" font-family="Montserrat" font-weight="900" font-size="40" fill="{col}">?</text>')
+        o.append(f'<g id="mu{k}" opacity="0">{icon}'
+                 f'<text x="156" y="{y}" font-family="\'Special Elite\'" font-size="30" fill="#9aa0b0">{lab}</text>'
+                 f'<text x="980" y="{y}" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="32" fill="{col if mark != "✔" else "#fff"}">{val}</text></g>')
+    o.append('</g>')
+    overlay(t0, t1, svg("".join(o)), z=6)
+    tween(t0, "#mu", 0.2, ease="power2.out", frm={"opacity": 0, "y": 30}, opacity=1, y=0)
+    for k in range(len(rows)):
+        at(t0 + 0.25 + k * 0.14, f"#mu{k}", opacity=1)
+        TICKS.append((t0 + 0.25 + k * 0.14, "type"))
+    return rows
+
+
 def b_ending():
     if PATH == "B":
         t0, t1 = 112.15, 115.7
         beat("ending", t0, t1)
         ending_screen(t0, t1, True, ["DU HAST SEINE SCHWÄCHE GENUTZT:", "ER FOLGT JEDER STIMME."])
+        memory_update(t0 + 1.55, t1, 1300)
     else:
         t0, t1 = 63.5, 68.6
         beat("ending", t0, t1)
         sid = ending_screen(t0, t1, False, ["WARUM? DER ROTE PUNKT WAR", "DIE GANZE ZEIT BEI DER STIMME."])
         # the tracker lies in the moss; the dot sits exactly where the voice was
         o = f'<g id="eftk" opacity="0"><g transform="translate(540,1560) rotate(-12) scale(.9)">{C.tracker("eft", dots=(("d", 0, -60),))}</g></g>'
-        oid = overlay(t0 + 1.8, t1, svg(o), z=5)
+        tm = t0 + 2.3                       # danach: Monster Memory – was du erfahren hast, was mit dir verloren ging
+        oid = overlay(t0 + 1.8, tm + 0.25, svg(o), z=5)
         tween(t0 + 1.9, "#eftk", 0.4, frm={"opacity": 0, "y": 40}, opacity=1, y=0)
-        loop(t0 + 2.0, t1, "#eftd", 0.4, {"opacity": 1}, {"opacity": 0.3})
+        loop(t0 + 2.0, tm, "#eftd", 0.4, {"opacity": 1}, {"opacity": 0.3})
+        tween(tm, "#eftk", 0.25, ease="power2.in", opacity=0, y=40)
+        memory_update(tm + 0.1, t1, 1300)
 
 
 # ================================================================= B 24  ANOTHER SUBJECT IS AWAKE
@@ -1096,10 +1180,13 @@ def b_caught():
     td = wt("dreht", 59.0)
     # she turns: no face
     inner = (f'<rect width="{W}" height="{H}" fill="#06050a"/><circle cx="540" cy="800" r="980" fill="url(#redglow)" opacity=".35"/>'
-             f'<g transform="translate(540,860) scale(1.05)">{C.hollow_face("cf", crack=False)}</g>' + VIGN)
+             f'<g transform="translate(540,860) scale(1.05)">{C.hollow_face("cf", crack=False, imprint=True)}</g>' + VIGN)
     sid = scene(59.95, 62.4, inner, cam=(1.15, 1.35), origin="50% 40%", ease="power2.in", bg="#06050a")
     tg = wt("gesicht", 60.0)
     at(59.95, "#cfgw", opacity=0); at(59.95, "#cfpu", opacity=0)
+    # Besonderheit: beim Umdrehen trägt der Kopf noch IHR Gesicht (der Abdruck von innen) – es sinkt weg, dann die Augen
+    at(59.95, "#cfim", opacity=1)
+    tween(tg - 0.45, "#cfim", 0.4, ease="power2.in", opacity=0, scale=0.92, svgOrigin="0 0")
     at(tg, "#cfpu", opacity=1); tween(tg, "#cfgw", 0.2, ease="power2.out", opacity=1)
     tween(59.95, "#cfhd", 0.5, ease="power3.out", frm={"rotation": 14, "svgOrigin": "0 300"}, rotation=0)
     shake(f"#{sid}c", tg, 28, 12)
@@ -1305,7 +1392,10 @@ def main():
     plan = dict(state=json.loads(STATE_FILE.read_text()), ending=ENDING, reason=REASON, total=TOTAL,
                 beats=[dict(b, t=WIN.get(b["id"])) for b in BEATS],
                 vo=dict(story=STORY, take1=TAKE1, hook=HOOK_VO, mother=MOTHER, tape=TAPE), sfx=sound_plan(),
-                forest_from=WIN['forest_arrival'][0])
+                forest_from=WIN['forest_arrival'][0],
+                memory=dict(card=MEM_CARD, trait=TRAIT["trait_tag"], trait_show=TRAIT["trait_show"],
+                            unlocked=[f for f in MM.KEYS if f in MEM_AFTER.known(MON) - MEM_BEFORE.known(MON)],
+                            locked=MEM_LOCKED, survival_lost=bool(MEM_AFTER.data["monsters"][MON].get("lost"))))
     json.dump(plan, open(HERE / "assets" / "plan.json", "w"), ensure_ascii=False, indent=1)
     print("path", PATH, "ending", ENDING, "scenes", len(K.scenes), "tweens", len(K.tl), "bytes", len(html), "total", TOTAL)
 

@@ -631,5 +631,67 @@
    ",lowpass=f=1800,asetrate=48000*0.94,aresample=48000"
   ]
  ],
- "forest_from": 31.4
+ "forest_from": 31.4,
+ "memory": {
+  "card": [
+   [
+    "MONSTER DATABASE",
+    null
+   ],
+   [
+    "SUBJECT",
+    "THE FACELESS"
+   ],
+   [
+    "ID",
+    "003"
+   ],
+   [
+    "STATUS",
+    "ESCAPED"
+   ],
+   [
+    "THREAT LEVEL",
+    "UNKNOWN"
+   ],
+   [
+    "ABILITY",
+    "VOICE IMITATION"
+   ],
+   [
+    "SPECIAL TRAIT",
+    "???"
+   ],
+   [
+    "WEAKNESS",
+    "UNKNOWN"
+   ],
+   [
+    "LAST SEEN",
+    "03:17 AM"
+   ]
+  ],
+  "trait": "BORROWED FACE",
+  "trait_show": {
+   "type": "anim",
+   "how": "Während die Mutter-Stimme ruft, wölben sich Augenbögen, Nase und Mund aus dem glatten weißen Kopf – dann wird er wieder glatt."
+  },
+  "unlocked": [
+   "name",
+   "class",
+   "appearance",
+   "trait",
+   "behavior",
+   "abilities",
+   "weakness",
+   "traces",
+   "first_sighting",
+   "link_0317",
+   "survival"
+  ],
+  "locked": [
+   "GEHEIMNIS"
+  ],
+  "survival_lost": false
+ }
 }
