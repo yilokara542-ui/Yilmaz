@@ -22,7 +22,7 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 | Punkt | Regel |
 |---|---|
 | Seitenverhältnis | 9:16, 1080×1920 rendern (Referenzen: 576×1024), 30 fps |
-| Gesamtlänge | **2:40–3:10 min** (Referenzen: 2:37, 3:08, 3:08 ohne TikTok-Endkarte). Unter 1 min nie: das Format lebt von der langen Spannungskurve und zählt so für Creator Rewards (über 1 min). |
+| Gesamtlänge | `[FB]` **70–90 s** (Vorgabe des Nutzers, gilt vor der Analyse). Referenzen liefen 2:37–3:08; nie unter 1 min (Creator Rewards). Bei 70–90 s: ca. 160–180 Wörter Sprechertext, 4 s Intro, 1–2 s Halten am Schluss. |
 | Aufteilung | ca. 4 s Roulette-Intro → ca. 2,5–3 min Geschichte → Schluss abrupt im Höhepunkt |
 | Ton | durchgehend Ton, keine Stille über 0,8 s bis zum Ende (Referenzen: keine einzige Stille vor der Endkarte). Lautheit ca. −11 bis −13 dB Mittelwert. |
 | Faceless | Kein echtes Gesicht. Eine gezeichnete Spielfigur steht für „du“. |
@@ -38,6 +38,10 @@ Der Einstieg ist in allen 3 Referenzen identisch und ist das Wiedererkennungsmer
 5. **Ab 3,9 s:** Harter Schnitt/Abblende in die Geschichte, erster Satz immer **„You wake up …“** / „Du wachst auf …“.
 
 Warum es funktioniert: Der Zuschauer erkennt die Serie in 1 Sekunde, das Glücksrad erzeugt sofort Neugier („wer ist es heute?“), und die Kreatur ist **gezeigt, aber noch nicht erklärt**, sodass man bis zum Auftauchen dranbleibt.
+
+`[FB]` Optik so nah wie möglich am Original (Halle, Zellen, Warnstreifen, Spots, Namenskarte, flacher 2D-Stil, Strichfigur, HUD), nur Namen/Figur/Logo eigen.
+
+Festgelegt mit Video 02: Serientitel **„DREAD DRAW“** (weiß + rot), Unterzeile „WHO COMES FOR YOU TONIGHT?“. Spielfigur: runder weißer Kopf, dicke schwarze Kontur, zerzauste schwarze Haare, senfgelber Hoodie mit Kordeln, dunkle Hose. Erzählsprache Englisch.
 
 Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **Nicht** den Namen „Nightmare Roulette“, die Figur oder das Layout des Referenz-Accounts 1:1 übernehmen, sonst drohen Reupload-/Originalitätsprobleme und keine Rewards. Struktur übernehmen, Look eigen.
 
@@ -99,10 +103,21 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 6. **Ende = Cliffhanger, kein Abschluss:** Das Video endet im Moment der Begegnung, bevor man erfährt, ob „du“ überlebst. Letzte Zeile ist oft die Frage der Kreatur oder eine Feststellung („Red paper … or blue paper?“, „They twitch.“, „Told me …“). Danach sofort Ende, kein Outro, kein „Folge für Teil 2“-Gerede in der Geschichte.
 7. Die Schluss-Frage ist zugleich **Kommentar-Köder**: Zuschauer schreiben ihre Antwort („blue!“), das treibt Kommentare.
 
+## 8b. Produktion (Werkzeugkette, erprobt mit Video 02)
+
+- **Vorlage:** `videos/02_kuchisake/` kopieren. `build.py` erzeugt `index.html` (HyperFrames): Szenen als Inline-SVG, Bewegung per GSAP, alle Zeiten aus `assets/words.json`. `mix.sh` mischt den Ton mit FFmpeg.
+- **Blender wird nicht gebraucht:** Der Stil ist flach 2D, SVG in HyperFrames reicht und ist schneller zu ändern. Blender nur, wenn echte 3D-Kamerafahrten durch Räume gewünscht sind.
+- **Stimme:** ElevenLabs `eleven_v4`, Stimme „Mike/Stillwater – Deep Calm Narration“ (voice_id `PovLkSo8643uWB3D1H0S`). Erste Zeile mit `[calm, quiet, slow horror narration]`, letzte Zeile der Kreatur mit `[whispering]`. ~170 Wörter ≈ 75 s.
+- **Wortzeiten:** ElevenLabs-Transkription (`eleven_scribe_v1`) des gewählten Takes, Download `words.json`. Untertitel und Schnitte daran ausrichten.
+- **Soundeffekte:** ElevenLabs `eleven_text_to_sound_v3`: Atmo-Loop (30 s), Lichtflackern + Klonk, langsame Absätze, Schock-Stinger, Roulette-Ticken + Spot-Boom. Varianten nach Lautstärkeverlauf auswählen.
+- **Netz:** cdn.jsdelivr.net ist gesperrt → GSAP und Schriften (Montserrat 800/900, Special Elite) lokal in `assets/` (über npm geholt).
+- **Ablauf:** `python3 build.py` → `npx hyperframes check` → `npx hyperframes snapshot --at …` ansehen → `npx hyperframes render -o renders/….mp4`. Warnungen „line_unread“ bei Untertiteln sind gewollt (Genre-Tempo).
+- Untertitel bei y ≈ 1250–1330 px, HUD ab y = 150 px (außerhalb der TikTok-Kopfzeile).
+
 ## 9. Checkliste vor dem Export
 
 - [ ] Roulette-Intro ≤ 4 s, Kreatur + Name + Unterzeile sichtbar, „You wake up“ bei ca. 4 s
-- [ ] Länge 2:40–3:10 min
+- [ ] Länge 70–90 s `[FB]`
 - [ ] Regel/Warnung bis spätestens 30 % der Laufzeit, Auflösung der Regel am Ende
 - [ ] Mindestens 4 Spikes, jeder stärker; falsche Entwarnung vor dem Finale
 - [ ] Kreatur erst im letzten Fünftel ganz gezeigt
@@ -117,10 +132,10 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
 
+- 2026-12-17 – Feedback: „Video 70–90 Sekunden, Visuals sehr nah am Original, Thema/Skript ähnlich“ → Regel geändert: Abschnitt 1 Länge 70–90 s, Abschnitt 2 Optik nah am Original + festgelegte Marke, Abschnitt 8b Produktion ergänzt. Video 02 (Kuchisake-onna, 82 s) gebaut.
 - 2026-12-17 – Regelwerk aus 3 Referenzvideos angelegt (Teke Teke / Bahnsteig, Aka Manto / Schultoilette, El Silbón / Feld). Noch kein Nutzer-Feedback.
 
 ## Offene Punkte (beim ersten Video klären)
 
-- Sprache der Videos: Englisch wie die Referenzen oder Deutsch für DACH?
-- Eigener Serientitel, Figur und Logo
-- Stimme (eigene Aufnahme oder Text-to-Speech, z. B. ElevenLabs) und Werkzeugkette (HyperFrames für Text/HUD/Schnitt, Blender für Räume und Figur, FFmpeg für Export)
+- Sprache: vorläufig Englisch (Nutzer hat noch nicht entschieden)
+- Serientitel „DREAD DRAW“ und Figur sind ein Vorschlag, bis der Nutzer zustimmt
