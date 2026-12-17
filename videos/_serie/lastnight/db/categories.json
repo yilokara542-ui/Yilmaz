@@ -1,0 +1,29 @@
+{
+  "_doc": "Kategorien der Monster- und Gegenstands-Datenbank. 'visual' und 'traits' gelten für JEDES Mitglied der Kategorie (gemeinsamer Look in derselben Serie).",
+  "monster": {
+    "forest":       {"name": "FOREST CREATURES",       "de": "Waldwesen",            "accent": "#7fae5a", "visual": "Holz, Rinde, Stroh, Moos, Geweih; erdige Grün- und Brauntöne; bewegen sich mit Wind und Ästen", "traits": "nutzen die Natur selbst: Wind, Wurzeln, Geruch, Spuren; stark im Nebelwald, schwach auf Stein, Wasser und offenem Asphalt"},
+    "shadow":       {"name": "SHADOW CREATURES",       "de": "Schattenwesen",        "accent": "#9aa0b0", "visual": "fast ganz schwarze Flächen, nur Augen oder Zähne hell; Ränder leicht ausgefranst; kein Bodenschatten", "traits": "hängen vom Licht ab: brauchen, löschen oder meiden es; Licht ist Waffe UND Gefahr"},
+    "experimental": {"name": "EXPERIMENTAL CREATURES", "de": "Laborschöpfungen",     "accent": "#5dff9a", "visual": "Laborreste: Nähte, Kabel, Klammern, Barcode-Tätowierung, grüne Status-LED, Kittelreste; klare Formen", "traits": "vom Labor gemacht; reagieren auf Technik, Strom, Frequenzen und Codes; haben einen Chip (Ortungsgerät findet sie)"},
+    "mimic":        {"name": "MIMIC CREATURES",        "de": "Nachahmer",            "accent": "#ff5fa2", "visual": "wirken auf den ersten Blick harmlos oder vertraut; EIN Detail ist falsch (Gelenke, Schatten, Augen, Abstand)", "traits": "täuschen Sinne: Stimmen, Gestalt, Geräusche, Tiere; man besiegt sie, indem man die Fälschung erkennt"},
+    "underground":  {"name": "UNDERGROUND CREATURES",  "de": "Untergrundwesen",      "accent": "#c9a36a", "visual": "blass, blind oder mit winzigen Augen, Erdkrumen, Wurzelfasern, lange Finger zum Graben", "traits": "kommen von unten oder aus Spalten; spüren Erschütterung, Wärme oder Licht im Dunkeln; Stein und Höhe schützen"},
+    "water":        {"name": "WATER CREATURES",        "de": "Wasserwesen",          "accent": "#4f9fd8", "visual": "nass, tropfend, dunkles Blaugrün, Algen, Spiegelungen; Umrisse verschwimmen leicht", "traits": "an Wasser gebunden (See, Moor, Regen, Pfützen); trockener Boden und Hitze sind ihre Grenze"},
+    "ancient":      {"name": "ANCIENT CREATURES",      "de": "Uralte Wesen",         "accent": "#e8be55", "visual": "älter als das Labor: Stein, Bronze, verblasster Stoff, Runen; ruhige, feierliche Haltung", "traits": "folgen alten REGELN; wer die Regel kennt, überlebt; das Labor hat sie gefunden, nicht gemacht"},
+    "unknown":      {"name": "UNKNOWN SUBJECTS",       "de": "Unbekannte Objekte",   "accent": "#ff2a2a", "visual": "Aktenlook: Teile geschwärzt, Glitch-Kanten, Nummer statt Name; wirken fast menschlich", "traits": "direkt mit 03:17 und dem Projekt verbunden; Akten bleiben lange geschwärzt; Kern des Staffel-Geheimnisses"}
+  },
+  "item": {
+    "observation":   {"name": "OBSERVATION TOOLS",            "de": "Beobachtung",     "accent": "#4fd8ff", "traits": "zeigen, was das Auge nicht sieht"},
+    "navigation":    {"name": "NAVIGATION TOOLS",             "de": "Orientierung",    "accent": "#7fae5a", "traits": "finden Wege, markieren, öffnen Abkürzungen"},
+    "communication": {"name": "COMMUNICATION TOOLS",          "de": "Kommunikation",   "accent": "#ff5fa2", "traits": "senden, empfangen, vergleichen, locken mit Geräuschen"},
+    "medical":       {"name": "MEDICAL SUPPLIES",             "de": "Medizin",         "accent": "#f6f6f2", "traits": "halten dich wach und auf den Beinen; verlängern, retten nicht allein"},
+    "investigation": {"name": "INVESTIGATION TOOLS",          "de": "Ermittlung",      "accent": "#e8be55", "traits": "decken Hinweise und Schwächen auf"},
+    "experimental":  {"name": "SPECIAL EXPERIMENTAL OBJECTS", "de": "Experimentell",   "accent": "#b07cf0", "traits": "Laborobjekte mit starker Wirkung und hohem Preis"},
+    "survival":      {"name": "SURVIVAL EQUIPMENT",           "de": "Überleben",       "accent": "#ff8a3a", "traits": "Licht, Geruch, Schutz, Ablenkung für die Flucht"}
+  },
+  "link_roles": {
+    "defeat":   "kann die Schwäche ausnutzen und das Monster stoppen (nie blutig)",
+    "escape":   "öffnet eine Fluchtmöglichkeit",
+    "info":     "liefert nur Information (wo, was, wann)",
+    "unlock":   "schaltet einen neuen Weg oder Ort frei",
+    "distract": "lenkt ab, kauft Zeit"
+  }
+}

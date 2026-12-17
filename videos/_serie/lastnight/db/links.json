@@ -1,0 +1,611 @@
+{
+ "_doc": "Monster-Gegenstand-System. Jede Zeile: [monster, item, role, wie es hilft]. Rollen: defeat / escape / info / unlock / distract (categories.json). Die 16 Paare der Kanon-Monster x Kanon-Items stehen schon in universe.COUNTER und werden NICHT doppelt eingetragen. Regel: jedes Monster hat mindestens 4 hilfreiche Gegenstände (ein Auswahlmenü hat 4 Karten) mit mindestens 2 verschiedenen Rollen. Die Rollen dieser 16 Kanon-Paare stehen in 'canon_roles' (Schlüssel 'monster|item').",
+ "links": [
+  [
+   "smiler",
+   "polaroid",
+   "info",
+   "Das Foto zeigt, wo er WIRKLICH steht – nicht, wo der Monitor ihn zeigt."
+  ],
+  [
+   "antler",
+   "whistle",
+   "distract",
+   "Pfeife weit weg werfen: er läuft dem Pfiff hinterher."
+  ],
+  [
+   "faceless",
+   "recorder",
+   "defeat",
+   "Aufnahme vergleichen entlarvt die falsche Stimme; abgespielt lockt sie ihn in eine Falle."
+  ],
+  [
+   "crawler",
+   "canary",
+   "info",
+   "Der Vogel verstummt, bevor er aus dem Rohr kommt."
+  ],
+  [
+   "strawman",
+   "compass",
+   "info",
+   "Die Nadel zeigt auf die eine Vogelscheuche, die keine ist."
+  ],
+  [
+   "strawman",
+   "binoculars",
+   "info",
+   "Vom Tankstellendach sieht man, welche Figur sich nach der Böe verschoben hat."
+  ],
+  [
+   "strawman",
+   "rope",
+   "escape",
+   "Aufs Tankstellendach klettern – dort steht kein Pfahl, mit dem er tauschen kann."
+  ],
+  [
+   "strawman",
+   "keycard",
+   "defeat",
+   "Öffnet den Löschwasser-Schrank der Tankstelle: nasses Stroh, er wird schwer und bleibt stehen."
+  ],
+  [
+   "elder",
+   "chalk",
+   "info",
+   "Kreidepfeile an den Bäumen beweisen, dass der Weg im Kreis läuft."
+  ],
+  [
+   "elder",
+   "rope",
+   "escape",
+   "Von Fels zu Ast schwingen, ohne den Waldboden zu berühren."
+  ],
+  [
+   "elder",
+   "compass",
+   "info",
+   "Die Nadel zeigt immer auf die Eiche – so weiß man, wovon man weg muss."
+  ],
+  [
+   "elder",
+   "binoculars",
+   "unlock",
+   "Vom Felsen aus sieht man den Steinweg, den die Wurzeln nicht spüren."
+  ],
+  [
+   "hounds",
+   "camphor",
+   "escape",
+   "Der Geruch löscht deine Spur – sie laufen im Kreis."
+  ],
+  [
+   "hounds",
+   "whistle",
+   "defeat",
+   "Der Anführer gehorcht noch dem Pfiff seines Hundeführers: Er bleibt sitzen, das Rudel zerfällt."
+  ],
+  [
+   "hounds",
+   "thermal",
+   "info",
+   "Drei kalte Flecken im warmen Gebüsch zeigen, wo sie warten."
+  ],
+  [
+   "hounds",
+   "rope",
+   "escape",
+   "Über den Bach schwingen – Wasser bricht die Spur ab."
+  ],
+  [
+   "shadow",
+   "night_camera",
+   "info",
+   "Auf dem grünen Display ist seine Silhouette sichtbar."
+  ],
+  [
+   "shadow",
+   "thermal",
+   "info",
+   "Er ist eiskalt: ein blauer Fleck in einem normalen Schatten."
+  ],
+  [
+   "shadow",
+   "radio",
+   "info",
+   "Wo er ist, rauscht der Funk – das Rauschen verrät seine Position."
+  ],
+  [
+   "shadow",
+   "glow_sticks",
+   "defeat",
+   "Leuchtstäbe rundum auf den Boden: Licht von allen Seiten, du wirfst keinen Schatten – er kann nicht hinein."
+  ],
+  [
+   "shadow",
+   "flare",
+   "escape",
+   "Die Fackel hoch über dem Kopf: alle Schatten werden kurz, 60 Sekunden Flucht."
+  ],
+  [
+   "wick",
+   "glow_sticks",
+   "defeat",
+   "Kaltes Licht kann er nicht löschen – er weicht zurück."
+  ],
+  [
+   "wick",
+   "thermal",
+   "info",
+   "Im Dunkeln zeigt der Scanner ihn trotzdem."
+  ],
+  [
+   "wick",
+   "night_camera",
+   "escape",
+   "Wenn alle Lichter aus sind, kann man durch das Display weiterlaufen."
+  ],
+  [
+   "wick",
+   "flashlight",
+   "info",
+   "Flackert die Lampe, ist er nah – sie ist seine Warnanzeige."
+  ],
+  [
+   "wick",
+   "blood_lantern",
+   "escape",
+   "Sein Pusten lässt die Blutlaterne nur flackern – jeder Versuch kostet ihn Zeit und dich einen Balken."
+  ],
+  [
+   "underneath",
+   "flashlight",
+   "escape",
+   "Den Boden ausleuchten: in Licht greift er nicht."
+  ],
+  [
+   "underneath",
+   "glow_sticks",
+   "escape",
+   "Leuchtstäbe unter den Steg werfen – der Weg darüber ist sicher."
+  ],
+  [
+   "underneath",
+   "night_camera",
+   "info",
+   "Zeigt unter dem Steg die beiden Augen im Dunkel."
+  ],
+  [
+   "underneath",
+   "rope",
+   "escape",
+   "Am Seil über Kanten und Spalten hangeln statt darüber zu gehen."
+  ],
+  [
+   "underneath",
+   "mirror",
+   "info",
+   "Spiegel unters Bett halten – du siehst ihn, bevor er dich sieht."
+  ],
+  [
+   "static",
+   "radio",
+   "defeat",
+   "Eingeschaltetes Funkgerät an den Fuß des geerdeten Strommasts werfen: er folgt und bleibt am Mast hängen."
+  ],
+  [
+   "static",
+   "tuning_fork",
+   "escape",
+   "Labor-Frequenz: er erstarrt für ein paar Sekunden."
+  ],
+  [
+   "static",
+   "compass",
+   "info",
+   "Die Nadel zeigt auf ihn, auch wenn er gerade unsichtbar im Rauschen ist."
+  ],
+  [
+   "static",
+   "glow_sticks",
+   "escape",
+   "Licht ohne Strom – damit bist du für ihn unsichtbar."
+  ],
+  [
+   "swarm",
+   "uv_lamp",
+   "defeat",
+   "Alle Motten fliegen zur UV-Lampe und vergessen ihre Form."
+  ],
+  [
+   "swarm",
+   "camphor",
+   "escape",
+   "Der Geruch hält die Motten fern – ein kleiner sicherer Kreis."
+  ],
+  [
+   "swarm",
+   "tuning_fork",
+   "escape",
+   "Laborschöpfung: die Wolke erstarrt mitten in der Luft."
+  ],
+  [
+   "swarm",
+   "flare",
+   "distract",
+   "Grelles Licht lockt einen Teil der Motten weg – er wird kleiner."
+  ],
+  [
+   "swarm",
+   "tracker",
+   "info",
+   "Die Königin trägt den Chip – der Punkt zeigt, wo sich der Schwarm sammelt."
+  ],
+  [
+   "twins",
+   "rope",
+   "defeat",
+   "Seil über das Kabel werfen und es in den Bach ziehen: Wasser trennt die Verbindung."
+  ],
+  [
+   "twins",
+   "binoculars",
+   "info",
+   "Zeigt den zweiten Zwilling, der weit weg wartet."
+  ],
+  [
+   "twins",
+   "recorder",
+   "distract",
+   "Ihr eigenes Lachen abspielen – jeder glaubt, der andere sei dort."
+  ],
+  [
+   "twins",
+   "tuning_fork",
+   "escape",
+   "Beide erstarren gleichzeitig – derselbe Takt."
+  ],
+  [
+   "deer",
+   "flashlight",
+   "info",
+   "Im Lichtkegel wirft es den Schatten eines Menschen auf allen vieren."
+  ],
+  [
+   "deer",
+   "polaroid",
+   "info",
+   "Das Foto zeigt, was dort wirklich steht."
+  ],
+  [
+   "deer",
+   "whistle",
+   "info",
+   "Echte Rehe fliehen bei einem Pfiff – das, das stehen bleibt, ist es."
+  ],
+  [
+   "deer",
+   "flare",
+   "escape",
+   "Grelles Licht und Rauch – es verliert dich aus den Augen."
+  ],
+  [
+   "deer",
+   "mirror",
+   "defeat",
+   "Im Spiegel sieht es seine eigene wahre Gestalt und erstarrt."
+  ],
+  [
+   "guest",
+   "polaroid",
+   "defeat",
+   "Das Foto zeigt das glatte graue Gesicht – enttarnt zerfließt er."
+  ],
+  [
+   "guest",
+   "recorder",
+   "info",
+   "Seine Stimme passt nicht zur Aufnahme des echten Rangers."
+  ],
+  [
+   "guest",
+   "uv_lamp",
+   "info",
+   "Er hinterlässt keine Fingerabdrücke – nur glatte Flecken."
+  ],
+  [
+   "guest",
+   "chalk",
+   "unlock",
+   "Ein Kreidezeichen, das nur der echte Ranger kennt, öffnet sein Versteck."
+  ],
+  [
+   "echo",
+   "recorder",
+   "defeat",
+   "Aufnahme in eine Felsspalte legen und abspielen: er muss sie endlos wiederholen und bleibt dort."
+  ],
+  [
+   "echo",
+   "whistle",
+   "info",
+   "Pfeifen und zählen: aus der Verzögerung lässt sich sein Platz berechnen."
+  ],
+  [
+   "echo",
+   "compass",
+   "info",
+   "Die Nadel zeigt auf ihn, nicht auf das Echo."
+  ],
+  [
+   "echo",
+   "radio",
+   "distract",
+   "Funkgerät weit weg senden lassen – er wiederholt dort."
+  ],
+  [
+   "burrow",
+   "rope",
+   "escape",
+   "Auf einen Baum oder Fels – Höhe ist sicher."
+  ],
+  [
+   "burrow",
+   "canary",
+   "info",
+   "Der Vogel verstummt, bevor sich der Boden hebt."
+  ],
+  [
+   "burrow",
+   "keycard",
+   "unlock",
+   "Öffnet den Betonzugang – Beton kann er nicht durchgraben."
+  ],
+  [
+   "burrow",
+   "binoculars",
+   "info",
+   "Vom Fels sieht man die Bodenwelle kommen."
+  ],
+  [
+   "burrow",
+   "first_aid",
+   "escape",
+   "Nach dem Sturz in die Bodenspalte verbinden und weiter – kostet 20 Sekunden."
+  ],
+  [
+   "miner",
+   "canary",
+   "info",
+   "Der Vogel verstummt, wenn er in der Nähe aus einem Schacht steigt."
+  ],
+  [
+   "miner",
+   "mask",
+   "escape",
+   "Im Lampenkegel stehen, ohne gesehen zu werden."
+  ],
+  [
+   "miner",
+   "glow_sticks",
+   "unlock",
+   "Markiert den Weg durch die Stollen – bis zum Ausgang, den er nicht kennt."
+  ],
+  [
+   "miner",
+   "smelling_salts",
+   "escape",
+   "Wer in seine Lampe schaut, erstarrt – das Riechsalz holt dich zurück."
+  ],
+  [
+   "drowned",
+   "mirror",
+   "info",
+   "Der Spiegel zeigt sie neben dir, bevor das Wasser sich bewegt."
+  ],
+  [
+   "drowned",
+   "rope",
+   "escape",
+   "Über Pfützen und Bach schwingen, ohne Wasser zu berühren."
+  ],
+  [
+   "drowned",
+   "keycard",
+   "unlock",
+   "Öffnet das Pumpenhaus: die Pumpe legt den Pfützenweg trocken."
+  ],
+  [
+   "drowned",
+   "thermal",
+   "info",
+   "Ein eiskalter Umriss unter der Wasseroberfläche."
+  ],
+  [
+   "ferryman",
+   "coin",
+   "unlock",
+   "Mit der alten Münze bezahlt: sichere Überfahrt, selbst wenn ein anderes Monster folgt."
+  ],
+  [
+   "ferryman",
+   "hourglass",
+   "escape",
+   "Die Zeit anhalten und vom Boot springen, wenn du nicht bezahlt hast."
+  ],
+  [
+   "ferryman",
+   "binoculars",
+   "info",
+   "Zeigt, wo das Boot gerade auf dem See ist."
+  ],
+  [
+   "ferryman",
+   "radio",
+   "info",
+   "Auf Kanal 3: der letzte Funkspruch eines Passagiers ohne Münze."
+  ],
+  [
+   "wisp",
+   "compass",
+   "defeat",
+   "Die Nadel zeigt auf das Maul unter Wasser – du gehst nie dorthin, wo sie hinzeigt."
+  ],
+  [
+   "wisp",
+   "chalk",
+   "escape",
+   "Markierungen führen sicher zurück auf den Weg."
+  ],
+  [
+   "wisp",
+   "uv_lamp",
+   "info",
+   "Unter UV leuchten die Fäden – man sieht, wohin die Lichter führen."
+  ],
+  [
+   "wisp",
+   "rope",
+   "escape",
+   "Wer einsinkt, zieht sich am Seil heraus."
+  ],
+  [
+   "whisper",
+   "mirror",
+   "info",
+   "Ihn im Spiegel sehen, ohne sich umzudrehen."
+  ],
+  [
+   "whisper",
+   "polaroid",
+   "info",
+   "Foto über die Schulter – das Bild zeigt, wie nah er ist."
+  ],
+  [
+   "whisper",
+   "smelling_salts",
+   "escape",
+   "Wer sich umgedreht hat und erstarrt ist, wird wieder wach."
+  ],
+  [
+   "whisper",
+   "night_camera",
+   "info",
+   "Auf dem Display im Rückwärtsmodus ist er sichtbar."
+  ],
+  [
+   "bellman",
+   "recorder",
+   "defeat",
+   "Einen Glockenschlag aufnehmen und dazwischen abspielen: er verzählt sich und beginnt bei 1."
+  ],
+  [
+   "bellman",
+   "time_watch",
+   "info",
+   "Misst den Abstand der Schläge – man weiß, wie viel Zeit bleibt."
+  ],
+  [
+   "bellman",
+   "hourglass",
+   "escape",
+   "Zwischen zwei Schlägen die Zeit anhalten und weit weglaufen."
+  ],
+  [
+   "bellman",
+   "binoculars",
+   "info",
+   "Zeigt, wo er nach dem nächsten Schlag stehen wird."
+  ],
+  [
+   "pale_girl",
+   "chalk",
+   "unlock",
+   "Mit Kreide das Anschlagfeld malen – sie muss sich an die Regel halten."
+  ],
+  [
+   "pale_girl",
+   "polaroid",
+   "distract",
+   "Es ist ihre Kamera: sie will sie zurück und hört für eine Runde auf zu suchen."
+  ],
+  [
+   "pale_girl",
+   "mask",
+   "escape",
+   "Unsichtbar, während sie sucht – aber nicht, wenn du dich bewegst."
+  ],
+  [
+   "pale_girl",
+   "time_watch",
+   "info",
+   "Zählt mit: wie lange sie wirklich bis zehn braucht."
+  ],
+  [
+   "minute",
+   "hourglass",
+   "defeat",
+   "Kommt von außerhalb der Schleife: zeigt den Neustart – genau dann den Kreis verlassen."
+  ],
+  [
+   "minute",
+   "time_watch",
+   "info",
+   "Der rote Zeiger springt beim Neustart – du weißt, wie viele Schleifen schon waren."
+  ],
+  [
+   "minute",
+   "stay_awake",
+   "info",
+   "Hellwach bemerkst du schon in der ersten Schleife, dass sich alles wiederholt."
+  ],
+  [
+   "minute",
+   "chalk",
+   "info",
+   "Kreidestriche an der Wand bleiben über Schleifen hinweg – sie zählen mit."
+  ],
+  [
+   "other",
+   "coin",
+   "defeat",
+   "Münze werfen und tun, was sie sagt: Zufall kann er nicht vorhersehen."
+  ],
+  [
+   "other",
+   "polaroid",
+   "info",
+   "Das Foto zeigt sein Armband: 0317."
+  ],
+  [
+   "other",
+   "time_watch",
+   "info",
+   "Zeigt den Abstand: er ist immer 17 Sekunden vor dir."
+  ],
+  [
+   "other",
+   "tracker",
+   "info",
+   "Zwei Punkte an derselben Stelle: deiner und seiner."
+  ]
+ ],
+ "canon_roles": {
+  "faceless|tracker": "defeat",
+  "faceless|mirror": "info",
+  "faceless|flashlight": "info",
+  "faceless|keycard": "distract",
+  "smiler|tracker": "info",
+  "smiler|mirror": "defeat",
+  "smiler|flashlight": "escape",
+  "smiler|keycard": "unlock",
+  "antler|tracker": "distract",
+  "antler|mirror": "escape",
+  "antler|flashlight": "info",
+  "antler|keycard": "distract",
+  "crawler|tracker": "info",
+  "crawler|mirror": "info",
+  "crawler|flashlight": "info",
+  "crawler|keycard": "escape"
+ }
+}

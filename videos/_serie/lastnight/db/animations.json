@@ -1,0 +1,275 @@
+{
+  "_doc": "Animationen (Beschreibung für Rig/GSAP in kit.monster_life bzw. Prompts). Monster: first = besondere Animation beim ersten Auftauchen, idle = Ruhe, hunt = Jagd, weak = Reaktion auf die Schwäche. Items: inv = Inventar-/Auswahl-Animation, use = Einsatz.",
+  "monsters": {
+    "smiler": {
+      "first": "Ein Monitor zeigt den leeren Gang; das Bild glitcht, und er steht plötzlich darin. Das Grinsen wächst Zahn für Zahn.",
+      "idle": "Kopf zuckt in Abständen, Grinsen pulsiert",
+      "hunt": "springt von Monitor zu Monitor näher, Glitch bei jedem Sprung",
+      "weak": "erstarrt mitten im Schritt, das Grinsen bleibt stehen"
+    },
+    "antler": {
+      "first": "Nebel; zuerst nur das Geweih über den Bäumen, dann gehen zwei blaue Augen an.",
+      "idle": "Geweihkopf schwenkt langsam, lauscht",
+      "hunt": "schnellt in gerader Linie zur Geräuschquelle, Äste brechen",
+      "weak": "bleibt stehen, Kopf dreht ins Leere"
+    },
+    "faceless": {
+      "first": "Er steht schon da, wenn die Kamera hinschaut – kein Auftritt. Der Kopf neigt sich langsam.",
+      "idle": "Finger krümmen sich, Kopf neigt sich",
+      "hunt": "rote Augen glühen auf, lautloses Erscheinen näher",
+      "weak": "dreht den Kopf zur Aufnahme und folgt ihr"
+    },
+    "crawler": {
+      "first": "Ein Rohrgitter beult sich, ein Bein tastet heraus, dann quillt der Kopf aus der Öffnung.",
+      "idle": "Beine wellen nacheinander, Kopf wippt",
+      "hunt": "verschwindet in einem Rohr, taucht vor dir aus einem anderen auf",
+      "weak": "Beine rutschen auf dem Wasser weg, zieht sich zurück"
+    },
+    "strawman": {
+      "first": "Ein Feld mit zehn gleichen Vogelscheuchen. Böe. Eine ist näher. Böe. Ihre Augen glühen rot auf.",
+      "idle": "Hut wackelt im Wind, Arme baumeln",
+      "hunt": "Schnitt-Sprünge im Rhythmus der Böen, jedes Mal näher",
+      "weak": "Stroh wird dunkel und nass, er sackt am Pfahl zusammen"
+    },
+    "elder": {
+      "first": "Der Weg führt auf eine Lichtung – es ist dieselbe wie vorhin. In der Eiche öffnen sich zwei Bernstein-Augen.",
+      "idle": "Augen blinzeln langsam, Blätter rauschen ohne Wind",
+      "hunt": "Wurzeln kriechen über den Boden auf die Füße zu",
+      "weak": "Wurzeln tasten am Stein entlang und finden nichts"
+    },
+    "hounds": {
+      "first": "Schnüffeln aus drei Richtungen, dann taucht zuerst das rostige Halsband im Nebel auf.",
+      "idle": "Nasen am Boden, Köpfe zucken",
+      "hunt": "drei Silhouetten umkreisen, nie alle gleichzeitig im Bild",
+      "weak": "verlieren die Spur und laufen im Kreis um den nassen Fleck"
+    },
+    "shadow": {
+      "first": "Dein eigener Schatten bleibt stehen, während du weitergehst. Dann öffnet er zwei weiße Augen.",
+      "idle": "Ränder flimmern, liegt flach an der Wand",
+      "hunt": "gleitet von Schatten zu Schatten auf deinen zu",
+      "weak": "schrumpft zusammen, bis nur ein Punkt bleibt"
+    },
+    "wick": {
+      "first": "Die Lampen im Gang gehen eine nach der anderen aus. Bei der letzten glüht ein Docht rot auf.",
+      "idle": "Wachs tropft, Rauchfaden steigt",
+      "hunt": "jede Lichtquelle in seiner Nähe flackert und erlischt",
+      "weak": "beugt sich zum Leuchtstab, pustet – nichts passiert, er weicht zurück"
+    },
+    "underneath": {
+      "first": "Unter dem Bett: Dunkel. Ein Finger tippt einmal auf die Diele. Dann zwei Arme.",
+      "idle": "Finger trommeln auf dem Boden",
+      "hunt": "Arme schießen aus der Spalte nach dem Knöchel",
+      "weak": "Hand zuckt aus dem Licht zurück wie verbrannt"
+    },
+    "static": {
+      "first": "Der Bildschirm im Rangerhaus schaltet sich von selbst ein; aus dem Rauschen steigt ein Arm.",
+      "idle": "Körper zerfällt in Streifen und setzt sich neu zusammen",
+      "hunt": "Bildfehler-Sprünge zum nächsten eingeschalteten Gerät",
+      "weak": "wird am Mast in die Länge gezogen, Funken fließen in die Erde"
+    },
+    "swarm": {
+      "first": "Eine einzelne Motte am Fenster. Dann tausend. Sie formen einen Kopf.",
+      "idle": "Umriss pulsiert, Motten lösen sich und kehren zurück",
+      "hunt": "zerfällt, fliegt durch eine Ritze, formt sich hinter dir",
+      "weak": "alle Motten kreisen um die UV-Lampe, die Form ist weg"
+    },
+    "twins": {
+      "first": "Einer steht am Ende des Gangs. Der Held dreht sich um – der andere steht hinter ihm. Gleiches Kopfneigen.",
+      "idle": "synchrone Bewegungen, Kabel schlackert",
+      "hunt": "kommen von zwei Seiten, Kabel spannt sich",
+      "weak": "Kabel reißt aus dem Wasser, beide drehen sich ziellos"
+    },
+    "deer": {
+      "first": "Ein Reh auf dem Weg. Es hebt den Kopf – zu langsam. Sein Schatten steht auf.",
+      "idle": "grast, Ohren zucken",
+      "hunt": "bewegt sich nie im Bild – nach jedem Halt des Helden ist es einen Schnitt näher",
+      "weak": "sieht seinen Schatten, erstarrt"
+    },
+    "guest": {
+      "first": "Klopfen. Durch das Fenster: der Ranger, freundlich. Er blinzelt nicht.",
+      "idle": "Hände gefaltet, Lächeln hält zu lange",
+      "hunt": "steht plötzlich in der Tür, im Raum, hinter dir – immer höflich",
+      "weak": "Gesicht zerläuft nach unten wie Knete"
+    },
+    "echo": {
+      "first": "Der Held ruft 'Hallo?'. Drei Sekunden später antwortet 'Hallo?' von hinten. Ohren drehen sich auf einem Fels.",
+      "idle": "Ohren drehen wie Satellitenschüsseln",
+      "hunt": "springt lautlos von Fels zu Fels",
+      "weak": "kauert vor der Felsspalte, wiederholt endlos"
+    },
+    "burrow": {
+      "first": "Eine Bodenwelle läuft auf die Kamera zu. Stille. Dann bricht der Boden auf.",
+      "idle": "Boden hebt und senkt sich leicht",
+      "hunt": "Bodenwelle folgt deinen Schritten",
+      "weak": "prallt von Beton ab, taucht grollend ab"
+    },
+    "miner": {
+      "first": "Ein Gullydeckel hebt sich. Gelber Lichtkegel tastet den Boden ab.",
+      "idle": "Lampe schwenkt in langsamen Bögen",
+      "hunt": "verschwindet in einem Schacht, Licht aus einem anderen",
+      "weak": "Lichtkegel streift über dich und geht weiter"
+    },
+    "drowned": {
+      "first": "Der Held schaut in eine Pfütze; im Spiegelbild steht jemand neben ihm. Daneben: niemand.",
+      "idle": "Haare treiben, Wasser tropft",
+      "hunt": "steigt senkrecht aus Pfütze zu Pfütze",
+      "weak": "Hand stößt an den trockenen Rand wie an Glas"
+    },
+    "ferryman": {
+      "first": "Ein grünes Licht auf dem See, das näher kommt. Ein Boot ohne Wellen.",
+      "idle": "steht still, nur das Ruder",
+      "hunt": "jagt nicht – das Boot wartet am Steg",
+      "weak": "nimmt die Münze, nickt einmal, rudert"
+    },
+    "wisp": {
+      "first": "Im Nebel: eine Taschenlampe, die winkt. Dann zwei. Dann zehn.",
+      "idle": "Lichter tanzen in Gruppen",
+      "hunt": "Lichter weichen zurück und ziehen dich mit",
+      "weak": "Lichter flackern und sinken, das Maul taucht ab"
+    },
+    "whisper": {
+      "first": "Der Held hört seinen Namen ganz nah. Die Kamera zeigt nur seinen Rücken – und Haare, die über seine Schulter treiben.",
+      "idle": "schwebt auf und ab, Haare treiben",
+      "hunt": "bleibt immer genau hinter dir",
+      "weak": "wenn der Rücken an der Wand ist, schwebt er ratlos davor"
+    },
+    "bellman": {
+      "first": "Ein Glockenschlag. Ganz weit weg eine Gestalt. Zweiter Schlag – näher.",
+      "idle": "reglos, Kutte schwingt aus",
+      "hunt": "bei jedem Schlag ein Sprung näher, Zähler 1–17",
+      "weak": "fremde Glocke – sein Kopf vibriert, er zählt von vorn"
+    },
+    "pale_girl": {
+      "first": "Eine Kinderstimme zählt 'Eins … zwei …'. Bei 'zehn' dreht sich ein großer weißer Kopf um.",
+      "idle": "wiegt sich, Kopf weit geneigt",
+      "hunt": "nach 'zehn' ist sie plötzlich am Versteck",
+      "weak": "beim Anschlagen hält sie inne und kichert: 'Frei.'"
+    },
+    "minute": {
+      "first": "Die Uhr springt von 03:17:59 auf 03:17:00. Alles wiederholt sich – nur eine hohe Gestalt steht jetzt im Hintergrund.",
+      "idle": "Zahnräder drehen, Anzeige 03:17 blinkt",
+      "hunt": "bei jedem Neustart einen Schritt näher, Rückspul-Effekt",
+      "weak": "Zahnräder stoppen, die Anzeige springt auf 03:18"
+    },
+    "other": {
+      "first": "Der Held kommt zu seinem Versteck. Darin sitzt schon jemand im grauen Pyjama – und schaut ihn an.",
+      "idle": "spiegelt die Haltung des Helden mit Verzögerung",
+      "hunt": "steht an jedem Ziel schon da",
+      "weak": "die Münze fällt; er öffnet den Mund – zum ersten Mal überrascht"
+    }
+  },
+  "items": {
+    "flashlight": {
+      "inv": "Karte dreht sich, Lichtkegel schaltet ein",
+      "use": "Kegel schwenkt, Staub glitzert"
+    },
+    "mirror": {
+      "inv": "Glanz wandert übers Glas, ein Riss springt",
+      "use": "Held hält ihn hoch, im Glas erscheint das Monster"
+    },
+    "keycard": {
+      "inv": "LED blinkt grün",
+      "use": "Karte an Leser, Tür springt"
+    },
+    "tracker": {
+      "inv": "Radar-Sweep dreht, roter Punkt blinkt",
+      "use": "Gerät in der Hand groß, Punkt bewegt sich"
+    },
+    "night_camera": {
+      "inv": "Display schaltet auf Grün, roter REC-Punkt",
+      "use": "Bild wechselt auf grünes Kamerabild mit Rahmen"
+    },
+    "thermal": {
+      "inv": "Wärmebild läuft bunt über die Karte",
+      "use": "Szene wird blau-rot eingefärbt"
+    },
+    "polaroid": {
+      "inv": "Blitz, ein Foto rutscht heraus",
+      "use": "Foto entwickelt sich langsam von weiß zu Bild"
+    },
+    "binoculars": {
+      "inv": "Linsen glänzen nacheinander",
+      "use": "doppelter runder Bildrahmen, Fokus wird scharf"
+    },
+    "compass": {
+      "inv": "Deckel springt auf, Nadel zittert",
+      "use": "Nadel schwingt und zeigt in eine Richtung"
+    },
+    "chalk": {
+      "inv": "Kreide zeichnet einen Pfeil auf die Karte",
+      "use": "Pfeil erscheint Strich für Strich an der Wand"
+    },
+    "rope": {
+      "inv": "Seil rollt sich auf, Haken blitzt",
+      "use": "Wurf in hohem Bogen, Haken greift"
+    },
+    "radio": {
+      "inv": "Antenne fährt aus, LED blinkt",
+      "use": "Rauschwellen um das Gerät, Text erscheint als Funkspruch"
+    },
+    "recorder": {
+      "inv": "REC-Taste drückt sich, Spulen drehen",
+      "use": "Spulen drehen, Schallwellen aus dem Lautsprecher"
+    },
+    "whistle": {
+      "inv": "Pfeife schwingt an der Kordel",
+      "use": "Schallringe, Vögel fliegen auf"
+    },
+    "first_aid": {
+      "inv": "Deckel klappt auf, Pflaster springt heraus",
+      "use": "Verband wickelt sich um den Arm (kein Blut)"
+    },
+    "smelling_salts": {
+      "inv": "Korken ploppt, Duftwölkchen",
+      "use": "Held zuckt auf, Augen werden weit"
+    },
+    "stay_awake": {
+      "inv": "Blister knistert, eine Tablette leuchtet rot",
+      "use": "Bild wird scharf, Herzschlag-Puls am Bildrand"
+    },
+    "uv_lamp": {
+      "inv": "violettes Leuchten breitet sich aus",
+      "use": "versteckte Schrift leuchtet violett auf"
+    },
+    "time_watch": {
+      "inv": "Deckel auf, roter Zeiger springt",
+      "use": "Zifferblatt groß, Zeiger springt zurück"
+    },
+    "canary": {
+      "inv": "Vogel hüpft und zwitschert",
+      "use": "Vogel verstummt, Kamera hält inne"
+    },
+    "coin": {
+      "inv": "Münze dreht sich auf der Kante und fällt",
+      "use": "Münze klingt auf Holz, Glocke im Prägebild glänzt"
+    },
+    "blood_lantern": {
+      "inv": "rote Flamme flackert, Lichthof pulsiert",
+      "use": "roter Kreis um den Helden, Balken-Anzeige"
+    },
+    "hourglass": {
+      "inv": "Sand rieselt, Glas glänzt",
+      "use": "Bild entsättigt, alles friert, nur der Held bewegt sich"
+    },
+    "mask": {
+      "inv": "Maske schwebt, Augen glühen lila",
+      "use": "Held wird halbtransparent"
+    },
+    "tuning_fork": {
+      "inv": "Gabel schwingt, grüne Schallringe",
+      "use": "Ring breitet sich aus, Monster erstarrt im Rauschen"
+    },
+    "glow_sticks": {
+      "inv": "Stab knickt und leuchtet grün",
+      "use": "Stäbe fliegen, Lichtinseln am Boden"
+    },
+    "flare": {
+      "inv": "Kappe springt ab, rotes Zischen",
+      "use": "rotes Licht und Rauch füllen das Bild, Schatten werden kurz"
+    },
+    "camphor": {
+      "inv": "Tropfen fällt, Duftwellen",
+      "use": "grüner Dunst um die Füße, Spurlinie bricht ab"
+    }
+  }
+}

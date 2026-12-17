@@ -1,0 +1,604 @@
+{
+  "_doc": "Spielwerte der Monster (Identität, Fähigkeit, Schwäche, Bewegung, Ton, Jagd, Lebensraum). Design-Prompts: designs.json, Geschichte: stories.json, Animationen: animations.json, Gegenstände: links.json. 'extend' ergänzt die Kanon-Monster 001-004 aus universe.py, ohne ein vorhandenes Feld zu überschreiben. 005 ist reserviert (Staffel-Geheimnis).",
+  "reserved_ids": {
+    "005": "geheim – nicht vergeben (Staffel 1, Folge 5 THE WRONG FILE)"
+  },
+  "extend": {
+    "smiler": {
+      "category": "shadow",
+      "danger": 3,
+      "menu_tag": "KAMERAS",
+      "size_vs_hero": "ca. 2,4× so groß wie der Sleepwalker",
+      "hunt": "Taucht auf Monitoren, Wildkameras und Handy-Displays immer näher auf. Treibt dich in Räume ohne Fenster, in denen du nur noch Bildschirme hast.",
+      "habitat": {
+        "loc": "complex",
+        "detail": "Überwachungsraum des versteckten Komplexes, Wildkameras am Waldrand"
+      }
+    },
+    "antler": {
+      "category": "forest",
+      "danger": 4,
+      "menu_tag": "HÖRT ALLES",
+      "size_vs_hero": "ca. 2,5× so groß, Geweih zusätzlich 1×",
+      "hunt": "Steht reglos zwischen Bäumen und lauscht. Jedes Geräusch ist ein Peilsignal; er läuft in gerader Linie auf die Quelle zu und bricht durch Äste.",
+      "habitat": {
+        "loc": "fog_forest",
+        "detail": "tiefer Nebelwald, wo die Bäume am dichtesten stehen"
+      }
+    },
+    "faceless": {
+      "category": "mimic",
+      "danger": 4,
+      "menu_tag": "STIMMEN",
+      "size_vs_hero": "ca. 2,6× so groß",
+      "hunt": "Ruft mit Stimmen, die du liebst, und wartet dort, wohin die Stimme dich führt. Läuft nie, erscheint lautlos.",
+      "habitat": {
+        "loc": "fog_forest",
+        "detail": "Nebelwald zwischen Bunker und Rangerhaus"
+      }
+    },
+    "crawler": {
+      "category": "underground",
+      "danger": 4,
+      "menu_tag": "ENGSTELLEN",
+      "size_vs_hero": "Kopf so groß wie der Sleepwalker, Beine 3× so lang",
+      "hunt": "Kommt aus Rohren, Lüftungsschächten und Spalten hinter dir. Schneidet dir den Weg ab, statt dich zu verfolgen.",
+      "habitat": {
+        "loc": "underground",
+        "detail": "Rohrsysteme des unterirdischen Zugangs, Drainagen unter der Waldstraße"
+      }
+    }
+  },
+  "monsters": {
+    "strawman": {
+      "id": "006",
+      "name": "THE STRAWMAN",
+      "category": "forest",
+      "draw": "strawman",
+      "accent": "#ffb02a",
+      "danger": 3,
+      "menu_tag": "WIND",
+      "look": "dünne Vogelscheuche: alter brauner Strohhut, Sackkopf mit Zickzack-Naht-Mund, rot glühende Augen, schmales grünes Hemd mit Flicken, lange Arme, Stroh an Händen und Füßen (Nutzer-Design)",
+      "size_vs_hero": "ca. 2× so groß, mit Hut 2,3×",
+      "ability": "STEHT NIE DORT, WO DU IHN ZULETZT SAHST.",
+      "ability_long": "Bei jedem Windstoß tauscht er den Platz mit einer beliebigen Vogelscheuche oder Pfahlfigur auf dem Feld. Er läuft nie – er ist plötzlich woanders.",
+      "weakness": "Ohne Wind kann er sich nicht bewegen, und nasses Stroh macht ihn schwer und langsam.",
+      "movement": "steif wie am Pfahl, Kopf schnappt ruckartig zur Seite, Arme baumeln, Hut wackelt im Wind; zwischen zwei Bildern ist er weiter vorn",
+      "sound": [
+        "Windböe mit Rascheln von trockenem Stroh",
+        "Knarzen eines Holzpfahls",
+        "ein Krähenschrei, der abrupt abbricht"
+      ],
+      "hunt": "Füllt ein Feld mit vielen gleichen Vogelscheuchen. Mit jeder Böe steht eine näher. Er jagt in Wind-Wellen: Böe – Stille – Böe.",
+      "habitat": {
+        "loc": "gas",
+        "detail": "verwilderte Felder hinter der verlassenen Tankstelle"
+      }
+    },
+    "elder": {
+      "id": "007",
+      "name": "THE ELDER",
+      "category": "forest",
+      "draw": null,
+      "accent": "#7fae5a",
+      "danger": 5,
+      "menu_tag": "WURZELN",
+      "look": "uralte hohle Eiche mit einem riesigen eingeschnitzten Gesicht aus Rinde; zwei glühende Bernstein-Augen im Astloch; Wurzeln wie lange Finger",
+      "size_vs_hero": "ca. 6× so groß (Baum), Wurzelarme 4× so lang",
+      "ability": "DER WALD BEWEGT SICH FÜR IHN.",
+      "ability_long": "Er selbst steht still, aber Wege, Bäume und Wurzeln verschieben sich nachts um ihn herum. Pfade führen zurück zu ihm.",
+      "weakness": "Er erkennt nur, was den Waldboden berührt. Wer über Steine, Asphalt oder Holzstege geht, ist für ihn unsichtbar.",
+      "movement": "Augen öffnen sich langsam, Rinde knirscht, Wurzeln kriechen wie Schlangen; der Baum selbst bewegt sich nie",
+      "sound": [
+        "tiefes Holzknarren wie ein Schiffsrumpf",
+        "Rieseln von Erde",
+        "Blätterrauschen ohne Wind"
+      ],
+      "hunt": "Lässt dich im Kreis laufen, bis du wieder vor ihm stehst. Wurzeln packen nur Füße, die auf Erde stehen.",
+      "habitat": {
+        "loc": "fog_forest",
+        "detail": "Lichtung im tiefsten Nebelwald, wo keine Vögel singen"
+      }
+    },
+    "hounds": {
+      "id": "008",
+      "name": "THE BRANCH HOUNDS",
+      "category": "forest",
+      "draw": null,
+      "accent": "#a57a4a",
+      "danger": 4,
+      "menu_tag": "RUDEL",
+      "look": "drei magere Hunde aus verflochtenen schwarzen Ästen, je nur drei Beine, keine Augen, nur eine lange Schnauze mit Moos; der Anführer trägt ein rostiges Halsband mit Marke",
+      "size_vs_hero": "je etwa so hoch wie der Sleepwalker bis zur Brust",
+      "ability": "JAGEN IM RUDEL NACH GERUCH.",
+      "ability_long": "Sie folgen deinem Geruch über jede Strecke und kreisen dich von drei Seiten ein. Nie alle drei gleichzeitig sichtbar.",
+      "weakness": "Wasser und starker Geruch löschen deine Spur. Ohne den Anführer (Halsband) laufen die anderen ziellos.",
+      "movement": "hinkender Dreibein-Galopp, Köpfe dicht am Boden, schnüffeln ruckartig, Äste knacken beim Laufen",
+      "sound": [
+        "schnelles Schnüffeln",
+        "Knacken von Zweigen im Lauf-Rhythmus",
+        "heiseres Hecheln wie Wind durch Holz"
+      ],
+      "hunt": "Einer treibt dich, zwei warten seitlich. Sie bellen nie – das erste Geräusch ist das Hecheln direkt hinter dir.",
+      "habitat": {
+        "loc": "road",
+        "detail": "Gräben entlang der verlassenen Waldstraße"
+      }
+    },
+    "shadow": {
+      "id": "009",
+      "name": "THE SHADOW",
+      "category": "shadow",
+      "draw": null,
+      "accent": "#9aa0b0",
+      "danger": 4,
+      "menu_tag": "SCHATTEN",
+      "look": "eine flache, tiefschwarze Menschensilhouette ohne Dicke, wie ausgeschnitten; nur zwei weiße Punkt-Augen; Ränder flimmern",
+      "size_vs_hero": "so groß wie der Schatten, in dem er steckt (meist 1,5–3×)",
+      "ability": "LEBT IN JEDEM SCHATTEN.",
+      "ability_long": "Er wandert von Schatten zu Schatten – auch in deinen eigenen. Mit bloßem Auge siehst du nur einen etwas zu dunklen Schatten.",
+      "weakness": "Ohne Schatten kein Weg: Licht direkt von oben oder völlige Dunkelheit schließen ihn ein.",
+      "movement": "gleitet flach über Boden und Wände, verbiegt sich um Ecken, Augen öffnen sich zuletzt",
+      "sound": [
+        "leises Papierrascheln",
+        "tiefes Summen, wenn Licht flackert",
+        "ein Atemzug genau hinter deinem Ohr"
+      ],
+      "hunt": "Wartet in langen Schatten bei tiefem Licht (Laternen, Mond), springt in deinen Schatten und hält dich fest, bis das Licht wechselt.",
+      "habitat": {
+        "loc": "hut",
+        "detail": "lange Schatten der Holzhütte im Mondlicht"
+      }
+    },
+    "wick": {
+      "id": "010",
+      "name": "THE WICK",
+      "category": "shadow",
+      "draw": null,
+      "accent": "#ffe28a",
+      "danger": 4,
+      "menu_tag": "LÖSCHT LICHT",
+      "look": "hagere schwarze Gestalt im langen Mantel, statt eines Kopfes ein heruntergebrannter Kerzenstumpf mit erloschenem Docht; Wachs tropft auf die Schultern",
+      "size_vs_hero": "ca. 2,2× so groß",
+      "ability": "LÖSCHT JEDES LICHT IN SEINER NÄHE.",
+      "ability_long": "Taschenlampen, Lampen und Feuer erlöschen, wenn er näherkommt – zuerst flackern sie. Dunkelheit wandert mit ihm.",
+      "weakness": "Kaltes chemisches Licht (Leuchtstäbe) kann er nicht löschen – er weicht davor zurück.",
+      "movement": "langsame, schwebende Schritte, Mantel schleift, der Docht glimmt kurz auf, wenn ein Licht stirbt",
+      "sound": [
+        "Pusten wie beim Kerzenausblasen",
+        "Zischen einer erlöschenden Flamme",
+        "Wachstropfen auf Holz"
+      ],
+      "hunt": "Löscht der Reihe nach alle Lichter auf deinem Weg. Wenn das letzte Licht aus ist, steht er davor.",
+      "habitat": {
+        "loc": "ranger",
+        "detail": "Rangerhaus und Waldwege mit alten Laternen"
+      }
+    },
+    "underneath": {
+      "id": "011",
+      "name": "THE UNDERNEATH",
+      "category": "shadow",
+      "draw": null,
+      "accent": "#6a7186",
+      "danger": 3,
+      "menu_tag": "UNTER DIR",
+      "look": "man sieht nie den Körper: nur zwei extrem lange graue Arme mit zu vielen Gelenken und weißen Fingerspitzen, die aus dunklen Spalten unter Betten, Böden und Stegen greifen; dazwischen zwei winzige Augen",
+      "size_vs_hero": "Arme ca. 3× so lang wie der Sleepwalker",
+      "ability": "WARTET UNTER JEDEM BODEN.",
+      "ability_long": "Er lebt im Dunkel unter Betten, Dielen, Stegen und Treppen und greift nach Knöcheln, die zu nah an einer Kante stehen.",
+      "weakness": "Er kann nie ganz herauskommen und greift nicht in Licht. Ein erhellter Boden ist sicher.",
+      "movement": "Finger tasten trippelnd vor, Arme falten sich ruckartig aus, ziehen sich blitzschnell zurück",
+      "sound": [
+        "Fingernägel kratzen über Holz",
+        "Dielen knarzen von unten",
+        "ein Kichern unter den Brettern"
+      ],
+      "hunt": "Lässt dich zu Boden-Verstecken laufen (unter Betten, Stege) – genau dort ist er.",
+      "habitat": {
+        "loc": "lake",
+        "detail": "unter dem Bootshaus und dem Steg, unter Hüttenböden"
+      }
+    },
+    "static": {
+      "id": "012",
+      "name": "THE STATIC",
+      "category": "experimental",
+      "draw": null,
+      "accent": "#8ad8ff",
+      "danger": 4,
+      "menu_tag": "STROM",
+      "look": "humanoide Gestalt aus grauem Bildschirm-Rauschen, Körper flimmert in Streifen; Kabel hängen wie Adern aus den Armen; Kopf ist ein alter Röhrenfernseher mit einem einzigen Auge im Rauschen",
+      "size_vs_hero": "ca. 2× so groß",
+      "ability": "WIRD VON JEDEM EINGESCHALTETEN GERÄT ANGEZOGEN.",
+      "ability_long": "Er spürt Strom. Jedes eingeschaltete Gerät verrät dich, und er saugt Akkus leer, wenn er nah ist.",
+      "weakness": "Ein geerdeter Metallmast oder Zaun zieht ihn an und hält ihn fest, bis der Strom abgeleitet ist.",
+      "movement": "springt in Bildfehlern von Ort zu Ort, Körper zerfällt kurz in Streifen, zuckt bei jedem Funkknistern",
+      "sound": [
+        "lautes Fernseh-Rauschen",
+        "Hochspannungs-Summen",
+        "Funkenknistern, wenn er Akkus leert"
+      ],
+      "hunt": "Folgt Strom: Lampen flackern auf seinem Weg, Geräte schalten sich von selbst ein. Wer Elektronik trägt, wird zum Signal.",
+      "habitat": {
+        "loc": "gas",
+        "detail": "Strommasten an der Tankstelle und Trafohäuschen"
+      }
+    },
+    "swarm": {
+      "id": "013",
+      "name": "THE SWARM",
+      "category": "experimental",
+      "draw": null,
+      "accent": "#d8d28a",
+      "danger": 3,
+      "menu_tag": "SCHWARM",
+      "look": "eine menschenähnliche Form aus tausenden blassen Labor-Motten, die sich ständig neu anordnet; wo das Gesicht wäre, kreisen zwei Motten mit grünen Punkten (Markierungs-Farbe des Labors)",
+      "size_vs_hero": "ca. 1,8× so groß, kann sich auf Raumgröße ausbreiten",
+      "ability": "ZERFÄLLT UND SETZT SICH NEU ZUSAMMEN.",
+      "ability_long": "Er teilt sich in Wolken, fliegt durch Ritzen und Fenster und formt sich hinter dir neu. Schlagen ist sinnlos.",
+      "weakness": "UV-Licht zieht alle Motten unwiderstehlich an – sie vergessen ihre Form und kreisen um die Lampe.",
+      "movement": "flatternde Wolke, die sich zu Armen und Kopf zusammenzieht; Umriss pulsiert",
+      "sound": [
+        "Rauschen tausender Flügel",
+        "leises Klicken an Glas",
+        "Summen, das wie ein Flüstern klingt"
+      ],
+      "hunt": "Kommt durch jede Öffnung. Zieht sich zusammen, wenn du stehen bleibst – zerstreut sich, wenn du rennst, und wartet vorn.",
+      "habitat": {
+        "loc": "tower",
+        "detail": "Lampe des alten Beobachtungsturms"
+      }
+    },
+    "twins": {
+      "id": "014",
+      "name": "THE TWINS",
+      "category": "experimental",
+      "draw": null,
+      "accent": "#5dff9a",
+      "danger": 4,
+      "menu_tag": "VERBUNDEN",
+      "look": "zwei identische kleine graue Gestalten in Krankenhaushemden mit Barcode auf der Stirn, durch ein langes grünes Kabel zwischen ihren Hinterköpfen verbunden; runde schwarze Augen, kein Mund",
+      "size_vs_hero": "je ca. 0,8× so groß wie der Sleepwalker",
+      "ability": "WAS EINER SIEHT, WEISS DER ANDERE.",
+      "ability_long": "Zwei Körper, ein Blick. Sie treiben dich von zwei Seiten in die Mitte; einer lockt, einer wartet.",
+      "weakness": "Wird das Kabel getrennt oder durch Wasser unterbrochen, verlieren beide die Orientierung und rufen nacheinander.",
+      "movement": "laufen exakt synchron, Köpfe drehen sich gleichzeitig, das Kabel spannt und schlackert",
+      "sound": [
+        "zwei identische Schritte mit Verzögerung",
+        "Datenpiepen",
+        "Kinderlachen, das zweimal kommt"
+      ],
+      "hunt": "Zangenbewegung: einer im Blick, einer im Rücken. Je weiter sie auseinander sind, desto straffer das Kabel – und desto gefährlicher das Netz dazwischen.",
+      "habitat": {
+        "loc": "complex",
+        "detail": "Kinderstation des versteckten Forschungskomplexes"
+      }
+    },
+    "deer": {
+      "id": "015",
+      "name": "THE DEER",
+      "category": "mimic",
+      "draw": null,
+      "accent": "#e3c9a0",
+      "danger": 3,
+      "menu_tag": "HARMLOS?",
+      "look": "ein schlankes helles Reh mit großen dunklen Augen – aber die Knie biegen sich wie Menschenknie und die Augen stehen nach vorn wie bei einem Menschen; sein Schatten ist ein Mensch auf allen vieren",
+      "size_vs_hero": "ca. 1,3× so groß (Schulterhöhe wie der Sleepwalker)",
+      "ability": "KOMMT NÄHER, SOLANGE DU STILL STEHST.",
+      "ability_long": "Es sieht aus wie ein harmloses Reh. Jedes Mal, wenn du stehen bleibst, ist es ein Stück näher – und ein Reh bringt jeden dazu, stehen zu bleiben. Solange du dich bewegst, rührt es sich nicht.",
+      "weakness": "Sein Schatten lügt nicht: im Licht wirft es immer den Schatten eines Menschen auf allen vieren. Wer das erkennt und weitergeht, lässt es zurück.",
+      "movement": "grast ruhig, hebt den Kopf zu langsam, Beine knicken menschlich ein; beim Angriff steht es auf zwei Beinen auf",
+      "sound": [
+        "leises Rehfiepen, das in ein Menschenwimmern übergeht",
+        "Hufe, die plötzlich wie nackte Füße klingen",
+        "Knacken von Gelenken"
+      ],
+      "hunt": "Steht mitten auf dem Weg wie ein gewöhnliches Tier und wartet, bis du anhältst, um es anzusehen. Jeder Halt bringt es näher.",
+      "habitat": {
+        "loc": "fallen_tree",
+        "detail": "Lichtung beim umgestürzten Baum"
+      }
+    },
+    "guest": {
+      "id": "016",
+      "name": "THE GUEST",
+      "category": "mimic",
+      "draw": null,
+      "accent": "#ffd0a0",
+      "danger": 4,
+      "menu_tag": "GESICHTER",
+      "look": "sieht aus wie der letzte Mensch, den du gesehen hast (z. B. der Ranger in grüner Jacke) – aber mit einem Lächeln, das zu lange hält, und Augen, die nie blinzeln; beim Enttarnen wird das Gesicht glatt und grau wie Knete",
+      "size_vs_hero": "so groß wie der kopierte Mensch (ca. 1,7×)",
+      "ability": "KOPIERT DAS AUSSEHEN DES LETZTEN MENSCHEN, DEN DU GESEHEN HAST.",
+      "ability_long": "Er klopft, bittet herein und hilft scheinbar. Er kopiert Gesicht und Kleidung, aber keine Erinnerungen.",
+      "weakness": "Er weiß nichts, was er nicht gesehen hat: Eine geheime Frage oder ein verstecktes Detail enttarnt ihn.",
+      "movement": "zu höflich, zu ruhig; Kopf kippt kaum merklich zu weit; enttarnt zerfließt das Gesicht nach unten",
+      "sound": [
+        "freundliches Klopfen, dreimal",
+        "zu gleichmäßiges Atmen",
+        "nasses Knetgeräusch beim Enttarnen"
+      ],
+      "hunt": "Bietet Hilfe an und führt dich zu einem Ort, an dem du eingesperrt bist. Jagt nie offen.",
+      "habitat": {
+        "loc": "ranger",
+        "detail": "Tür des Rangerhauses, verlassene Autos auf der Waldstraße"
+      }
+    },
+    "echo": {
+      "id": "017",
+      "name": "THE ECHO",
+      "category": "mimic",
+      "draw": null,
+      "accent": "#c7a6ff",
+      "danger": 3,
+      "menu_tag": "WIEDERHOLT",
+      "look": "eine dürre, graue Gestalt mit riesigen ohrmuschelförmigen Ohren statt eines Gesichts, Körper wie aus Schallwellen-Ringen; kauert auf Felsen",
+      "size_vs_hero": "ca. 1,6× so groß, kauernd so hoch wie der Sleepwalker",
+      "ability": "WIEDERHOLT JEDES GERÄUSCH – AUS DER FALSCHEN RICHTUNG.",
+      "ability_long": "Alles, was du machst, kommt drei Sekunden später von der anderen Seite zurück. Du verlierst die Richtung – und andere Monster folgen dem Echo zu dir.",
+      "weakness": "Er muss wiederholen. Wer ihm absichtlich ein Geräusch gibt, weiß genau, wo das Echo – und damit er – herkommt.",
+      "movement": "kauert, Ohren drehen sich wie Satellitenschüsseln, springt lautlos von Fels zu Fels",
+      "sound": [
+        "deine eigenen Schritte, verzögert",
+        "verzerrtes Nachsprechen",
+        "hohes Pfeifen wie Rückkopplung"
+      ],
+      "hunt": "Spielt dir deine eigenen Geräusche falsch zurück, bis du in eine Sackgasse oder zu einem anderen Monster läufst.",
+      "habitat": {
+        "loc": "tower",
+        "detail": "Felsen und Schlucht unter dem Beobachtungsturm"
+      }
+    },
+    "burrow": {
+      "id": "018",
+      "name": "THE BURROW",
+      "category": "underground",
+      "draw": null,
+      "accent": "#c9a36a",
+      "danger": 4,
+      "menu_tag": "VON UNTEN",
+      "look": "ein riesiger blasser, blinder Wurm-Körper mit einem runden Maul voller stumpfer Steinzähne; nur der Kopf bricht aus der Erde, Ringe aus Erde fallen ab; tastende Borsten",
+      "size_vs_hero": "Kopf ca. 1,5× so breit wie der Sleepwalker, Körper unsichtbar unter der Erde",
+      "ability": "SPÜRT DEIN GEWICHT AUF DEM BODEN.",
+      "ability_long": "Er fühlt jeden Schritt über Erde und schießt von unten hoch. Du siehst nur, wie sich der Boden hebt.",
+      "weakness": "Er gräbt nicht durch Stein, Beton oder Holzbohlen – und Höhe ist sicher.",
+      "movement": "Bodenwelle läuft auf dich zu, Erde wölbt sich, Kopf schießt hoch und taucht wieder ab",
+      "sound": [
+        "tiefes Grollen im Boden",
+        "Steine rieseln",
+        "dumpfes Schmatzen der Erde"
+      ],
+      "hunt": "Wartet unter offenen Wiesen und Wegen. Je schneller du rennst, desto deutlicher spürt er dich.",
+      "habitat": {
+        "loc": "underground",
+        "detail": "weiche Erde über dem unterirdischen Zugang"
+      }
+    },
+    "miner": {
+      "id": "019",
+      "name": "THE MINER",
+      "category": "underground",
+      "draw": null,
+      "accent": "#ffd35a",
+      "danger": 3,
+      "menu_tag": "STOLLEN",
+      "look": "gebückter Bergmann in zerrissener Arbeitskleidung, rostiger Helm mit gelber Lampe; unter dem Helm nur Schwärze und zwei Lampenreflexe; eine Spitzhacke schleift am Boden",
+      "size_vs_hero": "ca. 1,8× so groß, gebückt",
+      "ability": "KENNT JEDEN TUNNEL UND TAUCHT AN JEDEM SCHACHT AUF.",
+      "ability_long": "Wo ein Schacht, ein Gully oder ein Brunnen ist, kann er heraussteigen. Seine Helmlampe sucht dich zuerst.",
+      "weakness": "Er sieht nur, was seine Helmlampe trifft. Wer im Lampenkegel stehen bleibt und nicht hineinsieht, wird übersehen.",
+      "movement": "schwerer Schritt, Hacke schleift, Kopf schwenkt die Lampe in langsamen Bögen",
+      "sound": [
+        "Spitzhacke auf Stein",
+        "Husten aus der Tiefe",
+        "Glockenzeichen aus einem Förderschacht"
+      ],
+      "hunt": "Leuchtet systematisch Gänge ab und taucht an einem anderen Schacht vor dir auf.",
+      "habitat": {
+        "loc": "underground",
+        "detail": "alte Stollen und Lüftungsschächte unter dem Wald"
+      }
+    },
+    "drowned": {
+      "id": "020",
+      "name": "THE DROWNED",
+      "category": "water",
+      "draw": null,
+      "accent": "#4f9fd8",
+      "danger": 4,
+      "menu_tag": "SPIEGELUNG",
+      "look": "eine aufgedunsene bläuliche Gestalt mit Algen im langen Haar, weiße leere Augen, Wasser läuft ständig aus Ärmeln und Mund; man sieht sie meist nur als Spiegelbild im Wasser",
+      "size_vs_hero": "ca. 1,7× so groß",
+      "ability": "BEWEGT SICH DURCH JEDES WASSER – AUCH PFÜTZEN.",
+      "ability_long": "Sie reist durch See, Pfützen und Regenrinnen und greift aus jeder Wasserfläche. In Spiegelungen steht sie neben dir.",
+      "weakness": "Sie kann trockenen Boden nicht betreten. Bei Trockenheit oder hinter einer trockenen Linie ist sie machtlos.",
+      "movement": "steigt senkrecht aus dem Wasser, ohne Wellen; Haare treiben, als wäre sie noch unter Wasser",
+      "sound": [
+        "Wassertropfen in Stille",
+        "gurgelndes Atmen",
+        "Wellen, die gegen den Takt schlagen"
+      ],
+      "hunt": "Wartet auf Regen. Jede Pfütze auf deinem Weg wird zur Tür.",
+      "habitat": {
+        "loc": "lake",
+        "detail": "dunkler See, Regenpfützen am Ufer"
+      }
+    },
+    "ferryman": {
+      "id": "021",
+      "name": "THE FERRYMAN",
+      "category": "water",
+      "draw": null,
+      "accent": "#a8b8c8",
+      "danger": 2,
+      "menu_tag": "PREIS",
+      "look": "sehr große, schmale Gestalt im langen grauen Umhang mit Kapuze, stehend in einem schwarzen Holzboot; Gesicht im Schatten, nur ein langes Ruder und eine Laterne mit grünem Licht; Hände aus Knochenweiß",
+      "size_vs_hero": "ca. 2,4× so groß (im Boot stehend)",
+      "ability": "BRINGT DICH ÜBER DEN SEE – FÜR EINEN PREIS.",
+      "ability_long": "Er ist kein Jäger, aber er nimmt, was ihm zusteht. Wer ohne Bezahlung einsteigt, kommt nie am anderen Ufer an.",
+      "weakness": "Er muss Wort halten: Wer mit einer alten Münze bezahlt, wird sicher übergesetzt – selbst wenn ein anderes Monster folgt.",
+      "movement": "steht völlig still, das Boot gleitet ohne Wellen; nur das Ruder bewegt sich in langsamen Zügen",
+      "sound": [
+        "Ruder im Wasser",
+        "Kette einer Laterne",
+        "eine tiefe Stimme, die nur ein Wort sagt: 'PREIS.'"
+      ],
+      "hunt": "Jagt nicht. Er wartet. Wer den See ohne Münze überqueren will, gehört ihm.",
+      "habitat": {
+        "loc": "lake",
+        "detail": "mitten auf dem dunklen See, Anleger beim Bootshaus"
+      }
+    },
+    "wisp": {
+      "id": "022",
+      "name": "THE WISP",
+      "category": "water",
+      "draw": null,
+      "accent": "#9dff7a",
+      "danger": 3,
+      "menu_tag": "IRRLICHT",
+      "look": "kleine schwebende grüne Lichtkugeln über dem Moorwasser; erst nah sieht man, dass sie an langen dünnen, durchsichtigen Fäden hängen, die zu einem schlammigen Maul unter der Oberfläche führen",
+      "size_vs_hero": "Lichter faustgroß, das Maul darunter 2× so breit wie der Sleepwalker",
+      "ability": "LOCKT DICH MIT LICHTERN VOM WEG.",
+      "ability_long": "Die Lichter sehen aus wie Taschenlampen oder Fenster und führen dich ins Moor, wo der Boden nachgibt.",
+      "weakness": "Ein Kompass spielt in ihrer Nähe verrückt – wer markiert, woher er kam, findet sicher zurück.",
+      "movement": "Lichter tanzen in Gruppen, weichen zurück, wenn man folgt; Fäden zittern",
+      "sound": [
+        "leises Glöckchen-Klingen",
+        "Blubbern von Moorgas",
+        "ein Ruf 'Hier entlang', der aus dem Wasser kommt"
+      ],
+      "hunt": "Zieht dich mit Licht in Nebel und Sumpf und wartet, bis du einsinkst.",
+      "habitat": {
+        "loc": "lake",
+        "detail": "sumpfiges Westufer des Sees"
+      }
+    },
+    "whisper": {
+      "id": "023",
+      "name": "THE WHISPER",
+      "category": "ancient",
+      "draw": "whisper",
+      "accent": "#ff5fa2",
+      "danger": 4,
+      "menu_tag": "DREH DICH NICHT UM",
+      "look": "schwebender blasser Kopf ohne Körper, lange glatte schwarze Haare mit Mittelscheitel, Strähnen hängen spitz nach unten, winzige rote Augen, rätselhaftes schiefes Lächeln (Nutzer-Design)",
+      "size_vs_hero": "Kopf etwas größer als der Kopf des Sleepwalkers, schwebt auf Augenhöhe",
+      "ability": "FLÜSTERT DEINEN NAMEN. DREH DICH NIE UM.",
+      "ability_long": "Er ist immer genau hinter dir. Wer sich umdreht, wenn er flüstert, sieht ihm in die Augen – und kann sich nicht mehr bewegen.",
+      "weakness": "Er kann nur hinter dir sein: Wer mit dem Rücken zu einer Wand oder einem Baum steht, ist sicher.",
+      "movement": "schwebt auf und ab, Haare treiben wie unter Wasser, Kopf neigt sich, Augen pulsieren",
+      "sound": [
+        "Flüstern deines Namens, sehr nah",
+        "Haare schleifen über Stoff",
+        "ein Kinderlied, rückwärts gesummt"
+      ],
+      "hunt": "Folgt dir unsichtbar und flüstert in den Momenten, in denen du dich umdrehen MUSST (Geräusch, Ruf, Licht).",
+      "habitat": {
+        "loc": "tower",
+        "detail": "alter Brunnen am Fuß des Beobachtungsturms"
+      }
+    },
+    "bellman": {
+      "id": "024",
+      "name": "THE BELLMAN",
+      "category": "ancient",
+      "draw": null,
+      "accent": "#c8a050",
+      "danger": 5,
+      "menu_tag": "GLOCKE",
+      "look": "riesige Gestalt in verblasster brauner Mönchskutte, statt eines Kopfes eine grünspanige Bronzeglocke mit eingravierten Ziffern, an einem Seil hängt der Klöppel bis zum Boden",
+      "size_vs_hero": "ca. 2,8× so groß",
+      "ability": "MIT JEDEM GLOCKENSCHLAG KOMMT ER NÄHER.",
+      "ability_long": "Jeder Schlag bringt ihn ein Stück näher, ganz gleich, wie weit du läufst. Beim 17. Schlag steht er vor dir.",
+      "weakness": "Er zählt die Schläge. Läutet jemand eine andere Glocke dazwischen, verzählt er sich und beginnt von vorn.",
+      "movement": "zwischen den Schlägen völlig reglos; bei jedem Schlag ist er plötzlich näher, die Kutte schwingt nach",
+      "sound": [
+        "tiefer Bronzeglockenschlag",
+        "Seil knarrt",
+        "Nachhall, der zu lange dauert"
+      ],
+      "hunt": "Kein Rennen, nur Zählen. Die Spannung liegt in den Schlägen: 14 … 15 … 16 …",
+      "habitat": {
+        "loc": "zone",
+        "detail": "eingestürzte Kapelle am Rand von ZONE 03:17"
+      }
+    },
+    "pale_girl": {
+      "id": "025",
+      "name": "THE PALE GIRL",
+      "category": "unknown",
+      "draw": "girl",
+      "accent": "#a8d8ff",
+      "danger": 4,
+      "menu_tag": "VERSTECKEN",
+      "look": "Geistermädchen: großer runder weißer Kopf, lange schwarze Haare mit Pony, kleine schwarze Punktaugen, schlichtes weißes Kleid, dünne blasse Arme und Beine (Nutzer-Design)",
+      "size_vs_hero": "ca. 0,9× so groß wie der Sleepwalker",
+      "ability": "ZÄHLT BIS ZEHN. DANN SUCHT SIE DICH.",
+      "ability_long": "Sie spielt Verstecken. Wenn sie bei zehn ist, weiß sie, wo jeder ist, der nicht richtig versteckt ist.",
+      "weakness": "Sie hält sich an die Spielregeln: Wer vor ihr den Anschlagbaum berührt und 'Eins, zwei, drei – ich bin frei' ruft, ist für diese Runde frei.",
+      "movement": "neigt den großen Kopf sehr weit, blinzelt langsam, wiegt sich wie ein wartendes Kind; rennt nie, ist aber plötzlich da",
+      "sound": [
+        "Kinderstimme zählt bis zehn",
+        "kleine nackte Schritte",
+        "Summen eines alten Kinderlieds"
+      ],
+      "hunt": "Jede Runde: zählen – suchen – finden. Die Spannung sind die Zahlen und das Versteck.",
+      "habitat": {
+        "loc": "complex",
+        "detail": "verlassener Spielraum im Forschungskomplex; Anschlagbaum davor"
+      }
+    },
+    "minute": {
+      "id": "026",
+      "name": "THE MINUTE",
+      "category": "unknown",
+      "draw": null,
+      "accent": "#ff2a2a",
+      "danger": 5,
+      "menu_tag": "03:17",
+      "look": "hohe schwarze Gestalt, deren Körper ein durchsichtiges Uhrengehäuse ist; innen drehen sich Zahnräder, auf der Brust eine Digitalanzeige, die immer 03:17 zeigt; Gesicht ein leeres Zifferblatt ohne Zeiger",
+      "size_vs_hero": "ca. 2,3× so groß",
+      "ability": "WIEDERHOLT DIE MINUTE 03:17 – IMMER WIEDER.",
+      "ability_long": "In ihrer Nähe springt die Zeit zurück auf 03:17:00. Nur du erinnerst dich, und mit jeder Schleife steht sie näher.",
+      "weakness": "Ein Gegenstand von außerhalb der Schleife (eine Sanduhr, eine stehengebliebene Uhr) zeigt, wann die Minute neu beginnt – wer genau dann den Kreis verlässt, bricht die Schleife.",
+      "movement": "zwischen zwei Neustarts völlig reglos; bei jedem Neustart der Minute steht sie mit lautem Ticken einen Schritt näher, Zahnräder springen",
+      "sound": [
+        "Uhrticken, das sich überlagert",
+        "Rückspul-Geräusch",
+        "Digitalpiepen: 03:17"
+      ],
+      "hunt": "Die Minute wiederholt sich – du musst in 60 Sekunden das Richtige tun, sonst beginnt alles neu und sie ist einen Schritt weiter.",
+      "habitat": {
+        "loc": "zone",
+        "detail": "Mitte von ZONE 03:17"
+      }
+    },
+    "other": {
+      "id": "027",
+      "name": "THE OTHER",
+      "category": "unknown",
+      "draw": null,
+      "accent": "#d0d0d0",
+      "danger": 5,
+      "menu_tag": "???",
+      "look": "sieht aus wie ein ausgeblichener Sleepwalker: gleiche runde weiße Kopfform, aber grauer gestreifter Pyjama, graue Mütze ohne Bommel, die schwarzen Augen weit offen und ohne Lider, er blinzelt nie (eigene Figur, verändert den Helden nicht)",
+      "size_vs_hero": "genau so groß wie der Sleepwalker",
+      "ability": "IST SCHON DORT, WO DU IN 17 SEKUNDEN SEIN WIRST.",
+      "ability_long": "Er kennt deinen nächsten Schritt, weil er ihn schon einmal gegangen ist. Jedes Versteck, das du wählst, kennt er.",
+      "weakness": "Er tut nur, was du tun würdest. Etwas völlig Unvernünftiges, das du nie tun würdest, kann er nicht vorhersehen.",
+      "movement": "spiegelt deine Haltung mit leichter Verzögerung, steht still mit hängenden Armen, kippt den Kopf genau wie du",
+      "sound": [
+        "deine eigene Atmung, doppelt",
+        "Schlurfen von Hausschuhen",
+        "ein Wecker, der um 03:17 klingelt"
+      ],
+      "hunt": "Wartet an dem Ort, an den du fliehen wirst. Je logischer du handelst, desto sicherer findet er dich.",
+      "habitat": {
+        "loc": "lab",
+        "detail": "leere Kuppel im Labor B-7, später überall"
+      }
+    }
+  }
+}

@@ -1,0 +1,519 @@
+{
+  "_doc": "Survival-Inventar. 'extend' ergänzt die vier Kanon-Gegenstände aus universe.ITEMS (ohne Felder zu überschreiben). Interaktionen mit Monstern stehen in links.json, Inventar-Animationen in animations.json. 'env' = Interaktion mit der Umgebung (Ort aus universe.LOCATIONS).",
+  "extend": {
+    "flashlight": {
+      "look": "schwarze Stablampe mit gelbem Kopf, rote Taste, 3 grüne Akku-Balken am Griff",
+      "id": "ITM-001",
+      "category": "survival",
+      "drawback": "3 Akku-Balken; leer = dunkel. Licht verrät deine Position.",
+      "sound": "Klick-Schalter, leises Summen, Flackern beim Akkuende",
+      "story_use": "Spuren am Boden lesen, Monster blenden, Signal geben",
+      "env": [
+        {
+          "loc": "hut",
+          "effect": "zeigt frische Kratzspuren am Schloss"
+        }
+      ]
+    },
+    "mirror": {
+      "look": "ovaler Handspiegel mit Silberrahmen, Glas gesprungen",
+      "id": "ITM-002",
+      "category": "investigation",
+      "drawback": "Jeder Blick kostet einen Riss (max. 3), danach ist er blind.",
+      "sound": "Glasklingen, Knacken bei jedem neuen Riss",
+      "story_use": "zeigt, was wirklich hinter dir steht",
+      "env": [
+        {
+          "loc": "lake",
+          "effect": "spiegelt Mondlicht als lautloses Signal"
+        }
+      ]
+    },
+    "keycard": {
+      "look": "weiße Laborkarte 'B-7' mit Chip, grüner LED und rotem Band, Text 'ZUGANG ALLE SEKTOREN'",
+      "id": "ITM-003",
+      "category": "navigation",
+      "drawback": "Jede Benutzung wird im Labor-System protokolliert – das Labor weiß, wo du bist.",
+      "sound": "Piepen des Lesegeräts, Türriegel springt",
+      "story_use": "öffnet Labor-Türen, Tore und Notfallschränke im ganzen Gebiet",
+      "env": [
+        {
+          "loc": "underground",
+          "effect": "öffnet das Tor des unterirdischen Zugangs"
+        }
+      ]
+    },
+    "tracker": {
+      "look": "graues Handgerät mit rundem grünem Radar, rotem Punkt, zwei Tasten und Antenne mit roter LED",
+      "id": "ITM-004",
+      "category": "observation",
+      "drawback": "Zeigt nur Objekte mit Labor-Chip; piept laut (Batterie hält eine Nacht).",
+      "sound": "Radar-Pieps, schneller bei Nähe",
+      "story_use": "zeigt, wo das Monster WIRKLICH ist",
+      "env": [
+        {
+          "loc": "ranger",
+          "effect": "piept über dem versteckten Fach im Boden"
+        }
+      ]
+    }
+  },
+  "items": {
+    "night_camera": {
+      "id": "ITM-005",
+      "name": "NACHTSICHTKAMERA",
+      "category": "observation",
+      "draw": null,
+      "accent": "#7dff8a",
+      "look": "klobige Handkamera mit grünem Display und rotem Aufnahme-Punkt, Trageschlaufe",
+      "description": "Eine alte Wildkamera des Rangers, umgebaut zur Handkamera.",
+      "function": "Zeigt im Dunkeln Umrisse in Grün – auch Dinge, die mit bloßem Auge nur Schatten sind.",
+      "story_use": "Durch das Display schauen, um in dunklen Räumen und Schatten etwas zu erkennen.",
+      "drawback": "Man sieht nur durch das kleine Display und bemerkt nichts daneben; Akku 10 Minuten.",
+      "sound": "Surren des Autofokus, leises Piepen bei Aufnahme",
+      "env": [
+        {
+          "loc": "hut",
+          "effect": "zeigt Fußspuren im Staub, die man im Dunkeln nicht sieht"
+        }
+      ]
+    },
+    "thermal": {
+      "id": "ITM-006",
+      "name": "WÄRMESCANNER",
+      "category": "observation",
+      "draw": null,
+      "accent": "#ff8a3a",
+      "look": "gelbes Handgerät mit Pistolengriff, buntes Wärmebild in Blau-Rot",
+      "description": "Gerät der Feuerwehr, aus dem Rangerhaus.",
+      "function": "Zeigt Wärme: Lebewesen leuchten rot, Kaltes ist blau – auch durch dünne Wände und Nebel.",
+      "story_use": "Erkennen, ob in einem Versteck etwas Warmes wartet – oder etwas unnatürlich Kaltes.",
+      "drawback": "Durch Glas und Wasser sieht er nichts; die Anzeige ist bei Kälte träge.",
+      "sound": "Hochfahr-Ton, Klicken beim Zielen",
+      "env": [
+        {
+          "loc": "fog_forest",
+          "effect": "sieht durch den Nebel auf 30 Meter"
+        }
+      ]
+    },
+    "polaroid": {
+      "id": "ITM-007",
+      "name": "SOFORTBILDKAMERA",
+      "category": "observation",
+      "draw": null,
+      "accent": "#f6f6f2",
+      "look": "weiße Sofortbildkamera mit Regenbogenstreifen, Fotos kommen unten heraus",
+      "description": "Gehörte dem Mädchen aus der Kinderstation – auf der Rückseite ein Aufkleber '1987'.",
+      "function": "Ein Foto zeigt nach einigen Sekunden die WAHRE Gestalt dessen, was fotografiert wurde.",
+      "story_use": "Ein Foto entlarvt Nachahmer und zeigt, was wirklich im Raum ist.",
+      "drawback": "Nur 5 Fotos; das Bild entwickelt sich erst nach 8 Sekunden; der Blitz verrät dich.",
+      "sound": "Klick-Blitz-Surren, Ausziehen des Fotos",
+      "env": [
+        {
+          "loc": "complex",
+          "effect": "Foto eines leeren Raums zeigt Kinder, die dort einmal spielten"
+        }
+      ]
+    },
+    "binoculars": {
+      "id": "ITM-008",
+      "name": "FERNGLAS",
+      "category": "observation",
+      "draw": null,
+      "accent": "#8a909e",
+      "look": "schwarzes Militärfernglas mit Riemen, eine Linse gesprungen",
+      "description": "Aus dem Beobachtungsturm.",
+      "function": "Zeigt weit entfernte Orte und Bewegungen, bevor sie nah sind.",
+      "story_use": "Wege vorausplanen, Monster auf Distanz erkennen, Zeichen auf der anderen Seeseite lesen.",
+      "drawback": "Man sieht nur nach vorn – alles neben dir verschwindet. Nachts nur bei Mondlicht brauchbar.",
+      "sound": "Riemen raschelt, Fokusrad klickt",
+      "env": [
+        {
+          "loc": "tower",
+          "effect": "vom Turm sieht man ZONE 03:17 und Lichter im Komplex"
+        }
+      ]
+    },
+    "compass": {
+      "id": "ITM-009",
+      "name": "KAPUTTER KOMPASS",
+      "category": "navigation",
+      "draw": null,
+      "accent": "#e8be55",
+      "look": "alter Messingkompass mit Sprung im Glas, Nadel zittert",
+      "description": "Er zeigt nicht nach Norden. Er zeigt auf das Ungewöhnlichste in der Nähe.",
+      "function": "Die Nadel zeigt auf Anomalien und unnatürliche Bewegungen in der Umgebung.",
+      "story_use": "Spürt Verborgenes auf und zeigt, wo sich der Wald verändert hat.",
+      "drawback": "Gibt keine echte Richtung an – in ZONE 03:17 dreht er sich nur noch im Kreis.",
+      "sound": "Ticken der zitternden Nadel, Schnappen des Deckels",
+      "env": [
+        {
+          "loc": "zone",
+          "effect": "Nadel dreht sich wild – die Zone ist der Ursprung"
+        }
+      ]
+    },
+    "chalk": {
+      "id": "ITM-010",
+      "name": "KREIDE",
+      "category": "navigation",
+      "draw": null,
+      "accent": "#f6f6f2",
+      "look": "Schachtel weißer Schulkreide, drei Stücke, eins abgebrochen",
+      "description": "Aus dem Spielraum der Kinderstation.",
+      "function": "Markiert Wege, Türen und Bäume – Markierungen bleiben, auch wenn sich der Wald verschiebt.",
+      "story_use": "Zeichen setzen, um zurückzufinden, Linien ziehen, Spielfelder malen.",
+      "drawback": "Regen wäscht Kreide weg; Markierungen können auch von Monstern gesehen werden.",
+      "sound": "Kratzen von Kreide auf Holz und Stein",
+      "env": [
+        {
+          "loc": "fog_forest",
+          "effect": "Pfeile an Bäumen zeigen, dass der Weg im Kreis führt"
+        }
+      ]
+    },
+    "rope": {
+      "id": "ITM-011",
+      "name": "KLETTERSEIL MIT HAKEN",
+      "category": "navigation",
+      "draw": null,
+      "accent": "#ff8a3a",
+      "look": "orangefarbenes Seil, aufgerollt, mit Wurfanker aus Stahl",
+      "description": "Aus dem Bootshaus.",
+      "function": "Erreicht Höhen und überquert Lücken; Dinge aus der Ferne heranziehen.",
+      "story_use": "Auf Dächer, Bäume und den Turm klettern; über Bäche und Gräben schwingen.",
+      "drawback": "Werfen ist laut; Klettern dauert und lässt dich angreifbar hängen.",
+      "sound": "Seil zischt, Haken schlägt auf Metall",
+      "env": [
+        {
+          "loc": "tower",
+          "effect": "Abkürzung über die kaputte Turmtreppe"
+        }
+      ]
+    },
+    "radio": {
+      "id": "ITM-012",
+      "name": "FUNKGERÄT",
+      "category": "communication",
+      "draw": null,
+      "accent": "#ff5fa2",
+      "look": "schwarzes Walkie-Talkie mit langer Antenne, Kanal-Rad, rotes LED",
+      "description": "Ranger-Funkgerät, Kanal 3 ist mit Klebeband markiert.",
+      "function": "Empfängt Funksprüche, Störsignale und Positionsmeldungen; kann senden.",
+      "story_use": "Hinweise abhören, andere Überlebende hören, Geräusche weit weg abspielen.",
+      "drawback": "Rauschen ist laut; wer sendet, kann geortet werden.",
+      "sound": "Rauschen, Knacken, Roger-Piep",
+      "env": [
+        {
+          "loc": "tower",
+          "effect": "auf dem Turm Empfang: Funk aus ZONE 03:17"
+        }
+      ]
+    },
+    "recorder": {
+      "id": "ITM-013",
+      "name": "DIKTIERGERÄT",
+      "category": "communication",
+      "draw": null,
+      "accent": "#c7a6ff",
+      "look": "kleines silbernes Kassetten-Diktiergerät mit REC-Taste und Lautsprecher-Gitter",
+      "description": "Gehörte Dr. W. – auf der Kassette sind noch Notizen.",
+      "function": "Nimmt Geräusche auf und spielt sie ab – auch langsamer; Stimmen lassen sich vergleichen.",
+      "story_use": "Echte und nachgeahmte Stimmen vergleichen, Köder-Geräusche abspielen, Hinweise abhören.",
+      "drawback": "Nur 60 Sekunden Band; Abspielen ist laut und nicht zu stoppen.",
+      "sound": "Tasten-Klacken, Bandrauschen",
+      "env": [
+        {
+          "loc": "complex",
+          "effect": "abgespielt öffnet Dr. W.s Stimme ein Sprachschloss"
+        }
+      ]
+    },
+    "whistle": {
+      "id": "ITM-014",
+      "name": "TRILLERPFEIFE",
+      "category": "communication",
+      "draw": null,
+      "accent": "#ffd35a",
+      "look": "gelbe Plastikpfeife an einer roten Kordel",
+      "description": "Aus dem Rettungsset am Steg.",
+      "function": "Ein sehr lauter, weit hörbarer Ton.",
+      "story_use": "Ablenken, Signal geben, Tiere aufscheuchen.",
+      "drawback": "Jeder hört, wo du gerade warst – auch das, was dich jagt.",
+      "sound": "schriller Pfiff mit Echo",
+      "env": [
+        {
+          "loc": "lake",
+          "effect": "der Pfiff weckt die Vögel am See – sie fliegen von einem Versteck auf"
+        }
+      ]
+    },
+    "first_aid": {
+      "id": "ITM-015",
+      "name": "VERBANDSKASTEN",
+      "category": "medical",
+      "draw": null,
+      "accent": "#f6f6f2",
+      "look": "weiße Metallbox mit rotem Kreuz, Deckel verbeult",
+      "description": "Notfallkasten aus dem Labor.",
+      "function": "Versorgt eine Verletzung, damit du nach einem Sturz weiterrennen kannst.",
+      "story_use": "Rettet nach einem Fehler einmal den Fortgang – das Ende hängt trotzdem von deinem Plan ab.",
+      "drawback": "Verbinden dauert 20 Sekunden – Zeit, in der du still sitzen musst. Nur einmal.",
+      "sound": "Schnappverschluss, Pflaster-Ratschen",
+      "env": [
+        {
+          "loc": "hut",
+          "effect": "in der Box liegt ein Zettel mit dem Code der Hütte (0317)"
+        }
+      ]
+    },
+    "smelling_salts": {
+      "id": "ITM-016",
+      "name": "RIECHSALZ",
+      "category": "medical",
+      "draw": null,
+      "accent": "#a8d8ff",
+      "look": "kleines braunes Glasfläschchen mit Korken und altem Apotheken-Etikett",
+      "description": "Weckt jeden sofort – auch aus Trance.",
+      "function": "Holt dich aus Betäubung, Starre oder Trance zurück.",
+      "story_use": "Aus einer Starre (Blick, Stimme, Licht) wieder erwachen.",
+      "drawback": "Zwei Anwendungen; der scharfe Geruch hängt an dir und ist für Spürnasen gut zu riechen.",
+      "sound": "Korken-Plopp, scharfes Einatmen",
+      "env": [
+        {
+          "loc": "lab",
+          "effect": "weckt den bewusstlosen Wächter im Gang (Folge 2)"
+        }
+      ]
+    },
+    "stay_awake": {
+      "id": "ITM-017",
+      "name": "WACHMACHER-TABLETTEN",
+      "category": "medical",
+      "draw": null,
+      "accent": "#ff2a2a",
+      "look": "Blisterpackung mit 3 roten Tabletten, Laboraufdruck 'PROJEKT 0317'",
+      "description": "Laborpräparat: 'Verhindert das Schlafwandeln.'",
+      "function": "Hält dich hellwach: Du schläfst nicht ein und wanderst nicht – du merkst, wenn sich die Zeit wiederholt.",
+      "story_use": "Gegen alles, was mit Schlaf, Trance und der Zeitschleife arbeitet.",
+      "drawback": "Nach der Wirkung (eine Szene) wirst du sehr müde und langsam.",
+      "sound": "Knistern des Blisters, Herzschlag wird schneller",
+      "env": [
+        {
+          "loc": "zone",
+          "effect": "in der Zone bemerkst du, dass dieselbe Minute zum zweiten Mal läuft"
+        }
+      ]
+    },
+    "uv_lamp": {
+      "id": "ITM-018",
+      "name": "UV-LAMPE",
+      "category": "investigation",
+      "draw": null,
+      "accent": "#b07cf0",
+      "look": "kleine violett leuchtende Stablampe mit Laboraufkleber",
+      "description": "Für Spurensuche im Labor.",
+      "function": "Macht unsichtbare Markierungen, Fingerabdrücke und Laborfarbe sichtbar.",
+      "story_use": "Geheime Botschaften lesen, markierte Wesen erkennen, Insekten anlocken.",
+      "drawback": "Leuchtet nur schwach – man sieht damit kaum den Weg.",
+      "sound": "Brummen der UV-Röhre",
+      "env": [
+        {
+          "loc": "ranger",
+          "effect": "zeigt eine unsichtbare Nachricht an der Wand: 'SIE KOMMEN UM 03:17'"
+        }
+      ]
+    },
+    "time_watch": {
+      "id": "ITM-019",
+      "name": "STOPPUHR DER ZONE",
+      "category": "investigation",
+      "draw": null,
+      "accent": "#e8be55",
+      "look": "alte Taschen-Stoppuhr mit zwei Zifferblättern: oben Uhrzeit, unten Sekunden; ein Zeiger ist rot",
+      "description": "Gefunden in ZONE 03:17 – sie läuft als einzige weiter, wenn alle anderen Uhren stehen.",
+      "function": "Erkennt zeitliche Anomalien: Der rote Zeiger springt, wenn sich die Zeit wiederholt oder stockt.",
+      "story_use": "Zeigt, wann eine Zeitschleife neu beginnt und wie lange eine Minute wirklich dauert.",
+      "drawback": "Hält die Zeit NICHT an – sie zeigt nur, was passiert.",
+      "sound": "lautes Ticken, Doppel-Ticken bei Anomalien",
+      "env": [
+        {
+          "loc": "zone",
+          "effect": "zeigt, dass die Zone 61 Sekunden pro Minute hat"
+        }
+      ]
+    },
+    "canary": {
+      "id": "ITM-020",
+      "name": "KANARIENVOGEL IM KÄFIG",
+      "category": "investigation",
+      "draw": null,
+      "accent": "#ffd35a",
+      "look": "gelber Vogel in einem kleinen Messingkäfig mit Tragering",
+      "description": "Aus dem Bergbau-Museum am Zugang. Er heißt PIEP.",
+      "function": "Hört auf zu singen, wenn Gefahr aus der Tiefe kommt (Gas, Untergrundwesen).",
+      "story_use": "Frühwarnung im Untergrund und in Höhlen.",
+      "drawback": "Er singt – und Gesang ist hörbar. Er muss geschützt werden (der Vogel darf nichts abbekommen).",
+      "sound": "Zwitschern, plötzliche Stille",
+      "env": [
+        {
+          "loc": "underground",
+          "effect": "verstummt vor dem einsturzgefährdeten Gang"
+        }
+      ]
+    },
+    "coin": {
+      "id": "ITM-021",
+      "name": "ALTE MÜNZE",
+      "category": "investigation",
+      "draw": null,
+      "accent": "#c8a050",
+      "look": "große dunkle Bronzemünze mit Loch, eingeprägt '1987' und eine Glocke",
+      "description": "Lag auf dem Steg zwischen vielen anderen.",
+      "function": "Bezahlung für etwas, das keinen Strom und kein Geld kennt.",
+      "story_use": "Ein Pakt: freie Überfahrt, freier Durchgang, eine Antwort.",
+      "drawback": "Nur einmal; wer sie ausgibt, hat sie nicht mehr – und sie verrät nichts über Gefahren.",
+      "sound": "Klingen einer Münze auf Holz",
+      "env": [
+        {
+          "loc": "lake",
+          "effect": "auf dem Steg hingelegt erscheint das Boot"
+        }
+      ]
+    },
+    "blood_lantern": {
+      "id": "ITM-022",
+      "name": "BLUTLATERNE",
+      "category": "experimental",
+      "draw": "lantern",
+      "accent": "#ff4a2a",
+      "look": "alte Eisenlaterne, rotes Glas, rote Flamme, Messingsockel mit Gravur 'LASS SIE NIE AUSGEHEN'",
+      "description": "Laborobjekt aus einer früheren Versuchsreihe.",
+      "function": "Ein Schutzkreis aus rotem Licht, den Wesen der Dunkelheit nicht betreten.",
+      "story_use": "Ein sicherer Kreis für kurze Zeit – zum Nachdenken, Warten, Verhandeln.",
+      "drawback": "FLAMME 5 Balken; bei jedem Angriff auf den Kreis schrumpft sie – aus ist aus.",
+      "sound": "Knistern einer Flamme, tiefes Summen",
+      "env": [
+        {
+          "loc": "hut",
+          "effect": "die rote Flamme zeigt alte Schriftzeichen an den Hüttenwänden"
+        }
+      ]
+    },
+    "hourglass": {
+      "id": "ITM-023",
+      "name": "SANDUHR",
+      "category": "experimental",
+      "draw": "timekeeper",
+      "accent": "#e8be55",
+      "look": "goldene Sanduhr mit rotem Sand und gesprungenem Glas",
+      "description": "Laborobjekt THE TIMEKEEPER.",
+      "function": "Hält die Zeit an, solange der Sand fällt – nur du bewegst dich.",
+      "story_use": "Ein paar Sekunden, die niemand sonst hat. Und sie stammt von außerhalb jeder Zeitschleife.",
+      "drawback": "STOPPS 3; jeder Stopp lässt Sand verloren gehen. Danach geht die Zeit doppelt so schnell.",
+      "sound": "Rieseln von Sand, Zeit-Stopp-Wummern",
+      "env": [
+        {
+          "loc": "zone",
+          "effect": "in der Zone fällt der Sand nach oben"
+        }
+      ]
+    },
+    "mask": {
+      "id": "ITM-024",
+      "name": "VERGESSENE MASKE",
+      "category": "experimental",
+      "draw": "mask",
+      "accent": "#b07cf0",
+      "look": "blasse Zeremonienmaske mit lila glühenden Augenlöchern, schwarzen Tränen und Bändern",
+      "description": "Laborobjekt THE FORGOTTEN MASK.",
+      "function": "Macht dich für Augen unsichtbar – fast.",
+      "story_use": "An etwas vorbeigehen, das dich nur sehen, aber nicht hören oder riechen kann.",
+      "drawback": "Geräusche, Geruch und Wärme bleiben sichtbar; nach 20 Sekunden vergisst du, wohin du wolltest.",
+      "sound": "leises Wispern, Glasklingen beim Aufsetzen",
+      "env": [
+        {
+          "loc": "complex",
+          "effect": "Kameras im Komplex sehen dich nicht"
+        }
+      ]
+    },
+    "tuning_fork": {
+      "id": "ITM-025",
+      "name": "STIMMGABEL 0317",
+      "category": "experimental",
+      "draw": null,
+      "accent": "#5dff9a",
+      "look": "silberne Stimmgabel mit grüner Gravur '0317 Hz', in einem Samt-Etui",
+      "description": "Laborwerkzeug zur Ruhigstellung von Versuchsobjekten.",
+      "function": "Angeschlagen erzeugt sie die Labor-Frequenz: Laborschöpfungen erstarren für einige Sekunden.",
+      "story_use": "Experimentelle Kreaturen kurz anhalten, Labor-Türen mit Klangschloss öffnen.",
+      "drawback": "Wirkt nur auf Laborschöpfungen; nach drei Schlägen ist sie verstimmt.",
+      "sound": "reiner hoher Ton, der lange nachklingt",
+      "env": [
+        {
+          "loc": "lab",
+          "effect": "öffnet die Klangschlösser der Kuppel-Wartungstüren"
+        }
+      ]
+    },
+    "glow_sticks": {
+      "id": "ITM-026",
+      "name": "LEUCHTSTÄBE",
+      "category": "survival",
+      "draw": null,
+      "accent": "#7dff8a",
+      "look": "Bündel aus 4 grünen Knick-Leuchtstäben mit Gummiband",
+      "description": "Notfallset aus dem Bunker.",
+      "function": "Kaltes chemisches Licht, das nicht ausgeblasen und nicht abgeschaltet werden kann.",
+      "story_use": "Licht, das bleibt: Wege markieren, Kreise legen, Dunkelheit fernhalten.",
+      "drawback": "Schwaches Licht; einmal geknickt leuchtet er – man kann ihn nicht wieder ausschalten.",
+      "sound": "Knacken beim Knicken, Schütteln",
+      "env": [
+        {
+          "loc": "underground",
+          "effect": "markiert den Rückweg im Tunnel"
+        }
+      ]
+    },
+    "flare": {
+      "id": "ITM-027",
+      "name": "SIGNALFACKEL",
+      "category": "survival",
+      "draw": null,
+      "accent": "#ff2a2a",
+      "look": "rote Notfackel mit Abreißkappe",
+      "description": "Seenot-Fackel aus dem Bootshaus.",
+      "function": "60 Sekunden extrem helles rotes Licht und Rauch.",
+      "story_use": "Blenden, alle Schatten verjagen, Hilfe rufen, ein Gebiet erhellen.",
+      "drawback": "Nur einmal, nur 60 Sekunden; jeder im Umkreis sieht es.",
+      "sound": "Zischen, Fauchen, Prasseln",
+      "env": [
+        {
+          "loc": "tower",
+          "effect": "auf dem Turm angezündet antwortet ein Licht aus dem Komplex"
+        }
+      ]
+    },
+    "camphor": {
+      "id": "ITM-028",
+      "name": "KAMPFERÖL",
+      "category": "survival",
+      "draw": null,
+      "accent": "#cfe8c0",
+      "look": "grünes Fläschchen mit Pinsel im Deckel, Etikett 'Försterbedarf'",
+      "description": "Wird gegen Insekten und zur Wildabwehr benutzt.",
+      "function": "Ein sehr starker Geruch überdeckt deinen eigenen Geruch.",
+      "story_use": "Spuren verwischen, Witterung legen, Insekten fernhalten.",
+      "drawback": "Brennt in den Augen; drei Anwendungen; überdeckt auch Gerüche, die du riechen müsstest.",
+      "sound": "Schraubdeckel, Tropfen",
+      "env": [
+        {
+          "loc": "road",
+          "effect": "auf der Straße verteilt bricht jede Geruchsspur ab"
+        }
+      ]
+    }
+  }
+}

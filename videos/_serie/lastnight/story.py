@@ -12,8 +12,10 @@ from pathlib import Path
 
 try:
     from . import universe as U
+    from . import database as D
 except ImportError:          # direkt aus dem Ordner gestartet
     import universe as U
+    import database as D
 
 
 class SelectionLocked(Exception):
@@ -53,7 +55,7 @@ class EpisodeState:
     def choose_monster(self, key):
         if self.monster is not None:
             raise SelectionLocked(f"Monster ist bereits gewählt: {self.monster}")
-        if key not in U.MONSTERS:
+        if key not in D.MONSTERS:          # ganze Monster-Datenbank (Kanon 001-004 + Erweiterung)
             raise KeyError(key)
         self.monster = key
 
@@ -62,8 +64,10 @@ class EpisodeState:
             raise RuntimeError("Erst das Monster wählen, dann den Gegenstand.")
         if self.item is not None:
             raise SelectionLocked(f"Gegenstand ist bereits gewählt: {self.item}")
-        if key not in U.ITEMS:
+        if key not in D.ITEMS:
             raise KeyError(key)
+        if not D.helps(self.monster, key):  # Menü zeigt nur Gegenstände, die gegen dieses Monster fair helfen
+            raise ValueError(f"{key} hilft nicht gegen {self.monster} – darf nicht im Menü stehen")
         self.item = key
 
     def decide(self, point_id, option):
@@ -104,6 +108,9 @@ def plan_episode(st):
         raise NotImplementedError("Bisher ist nur Folge 1 geplant.")
     if st.monster is None or st.item is None:
         raise RuntimeError("Monster und Gegenstand müssen gewählt sein.")
+    if st.monster not in U.MONSTERS or st.item not in U.ITEMS:
+        raise NotImplementedError(f"{st.monster} + {st.item}: in der Datenbank vorhanden, aber für Folge 1 (Kuppeln 001-004, "
+                                  "Notfallschrank) gibt es dafür noch keine Beats, keinen Köder und keinen Sprechertext.")
     beats = [
         _b("corridor_317", "INTRO", "lab", clue="Uhr 03:17"),
         _b("alarm_hook", "INTRO", "lab"),

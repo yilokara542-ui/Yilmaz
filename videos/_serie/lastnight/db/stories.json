@@ -1,0 +1,924 @@
+{
+  "_doc": "Hintergrund je Monster. Jede Antwort hat 'ep' = Folge, in der der Zuschauer sie erfährt (1-8 Staffel 1, 9-16 Staffel 2). 'clue' = versteckter Hinweis auf die Vergangenheit (Ort im Bild). Nicht alles wird sofort verraten.",
+  "questions": {
+    "found": "Wo wurde es entdeckt?",
+    "why_lab": "Warum wurde es ins Labor gebracht?",
+    "special": "Was macht es besonders?",
+    "danger": "Warum ist es gefährlich?",
+    "weakness": "Was ist seine größte Schwäche?",
+    "first_breakout": "Was geschah bei seinem ersten Ausbruch?",
+    "link_0317": "Welchen Zusammenhang hat es mit 03:17 AM?"
+  },
+  "stories": {
+    "smiler": {
+      "found": {
+        "text": "Auf einer Überwachungskassette einer Tankstelle von 1987 – auf dem Band, nicht im Laden.",
+        "ep": 3
+      },
+      "why_lab": {
+        "text": "Das Labor wollte wissen, wie etwas nur auf Bildern existieren kann.",
+        "ep": 5
+      },
+      "special": {
+        "text": "Er ist der einzige, der in Aufnahmen 'lebt'.",
+        "ep": 1
+      },
+      "danger": {
+        "text": "Man traut den Monitoren – und läuft in ihn hinein.",
+        "ep": 1
+      },
+      "weakness": {
+        "text": "Echte Augen frieren ihn ein.",
+        "ep": 2
+      },
+      "first_breakout": {
+        "text": "Alle Kameras im Labor zeigten ihn gleichzeitig in jedem Raum; das Personal floh in den einzigen Raum ohne ihn – dort war er.",
+        "ep": 6
+      },
+      "link_0317": {
+        "text": "Auf jeder Aufnahme mit ihm steht die Zeitmarke 03:17.",
+        "ep": 3
+      },
+      "clue": {
+        "text": "Kassette 'TANKE 14.10.1987' im Überwachungsraum",
+        "where": "gas",
+        "ep": 3
+      }
+    },
+    "antler": {
+      "found": {
+        "text": "Im Nebelwald – Jäger meldeten ein 'stilles Tier', das nur bei Lärm auftauchte.",
+        "ep": 2
+      },
+      "why_lab": {
+        "text": "Sein Gehör sollte für ein Abhörprogramm genutzt werden.",
+        "ep": 7
+      },
+      "special": {
+        "text": "Er hört einen Herzschlag auf hundert Meter.",
+        "ep": 1
+      },
+      "danger": {
+        "text": "Jede Flucht macht Lärm.",
+        "ep": 1
+      },
+      "weakness": {
+        "text": "Er ist blind; Stille schützt.",
+        "ep": 2
+      },
+      "first_breakout": {
+        "text": "Ein Alarm sollte ihn bändigen – er folgte dem Alarm durch drei Türen.",
+        "ep": 4
+      },
+      "link_0317": {
+        "text": "Er schweigt jede Nacht um 03:17 – dann hört er etwas, das sonst niemand hört.",
+        "ep": 8
+      },
+      "clue": {
+        "text": "zerbrochene Jagdhochsitze mit Kratzspuren in 2,5 m Höhe",
+        "where": "fog_forest",
+        "ep": 2
+      }
+    },
+    "faceless": {
+      "found": {
+        "text": "In einem Funkturm, der Stimmen von Verstorbenen sendete.",
+        "ep": 4
+      },
+      "why_lab": {
+        "text": "Dr. W. wollte Stimmen kopieren können.",
+        "ep": 5
+      },
+      "special": {
+        "text": "Er kennt Stimmen, die du liebst – aus deinem Kopf.",
+        "ep": 1
+      },
+      "danger": {
+        "text": "Man folgt der Stimme, bevor man denkt.",
+        "ep": 1
+      },
+      "weakness": {
+        "text": "Er muss jeder Stimme folgen, auch Aufnahmen.",
+        "ep": 1
+      },
+      "first_breakout": {
+        "text": "Er rief das Personal mit der Stimme des Laborleiters in Kuppel 003.",
+        "ep": 6
+      },
+      "link_0317": {
+        "text": "Logbuch des Rangers: letzter Eintrag 03:17. Die Kuppel wurde um 03:17 auf Befehl geöffnet.",
+        "ep": 1
+      },
+      "clue": {
+        "text": "auf dem Tonband 'RANGER · BAND 7' ist leise eine zweite Stimme zu hören, wenn man es langsamer abspielt",
+        "where": "ranger",
+        "ep": 2
+      }
+    },
+    "crawler": {
+      "found": {
+        "text": "In den Drainagen unter der Waldstraße, nach Berichten über verschwundene Katzen.",
+        "ep": 3
+      },
+      "why_lab": {
+        "text": "Seine Gelenke wurden für Rettungsroboter studiert.",
+        "ep": 7
+      },
+      "special": {
+        "text": "Er passt durch jede Lücke, die größer ist als sein Kopf.",
+        "ep": 1
+      },
+      "danger": {
+        "text": "Er kommt von dort, wo du nicht hinschaust.",
+        "ep": 1
+      },
+      "weakness": {
+        "text": "Offenes Wasser: seine Beine finden keinen Halt.",
+        "ep": 2
+      },
+      "first_breakout": {
+        "text": "Er verschwand durch einen Lüftungsschacht – man fand ihn Wochen später im See-Rohr.",
+        "ep": 4
+      },
+      "link_0317": {
+        "text": "Die Rohre klopfen jede Nacht um 03:17 – dreimal, einmal, siebenmal.",
+        "ep": 3
+      },
+      "clue": {
+        "text": "Kratzspuren in Form von '317' in einem Rohr",
+        "where": "underground",
+        "ep": 3
+      }
+    },
+    "strawman": {
+      "found": {
+        "text": "Auf einem Feld hinter der Tankstelle, wo jede Nacht eine Vogelscheuche mehr stand.",
+        "ep": 3
+      },
+      "why_lab": {
+        "text": "Das Labor glaubte, er könne Orte vertauschen – Teleport-Forschung.",
+        "ep": 9
+      },
+      "special": {
+        "text": "Er bewegt sich nur mit dem Wind und ist nie dort, wo du ihn zuletzt sahst.",
+        "ep": 3
+      },
+      "danger": {
+        "text": "Auf einem Feld mit vielen Vogelscheuchen weißt du nie, welche er ist.",
+        "ep": 3
+      },
+      "weakness": {
+        "text": "Windstille und nasses Stroh.",
+        "ep": 9
+      },
+      "first_breakout": {
+        "text": "In der Kuppel war kein Wind – bis jemand die Lüftung anschaltete. Danach war die Kuppel leer und im Gang standen zwölf Vogelscheuchen.",
+        "ep": 10
+      },
+      "link_0317": {
+        "text": "Der Wind dreht in dieser Gegend jede Nacht um 03:17.",
+        "ep": 11
+      },
+      "clue": {
+        "text": "Die Wetterfahne der Tankstelle zeigt immer auf das Feld, und unter der Hutkrempe steckt eine Laborplakette '006'",
+        "where": "gas",
+        "ep": 3
+      }
+    },
+    "elder": {
+      "found": {
+        "text": "Die Eiche stand schon vor dem Wald. Der Wald wuchs um sie herum.",
+        "ep": 10
+      },
+      "why_lab": {
+        "text": "Das Labor wurde ihretwegen genau hier gebaut – nicht umgekehrt.",
+        "ep": 15
+      },
+      "special": {
+        "text": "Der Wald selbst gehorcht ihr: Wege verlegen sich nachts.",
+        "ep": 2
+      },
+      "danger": {
+        "text": "Du kannst dich im Kreis verlaufen, ohne es zu merken.",
+        "ep": 2
+      },
+      "weakness": {
+        "text": "Sie spürt nur, was den Waldboden berührt – Stein und Holzstege sind sicher.",
+        "ep": 10
+      },
+      "first_breakout": {
+        "text": "Sie brach nie aus. Ein Ableger in der Kuppel 007 trieb Wurzeln durch den Beton bis zum Wald.",
+        "ep": 12
+      },
+      "link_0317": {
+        "text": "Ihre Jahresringe zählen 317 Ringe – und in der Mitte steckt ein Metallsplitter mit derselben Legierung wie die Kuppeln.",
+        "ep": 15
+      },
+      "clue": {
+        "text": "Wanderwegschild 'RUNDWEG' zeigt in zwei Richtungen auf denselben Baum",
+        "where": "fog_forest",
+        "ep": 2
+      }
+    },
+    "hounds": {
+      "found": {
+        "text": "Als Spürhunde des Labors – echte Hunde, die nach einem Experiment im Wald nicht zurückkamen.",
+        "ep": 12
+      },
+      "why_lab": {
+        "text": "Sie sollten entkommene Objekte aufspüren.",
+        "ep": 12
+      },
+      "special": {
+        "text": "Sie folgen einem Geruch über jede Strecke und kreisen ein.",
+        "ep": 4
+      },
+      "danger": {
+        "text": "Drei gegen einen, und du hörst sie erst, wenn sie hecheln.",
+        "ep": 4
+      },
+      "weakness": {
+        "text": "Wasser und starker Geruch löschen die Spur; ohne den Anführer laufen sie ziellos.",
+        "ep": 4
+      },
+      "first_breakout": {
+        "text": "Sie suchten das entkommene Objekt 004 – und fanden ihren eigenen Hundeführer.",
+        "ep": 13
+      },
+      "link_0317": {
+        "text": "Die Marke am Halsband des Anführers: 'BRUNO – DIENST BIS 03:17'.",
+        "ep": 4
+      },
+      "clue": {
+        "text": "leere Hundezwinger mit Laborwappen hinter dem Rangerhaus",
+        "where": "ranger",
+        "ep": 2
+      }
+    },
+    "shadow": {
+      "found": {
+        "text": "Er löste sich vom Schatten eines Nachtwächters, der um 03:17 eine Laterne fallen ließ.",
+        "ep": 11
+      },
+      "why_lab": {
+        "text": "Dr. W. wollte etwas, das überall hinkommt, wo Licht ist.",
+        "ep": 11
+      },
+      "special": {
+        "text": "Er reist durch jeden Schatten – auch durch deinen.",
+        "ep": 9
+      },
+      "danger": {
+        "text": "Wo Licht ist, ist auch Schatten.",
+        "ep": 9
+      },
+      "weakness": {
+        "text": "Licht direkt von oben oder völlige Dunkelheit sperren ihn ein.",
+        "ep": 9
+      },
+      "first_breakout": {
+        "text": "Die Kuppel war voll ausgeleuchtet – bis ein Techniker hineinging und einen Schatten mitbrachte.",
+        "ep": 12
+      },
+      "link_0317": {
+        "text": "Der Nachtwächter wurde nie gefunden. Seine Stempelkarte endet um 03:17.",
+        "ep": 11
+      },
+      "clue": {
+        "text": "Stempelkarte eines Nachtwächters 'AUS: 03:17' am Hüttenbrett",
+        "where": "hut",
+        "ep": 4
+      }
+    },
+    "wick": {
+      "found": {
+        "text": "In einer Kapelle, in der seit Jahrzehnten keine Kerze mehr brennen wollte.",
+        "ep": 10
+      },
+      "why_lab": {
+        "text": "Man hoffte, mit ihm Licht abschalten zu können – lautlos, ohne Strom.",
+        "ep": 13
+      },
+      "special": {
+        "text": "Er löscht jedes Licht in seiner Nähe.",
+        "ep": 9
+      },
+      "danger": {
+        "text": "Deine Taschenlampe wird zur Uhr, die rückwärts läuft.",
+        "ep": 9
+      },
+      "weakness": {
+        "text": "Kaltes chemisches Licht (Leuchtstäbe) kann er nicht löschen.",
+        "ep": 9
+      },
+      "first_breakout": {
+        "text": "Das ganze Labor wurde dunkel; die Notbeleuchtung ging an und wieder aus, Raum für Raum.",
+        "ep": 6
+      },
+      "link_0317": {
+        "text": "In der Kapelle steht eine Kerze, die genau bis zur Markierung '3:17' heruntergebrannt ist.",
+        "ep": 14
+      },
+      "clue": {
+        "text": "ein Kerzenstumpf mit Laboretikett '010' im Rangerhaus-Fenster",
+        "where": "ranger",
+        "ep": 4
+      }
+    },
+    "underneath": {
+      "found": {
+        "text": "Unter dem Bett eines Kindes in der Kinderstation des Komplexes.",
+        "ep": 13
+      },
+      "why_lab": {
+        "text": "Er war schon da. Man baute die Kuppel um das Bett.",
+        "ep": 13
+      },
+      "special": {
+        "text": "Er ist unter jedem Boden zugleich.",
+        "ep": 4
+      },
+      "danger": {
+        "text": "Jedes Versteck am Boden ist seine Falle.",
+        "ep": 4
+      },
+      "weakness": {
+        "text": "Er kommt nie ganz heraus und greift nicht ins Licht.",
+        "ep": 4
+      },
+      "first_breakout": {
+        "text": "Die Kuppel blieb ganz – aber unter allen Betten im Labor kratzte es.",
+        "ep": 13
+      },
+      "link_0317": {
+        "text": "Das Kind schlief jede Nacht bis 03:17. Dann sprach es mit jemandem unter dem Bett.",
+        "ep": 14
+      },
+      "clue": {
+        "text": "Kinderzeichnung unter dem Steg: zwei Arme, darunter '3:17'",
+        "where": "lake",
+        "ep": 2
+      }
+    },
+    "static": {
+      "found": {
+        "text": "In einem Trafohäuschen nach einem Blitzeinschlag, als alle Fernseher im Dorf dasselbe Bild zeigten.",
+        "ep": 10
+      },
+      "why_lab": {
+        "text": "Als lebende Energiequelle für die Kuppeln.",
+        "ep": 10
+      },
+      "special": {
+        "text": "Er spürt jedes eingeschaltete Gerät.",
+        "ep": 3
+      },
+      "danger": {
+        "text": "Ortungsgerät, Funk, Lampe – alles, was hilft, verrät dich.",
+        "ep": 3
+      },
+      "weakness": {
+        "text": "Ein geerdeter Metallmast hält ihn fest.",
+        "ep": 10
+      },
+      "first_breakout": {
+        "text": "Er versorgte die Kuppeln jahrelang mit Strom. Als man ihn abschalten wollte, öffneten sich alle Kuppeltüren gleichzeitig.",
+        "ep": 15
+      },
+      "link_0317": {
+        "text": "Jeder Stromausfall im Labor begann um 03:17.",
+        "ep": 3
+      },
+      "clue": {
+        "text": "Stromzähler der Tankstelle steht auf 0317",
+        "where": "gas",
+        "ep": 3
+      }
+    },
+    "swarm": {
+      "found": {
+        "text": "Zuchtmotten des Labors – markiert mit grüner Farbe, damit man sie zählen kann.",
+        "ep": 9
+      },
+      "why_lab": {
+        "text": "Er wurde im Labor gezüchtet, als 'Schwarm-Gedächtnis'.",
+        "ep": 9
+      },
+      "special": {
+        "text": "Er zerfällt und formt sich neu.",
+        "ep": 7
+      },
+      "danger": {
+        "text": "Er kommt durch jede Ritze; man kann ihn nicht schlagen.",
+        "ep": 7
+      },
+      "weakness": {
+        "text": "UV-Licht zieht alle Motten an.",
+        "ep": 7
+      },
+      "first_breakout": {
+        "text": "Eine einzelne Motte entkam durch eine Steckdose. Am Morgen war Kuppel 013 leer.",
+        "ep": 10
+      },
+      "link_0317": {
+        "text": "Die Motten fliegen jede Nacht um 03:17 zur Lampe des Turms – als würden sie gerufen.",
+        "ep": 7
+      },
+      "clue": {
+        "text": "grün markierte Motten an der Turmlampe",
+        "where": "tower",
+        "ep": 2
+      }
+    },
+    "twins": {
+      "found": {
+        "text": "Sie wurden nicht gefunden. Sie wurden im Labor 'geboren'.",
+        "ep": 13
+      },
+      "why_lab": {
+        "text": "Projekt GEMINI: zwei Körper, ein Bewusstsein.",
+        "ep": 13
+      },
+      "special": {
+        "text": "Was einer sieht, weiß der andere.",
+        "ep": 5
+      },
+      "danger": {
+        "text": "Du kannst nie beide im Blick haben.",
+        "ep": 5
+      },
+      "weakness": {
+        "text": "Das Kabel: getrennt oder durch Wasser unterbrochen, verlieren sie die Orientierung.",
+        "ep": 5
+      },
+      "first_breakout": {
+        "text": "Sie öffneten die Kuppel von außen – einer war vorher hinausgebracht worden.",
+        "ep": 14
+      },
+      "link_0317": {
+        "text": "Ihr Geburtsdatum in der Akte: 03.17.",
+        "ep": 5
+      },
+      "clue": {
+        "text": "Kinderhemd mit Barcode '014-A' am Zaun des Komplexes",
+        "where": "complex",
+        "ep": 5
+      }
+    },
+    "deer": {
+      "found": {
+        "text": "Ein Jäger wartete reglos auf dem Hochsitz auf ein Reh. Am Morgen stand es direkt neben ihm.",
+        "ep": 9
+      },
+      "why_lab": {
+        "text": "Man wollte die Verwandlung verstehen.",
+        "ep": 9
+      },
+      "special": {
+        "text": "Es kommt nur näher, wenn du still stehst – und es ist so schön, dass jeder stehen bleibt.",
+        "ep": 9
+      },
+      "danger": {
+        "text": "Man hat kein Misstrauen gegenüber einem Reh.",
+        "ep": 9
+      },
+      "weakness": {
+        "text": "Sein Schatten bleibt der eines Menschen.",
+        "ep": 9
+      },
+      "first_breakout": {
+        "text": "Bei der Kontrolle stand in Kuppel 015 nur ein ruhiges Reh. Die Pflegerin blieb stehen, um es anzusehen. Dann noch einmal.",
+        "ep": 11
+      },
+      "link_0317": {
+        "text": "Der Jäger trug eine Uhr, die um 03:17 stehenblieb – sie liegt noch auf der Lichtung.",
+        "ep": 12
+      },
+      "clue": {
+        "text": "stehengebliebene Armbanduhr im Gras beim umgestürzten Baum",
+        "where": "fallen_tree",
+        "ep": 3
+      }
+    },
+    "guest": {
+      "found": {
+        "text": "In einem Gästehaus, in dem jeder Gast denselben Besucher beschrieb – mit dem eigenen Gesicht.",
+        "ep": 10
+      },
+      "why_lab": {
+        "text": "Als perfekter Spion: Er sieht aus wie jeder, den er sieht.",
+        "ep": 10
+      },
+      "special": {
+        "text": "Er kopiert das Aussehen, nicht das Wissen.",
+        "ep": 7
+      },
+      "danger": {
+        "text": "Er klopft und bittet um Hilfe.",
+        "ep": 7
+      },
+      "weakness": {
+        "text": "Eine geheime Frage, die nur der Echte beantworten kann.",
+        "ep": 7
+      },
+      "first_breakout": {
+        "text": "Er sah aus wie der Laborleiter und ging mit dessen Ausweis durch die Haupttür.",
+        "ep": 8
+      },
+      "link_0317": {
+        "text": "Der echte Ranger lebt (Folge 7) – der Mann an der Tür um 03:17 war nicht er.",
+        "ep": 7
+      },
+      "clue": {
+        "text": "zwei identische Ranger-Jacken an der Garderobe, eine davon nass",
+        "where": "ranger",
+        "ep": 7
+      }
+    },
+    "echo": {
+      "found": {
+        "text": "In der Schlucht unter dem Turm, wo Wanderer ihre eigenen Rufe zu spät hörten.",
+        "ep": 11
+      },
+      "why_lab": {
+        "text": "Für Täuschungs-Technik: falsche Richtungen für Feinde.",
+        "ep": 11
+      },
+      "special": {
+        "text": "Er wiederholt jedes Geräusch – aus der falschen Richtung.",
+        "ep": 2
+      },
+      "danger": {
+        "text": "Er lockt andere Monster zu dir.",
+        "ep": 2
+      },
+      "weakness": {
+        "text": "Er muss wiederholen und verrät damit seinen Platz.",
+        "ep": 11
+      },
+      "first_breakout": {
+        "text": "Das Labor hörte drei Tage lang den Alarm, obwohl er abgestellt war.",
+        "ep": 12
+      },
+      "link_0317": {
+        "text": "Wer in der Schlucht '03:17' ruft, hört eine andere Stimme antworten.",
+        "ep": 16
+      },
+      "clue": {
+        "text": "Graffiti 'NICHT RUFEN' an einem Felsen unter dem Turm",
+        "where": "tower",
+        "ep": 2
+      }
+    },
+    "burrow": {
+      "found": {
+        "text": "Beim Bau des unterirdischen Zugangs – die Bohrer trafen auf etwas, das zurückgrub.",
+        "ep": 2
+      },
+      "why_lab": {
+        "text": "Er wurde nicht hergebracht; man baute um ihn herum und sperrte ihn mit Beton ein.",
+        "ep": 12
+      },
+      "special": {
+        "text": "Er spürt dein Gewicht auf dem Boden.",
+        "ep": 10
+      },
+      "danger": {
+        "text": "Jede Wiese ist eine Falle.",
+        "ep": 10
+      },
+      "weakness": {
+        "text": "Stein, Beton und Holz kann er nicht durchgraben.",
+        "ep": 10
+      },
+      "first_breakout": {
+        "text": "Als der Beton riss, sank die Waldstraße an einer Stelle zwei Meter ab.",
+        "ep": 6
+      },
+      "link_0317": {
+        "text": "Das Seismometer im Komplex zeigt jede Nacht um 03:17 einen kleinen Ausschlag.",
+        "ep": 14
+      },
+      "clue": {
+        "text": "abgesackte Stelle der Waldstraße mit Warnbake 'BAUSTELLE 018'",
+        "where": "road",
+        "ep": 3
+      }
+    },
+    "miner": {
+      "found": {
+        "text": "In einem Stollen, der seit 1902 verschüttet ist – er grub noch.",
+        "ep": 10
+      },
+      "why_lab": {
+        "text": "Er kennt die Gänge unter dem Labor besser als jeder Plan.",
+        "ep": 10
+      },
+      "special": {
+        "text": "Er taucht an jedem Schacht auf.",
+        "ep": 10
+      },
+      "danger": {
+        "text": "Jeder Gully ist eine Tür für ihn.",
+        "ep": 10
+      },
+      "weakness": {
+        "text": "Er sieht nur, was seine Helmlampe trifft.",
+        "ep": 10
+      },
+      "first_breakout": {
+        "text": "Er ging einfach durch einen Gang hinaus, der auf keinem Plan stand (THE MISSING ROOM).",
+        "ep": 2
+      },
+      "link_0317": {
+        "text": "Die Grubenuhr am Förderturm blieb beim Unglück um 03:17 stehen.",
+        "ep": 13
+      },
+      "clue": {
+        "text": "rostige Grubenlampe mit Gravur '1902' im unterirdischen Zugang",
+        "where": "underground",
+        "ep": 2
+      }
+    },
+    "drowned": {
+      "found": {
+        "text": "Im See, als dessen Wasser für das Labor abgepumpt werden sollte und nicht sank.",
+        "ep": 9
+      },
+      "why_lab": {
+        "text": "Man wollte den See trockenlegen – sie war der Grund, warum es nicht ging.",
+        "ep": 9
+      },
+      "special": {
+        "text": "Sie bewegt sich durch jedes Wasser, auch Pfützen.",
+        "ep": 9
+      },
+      "danger": {
+        "text": "Bei Regen ist jeder Weg nass.",
+        "ep": 9
+      },
+      "weakness": {
+        "text": "Trockener Boden ist eine Grenze.",
+        "ep": 9
+      },
+      "first_breakout": {
+        "text": "Ein Leck in der Kuppel – ein Glas Wasser auf dem Schreibtisch des Wächters genügte.",
+        "ep": 11
+      },
+      "link_0317": {
+        "text": "Ein Ruderboot wurde 1987 leer gefunden – das Logbuch des Bootshauses endet um 03:17.",
+        "ep": 2
+      },
+      "clue": {
+        "text": "Bootshaus-Logbuch, letzte Zeile 03:17",
+        "where": "lake",
+        "ep": 2
+      }
+    },
+    "ferryman": {
+      "found": {
+        "text": "Er war immer auf dem See. Das Labor hat ihn nie gefangen – nur bezahlt.",
+        "ep": 14
+      },
+      "why_lab": {
+        "text": "Er war nie im Labor. Die Nummer 021 ist ein Vertrag, keine Kuppel.",
+        "ep": 14
+      },
+      "special": {
+        "text": "Er bringt dich über den See – für einen Preis.",
+        "ep": 2
+      },
+      "danger": {
+        "text": "Wer nicht bezahlt, kommt nie an.",
+        "ep": 2
+      },
+      "weakness": {
+        "text": "Er muss Wort halten.",
+        "ep": 2
+      },
+      "first_breakout": {
+        "text": "Kein Ausbruch: Er brachte jede Nacht um 03:17 etwas vom Labor auf die andere Seite.",
+        "ep": 14
+      },
+      "link_0317": {
+        "text": "Seine Laterne brennt nur zwischen 03:17 und 03:18.",
+        "ep": 8
+      },
+      "clue": {
+        "text": "alte Münzen auf dem Steg, alle von 1987",
+        "where": "lake",
+        "ep": 3
+      }
+    },
+    "wisp": {
+      "found": {
+        "text": "Über dem Moor am Westufer; Wanderer folgten 'Taschenlampen' und kamen nie zurück.",
+        "ep": 10
+      },
+      "why_lab": {
+        "text": "Das Licht strahlt eine Frequenz aus, die das Labor messen wollte.",
+        "ep": 10
+      },
+      "special": {
+        "text": "Lichter wie Fenster und Lampen locken dich vom Weg.",
+        "ep": 2
+      },
+      "danger": {
+        "text": "Bei Nebel ist jedes Licht Hoffnung.",
+        "ep": 2
+      },
+      "weakness": {
+        "text": "Kompass und Markierungen zeigen den sicheren Weg zurück.",
+        "ep": 10
+      },
+      "first_breakout": {
+        "text": "Die Kuppel war leer – nur das Licht in ihr brannte weiter.",
+        "ep": 15
+      },
+      "link_0317": {
+        "text": "Die Lichter bilden um 03:17 über dem Moor die Ziffern 3 1 7.",
+        "ep": 16
+      },
+      "clue": {
+        "text": "Wanderschuh im Schlamm, Taschenlampe daneben noch an",
+        "where": "lake",
+        "ep": 2
+      }
+    },
+    "whisper": {
+      "found": {
+        "text": "Im alten Brunnen am Turm – man hörte den eigenen Namen von unten.",
+        "ep": 7
+      },
+      "why_lab": {
+        "text": "Sie wollten wissen, woher er die Namen kennt.",
+        "ep": 11
+      },
+      "special": {
+        "text": "Er ist immer direkt hinter dir.",
+        "ep": 2
+      },
+      "danger": {
+        "text": "Wer sich umdreht, kann sich nicht mehr bewegen.",
+        "ep": 2
+      },
+      "weakness": {
+        "text": "Mit dem Rücken zur Wand ist man sicher.",
+        "ep": 7
+      },
+      "first_breakout": {
+        "text": "Er flüsterte jedem Wächter einzeln den Namen ins Ohr, bis alle sich umdrehten.",
+        "ep": 12
+      },
+      "link_0317": {
+        "text": "Er flüstert nicht nur Namen. Um 03:17 flüstert er eine Nummer: 'fünf'.",
+        "ep": 5
+      },
+      "clue": {
+        "text": "in den Brunnenrand geritzte Namen – der letzte ist deiner",
+        "where": "tower",
+        "ep": 2
+      }
+    },
+    "bellman": {
+      "found": {
+        "text": "In der eingestürzten Kapelle am Rand der Zone – die Glocke läutete ohne Turm.",
+        "ep": 8
+      },
+      "why_lab": {
+        "text": "Seine Schläge zählen etwas herunter. Das Labor wollte wissen, was.",
+        "ep": 15
+      },
+      "special": {
+        "text": "Mit jedem Glockenschlag kommt er näher.",
+        "ep": 8
+      },
+      "danger": {
+        "text": "Weglaufen ist sinnlos – nur Zählen zählt.",
+        "ep": 8
+      },
+      "weakness": {
+        "text": "Eine fremde Glocke bringt ihn aus dem Takt.",
+        "ep": 8
+      },
+      "first_breakout": {
+        "text": "Er war nie eingesperrt. Die Kuppel 024 steht leer; das Labor zählte nur mit.",
+        "ep": 15
+      },
+      "link_0317": {
+        "text": "Er schlägt 17-mal. Der 17. Schlag fällt immer um 03:17.",
+        "ep": 8
+      },
+      "clue": {
+        "text": "Glocken-Ziffern 1-17, die 17 ist rot nachgezogen",
+        "where": "zone",
+        "ep": 8
+      }
+    },
+    "pale_girl": {
+      "found": {
+        "text": "Sie war das erste Objekt des Labors, 1987. Ihre Akte trägt die Nummer 000 – später umbenannt in 025.",
+        "ep": 13
+      },
+      "why_lab": {
+        "text": "Sie war die Tochter einer Mitarbeiterin.",
+        "ep": 16
+      },
+      "special": {
+        "text": "Sie spielt Verstecken – und findet alle, die sich falsch verstecken.",
+        "ep": 5
+      },
+      "danger": {
+        "text": "Wenn sie bei zehn ist, ist es zu spät.",
+        "ep": 5
+      },
+      "weakness": {
+        "text": "Sie hält sich an Spielregeln: Anschlagen macht frei.",
+        "ep": 5
+      },
+      "first_breakout": {
+        "text": "Sie ging einfach hinaus. Niemand hatte ihr gesagt, dass sie nicht darf.",
+        "ep": 13
+      },
+      "link_0317": {
+        "text": "Sie verschwand am 14.10.1987 um 03:17 – das ist der Beginn des Projekts.",
+        "ep": 16
+      },
+      "clue": {
+        "text": "Kreide-Hüpfspiel im Komplex, Feld 10 mit '03:17' beschriftet",
+        "where": "complex",
+        "ep": 5
+      }
+    },
+    "minute": {
+      "found": {
+        "text": "Im Mittelpunkt von ZONE 03:17. Sie ist der Grund, warum es die Zone gibt.",
+        "ep": 8
+      },
+      "why_lab": {
+        "text": "Sie wurde nicht ins Labor gebracht. Das Labor wurde zu ihr gebracht.",
+        "ep": 16
+      },
+      "special": {
+        "text": "In ihrer Nähe wiederholt sich die Minute 03:17.",
+        "ep": 3
+      },
+      "danger": {
+        "text": "Jede Schleife bringt sie näher; nur du erinnerst dich.",
+        "ep": 3
+      },
+      "weakness": {
+        "text": "Ein Gegenstand von außerhalb der Schleife zeigt den Neustart – wer genau dann den Kreis verlässt, ist frei.",
+        "ep": 8
+      },
+      "first_breakout": {
+        "text": "Kein Ausbruch: Jeder Versuch, sie einzusperren, beginnt jede Nacht neu.",
+        "ep": 16
+      },
+      "link_0317": {
+        "text": "Sie IST 03:17.",
+        "ep": 8
+      },
+      "clue": {
+        "text": "die HUD-Uhr springt einmal kurz auf 03:16 und zurück",
+        "where": "zone",
+        "ep": 3
+      }
+    },
+    "other": {
+      "found": {
+        "text": "In der leeren Kuppel im Labor B-7 – am Morgen nach deinem Ausbruch.",
+        "ep": 6
+      },
+      "why_lab": {
+        "text": "Er IST ein Laborprojekt: eine Kopie, die vorher weiß, was das Original tut.",
+        "ep": 15
+      },
+      "special": {
+        "text": "Er ist schon dort, wo du hinwillst.",
+        "ep": 6
+      },
+      "danger": {
+        "text": "Je klüger du fliehst, desto leichter findet er dich.",
+        "ep": 6
+      },
+      "weakness": {
+        "text": "Etwas Unvernünftiges, das du nie tun würdest.",
+        "ep": 7
+      },
+      "first_breakout": {
+        "text": "Seine Akte ist geschwärzt.",
+        "ep": 16
+      },
+      "link_0317": {
+        "text": "Sein Armband trägt die Nummer 0317. Deins trägt 005.",
+        "ep": 8
+      },
+      "clue": {
+        "text": "eine graue Schlafmütze ohne Bommel in der leeren Kuppel",
+        "where": "lab",
+        "ep": 2
+      }
+    }
+  }
+}

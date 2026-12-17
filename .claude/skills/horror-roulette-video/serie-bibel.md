@@ -134,6 +134,33 @@ Der Gegen-Einsatz für alle 16 Paare steht in `universe.COUNTER`.
 - Monster und Item werden einmal gesetzt und nie neu gefragt.
 - Die Kommentar-Mehrheit wird als Entscheidung der nächsten Folge eingetragen.
 
+**Monster-Datenbank (ab der Erweiterung, 26 Monster, 28 Gegenstände):**
+- Quelle sind `videos/_serie/lastnight/db/*.json` + `database.py`. Lesbare Übersicht: `lastnight/MONSTER-DATENBANK.md`, Bild-Index: `lastnight/MONSTER-INDEX.png`.
+- **Kategorien:**
+  - FOREST: ANTLER, STRAWMAN, ELDER, BRANCH HOUNDS
+  - SHADOW: SMILER, SHADOW, WICK, UNDERNEATH
+  - EXPERIMENTAL: STATIC, SWARM, TWINS
+  - MIMIC: FACELESS, DEER, GUEST, ECHO
+  - UNDERGROUND: CRAWLER, BURROW, MINER
+  - WATER: DROWNED, FERRYMAN, WISP
+  - ANCIENT: WHISPER, BELLMAN
+  - UNKNOWN: PALE GIRL, MINUTE, OTHER
+- IDs 006–027. **005 ist reserviert** (SUBJECT 005 = der Sleepwalker, Folge 5).
+- Die Nutzer-Designs STRAWMAN, WHISPER und PALE GIRL sind jetzt 006, 023 und 025 (Zeichnungen unverändert). HOLLOW = FACELESS, WRAITH = ANTLER, GRIN = SMILER.
+- **Gegenstands-Kategorien:**
+  - Observation: Nachtsichtkamera, Wärmescanner, Sofortbildkamera, Fernglas, Ortungsgerät
+  - Navigation: Kaputter Kompass, Kreide, Kletterseil, Schlüsselmodul
+  - Communication: Funkgerät, Diktiergerät, Trillerpfeife
+  - Medical: Verbandskasten, Riechsalz, Wachmacher-Tabletten
+  - Investigation: UV-Lampe, Stoppuhr der Zone, Kanarienvogel, Alte Münze, Defekter Spiegel
+  - Experimental: Blutlaterne, Sanduhr, Vergessene Maske, Stimmgabel 0317
+  - Survival: Taschenlampe, Leuchtstäbe, Signalfackel, Kampferöl
+- **Staffel-Fäden in den Geschichten:**
+  - 14.10.1987, 03:17: das Verschwinden von PALE GIRL = Beginn des Projekts
+  - die Eiche ELDER war vor dem Labor da
+  - THE MINUTE ist der Ursprung der Zone
+  - THE OTHER trägt die 0317, du die 005
+
 **Folge 1 (FACELESS + ORTUNGSGERÄT):**
 - Entscheidung „Stimme oder Gerät?“
   - B: Rangerhaus → Logbuch (Schwäche) → Karte (ZONE 03:17, „KUPPEL ÖFFNEN 03:17 – BEFEHL DR. W.“) → Tonband-Falle am morschen Steg → SUCCESS → neuer Punkt beim Turm.
