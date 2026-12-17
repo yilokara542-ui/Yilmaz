@@ -1617,7 +1617,10 @@ def eye(x, y, s=1.0, pid=None, red=False, half=False):
 def sun(x, y, r=110, gid=None, op=1, col=YEL):
     import math
     rays = "".join(f'<line x1="{x + (r + 18) * math.cos(math.radians(a)):.0f}" y1="{y + (r + 18) * math.sin(math.radians(a)):.0f}" x2="{x + (r + 58) * math.cos(math.radians(a)):.0f}" y2="{y + (r + 58) * math.sin(math.radians(a)):.0f}" stroke="{col}" stroke-width="14" stroke-linecap="round"/>' for a in range(0, 360, 40))
-    o = rays + f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}" stroke="{INK}" stroke-width="7"/>' + face("smile", x, y + 6, INK, r / 70)
+    # Feedback 78 v6: Sonne ohne Gesicht; Strahlen drehen sich (.sunrays), Lichtschein pulsiert (.sunglow)
+    o = (f'<circle class="sunglow" cx="{x}" cy="{y}" r="{r * 1.35:.0f}" fill="{col}" opacity=".28"/>'
+         + f'<g class="sunrays">{rays}</g>' + f'<circle cx="{x}" cy="{y}" r="{r}" fill="{col}" stroke="{INK}" stroke-width="7"/>'
+         + f'<circle cx="{x - r * .35:.0f}" cy="{y - r * .35:.0f}" r="{r * .18:.0f}" fill="#ffffff" opacity=".55"/>')
     return g(gid, o, op) if gid else o
 
 
@@ -1787,10 +1790,10 @@ tw(f'tl.to("#e3-e",{{x:6,duration:.06,yoyo:true,repeat:9}},{t_brennen + .2:.3f})
 # E4 Kurzsichtigkeit: 2050 fast jeder 2. – Nahsehen + wenig Tageslicht = Risiko
 _s4 = level("e4", 4, t_e4, _b)
 _cs = .36
-E4 = (mini_ice(4) + g("e4-top", g("e4-y", text(560, 330, "2050", 120, INK, 900), 0) + ground(780, 80, 1000)
-      + "".join(stick(f"c{k}", 130 + k * 92, 780, _cs, "smile") for k in range(10))
-      + g("e4-sp", "".join(specs(130 + k * 92, 780 + HEAD_CY * _cs - 6, 13) for k in range(10) if k % 2 == 0 or k == 9), 0)
-      + g("e4-p", pill("e4-pp", 560, 870, "fast jeder 2. kurzsichtig", "red", 40, 1), 0), 1)
+E4 = (mini_ice(4) + g("e4-top", g("e4-y", text(560, 560, "2050", 120, INK, 900), 0) + ground(1010, 80, 1000)
+      + "".join(stick(f"c{k}", 130 + k * 92, 1010, _cs, "smile") for k in range(10))
+      + g("e4-sp", "".join(specs(130 + k * 92, 1010 + HEAD_CY * _cs - 6, 13) for k in range(10) if k % 2 == 0 or k == 9), 0)
+      + g("e4-p", pill("e4-pp", 560, 1100, "fast jeder 2. kurzsichtig", "red", 40, 1), 0), 1)
       + g("e4-n", ground(1240, 60, 520) + stick("e4d", 280, 1240, .95, "dumb", "hold")
           + f'<rect x="{hand_pos(280, 1240, .95)[0] - 8:.0f}" y="{1240 + HEAD_CY * .95 - 30:.0f}" width="46" height="84" rx="10" fill="#1F2937" stroke="{INK}" stroke-width="4"/>'
           + text(280, 620, "viel Nahsehen", 38, INK, 900), 0)
@@ -1853,6 +1856,9 @@ scene("e", t_faust - .1, TOTAL, E_, bg=BG)
 pop("#e-c1", t_alle - .1); pop("#e-c2", t_sek - .2); pop("#e-c3", t_ferne - .2); pop("#e-lk", t_ferne); face_to("ef", "smile", "smug", t_ferne)
 pop("#e-k", t_lade - .3); pop("#e-st", t_zaehlt - .1); idle("#ef", t_faust, t_lade - .3, 5, .9)
 
+
+tw(f'tl.to(".sunrays",{{rotation:150,transformOrigin:"50% 50%",duration:{TOTAL:.2f},ease:"none"}},0);')
+tw(f'tl.to(".sunglow",{{scale:1.18,transformOrigin:"50% 50%",duration:.7,yoyo:true,repeat:{int(TOTAL / .7)},ease:"sine.inOut"}},0);')
 
 # ================= KAMERA / EFFEKTE (Feedback Video 54: Zooms + Effekte) =================
 FX = {"hit": [], "whoosh": [], "riser": []}
