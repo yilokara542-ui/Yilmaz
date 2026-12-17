@@ -9,12 +9,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "../../branding/strich"))
 from strich import *  # noqa
 import strich as _st
-_st.LW = 19  # Feedback Video 59: dickere Striche bei den Figuren
+_st.LW = 28  # Feedback Video 59 + 78: noch dickere Striche bei den Figuren
 _stick_orig = _st.stick
 
 
 def stick(*a, **k):
-    return re.sub(r'(<circle cx="0" cy="-418" r="58"[^>]*?)stroke-width="7"', r'\1stroke-width="11"', _stick_orig(*a, **k))
+    o = re.sub(r'(<circle cx="0" cy="-418" r="58"[^>]*?)stroke-width="(7|11)"', r'\1stroke-width="16"', _stick_orig(*a, **k))
+    return re.sub(r'<circle cx="(-?\d+)" cy="(-?\d+)" r="7" fill=', r'<circle cx="\1" cy="\2" r="13" fill=', o)   # Feedback 78: dickere Gelenke
 
 
 
@@ -520,7 +521,7 @@ def ice(gid, shift=0, badges=(), title=""):
         y = LV[k]
         bd += (f'<g id="{gid}-b{k}"><rect x="330" y="{y - 70}" width="420" height="140" rx="18" fill="#ffffff" stroke="{INK if k < 3 else RED}" stroke-width="6"/>'
                + text(540, y - 22, f"EBENE {k}", 28, "#7A8090" if k < 3 else RED, 900) + text(540, y + 40, val, 52 if len(val) < 13 else 40, INK if k < 3 else RED, 900) + '</g>')
-    inner = (f'<rect x="0" y="0" width="1080" height="520" fill="#DCEBF5"/><rect x="0" y="520" width="1080" height="2900" fill="url(#{gid}-sea)"/>'
+    inner = (f'<rect x="-60" y="-400" width="1200" height="920" fill="#DCEBF5"/><rect x="0" y="520" width="1080" height="2900" fill="url(#{gid}-sea)"/>'
              f'<polygon points="{under}" fill="#BFE0F5" opacity=".45" stroke="#8FC3E6" stroke-width="5"/>' + facets
              + f'<polygon points="{tip}" fill="#F4F8FB" stroke="#9DB4C8" stroke-width="5"/><path d="M 540 250 L 560 520 M 480 320 L 450 520" stroke="#C9D8E4" stroke-width="4"/>'
              + f'<path d="M 0 520 Q 135 505 270 520 T 540 520 T 810 520 T 1080 520" stroke="#ffffff" stroke-width="6" fill="none"/>' + bd)
@@ -1441,7 +1442,7 @@ def ice(gid, shift=0, badges=(), title=""):
         y = LV[k]
         bd += (f'<g id="{gid}-b{k}"><rect x="330" y="{y - 70}" width="420" height="140" rx="18" fill="#ffffff" stroke="{INK if k < 3 else RED}" stroke-width="6"/>'
                + text(540, y - 22, f"EBENE {k}", 28, "#7A8090" if k < 3 else RED, 900) + text(540, y + 40, val, 52 if len(val) < 13 else 40, INK if k < 3 else RED, 900) + '</g>')
-    inner = (f'<rect x="0" y="0" width="1080" height="520" fill="#DCEBF5"/><rect x="0" y="520" width="1080" height="2900" fill="url(#{gid}-sea)"/>'
+    inner = (f'<rect x="-60" y="-400" width="1200" height="920" fill="#DCEBF5"/><rect x="0" y="520" width="1080" height="2900" fill="url(#{gid}-sea)"/>'
              f'<polygon points="{under}" fill="#BFE0F5" opacity=".45" stroke="#8FC3E6" stroke-width="5"/>' + facets
              + f'<polygon points="{tip}" fill="#F4F8FB" stroke="#9DB4C8" stroke-width="5"/><path d="M 540 250 L 560 520 M 480 320 L 450 520" stroke="#C9D8E4" stroke-width="4"/>'
              + f'<path d="M 0 520 Q 135 505 270 520 T 540 520 T 810 520 T 1080 520" stroke="#ffffff" stroke-width="6" fill="none"/>' + bd)
@@ -1652,14 +1653,14 @@ def dclock(x, y, txt="3:00", w=230, col=RED):
 
 def bed_scene(pfx, x, y, s=1.0, mood="smile", moods=(), white=True, tablet=False):
     """Figur sitzt im Bett unter der Decke, Handy/Tablet in der Hand, Gesicht vom Bildschirm beleuchtet."""
-    hx, hy = hand_pos(x, y, s, "hold")
+    hx, hy = hand_pos(x, y - 10 * s, s, "hold")
     dev = (f'<rect x="{hx - 6}" y="{hy - 70 * s:.0f}" width="{(70 if tablet else 46) * s:.0f}" height="{(96 if tablet else 84) * s:.0f}" rx="10" fill="#1F2937" stroke="#ffffff" stroke-width="4"/>'
            f'<rect x="{hx}" y="{hy - 62 * s:.0f}" width="{(58 if tablet else 34) * s:.0f}" height="{(80 if tablet else 68) * s:.0f}" rx="6" fill="#BFE3F5"/>')
-    fx, fy = x, y - 418 * s
+    fx, fy = x, y - 10 * s - 418 * s
     glow = f'<polygon points="{hx + 10},{hy - 50 * s:.0f} {fx - 40 * s:.0f},{fy - 70 * s:.0f} {fx - 60 * s:.0f},{fy + 70 * s:.0f}" fill="#8EC5FF" opacity=".35"/>'
-    return (f'<rect x="{x - 300 * s:.0f}" y="{y - 130 * s:.0f}" width="{620 * s:.0f}" height="{150 * s:.0f}" rx="16" fill="#8E6BC9" stroke="{INK}" stroke-width="6"/>'
-            + f'<rect x="{x - 330 * s:.0f}" y="{y - 330 * s:.0f}" width="{30 * s:.0f}" height="{360 * s:.0f}" rx="8" fill="#6C4FA3" stroke="{INK}" stroke-width="5"/>'
-            + glow + stick(pfx, x, y - 20 * s, s, mood, "hold", moods=moods, white=white)
+    return (f'<rect x="{x - 330 * s:.0f}" y="{y - 330 * s:.0f}" width="{30 * s:.0f}" height="{360 * s:.0f}" rx="8" fill="#6C4FA3" stroke="{INK}" stroke-width="5"/>'
+            + glow + stick(pfx, x, y - 10 * s, s, mood, "hold", moods=moods, white=white)
+            + f'<rect x="{x - 300 * s:.0f}" y="{y - 130 * s:.0f}" width="{620 * s:.0f}" height="{165 * s:.0f}" rx="16" fill="#8E6BC9" stroke="{INK}" stroke-width="6"/>'
             + f'<path d="M {x - 300 * s:.0f} {y - 80 * s:.0f} Q {x} {y - 230 * s:.0f} {x + 320 * s:.0f} {y - 90 * s:.0f} L {x + 320 * s:.0f} {y + 20 * s:.0f} L {x - 300 * s:.0f} {y + 20 * s:.0f} Z" fill="#C9B8F0" stroke="{INK}" stroke-width="6"/>'
             + dev)
 
@@ -1693,6 +1694,9 @@ pop("#h-cl", t_blind - .25); face_to("hd", "smile", "shock", t_blind)
 tw(f'tl.fromTo("#h-fi",{{x:400}},{{x:-150,duration:.25}},{t_bastard1 - .3:.3f});'); tw(f'tl.to("#h-fi",{{x:400,duration:.3}},{t_bastard1 + .6:.3f});')
 face_to("hd", "shock", "dumb", t_bastard1); hide("#h-cl", t_kaputt - .2); pop("#h-st", t_kaputt - .1)
 
+idle("#hd", .1, t_eisberg - .2, 5, .9)
+tw(f'tl.to("#sc-h polygon",{{opacity:.5,duration:.15,yoyo:true,repeat:{int(t_eisberg / .6) * 2 - 1},ease:"none"}},.2);')
+
 # T Eisberg-Titel: Kamera taucht ab – „ganz unten: nicht die Augen“
 TT = (ice("t-i", 0, ()) + g("t-tt", text(540, 170, "HANDY-AUGEN-EISBERG", 66, INK, 900), 1)
       + g("t-u", f'<rect x="-60" y="-300" width="1200" height="2400" fill="#050B14" opacity=".55"/>' + text(540, 900, "ganz unten:", 60, "#ffffff", 900)
@@ -1718,8 +1722,8 @@ def level(pfx, k, t0, badges):
 _b = [(1, "Handy im Dunkeln"), (2, "Blaulicht"), (3, "Blinzeln"), (4, "Kurzsichtig")]
 # E1 Handy im Dunkeln: Pupille riesig, Display blendet, müde ≠ kaputt, nach dem Schlafen wieder normal
 _s1 = level("e1", 1, t_e1, _b[:1])
-E1 = (mini_ice(1) + f'<rect x="200" y="330" width="680" height="440" rx="40" fill="{NIGHT}" stroke="{INK}" stroke-width="7"/>' + eye(540, 550, 1.25, "e1-pu")
-      + g("e1-gl", f'<polygon points="540,550 900,330 900,770" fill="#ffffff" opacity=".55"/>' + text(700, 740, "blendet", 40, "#ffffff", 900), 0)
+E1 = (mini_ice(1) + f'<rect x="200" y="290" width="680" height="420" rx="40" fill="{NIGHT}" stroke="{INK}" stroke-width="7"/>' + eye(540, 500, 1.2, "e1-pu")
+      + g("e1-gl", f'<polygon points="560,500 872,320 872,680" fill="#ffffff" opacity=".45"/>' + text(720, 690, "blendet", 40, "#ffffff", 900), 0)
       + ground(1240) + stick("e1d", 300, 1240, 1.0, "neutral", "hold", moods=("sad", "dumb", "smile"))
       + g("e1-ph", f'<rect x="{hand_pos(300, 1240, 1.0)[0] - 6:.0f}" y="{hand_pos(300, 1240, 1.0)[1] - 80:.0f}" width="50" height="90" rx="10" fill="#1F2937" stroke="{INK}" stroke-width="4"/>', 1)
       + g("e1-m", pill("e1-mp", 760, 930, "müde ≠ kaputt", "red", 46, 1), 0)
@@ -1730,6 +1734,8 @@ tw(f'tl.to("#e1-pu",{{scale:2.1,transformOrigin:"50% 50%",duration:.7,ease:"powe
 pop("#e1-gl", t_display - .1); face_to("e1d", "neutral", "sad", t_muede); pop("#e1-m", t_muede); face_to("e1d", "sad", "dumb", t_maul)
 tw(f'tl.to("#e1-gl",{{opacity:0,duration:.2}},{t_aber:.3f});'); tw(f'tl.to("#e1-pu",{{scale:1,duration:.6}},{t_aber:.3f});')
 hide("#e1-m", t_aber); pop("#e1-ok", t_aber + .2); face_to("e1d", "dumb", "smile", t_normal)
+
+idle("#e1d", _s1, t_e2 - .2, 5, .9)
 
 # E2 Blaulicht: Sonne >> Handy – Blaulicht-Brillen bringen wohl nichts (Cochrane 2023)
 _s2 = level("e2", 2, t_e2, _b[:2])
@@ -1773,6 +1779,8 @@ scene("e4", _s4, t_unten - .1, E4, bg=BG)
 pop("#e4-y", t_2050 - .1); pop("#e4-sp", t_zweite); pop("#e4-p", t_zweite + .3)
 tw(f'tl.to("#e4-top",{{opacity:0,duration:.2}},{t_nah - .35:.3f});'); pop("#e4-n", t_nah - .2); pop("#e4-t", t_tages - .2); pop("#e4-r", t_risiko - .1)
 
+idle("#e4d", t_nah, t_unten - .2, 5, .9)
+
 # B Ganz unten: dein Schlaf – Harvard-Studie (2015): später eingeschlafen, Schlafhormon später, morgens müder
 B = (g("b-w", ice("b-i", LV[4] + 140, ()), 1) + f'<rect x="-60" y="-300" width="1200" height="2400" fill="#050B14" opacity=".55"/>'
      + g("b-gu", text(540, 230, "GANZ UNTEN", 64, "#ffffff", 900), 0)
@@ -1781,11 +1789,13 @@ B = (g("b-w", ice("b-i", LV[4] + 140, ()), 1) + f'<rect x="-60" y="-300" width="
          + bed_scene("bd", 470, 1240, 1.0, "smile", moods=("sad", "dumb"), tablet=True), 0)
      + g("b-cl", clock(850, 560, 95, 0, 0, "#ffffff") + text(850, 710, "schläft später ein", 34, "#ffffff", 900), 0)
      + g("b-h", moon(240, 560, 55) + text(240, 690, "Schlafhormon:", 32, "#ffffff", 900) + text(240, 735, "kommt später", 36, YEL, 900), 0)
-     + g("b-m", sun(850, 560, 75) + text(850, 710, "morgens: müder", 36, "#ffffff", 900), 0))
+     + g("b-m", sun(850, 560, 75) + text(850, 760, "morgens: müder", 36, "#ffffff", 900), 0))
 scene("b", t_unten - .1, t_also - .1, B, bg="#050B14")
 tw(f'tl.fromTo("#b-w",{{y:500}},{{y:0,duration:.9,ease:"power2.out"}},{t_unten - .1:.3f});'); pop("#b-gu", t_unten + .3); pop("#b-s", t_schlaf - .15)
 hide("#b-s", t_harvard - .15); hide("#b-gu", t_harvard - .15); pop("#b-st", t_harvard - .1); pop("#b-cl", t_ein - .3); pop("#b-h", t_hormon - .1)
 tw(f'tl.to("#b-cl",{{opacity:0,duration:.2}},{t_morgens - .2:.3f});'); pop("#b-m", t_morgens); face_to("bd", "smile", "sad", t_mueder - .2)
+
+idle("#bd", t_harvard, t_also - .2, 5, .9)
 
 # LP Flüstern: Augen sind nicht das Problem – DU, um 3 Uhr, bei Reel Nr. 500
 LP = (text(540, 260, "*flüster*", 40, "#9A9088", 800) + f'<g id="lp-m">{lips(540, 1060, 1.2)}</g>'
@@ -1820,7 +1830,7 @@ E_ = (text(540, 210, "FAUSTREGEL", 70, INK, 900)
       + stamp("e-st", 540, 1050, "ZÄHLT NICHT", 80, -8).replace('fill="none"', 'fill="#ffffff"', 1))
 scene("e", t_faust - .1, TOTAL, E_, bg=BG)
 pop("#e-c1", t_alle - .1); pop("#e-c2", t_sek - .2); pop("#e-c3", t_ferne - .2); pop("#e-lk", t_ferne); face_to("ef", "smile", "smug", t_ferne)
-pop("#e-k", t_lade - .3); pop("#e-st", t_zaehlt - .1)
+pop("#e-k", t_lade - .3); pop("#e-st", t_zaehlt - .1); idle("#ef", t_faust, t_lade - .3, 5, .9)
 
 
 # ================= KAMERA / EFFEKTE (Feedback Video 54: Zooms + Effekte) =================
