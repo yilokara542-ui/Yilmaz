@@ -103,6 +103,13 @@ def run():
     # voice blocks
     for a, b, f in B.SEGS:
         add("vo_take1.mp3", a, b, 5, f, ",afade=t=in:d=0.02")
+    # intro: "Ein Monster bricht aus.", glass cracks, flicker, the dome bursts
+    add("vo_hook.mp3", 0, 2.2, 5, B.HOOK_VO, ",afade=t=in:d=0.02")
+    add("sfx_crack.mp3", 0, 2.5, 4, B.CRACK_T - 0.02)
+    add("sfx_crack.mp3", 0, 2.0, 2, B.CRACK_T + 1.18)
+    add("sfx_crack.mp3", 0, 1.5, 3, B.CRACK_T + 1.53)
+    add("sfx_light2.mp3", 3.85, 5.0, 0, B.CRACK_T)
+    add("sfx_shatter.mp3", 0, 3.0, 4, B.SHATTER_T - 0.03)
     # music: louder in the selection, under the voice in the story, gone in the silence
     stl0, stl1 = S(45.25), S(46.7)
     ins.extend(["-stream_loop", "3", "-i", "assets/music_drone.mp3"])

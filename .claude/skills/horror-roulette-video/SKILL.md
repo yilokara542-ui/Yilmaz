@@ -31,10 +31,15 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
 
 **Verbindlich ab Video 03 (ersetzt die Roulette-Halle unten):** Ablauf, Figuren und Gegenstände stehen in **`serie-bibel.md`**, vor jedem Video lesen.
-- Hook in den ersten 2 s: „DU HAST 10 SEKUNDEN. WÄHLE DEIN MONSTER UND SEINE WAFFE.“ (Text + Stimme), kein langsames Intro.
-- Zwei getrennte Auswahlszenen, gleich hochwertig animiert: Runde 1 Monster (4 Karten, roter Rahmen + Lichtschein, Tick-Sound, großes Infofeld mit Fähigkeit), Bestätigung (Monster groß in der Mitte, Name, Stempel), Runde 2 Waffe (eigene Szene, Reihe fährt von unten rein), Kombination gemeinsam zeigen.
+- `[FB]` **Intro „EIN MONSTER BRICHT AUS.“ (ab Video 03 v2, 6–9 s, ersetzt den alten 2-s-Hook):** Satz steht ab Bild 1 groß oben (weiß/rot) und wird gesprochen.
+  Dunkle Halle mit **Glaskuppeln** (transparent, sichtbare Reflexe, Sockel mit rotem Lichtstreifen), in jeder Kuppel ein Monster ganz sichtbar und in Bewegung.
+  Die Kamera **swipet horizontal** wie ein Finger durch die Auswahl (Finger-Punkt, Seitenpunkte, Pfeile, Name unter der Kuppel), stoppt kurz bei jeder Kuppel.
+  `[FB]` **Nie die erste Kuppel ausbrechen lassen:** erst 2–3 Kuppeln normal zeigen, dann beim Weiterswipen **unerwartet** eine Kuppel: Swipe wird zurückgerissen, Riss + tiefer Schlag,
+  Licht flackert, Monster dreht den Kopf, Augen glühen auf, Kamera zoomt, mehr Risse, Monster drückt gegen das Glas, Kuppel zerspringt (stilisierte Splitter, Blitz, Rauch, nicht grafisch),
+  Monster tritt aus dem Rauch, Stempel „AUSGEBROCHEN“. Danach erst Auswahlrunde 1 („Du hast zehn Sekunden. Wähle dein Monster.“).
+- Zwei getrennte Auswahlszenen, gleich hochwertig animiert: Runde 1 Monster (`[FB]` alle 6 Kuppeln im 3×2-Raster, die ausgebrochene Kuppel ist zerbrochen, roter Rahmen + Lichtschein, Tick-Sound, großes Infofeld mit Fähigkeit), Bestätigung (Monster groß in der Mitte, Name, Stempel), Runde 2 Waffe (eigene Szene, Reihe fährt von unten rein), Kombination gemeinsam zeigen.
 - Sichtbarer 10-Sekunden-Countdown während der Auswahl.
-- **Nur die 4 festen Monster und 4 Gegenstände** aus `videos/_serie/cast.py`. Keine Zombies, Vampire, Standard-Geister, keine neuen Designs pro Video. Jedes Monster hat eigene Silhouette, Palette und Bewegung (Bibel).
+- `[FB]` **Nur die 6 festen Monster (Nutzer-Designs) und 4 Gegenstände** aus `videos/_serie/cast.py`. Keine Zombies, Vampire, Standard-Geister, keine neuen Designs pro Video. Jedes Monster hat eigene Silhouette, Palette und Bewegung (Bibel).
 - Die gewählte Kombination steuert die Geschichte (Regel des Monsters × Mechanik des Gegenstands, Tabelle in der Bibel) und ist die ganze Geschichte sichtbar (HUD links, Zähler rechts, Gegenstand in der Hand).
 
 ### Archiv: Roulette-Halle (Videos 01–02, abgelöst)
@@ -184,6 +189,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-17 – Feedback zu Video 03 v1: „ich gebe dir jetzt 6 Designs, erstelle mir genau die Monster“ (großer dünner Humanoid mit weißem gesichtslosem Kopf, schwarzem Anzug, schwarzen Händen; schwebender blasser Kopf mit langen schwarzen Haaren und winzigen roten Augen; großer dünner schwarzer Humanoid mit riesigem Geweih und blauen Augen; dünne Vogelscheuche mit braunem Strohhut und roten Augen; blasses Geistermädchen mit großem rundem weißem Kopf, schwarzen Haaren, weißem Kleid; schwarzer Schatten-Humanoid mit riesigem weißem Lächeln) + Stilregeln (dünne schwarze Kontur, flache Farben, keine Schatten, einfache Formen, ganzer Körper, leicht animierbar) + „INTRO-SZENE: EIN MONSTER BRICHT AUS“ (Glaskuppeln, Swipe, Ausbruch, dann Auswahl, 6–9 s) + Nachtrag: „Lass nicht direkt das erste Monster ausbrechen. Zeige erst zwei oder drei Kuppeln beim Swipen und lasse dann eine unerwartet anfangen zu zerbrechen.“ → Regel geändert: Abschnitt 2 (neues Intro, Ausbruch nie bei der ersten Kuppel, 6 Monster, 3×2-Raster), `serie-bibel.md` (6 Monster: HOLLOW, WHISPER, WRAITH, STRAWMAN, PALE GIRL, GRIN; Stil ohne Schattenflächen; Ablauf). Puppet und Watcher entfernt. Video 03 v2 (69,5 s) gebaut.
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
 
 - 2026-12-17 – Feedback zu Video 02 v6: „NEUES CHARAKTERDESIGN – KOMPLETTE VISUELLE ÜBERARBEITUNG“ (4 eigene Monster THE HOLLOW / WRAITH / PUPPET / WATCHER, zweite Auswahlrunde mit 4 Gegenständen, Kombination beeinflusst die Handlung, wiedererkennbar über alle Folgen) + Auftrag „WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT“ (Hook in 2 s, 55–70 s, keine schwarzen Balken, sichere Zonen, große Untertitel weiß/rot ohne Einzelwörter, Musik + Auswahl-Sounds, Spannungsbogen, CTA + offene Frage, Qualitätskontrolle) → Regel geändert: neue Datei `serie-bibel.md` (Figuren, Paletten, Bewegungen, Gegenstände, Kombinations-Tabelle, Ablauf), Serien-Cast in `videos/_serie/`, Abschnitte 1, 2 (neues Format, Roulette archiviert), 4, 6, 7, 8 (CTA nach Cliffhanger), 8b, Checkliste. Video 03 (THE HOLLOW + THE BLOOD LANTERN, 66 s) gebaut.

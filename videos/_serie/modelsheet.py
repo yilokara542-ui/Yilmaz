@@ -14,17 +14,17 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}"
      f'<rect width="{W}" height="{H}" fill="#101119"/>',
      '<text x="60" y="80" font-family="Montserrat" font-weight="900" font-size="54" fill="#fff">GRUSEL ZIEHUNG <tspan fill="#ff2a2a">· SERIEN-CAST</tspan></text>']
 base = 1040
-xs = [260, 640, 1010, 1440]
-for i, k in enumerate(("hollow", "wraith", "puppet", "watcher")):
+xs = [170, 470, 800, 1110, 1390, 1650]
+for i, k in enumerate(C.ORDER):
     m = C.MONSTERS[k]
-    s = 0.62 if k != "watcher" else 0.55
-    o.append(f'<g transform="translate({xs[i]},{base}) scale({s})">{C.monster(k, "m"+k)}</g>')
-    o.append(f'<text x="{xs[i]}" y="{base+70}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="38" fill="{m["accent"]}">{m["name"]}</text>')
+    s = 0.62
+    o.append(f'<g transform="translate({xs[i]},{base}) scale({s})">{C.monster(k, "m"+k, **({"eyes": False} if k == "hollow" else {}))}</g>')
+    o.append(f'<text x="{xs[i]}" y="{base+70}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="34" fill="{m["accent"]}">{m["name"].replace("THE ", "")}</text>')
     for j, line in enumerate(m["ability"].split(". ")):
-        o.append(f'<text x="{xs[i]}" y="{base+110+j*30}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="22" fill="#c8ccd6">{line}</text>')
-o.append(f'<g transform="translate(1880,{base}) scale(0.62)">{F.hero("hero")}</g>')
-o.append(f'<text x="1880" y="{base+70}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="38" fill="#7f9fd6">DU</text>')
-o.append(f'<g transform="translate(2160,{base}) scale(0.62)">{F.hero("hero2", hold='<g transform="scale(0.42)">' + C.lantern("hl", top_origin=True) + "</g>")}</g>')
+        o.append(f'<text x="{xs[i]}" y="{base+104+j*22}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="#c8ccd6">{line}</text>')
+o.append(f'<g transform="translate(1930,{base}) scale(0.62)">{F.hero("hero")}</g>')
+o.append(f'<text x="1930" y="{base+70}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="38" fill="#7f9fd6">DU</text>')
+o.append(f'<g transform="translate(2220,{base}) scale(0.62)">{F.hero("hero2", hold='<g transform="scale(0.42)">' + C.lantern("hl", top_origin=True) + "</g>")}</g>')
 for i, k in enumerate(("mirror", "lantern", "timekeeper", "mask")):
     it = C.ITEMS[k]
     x = 230 + i * 560

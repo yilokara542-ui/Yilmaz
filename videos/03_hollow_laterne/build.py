@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT.
 Kombination dieser Folge: THE HOLLOW + THE BLOOD LANTERN.
+Intro (v2): Glaskuppel-Halle, Swipe durch die Monster, die vierte Kuppel bricht unerwartet (THE HOLLOW).
 
 Figuren und Gegenstände kommen aus dem Serien-Cast (videos/_serie/cast.py, film.py), nie hier neu zeichnen.
 Zeitbasis: eine Sprachaufnahme (assets/vo_take1.mp3, Wortzeiten assets/words.json), in Abschnitte
@@ -24,15 +25,18 @@ INK = "#0b0b0e"
 
 # ----------------------------------------------------------------- voice: one take, cut into blocks
 # (take_start, take_end, film_start)
-SEGS = [(0.0, 3.6, 0.1),      # "Du hast zehn Sekunden. Wähle dein Monster."
-        (3.6, 5.0, 6.62),     # "The Hollow."
-        (5.0, 7.1, 8.3),      # "Jetzt wähle seine Waffe."
-        (7.1, 8.6, 12.05),    # "Die Blutlaterne."
-        (8.6, 54.4, 14.1),    # the story
-        (54.4, 58.7, 60.4)]   # call to action
-STORY0 = 14.1
-CTA0 = 60.4
-TOTAL = 66.0
+SEGS = [(0.0, 3.6, 7.35),     # "Du hast zehn Sekunden. Wähle dein Monster."  (after the breakout)
+        (3.6, 5.0, 11.0),     # "The Hollow."
+        (5.0, 7.1, 12.45),    # "Jetzt wähle seine Waffe."
+        (7.1, 8.6, 15.6),     # "Die Blutlaterne."
+        (8.6, 54.4, 17.65),   # the story
+        (54.4, 58.7, 63.95)]  # call to action
+HOOK_VO = 0.05                # assets/vo_hook.mp3 "Ein Monster bricht aus." (own take)
+R1_LAND, R1_END = 10.55, 10.8
+R2_START, R2_LAND, R2_END = 12.4, 15.45, 15.65
+STORY0 = 17.65
+CTA0 = 63.95
+TOTAL = 69.55
 
 
 def seg_of(t):
@@ -310,50 +314,46 @@ def monster_life(kind, p, t0, t1, seed=1, calm=False):
         loop(t0, t1, f"#{p}al", 2.6, {"rotation": -1.5, "svgOrigin": _o(P["al"])}, {"rotation": 1.5})
         loop(t0, t1, f"#{p}ar", 2.9, {"rotation": 1.5, "svgOrigin": _o(P["ar"])}, {"rotation": -1.5})
         loop(t0, t1, f"#{p}ey .glow", 0.9, {"opacity": 0.15}, {"opacity": 0.6})
-    elif kind == "wraith":    # floats, its smoke body never keeps one shape
-        loop(t0, t1, f"#{p}bd", 1.1, {"y": 0}, {"y": -24})
-        loop(t0, t1, f"#{p}s0", 0.95, {"scaleX": 1, "skewX": -2, "svgOrigin": "0 -500"}, {"scaleX": 1.08, "skewX": 3})
-        loop(t0, t1, f"#{p}s1", 0.7, {"scaleY": 1, "svgOrigin": "0 -560"}, {"scaleY": 0.92})
-        loop(t0, t1, f"#{p}s2", 1.3, {"x": -10, "scaleX": 1}, {"x": 12, "scaleX": 1.1})
-        for k, x in enumerate((-60, 40, -10, 80)):
-            loop(t0 + k * 0.1, t1, f"#{p}t{k}", 0.5 + k * 0.1, {"skewX": -14, "svgOrigin": f"{x} -260"}, {"skewX": 14})
-        loop(t0, t1, f"#{p}core", 0.6, {"opacity": 0.5, "scale": 1, "svgOrigin": "0 -600"}, {"opacity": 1, "scale": 1.25})
-        loop(t0, t1, f"#{p}al", 1.2, {"rotation": -8, "svgOrigin": _o(P["al"])}, {"rotation": 8})
-        loop(t0 + 0.4, t1, f"#{p}ar", 1.2, {"rotation": 8, "svgOrigin": _o(P["ar"])}, {"rotation": -8})
-        loop(t0, t1, f"#{p}hd", 1.7, {"rotation": -6, "svgOrigin": _o(P["hd"])}, {"rotation": 6})
-        t = t0 + 0.6
+    elif kind == "whisper":   # a head that floats; the hair drifts as if under water; tiny red eyes pulse
+        loop(t0, t1, f"#{p}bd", 1.7, {"y": -26}, {"y": 22})
+        loop(t0, t1, f"#{p}hd", 2.6, {"rotation": -7, "svgOrigin": _o(P["hd"])}, {"rotation": 7})
+        for k in range(5):
+            loop(t0 + k * 0.12, t1, f"#{p}h{k}", 0.9 + k * 0.13, {"skewX": -10, "svgOrigin": f"{(k - 2) * 55} -440"}, {"skewX": 10})
+        loop(t0, t1, f"#{p}ey .glow", 0.7, {"opacity": 0.1}, {"opacity": 0.7})
+    elif kind == "wraith":    # a hunter: stands low and still, antler head sweeps slowly, long arms sway, eyes pulse blue
+        loop(t0, t1, f"#{p}bd", 2.0, {"scaleY": 1, "svgOrigin": _o(P["bd"])}, {"scaleY": 1.012})
+        loop(t0, t1, f"#{p}hd", 2.3, {"rotation": -7, "svgOrigin": _o(P["hd"])}, {"rotation": 7})
+        loop(t0, t1, f"#{p}al", 1.9, {"rotation": -4, "svgOrigin": _o(P["al"])}, {"rotation": 4})
+        loop(t0 + 0.5, t1, f"#{p}ar", 1.9, {"rotation": 4, "svgOrigin": _o(P["ar"])}, {"rotation": -4})
+        loop(t0, t1, f"#{p}ey .glow", 0.55, {"opacity": 0.15}, {"opacity": 0.75})
+    elif kind == "strawman":  # stiff like on a pole; the head snaps sideways in jerks, arms dangle, hat wobbles
+        t = t0 + 0.2
         while t < t1 - 0.3:
-            flicker(f"#{p}ey", t, [(0, 0.25), (0.06, 1), (0.12, 0.3), (0.18, 1)])
-            t += rr(rng, 1.0, 2.0)
-    elif kind == "puppet":    # pulled by strings: jerky snaps, never smooth
-        t = t0 + 0.1
+            tween(t, f"#{p}hd", 0.12, ease="steps(2)", rotation=rr(rng, -22, 22), svgOrigin=_o(P["hd"]))
+            t += rr(rng, 0.7, 1.4)
+        loop(t0, t1, f"#{p}al", 1.3, {"rotation": -6, "svgOrigin": _o(P["al"])}, {"rotation": 6})
+        loop(t0 + 0.3, t1, f"#{p}ar", 1.5, {"rotation": 6, "svgOrigin": _o(P["ar"])}, {"rotation": -6})
+        loop(t0, t1, f"#{p}ht", 0.9, {"rotation": -3, "svgOrigin": _o(P["ht"])}, {"rotation": 3})
+        loop(t0, t1, f"#{p}ey .glow", 0.8, {"opacity": 0.15}, {"opacity": 0.7})
+    elif kind == "girl":      # tilts her big head very far, blinks slowly, sways like a child waiting
+        loop(t0, t1, f"#{p}hd", 2.4, {"rotation": -14, "svgOrigin": _o(P["hd"])}, {"rotation": 14})
+        loop(t0, t1, f"#{p}bd", 1.6, {"rotation": -2, "svgOrigin": "0 0"}, {"rotation": 2})
+        loop(t0, t1, f"#{p}hr", 1.2, {"skewX": -3, "svgOrigin": _o(P["hr"])}, {"skewX": 3})
+        t = t0 + rr(rng, 0.4, 1.2)
         while t < t1 - 0.3:
-            at(t, f"#{p}hd", rotation=rr(rng, -20, 20), svgOrigin=_o(P["hd"]))
-            if rng.random() < 0.5:
-                at(t, f"#{p}jw", y=10)
-                at(t + 0.18, f"#{p}jw", y=0)
-            side = rng.choice(("al", "ar"))
-            tween(t, f"#{p}{side}", 0.25, ease="steps(3)", rotation=rr(rng, -40, 40) * (1 if side == "ar" else -1) * -1, svgOrigin=_o(P[side]))
-            at(t, f"#{p}", y=-14)
-            at(t + 0.12, f"#{p}", y=0)
-            for leg in ("ll", "lr"):
-                at(t + 0.05, f"#{p}{leg}", rotation=rr(rng, -12, 12), svgOrigin=_o(P[leg]))
-            t += rr(rng, 0.35, 0.8)
-        loop(t0, t1, f"#{p}cr", 0.8, {"rotation": -4, "svgOrigin": "0 -1280"}, {"rotation": 4})
-    elif kind == "watcher":   # huge and slow; six floating eyes look everywhere
-        loop(t0, t1, f"#{p}bd", 2.4, {"scale": 1, "svgOrigin": _o(P["bd"])}, {"scale": 1.02})
-        loop(t0, t1, f"#{p}hd", 3.0, {"rotation": -5, "svgOrigin": _o(P["hd"])}, {"rotation": 5})
-        for k, (_, _, r) in enumerate(C.WATCHER_EYES):
-            loop(t0 + k * 0.13, t1, f"#{p}fe{k}", 1.0 + k * 0.17, {"y": -10, "x": -4}, {"y": 12, "x": 4})
-            t = t0 + rr(rng, 0.0, 0.4)
-            while t < t1 - 0.2:
-                at(t, f"#{p}fp{k}", x=rr(rng, -r * 0.35, r * 0.35), y=rr(rng, -r * 0.3, r * 0.3))
-                t += rr(rng, 0.3, 0.9)
-            t = t0 + rr(rng, 0.5, 2.0)
-            while t < t1 - 0.3:
-                at(t, f"#{p}fy{k}", scaleY=0.1, svgOrigin="0 0")
-                at(t + 0.1, f"#{p}fy{k}", scaleY=1, svgOrigin="0 0")
-                t += rr(rng, 1.4, 3.2)
+            at(t, f"#{p}ey", scaleY=0.1, svgOrigin="0 -690")
+            at(t + 0.16, f"#{p}ey", scaleY=1, svgOrigin="0 -690")
+            t += rr(rng, 1.5, 2.6)
+    elif kind == "grin":      # the smile grows too wide, the head twitches, long limbs sway
+        loop(t0, t1, f"#{p}sm", 0.9, {"scaleX": 1, "scaleY": 1, "svgOrigin": _o(P["sm"])}, {"scaleX": 1.14, "scaleY": 1.1})
+        loop(t0, t1, f"#{p}bd", 1.8, {"rotation": -2, "svgOrigin": "0 0"}, {"rotation": 2})
+        loop(t0, t1, f"#{p}al", 1.6, {"rotation": -5, "svgOrigin": _o(P["al"])}, {"rotation": 5})
+        loop(t0 + 0.4, t1, f"#{p}ar", 1.6, {"rotation": 5, "svgOrigin": _o(P["ar"])}, {"rotation": -5})
+        t = t0 + 0.3
+        while t < t1 - 0.3:
+            at(t, f"#{p}hd", rotation=rr(rng, -12, 12), svgOrigin=_o(P["hd"]))
+            at(t + 0.08, f"#{p}hd", rotation=0, svgOrigin=_o(P["hd"]))
+            t += rr(rng, 0.6, 1.3)
 
 
 def lantern_life(p, t0, t1, swing=5, flame=1.0, seed=3):
@@ -388,22 +388,23 @@ def item_life(kind, p, t0, t1, seed=5):
 
 
 # ----------------------------------------------------------------- selection screens
-M_ORDER = ["watcher", "puppet", "hollow", "wraith"]
+M_ORDER = list(C.ORDER_SWIPE)          # swipe order in the dome hall = grid order (3 x 2)
 I_ORDER = ["mirror", "lantern", "timekeeper", "mask"]
-M_PICK, I_PICK = 2, 1
+M_PICK, I_PICK = M_ORDER.index("hollow"), 1
 CARD_X = [54 + i * 228 for i in range(4)]
 CARD_Y, CARD_W, CARD_H = 430, 212, 610
-M_SCALE = {"hollow": 0.39, "wraith": 0.4, "puppet": 0.41, "watcher": 0.31}
 I_SCALE = {"mirror": 0.62, "lantern": 0.66, "timekeeper": 0.6, "mask": 0.56}
 TAG_I = {"mirror": "SPIEGEL", "lantern": "LATERNE", "timekeeper": "UHR", "mask": "MASKE"}
+CENTERS = {}      # prefix -> svgOrigin centers of the selectable boxes
 
 
-def hall_bg(seed):
+def hall_bg(seed, beams=True):
     rng = random.Random(seed)
     o = [f'<rect width="{W}" height="{H}" fill="url(#hall)"/>']
-    for i in range(4):      # light beams from above onto every card
-        cx = CARD_X[i] + CARD_W / 2
-        o.append(f'<path d="M{cx-30},0 L{cx+30},0 L{cx+150},{CARD_Y+CARD_H} L{cx-150},{CARD_Y+CARD_H}z" fill="#c8d2ff" opacity=".04"/>')
+    if beams:
+        for i in range(4):      # light beams from above onto every card
+            cx = CARD_X[i] + CARD_W / 2
+            o.append(f'<path d="M{cx-30},0 L{cx+30},0 L{cx+150},{CARD_Y+CARD_H} L{cx-150},{CARD_Y+CARD_H}z" fill="#c8d2ff" opacity=".04"/>')
     for k in range(5):      # low red fog
         o.append(f'<ellipse class="fog" cx="{rng.randint(0, 1080)}" cy="{rng.randint(1350, 1800)}" rx="{rng.randint(300, 520)}" ry="{rng.randint(60, 120)}" fill="#ff2a2a" opacity=".07"/>')
     o.append('<rect y="1460" width="1080" height="460" fill="#000" opacity=".35"/>')
@@ -431,14 +432,74 @@ def card(prefix, i, art, name, tag, accent):
             f'</g><text x="{x + CARD_W/2}" y="{y + CARD_H + 44}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="21" letter-spacing="2" fill="#9aa0b0">{tag}</text></g>')
 
 
-def info_panel(prefix, entries):
+# ---- glass domes (monster prisons)
+def dome_shape(cx, base, w, h):
+    r = w / 2
+    return f"M{cx - r},{base} V{base - h + r} A{r},{r} 0 0 1 {cx + r},{base - h + r} V{base}z"
+
+
+def monster_scale(kind, h):
+    return round(0.84 * h / max(C.MONSTERS[kind]["height"], 1100), 4)
+
+
+def dome(did, kind, mp, cx, base, w, h, broken=False, eyes=False, name=None, tag=None, sel=False):
+    """a glass dome on a pedestal with a monster inside. ids: {did}gw glow, {did}in (scale), {did}m monster wrapper,
+    {did}gl glass, {did}ck cracks (stroke-dasharray), {did}dm dim, {did}hl red selection frame, {did}sh shards, {did}sm smoke"""
+    shape = dome_shape(cx, base, w, h)
+    r = w / 2
+    s = monster_scale(kind, h)
+    mon = C.monster(kind, mp, **({"eyes": eyes} if kind == "hollow" else {}))
+    acc = C.MONSTERS[kind]["accent"]
+    ph = max(36, h * 0.07)
+    o = [f'<g id="{did}"><g id="{did}in">']
+    o.append(f'<rect id="{did}gw" x="{cx - r - 40}" y="{base - h - 40}" width="{w + 80}" height="{h + ph + 80}" rx="{r}" fill="url(#cardglow)" opacity="0"/>')
+    # inside: lit, so even the black monsters read clearly
+    o.append(f'<path d="{shape}" fill="#2c3247"/>'
+             f'<path d="M{cx - r*0.25},{base - h} L{cx + r*0.25},{base - h} L{cx + r*0.95},{base} L{cx - r*0.95},{base}z" fill="#dfe8ff" opacity=".07"/>'
+             f'<ellipse cx="{cx}" cy="{base - 6}" rx="{r*0.8:.0f}" ry="{h*0.03:.0f}" fill="{acc}" opacity=".18"/>')
+    o.append(f'<g id="{did}m"><g transform="translate({cx},{base - 8}) scale({s})">{mon}</g></g>')
+    if not broken:
+        o.append(f'<g id="{did}gl"><path d="{shape}" fill="#bfe0ff" opacity=".08"/>'
+                 f'<path d="M{cx - r*0.72},{base - h*0.18} V{base - h + r*0.9} A{r*0.72},{r*0.72} 0 0 1 {cx - r*0.1},{base - h + r*0.28}" stroke="#fff" stroke-width="{max(5, w*0.022):.0f}" fill="none" opacity=".45" stroke-linecap="round"/>'
+                 f'<path d="M{cx - r*0.55},{base - h*0.3} V{base - h*0.55}" stroke="#fff" stroke-width="{max(3, w*0.012):.0f}" opacity=".3" stroke-linecap="round"/>'
+                 f'<path d="M{cx + r*0.78},{base - h + r*0.75} A{r*0.78},{r*0.78} 0 0 0 {cx + r*0.45},{base - h + r*0.32}" stroke="#fff" stroke-width="{max(3, w*0.012):.0f}" fill="none" opacity=".35" stroke-linecap="round"/>'
+                 f'<path d="{shape}" fill="none" stroke="#d8ecff" stroke-width="{max(4, w*0.014):.0f}" opacity=".85"/></g>')
+        ck = (f"M{cx + r*0.1},{base - h*0.55} l{-w*0.08},{-h*0.08} l{w*0.04},{-h*0.07} l{-w*0.09},{-h*0.06} "
+              f"M{cx + r*0.1},{base - h*0.55} l{w*0.12},{h*0.03} l{w*0.06},{-h*0.06} l{w*0.1},{h*0.02} "
+              f"M{cx + r*0.1},{base - h*0.55} l{w*0.02},{h*0.1} l{-w*0.07},{h*0.07} l{w*0.03},{h*0.09} "
+              f"M{cx + r*0.1},{base - h*0.55} l{-w*0.13},{h*0.04} l{-w*0.08},{-h*0.03}")
+        o.append(f'<path id="{did}ck" d="{ck}" stroke="#ffffff" stroke-width="{max(3, w*0.009):.1f}" fill="none" stroke-linejoin="bevel" '
+                 f'stroke-dasharray="{h*1.6:.0f}" stroke-dashoffset="{h*1.6:.0f}" opacity=".95"/>')
+    else:
+        # broken: only a jagged glass rim is left, shards on the pedestal
+        o.append(f'<path d="M{cx - r},{base} V{base - h*0.28} L{cx - r*0.8},{base - h*0.2} L{cx - r*0.6},{base - h*0.33} L{cx - r*0.45},{base - h*0.12} '
+                 f'L{cx - r*0.2},{base - h*0.06} M{cx + r},{base} V{base - h*0.36} L{cx + r*0.78},{base - h*0.18} L{cx + r*0.6},{base - h*0.26} L{cx + r*0.38},{base - h*0.08}" '
+                 f'stroke="#d8ecff" stroke-width="{max(4, w*0.014):.0f}" fill="none" opacity=".85"/>')
+    o.append(f'<rect x="{cx - r - 18}" y="{base}" width="{w + 36}" height="{ph:.0f}" rx="8" fill="#1c1e27" stroke="{INK}" stroke-width="5"/>'
+             f'<rect x="{cx - r}" y="{base + ph*0.42:.0f}" width="{w}" height="{max(4, ph*0.14):.0f}" fill="{RED}" opacity=".85"/>')
+    if broken:
+        o.append("".join(f'<path d="M{cx + dx},{base - 2} l{a},{-b} l{a},{b}z" fill="#d8ecff" opacity=".6"/>' for dx, a, b in
+                         ((-r*0.7, 10, 18), (-r*0.3, 14, 10), (r*0.2, 8, 16), (r*0.6, 12, 12))))
+    o.append(f'<path id="{did}dm" d="{shape}" fill="#000" opacity="0"/>')
+    if sel:
+        o.append(f'<g id="{did}hl" opacity="0"><path d="{dome_shape(cx, base + ph + 8, w + 30, h + ph + 24)}" fill="none" stroke="{RED}" stroke-width="22" opacity=".25"/>'
+                 f'<path d="{dome_shape(cx, base + ph + 8, w + 30, h + ph + 24)}" fill="none" stroke="{RED}" stroke-width="8"/>'
+                 + (f'<path d="M{cx - 18},{base - h - 44} l18,22 l18,-22z" fill="{RED}"/>' if h > 500 else '') + '</g>')
+    o.append('</g>')
+    if name:
+        o.append(f'<text x="{cx}" y="{base + ph + 42:.0f}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{30 if len(name) <= 10 else 25}" fill="{acc}" stroke="#000" stroke-width="4" paint-order="stroke">{name}</text>')
+    o.append('</g>')
+    return "".join(o)
+
+
+def info_panel(prefix, entries, y0=1150):
     """big readable description of the highlighted entry (name + ability)"""
-    o = [f'<rect x="60" y="1150" width="880" height="250" rx="20" fill="#08080c" opacity=".88" stroke="#2d2f3c" stroke-width="4"/>']
+    o = [f'<rect x="60" y="{y0}" width="960" height="250" rx="20" fill="#08080c" opacity=".88" stroke="#2d2f3c" stroke-width="4"/>']
     for k, (name, sub, ability, accent) in enumerate(entries):
-        lines = ability.split(". ")
-        txt = "".join(f'<text x="500" y="{1312 + j*48}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="38" fill="#fff">{ln.rstrip(".")}{"." if len(lines) > 1 else ""}</text>' for j, ln in enumerate(lines))
-        o.append(f'<g id="{prefix}{k}" opacity="0"><text x="500" y="1236" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{60 if len(name) <= 12 else 50}" fill="{accent}">{name}</text>'
-                 f'{f"<text x=500 y=1270 text-anchor=middle font-family=Montserrat font-weight=800 font-size=24 fill=#9aa0b0>{sub}</text>" if sub else ""}{txt}</g>')
+        lines = [ln for ln in ability.split(". ") if ln]
+        txt = "".join(f'<text x="540" y="{y0 + 162 + j*48}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="38" fill="#fff">{ln.rstrip(".")}{"." if len(lines) > 1 else ""}</text>' for j, ln in enumerate(lines))
+        o.append(f'<g id="{prefix}{k}" opacity="0"><text x="540" y="{y0 + 86}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{60 if len(name) <= 12 else 50}" fill="{accent}">{name}</text>'
+                 f'{f"<text x=540 y={y0 + 120} text-anchor=middle font-family=Montserrat font-weight=800 font-size=24 fill=#9aa0b0>{sub}</text>" if sub else ""}{txt}</g>')
     return "".join(o)
 
 
@@ -462,79 +523,316 @@ def cycle_times(t0, t1, steps):
 TICKS = []       # (time, kind) for the synthesized UI sound track
 
 
-def run_selection(prefix, info_prefix, t0, t1, pick):
-    """highlight jumps from card to card (roulette), slows down and lands on pick"""
-    steps = 14 if pick == M_PICK else 13
-    seq = [(k + (pick - (steps - 1)) % 4) % 4 for k in range(steps)]
+def run_selection(prefix, info_prefix, t0, t1, pick, steps=14):
+    """highlight jumps from box to box (roulette), slows down and lands on pick"""
+    centers = CENTERS[prefix]
+    n = len(centers)
+    seq = [(k + (pick - (steps - 1)) % n) % n for k in range(steps)]
     times = cycle_times(t0, t1, steps)
     prev = None
     for k, (t, i) in enumerate(zip(times, seq)):
         if prev is not None:
-            at(t, f"#{prefix}{prev}hl", opacity=0); at(t, f"#{prefix}{prev}dm", opacity=0.45)
+            at(t, f"#{prefix}{prev}hl", opacity=0); at(t, f"#{prefix}{prev}dm", opacity=DIM[prefix])
             at(t, f"#{prefix}{prev}gw", opacity=0); at(t, f"#{info_prefix}{prev}", opacity=0)
-            at(t, f"#{prefix}{prev}in", scale=1, svgOrigin=f"{CARD_X[prev] + CARD_W/2} {CARD_Y + CARD_H/2}")
+            at(t, f"#{prefix}{prev}in", scale=1, svgOrigin=centers[prev])
         at(t, f"#{prefix}{i}hl", opacity=1); at(t, f"#{prefix}{i}dm", opacity=0)
         at(t, f"#{prefix}{i}gw", opacity=1); at(t, f"#{info_prefix}{i}", opacity=1)
-        tween(t, f"#{prefix}{i}in", 0.12, ease="back.out(3)", frm={"scale": 1.0, "svgOrigin": f"{CARD_X[i] + CARD_W/2} {CARD_Y + CARD_H/2}"}, scale=1.05)
+        tween(t, f"#{prefix}{i}in", 0.12, ease="back.out(3)", frm={"scale": 1.0, "svgOrigin": centers[i]}, scale=1.05)
         TICKS.append((t, "tick"))
         prev = i
     return times[-1]
 
 
-def select_screen(start, end, kind_list, pick, round_no, is_item):
-    prefix = "mc" if not is_item else "ic"
-    ip = "mi" if not is_item else "ii"
-    arts, entries = [], []
-    pids = []
-    for i, k in enumerate(kind_list):
-        cx = CARD_X[i] + CARD_W / 2
-        if is_item:
-            d = C.ITEMS[k]
-            p = f"{prefix}a{i}"
-            art = f'<g transform="translate({cx},{CARD_Y + 270}) scale({I_SCALE[k]})">{C.item(k, p)}</g>'
-            arts.append(card(prefix, i, art, d["name"].replace("THE ", ""), TAG_I[k], d["accent"]))
-            entries.append((d["name"], d["de"], d["ability"], d["accent"]))
-        else:
-            d = C.MONSTERS[k]
-            p = f"{prefix}a{i}"
-            art = f'<g transform="translate({cx},{CARD_Y + CARD_H - 70}) scale({M_SCALE[k]})">{C.monster(k, p)}</g>'
-            arts.append(card(prefix, i, art, d["name"], d["tag"], d["accent"]))
-            entries.append((d["name"], "", d["ability"], d["accent"]))
+DIM = {"mc": 0.55, "ic": 0.45}
+GRID_X = [185, 540, 895]
+GRID_BASE = [815, 1300]
+GRID_W, GRID_H = 300, 375
+
+
+def monster_grid(start, end):
+    """round 1: the six domes in a 3 x 2 grid; the Hollow's dome is broken (he got out)"""
+    prefix, ip = "mc", "mi"
+    domes, entries, pids, centers = [], [], [], []
+    for i, k in enumerate(M_ORDER):
+        cx, base = GRID_X[i % 3], GRID_BASE[i // 3]
+        p = f"{prefix}a{i}"
+        domes.append(dome(f"{prefix}{i}", k, p, cx, base, GRID_W, GRID_H, broken=(k == "hollow"), eyes=True,
+                          name=C.MONSTERS[k]["name"], sel=True))
+        d = C.MONSTERS[k]
+        entries.append((d["name"], "", d["ability"], d["accent"]))
         pids.append((k, p))
-    if is_item:
-        head = title(prefix + "t", "WÄHLE SEINE", "WAFFE", f"RUNDE {round_no} / 2 · FÜR THE HOLLOW")
-        back = (f'<g id="{prefix}bk" opacity=".22"><g transform="translate(540,1480) scale(0.9)">{C.hollow(prefix + "H")}</g></g>')
-    else:
-        head = title(prefix + "t", "WÄHLE DEIN", "MONSTER", f"RUNDE {round_no} / 2")
-        back = ""
-    inner = (hall_bg(round_no) + back + head + f'<g id="{prefix}row">' + "".join(arts) + '</g>'
-             + info_panel(ip, entries) + VIGN)
+        centers.append(f"{cx} {base - GRID_H/2}")
+    CENTERS[prefix] = centers
+    inner = (hall_bg(1, beams=False) + title(prefix + "t", "WÄHLE DEIN", "MONSTER", "RUNDE 1 / 2 · 6 KUPPELN")
+             + "".join(domes) + info_panel(ip, entries, y0=1420) + VIGN)
+    inner = inner.replace(f'<rect x="60" y="1420" width="960" height="250"', f'<rect x="60" y="1420" width="960" height="190"')
     sid = scene(start, end, inner, cam=(1.0, 1.02), bg="#07070b")
+    for i in range(6):
+        at(start, f"#{prefix}{i}dm", opacity=DIM[prefix] * 0.6)
     return sid, prefix, ip, pids
 
 
-def hook_scene():
-    t0, t1 = 0.0, 2.05
-    o = [f'<rect width="{W}" height="{H}" fill="#060609"/>',
-         f'<circle id="hkglow" cx="540" cy="900" r="900" fill="url(#redglow)" opacity=".5"/>']
-    # the four monster silhouettes waiting in the dark (only eyes lit)
-    for i, (k, x, s) in enumerate((("watcher", 160, 0.3), ("puppet", 420, 0.36), ("hollow", 660, 0.4), ("wraith", 920, 0.38))):
-        o.append(f'<g opacity=".16" transform="translate({x},1700) scale({s})">{C.monster(k, f"hk{i}")}</g>')
-    o.append(f'<g id="hkt" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             f'<text id="hk1" x="540" y="640" font-size="84" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0">DU HAST</text>'
-             f'<g id="hk2" opacity="0"><text x="540" y="880" font-size="260" fill="{RED}" stroke="#000" stroke-width="8" paint-order="stroke">10</text>'
-             f'<text x="540" y="990" font-size="104" fill="{RED}" stroke="#000" stroke-width="5" paint-order="stroke">SEKUNDEN</text></g>'
-             f'<g id="hk3" opacity="0"><text x="540" y="1140" font-size="62" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">WÄHLE DEIN <tspan fill="{RED}">MONSTER</tspan></text>'
-             f'<text x="540" y="1220" font-size="62" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">UND SEINE <tspan fill="{RED}">WAFFE.</tspan></text></g></g>')
+def select_screen(start, end, kind_list, pick, round_no, is_item):
+    """round 2: item cards in a row (the chosen monster stays faded behind)"""
+    prefix, ip = "ic", "ii"
+    arts, entries, pids = [], [], []
+    for i, k in enumerate(kind_list):
+        cx = CARD_X[i] + CARD_W / 2
+        d = C.ITEMS[k]
+        p = f"{prefix}a{i}"
+        art = f'<g transform="translate({cx},{CARD_Y + 270}) scale({I_SCALE[k]})">{C.item(k, p)}</g>'
+        arts.append(card(prefix, i, art, d["name"].replace("THE ", ""), TAG_I[k], d["accent"]))
+        entries.append((d["name"], d["de"], d["ability"], d["accent"]))
+        pids.append((k, p))
+    CENTERS[prefix] = [f"{CARD_X[i] + CARD_W/2} {CARD_Y + CARD_H/2}" for i in range(4)]
+    head = title(prefix + "t", "WÄHLE SEINE", "WAFFE", f"RUNDE {round_no} / 2 · FÜR THE HOLLOW")
+    back = (f'<g id="{prefix}bk" opacity=".22"><g transform="translate(540,1480) scale(0.9)">{C.hollow(prefix + "H", eyes=True)}</g></g>')
+    inner = (hall_bg(round_no) + back + head + f'<g id="{prefix}row">' + "".join(arts) + '</g>'
+             + info_panel(ip, entries) + VIGN)
+    sid = scene(start, end, inner, cam=(1.0, 1.02), bg="#07070b")
+    for i in range(4):
+        at(start, f"#{prefix}{i}dm", opacity=DIM[prefix])
+    return sid, prefix, ip, pids
+
+
+# ---- INTRO: "EIN MONSTER BRICHT AUS." swipe through the dome hall, one dome breaks
+SW_GAP = 760                   # distance between domes in the hall
+SW_W, SW_H, SW_BASE = 600, 1000, 1480
+SWIPE_STOPS = [(0.0, 0), (1.0, 1), (2.1, 2), (3.2, 3)]   # (start of swipe, index it arrives at)
+SWIPE_DUR = 0.42
+CRACK_T, SHATTER_T, INTRO_END = 4.32, 6.1, 7.3
+HID = M_ORDER.index("hollow")
+
+
+def shards(did, cx, cy, n=18, seed=5):
+    rng = random.Random(seed)
+    o = [f'<g id="{did}sh" opacity="0">']
+    for k in range(n):
+        a = 2 * math.pi * k / n + rng.uniform(-0.2, 0.2)
+        x, y = cx + math.cos(a) * rng.uniform(40, 220), cy + math.sin(a) * rng.uniform(60, 380)
+        sz = rng.uniform(18, 46)
+        o.append(f'<path id="{did}s{k}" d="M{x:.0f},{y:.0f} l{sz:.0f},{sz*0.3:.0f} l{-sz*0.5:.0f},{sz*0.9:.0f}z" fill="#d8ecff" opacity=".85" stroke="#fff" stroke-width="2"/>')
+    o.append('</g>')
+    return "".join(o), rng
+
+
+def intro_domes():
+    t0, t1 = 0.0, INTRO_END
+    o = [f'<rect width="{W}" height="{H}" fill="url(#hall)"/>',
+         f'<circle id="dmglow" cx="540" cy="980" r="980" fill="url(#redglow)" opacity=".28"/>']
+    hall = []
+    total_w = SW_GAP * 5 + 2400
+    # back wall with pillars + floor, moving with the domes (it is one long hall)
+    hall.append(f'<rect x="-1200" y="1480" width="{total_w}" height="440" fill="#0b0a0f"/>')
+    for k in range(-2, 9):
+        x = 540 + k * SW_GAP + SW_GAP / 2
+        hall.append(f'<rect x="{x - 26}" y="0" width="52" height="1480" fill="#0d0e15"/>'
+                    f'<path d="M{x - 90},0 h180 l-60,110 h-60z" fill="#14151e"/>')
+    for i, k in enumerate(M_ORDER):
+        cx = 540 + i * SW_GAP
+        hall.append(f'<path d="M{cx - 40},0 L{cx + 40},0 L{cx + 330},{SW_BASE} L{cx - 330},{SW_BASE}z" fill="#dfe8ff" opacity=".05"/>'
+                    f'<path d="M{cx - 70},0 h140 v26 h-140z" fill="#1c1e27"/><circle cx="{cx}" cy="40" r="16" fill="#ffe9c4" class="lamp"/>')
+        hall.append(dome(f"sd{i}", k, f"sm{i}", cx, SW_BASE, SW_W, SW_H, eyes=False))
+    shd, _ = shards("sd", 540 + HID * SW_GAP, SW_BASE - SW_H * 0.55)
+    smoke = "".join(f'<circle cx="{540 + HID*SW_GAP + dx}" cy="{SW_BASE - dy}" r="{r}" fill="#8f95a3"/>' for dx, dy, r in
+                    ((-230, 90, 120), (210, 110, 130), (-70, 60, 110), (90, 70, 120), (-300, 300, 100), (300, 340, 100), (-250, 620, 90), (260, 700, 90)))
+    hall.append(shd + f'<g id="sdsm" opacity="0">{smoke}</g>')
+    o.append(f'<g id="zoomg"><g id="strip">{"".join(hall)}</g></g>')
+    o.append(f'<rect id="rmfl" width="{W}" height="{H}" fill="#000" opacity="0"/>')
+    # game UI: names, page dots, swipe finger, headline
+    names = "".join(f'<text id="sn{i}" x="540" y="1640" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="64" '
+                    f'fill="{C.MONSTERS[k]["accent"]}" stroke="#000" stroke-width="6" paint-order="stroke" opacity="0">{C.MONSTERS[k]["name"]}</text>'
+                    for i, k in enumerate(M_ORDER))
+    dots = "".join(f'<circle id="dt{i}" cx="{540 + (i - 2.5) * 34}" cy="1700" r="9" fill="#5a5e6e"/>' for i in range(6))
+    o.append(f'<g id="ui">{names}{dots}'
+             f'<text x="135" y="1655" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="72" fill="#fff" opacity=".5">‹</text>'
+             f'<text x="945" y="1655" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="72" fill="#fff" opacity=".5">›</text>'
+             f'<g id="fing" opacity="0"><circle cx="0" cy="0" r="46" fill="#fff" opacity=".25"/><circle cx="0" cy="0" r="26" fill="#fff" opacity=".75"/></g></g>')
+    o.append(f'<g id="ttl" font-family="Montserrat" font-weight="900" text-anchor="middle">'
+             f'<text id="tt1" x="540" y="250" font-size="104" fill="#fff" stroke="#000" stroke-width="7" paint-order="stroke" opacity="0">EIN MONSTER</text>'
+             f'<text id="tt2" x="540" y="372" font-size="118" fill="{RED}" stroke="#000" stroke-width="7" paint-order="stroke" opacity="0">BRICHT AUS.</text></g>'
+             f'<g id="frei" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
+             f'<rect x="150" y="250" width="780" height="150" rx="14" fill="none" stroke="{RED}" stroke-width="12" transform="rotate(-6 540 325)"/>'
+             f'<text x="540" y="362" font-size="92" fill="{RED}" stroke="#000" stroke-width="5" paint-order="stroke" transform="rotate(-6 540 325)">AUSGEBROCHEN</text></g>')
     o.append(VIGN)
-    sid = scene(t0, t1, "".join(o), cam=(1.0, 1.04), bg="#060609")
-    tween(0.12, "#hk1", 0.2, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.8, "svgOrigin": "540 620"}, opacity=1, scale=1)
-    tween(0.5, "#hk2", 0.22, ease="back.out(2.5)", frm={"opacity": 0, "scale": 2.4, "svgOrigin": "540 860"}, opacity=1, scale=1)
-    shake(f"#{sid}c", 0.62, 22)
-    tween(1.0, "#hk3", 0.25, ease="back.out(2)", frm={"opacity": 0, "y": 40}, opacity=1, y=0)
-    loop(0.0, 2.0, "#hkglow", 0.42, {"opacity": 0.35, "scale": 1, "svgOrigin": "540 900"}, {"opacity": 0.75, "scale": 1.12})
-    tween(1.78, "#hkt", 0.27, ease="power2.in", scale=2.2, opacity=0, svgOrigin="540 900")
-    TICKS.extend([(0.1, "boom"), (0.5, "boom"), (0.0, "beat"), (0.42, "beat"), (0.84, "beat"), (1.26, "beat"), (1.68, "beat"), (1.8, "whoosh")])
+    sid = scene(t0, t1, "".join(o), cam=None, bg="#060609")
+
+    # headline slams in at once
+    tween(0.08, "#tt1", 0.22, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.9, "svgOrigin": "540 220"}, opacity=1, scale=1)
+    tween(0.42, "#tt2", 0.24, ease="back.out(2.5)", frm={"opacity": 0, "scale": 2.3, "svgOrigin": "540 340"}, opacity=1, scale=1)
+    shake(f"#{sid}c", 0.5, 16)
+    loop(0.0, CRACK_T, "#dmglow", 0.8, {"opacity": 0.2}, {"opacity": 0.38})
+    TICKS.extend([(0.08, "boom"), (0.42, "boom")])
+
+    # every monster moves inside its dome
+    for i, k in enumerate(M_ORDER):
+        monster_life(k, f"sm{i}", t0, CRACK_T if k == "hollow" else t1, seed=11 + i)
+    # swipes: finger drags right->left, strip follows, a stop at every dome
+    at(0.0, "#strip", x=0)
+    at(0.0, "#sn0", opacity=1); at(0.0, "#dt0", attr={"fill": RED, "r": 12})
+    for ts, i in SWIPE_STOPS[1:]:
+        tween(ts, "#strip", SWIPE_DUR, ease="power3.inOut", x=-i * SW_GAP)
+        tween(ts - 0.05, "#fing", SWIPE_DUR + 0.05, ease="power2.inOut", frm={"opacity": 0.9, "x": 820, "y": 1500}, x=260, y=1480)
+        at(ts + SWIPE_DUR + 0.02, "#fing", opacity=0)
+        at(ts + 0.08, f"#sn{i-1}", opacity=0); at(ts + 0.08, f"#dt{i-1}", attr={"fill": "#5a5e6e", "r": 9})
+        tween(ts + SWIPE_DUR - 0.08, f"#sn{i}", 0.2, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.4, "svgOrigin": "540 1620"}, opacity=1, scale=1)
+        at(ts + SWIPE_DUR - 0.08, f"#dt{i}", attr={"fill": RED, "r": 12})
+        TICKS.extend([(ts, "whoosh"), (ts + SWIPE_DUR - 0.04, "soft")])
+    # the user swipes on to the next dome ... and the Hollow's dome cracks
+    ts = 3.62 + 0.4
+    tween(ts, "#strip", CRACK_T - ts, ease="power2.in", x=-(HID + 0.22) * SW_GAP)
+    tween(ts - 0.05, "#fing", CRACK_T - ts + 0.05, ease="power2.in", frm={"opacity": 0.9, "x": 820, "y": 1500}, x=640, y=1495)
+    at(CRACK_T, "#fing", opacity=0)
+    at(ts + 0.1, f"#sn{HID}", opacity=0)
+    TICKS.append((ts, "whoosh"))
+    # CRACK: the swipe is ripped back, light flickers, headline goes away
+    tween(CRACK_T, "#strip", 0.28, ease="back.out(2.2)", x=-HID * SW_GAP)
+    tween(CRACK_T, "#ttl", 0.2, ease="power2.in", opacity=0, y=-40)
+    tween(CRACK_T, f"#sd{HID}ck", 0.12, ease="power3.out", attr={"stroke-dashoffset": SW_H * 1.6 * 0.72})
+    shake(f"#sd{HID}in", CRACK_T, 14, 8)
+    flicker("#rmfl", CRACK_T, [(0, 0.85), (0.06, 0.1), (0.14, 0.8), (0.22, 0), (0.42, 0.7), (0.5, 0), (1.4, 0.6), (1.48, 0)])
+    flicker(".lamp", CRACK_T, [(0, 0.1), (0.06, 1), (0.14, 0.1), (0.22, 1)])
+    tween(CRACK_T + 0.3, f"#sn{HID}", 0.2, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.6, "svgOrigin": "540 1620"}, opacity=1, scale=1)
+    tween(CRACK_T, "#dmglow", 0.4, ease="power2.out", opacity=0.75)
+    TICKS.extend([(CRACK_T, "boom"), (CRACK_T, "stamp")])
+    # he turns his head (no face) ... the eyes ignite red
+    m = f"sm{HID}"
+    tween(CRACK_T + 0.25, f"#{m}hd", 0.9, ease="sine.inOut", rotation=-16, svgOrigin=_o(C.PIVOT["hollow"]["hd"]))
+    tween(CRACK_T + 1.15, f"#{m}hd", 0.25, ease="power3.out", rotation=4, svgOrigin=_o(C.PIVOT["hollow"]["hd"]))
+    tween(CRACK_T + 1.15, f"#{m}ey", 0.18, ease="power2.out", opacity=1)
+    tween(CRACK_T + 1.15, f"#{m}ey .glow", 0.3, ease="power2.out", opacity=0.55)
+    TICKS.append((CRACK_T + 1.15, "boom"))
+    # the camera pushes in on the dome; more cracks; he presses against the glass
+    tween(CRACK_T + 0.45, "#zoomg", SHATTER_T - CRACK_T - 0.45, ease="power2.in", frm={"scale": 1, "svgOrigin": "540 1000"}, scale=1.55)
+    tween(CRACK_T + 1.2, f"#sd{HID}ck", 0.15, ease="power3.out", attr={"stroke-dashoffset": SW_H * 1.6 * 0.4})
+    tween(CRACK_T + 1.55, f"#sd{HID}ck", 0.12, ease="power3.out", attr={"stroke-dashoffset": 0})
+    tween(CRACK_T + 1.0, f"#{m}al", 0.35, ease="power2.out", rotation=25, svgOrigin=_o(C.PIVOT["hollow"]["al"]))
+    tween(CRACK_T + 1.0, f"#{m}ar", 0.35, ease="power2.out", rotation=-25, svgOrigin=_o(C.PIVOT["hollow"]["ar"]))
+    t, k = CRACK_T + 0.3, 0
+    while t < SHATTER_T:                    # the dome trembles harder and harder
+        a = 3 + 10 * (t - CRACK_T) / (SHATTER_T - CRACK_T)
+        at(t, f"#sd{HID}", x=round(a if k % 2 else -a, 1))
+        t += 0.05; k += 1
+    at(SHATTER_T, f"#sd{HID}", x=0)
+    for tb in (CRACK_T + 0.5, CRACK_T + 0.95, CRACK_T + 1.3, CRACK_T + 1.55, CRACK_T + 1.72):
+        TICKS.append((tb, "beat"))
+    TICKS.append((SHATTER_T - 0.75, "rise"))
+    # SHATTER: flash, the glass bursts (stylised shards), smoke; he steps out of the smoke
+    at(SHATTER_T, f"#sd{HID}gl", opacity=0); at(SHATTER_T, f"#sd{HID}ck", opacity=0)
+    at(SHATTER_T, "#sdsh", opacity=1)
+    cx, cy = 540 + HID * SW_GAP, SW_BASE - SW_H * 0.55
+    rng = random.Random(8)
+    for k in range(18):
+        a = 2 * math.pi * k / 18
+        d = rng.uniform(500, 900)
+        tween(SHATTER_T, f"#sds{k}", 0.8, ease="power2.out", x=round(math.cos(a) * d), y=round(math.sin(a) * d * 0.9 + 200),
+              rotation=rng.randint(-300, 300), svgOrigin=f"{cx} {cy}", opacity=0)
+    tween(SHATTER_T, "#sdsm", 0.15, ease="power2.out", frm={"opacity": 0, "scale": 0.6, "svgOrigin": f"{cx} {SW_BASE - 400}"}, opacity=0.8, scale=1)
+    tween(SHATTER_T + 0.35, "#sdsm", 0.7, ease="power1.in", scale=1.5, opacity=0, svgOrigin=f"{cx} {SW_BASE - 400}")
+    flash(SHATTER_T, "#fff", 0.95, 0.35)
+    flash(SHATTER_T + 0.05, RED, 0.5, 0.5)
+    shake(f"#{sid}c", SHATTER_T, 30, 12)
+    tween(SHATTER_T, f"#{m}al", 0.3, ease="power2.out", rotation=8, svgOrigin=_o(C.PIVOT["hollow"]["al"]))
+    tween(SHATTER_T, f"#{m}ar", 0.3, ease="power2.out", rotation=-8, svgOrigin=_o(C.PIVOT["hollow"]["ar"]))
+    tween(SHATTER_T + 0.3, f"#sd{HID}m", INTRO_END - SHATTER_T - 0.3, ease="power2.out",
+          frm={"scale": 1, "svgOrigin": f"{cx} {SW_BASE}"}, scale=1.22, y=90)
+    tween(SHATTER_T + 0.3, f"#{m}ll", 0.35, ease="steps(3)", rotation=-14, svgOrigin=_o(C.PIVOT["hollow"]["ll"]), yoyo=True, repeat=1)
+    tween(SHATTER_T + 0.65, f"#{m}lr", 0.35, ease="steps(3)", rotation=14, svgOrigin=_o(C.PIVOT["hollow"]["lr"]), yoyo=True, repeat=1)
+    tween(SHATTER_T + 0.35, "#frei", 0.22, ease="back.out(3)", frm={"opacity": 0, "scale": 2.2, "svgOrigin": "540 325"}, opacity=1, scale=1)
+    shake(f"#{sid}c", SHATTER_T + 0.4, 14)
+    TICKS.extend([(SHATTER_T, "land"), (SHATTER_T + 0.38, "stamp"), (INTRO_END - 0.3, "whoosh")])
+    tween(INTRO_END - 0.3, f"#{sid}", 0.3, ease="power2.in", opacity=0)
+
+
+def intro():
+    intro_domes()
+    T1 = INTRO_END - 0.05            # round 1 starts right after the breakout
+    countdown(T1 + 0.1, T1 + 10.1)
+    s1, pre, ip, pids = monster_grid(T1, R1_END)
+    tween(T1, f"#{pre}t", 0.3, ease="back.out(2)", frm={"opacity": 0, "x": -80}, opacity=1, x=0)
+    for i in range(6):
+        tween(T1 + 0.03 + i * 0.05, f"#{pre}{i}", 0.4, ease="back.out(1.4)", frm={"y": 500, "opacity": 0}, y=0, opacity=1)
+    TICKS.append((T1, "whoosh"))
+    for k, p in pids:
+        monster_life(k, p, T1, R1_END, seed=len(k))
+    land = run_selection(pre, ip, T1 + 0.5, R1_LAND, M_PICK, steps=16)
+    flash(land, RED, 0.35, 0.3)
+    shake(f"#{s1}c", land, 14)
+    for i in range(6):
+        if i != M_PICK:
+            tween(land + 0.1, f"#{pre}{i}", 0.3, ease="power2.in", opacity=0.15)
+    TICKS.append((land, "land"))
+    # --- confirm: the chosen monster big in the middle
+    confirm_hollow(R1_END - 0.1, R2_START + 0.15)
+    # --- round 2: weapons / supernatural items
+    t2 = R2_START
+    s2, pre2, ip2, ipids = select_screen(t2, R2_END, I_ORDER, I_PICK, 2, True)
+    tween(t2, f"#{pre2}t", 0.3, ease="back.out(2)", frm={"opacity": 0, "x": -80}, opacity=1, x=0)
+    for i in range(4):
+        tween(t2 + 0.05 + i * 0.08, f"#{pre2}{i}", 0.5, ease="power3.out", frm={"y": 1100}, y=0)
+    TICKS.append((t2 + 0.05, "whoosh"))
+    tween(t2, f"#{pre2}bk", R2_END - t2, ease="sine.inOut", frm={"scale": 1.05, "svgOrigin": "540 1400"}, scale=1.0)
+    monster_life("hollow", pre2 + "H", t2, R2_END, seed=9)
+    for k, p in ipids:
+        item_life(k, p, t2, R2_END)
+    land2 = run_selection(pre2, ip2, t2 + 0.6, R2_LAND, I_PICK, steps=13)
+    flash(land2, RED, 0.35, 0.3)
+    shake(f"#{s2}c", land2, 14)
+    for i in range(4):
+        if i != I_PICK:
+            tween(land2 + 0.1, f"#{pre2}{i}", 0.25, ease="power2.in", opacity=0.15)
+    TICKS.append((land2, "land"))
+    combo(R2_END - 0.1, STORY0 + 0.05)
+
+
+def confirm_hollow(t0, t1):
+    tn = FT(3.8)                     # "The Hollow" is spoken
+    rays = "".join(f'<path d="M540,900 L{540 + 1600*math.cos(a):.0f},{900 + 1600*math.sin(a):.0f} L{540 + 1600*math.cos(a + 0.12):.0f},{900 + 1600*math.sin(a + 0.12):.0f}z" fill="{RED}" opacity=".07"/>'
+                   for a in [k * math.pi / 9 for k in range(18)])
+    inner = (f'<rect width="{W}" height="{H}" fill="#060508"/><circle cx="540" cy="900" r="950" fill="url(#redglow)" opacity=".55"/>'
+             f'<g id="cfr">{rays}</g>'
+             f'<g id="cfm"><g transform="translate(540,1530) scale(0.94)">{C.hollow("cfH", eyes=True)}</g></g>'
+             f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
+             f'<text id="cfn" x="480" y="228" font-size="100" fill="{RED}" stroke="#000" stroke-width="6" paint-order="stroke" opacity="0">THE HOLLOW</text>'
+             f'<text id="cfa" x="480" y="290" font-size="36" font-weight="800" fill="#fff" opacity="0">BEWEGT SICH NUR IM DUNKELN</text>'
+             f'<g id="cfs" opacity="0"><rect x="300" y="1290" width="480" height="104" rx="12" fill="none" stroke="{RED}" stroke-width="10" transform="rotate(-7 540 1342)"/>'
+             f'<text x="540" y="1370" font-size="74" fill="{RED}" transform="rotate(-7 540 1342)">GEWÄHLT</text></g></g>' + VIGN)
+    sid = scene(t0, t1, inner, cam=(1.0, 1.07), origin="50% 30%", bg="#060508")
+    tween(t0, "#cfm", 0.45, ease="back.out(1.6)", frm={"scale": 0.42, "x": 0, "y": -260, "opacity": 0.3, "svgOrigin": "540 1530"}, scale=1, y=0, opacity=1)
+    tween(t0, "#cfr", t1 - t0, ease="none", frm={"rotation": 0, "svgOrigin": "540 900"}, rotation=25)
+    tween(tn, "#cfn", 0.25, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.8, "svgOrigin": "540 200"}, opacity=1, scale=1)
+    tween(tn + 0.34, "#cfa", 0.3, frm={"opacity": 0, "y": 20}, opacity=1, y=0)
+    tween(tn + 0.5, "#cfs", 0.2, ease="back.out(3)", frm={"opacity": 0, "scale": 2.2, "svgOrigin": "540 1342"}, opacity=1, scale=1)
+    shake(f"#{sid}c", tn + 0.52, 18)
+    monster_life("hollow", "cfH", t0, t1, seed=4)
+    tween(tn + 0.04, "#cfH .glow", 0.3, ease="power2.out", frm={"opacity": 0.2}, opacity=0.6)
+    tween(t1 - 0.55, f"#{sid}", 0.55, ease="power1.in", opacity=0)
+    TICKS.extend([(t0, "whoosh"), (tn, "boom"), (tn + 0.52, "stamp")])
+
+
+def combo(t0, t1):
+    inner = (f'<rect width="{W}" height="{H}" fill="#060508"/><circle cx="700" cy="930" r="1000" fill="url(#redglow)" opacity=".5"/>'
+             f'<g id="cbm"><g transform="translate(300,1560) scale(0.82)">{C.hollow("cbH", eyes=True)}</g></g>'
+             f'<g id="cbl"><g transform="translate(720,960) scale(1.35)">{C.lantern("cbL")}</g></g>'
+             f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
+             f'<text id="cb1" x="540" y="200" font-size="84" fill="{RED}" stroke="#000" stroke-width="5" paint-order="stroke">THE HOLLOW</text>'
+             f'<text id="cb2" x="540" y="278" font-size="64" fill="#fff">+</text>'
+             f'<text id="cb3" x="500" y="356" font-size="60" fill="#ff6a3a" stroke="#000" stroke-width="5" paint-order="stroke">THE BLOOD LANTERN</text>'
+             f'<text id="cb4" x="740" y="1420" font-size="60" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">ÜBERLEBE</text>'
+             f'<text id="cb5" x="740" y="1490" font-size="60" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">DIE <tspan fill="{RED}">NACHT.</tspan></text></g>' + VIGN)
+    sid = scene(t0, t1, inner, cam=None, bg="#060508")
+    tween(t0, "#cbm", 0.4, ease="power3.out", frm={"x": -500, "opacity": 0}, x=0, opacity=1)
+    tween(t0 + 0.05, "#cbl", 0.45, ease="back.out(1.8)", frm={"y": 900, "scale": 0.4, "svgOrigin": "720 960"}, y=0, scale=1)
+    for k, n in enumerate(("cb1", "cb2", "cb3")):
+        tween(t0 + 0.1 + k * 0.14, f"#{n}", 0.22, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.7, "svgOrigin": "540 300"}, opacity=1, scale=1)
+    for k, n in enumerate(("cb4", "cb5")):
+        tween(t0 + 0.9 + k * 0.15, f"#{n}", 0.25, ease="back.out(2)", frm={"opacity": 0, "y": 30}, opacity=1, y=0)
+    monster_life("hollow", "cbH", t0, t1, seed=12)
+    lantern_life("cbL", t0, t1, swing=6)
+    tz = t1 - 0.6                      # zoom into the lantern flame -> the story starts inside its red light
+    tween(tz, f"#{sid}", t1 - tz, ease="power3.in", scale=7, x=-180 * 7 + 180, y=-60 * 7 + 60, transformOrigin="50% 50%")
+    flash(t1 - 0.18, "#ff3a1a", 0.9, 0.5)
+    TICKS.extend([(t0, "whoosh"), (t0 + 0.1, "boom"), (tz, "rise")])
 
 
 def countdown(t0=2.0, t1=12.0):
@@ -559,94 +857,6 @@ def countdown(t0=2.0, t1=12.0):
         TICKS.append((t, "count_hi" if n <= 3 else "count"))
     tween(t1 + 0.1, "#cdg", 0.3, ease="power2.in", opacity=0, scale=0.6, svgOrigin=f"{cx} {cy}")
 
-
-def intro():
-    hook_scene()
-    countdown()
-    # --- round 1: monsters
-    s1, pre, ip, pids = select_screen(1.85, 6.55, M_ORDER, M_PICK, 1, False)
-    for i in range(4):
-        tween(1.9 + i * 0.07, f"#{pre}{i}", 0.45, ease="back.out(1.4)", frm={"y": 900, "opacity": 0}, y=0, opacity=1)
-    tween(1.85, f"#{pre}t", 0.3, ease="back.out(2)", frm={"opacity": 0, "x": -80}, opacity=1, x=0)
-    for k, p in pids:
-        monster_life(k, p, 1.9, 6.55, seed=len(k))
-    land = run_selection(pre, ip, 2.45, 6.1, M_PICK)
-    flash(land, RED, 0.35, 0.3)
-    shake(f"#{s1}c", land, 14)
-    for i in range(4):
-        if i != M_PICK:
-            tween(land + 0.1, f"#{pre}{i}", 0.3, ease="power2.in", opacity=0.15)
-    TICKS.append((land, "land"))
-    # --- confirm: the chosen monster big in the middle
-    confirm_hollow(6.45, 8.45)
-    # --- round 2: weapons / supernatural items
-    s2, pre2, ip2, ipids = select_screen(8.3, 12.1, I_ORDER, I_PICK, 2, True)
-    tween(8.3, f"#{pre2}t", 0.3, ease="back.out(2)", frm={"opacity": 0, "x": -80}, opacity=1, x=0)
-    for i in range(4):
-        tween(8.35 + i * 0.08, f"#{pre2}{i}", 0.5, ease="power3.out", frm={"y": 1100}, y=0)
-    TICKS.append((8.35, "whoosh"))
-    tween(8.3, f"#{pre2}bk", 3.8, ease="sine.inOut", frm={"scale": 1.05, "svgOrigin": "540 1400"}, scale=1.0)
-    monster_life("hollow", pre2 + "H", 8.3, 12.1, seed=9)
-    for k, p in ipids:
-        item_life(k, p, 8.3, 12.1)
-    land2 = run_selection(pre2, ip2, 9.0, 11.85, I_PICK)
-    flash(land2, RED, 0.35, 0.3)
-    shake(f"#{s2}c", land2, 14)
-    for i in range(4):
-        if i != I_PICK:
-            tween(land2 + 0.1, f"#{pre2}{i}", 0.25, ease="power2.in", opacity=0.15)
-    TICKS.append((land2, "land"))
-    combo(12.0, STORY0 + 0.05)
-
-
-def confirm_hollow(t0, t1):
-    rays = "".join(f'<path d="M540,900 L{540 + 1600*math.cos(a):.0f},{900 + 1600*math.sin(a):.0f} L{540 + 1600*math.cos(a + 0.12):.0f},{900 + 1600*math.sin(a + 0.12):.0f}z" fill="{RED}" opacity=".07"/>'
-                   for a in [k * math.pi / 9 for k in range(18)])
-    inner = (f'<rect width="{W}" height="{H}" fill="#060508"/><circle cx="540" cy="900" r="950" fill="url(#redglow)" opacity=".55"/>'
-             f'<g id="cfr">{rays}</g>'
-             f'<g id="cfm"><g transform="translate(540,1530) scale(0.94)">{C.hollow("cfH")}</g></g>'
-             f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             f'<text id="cfn" x="480" y="228" font-size="100" fill="{RED}" stroke="#000" stroke-width="6" paint-order="stroke" opacity="0">THE HOLLOW</text>'
-             f'<text id="cfa" x="480" y="290" font-size="36" font-weight="800" fill="#fff" opacity="0">BEWEGT SICH NUR IM DUNKELN</text>'
-             f'<g id="cfs" opacity="0"><rect x="300" y="1290" width="480" height="104" rx="12" fill="none" stroke="{RED}" stroke-width="10" transform="rotate(-7 540 1342)"/>'
-             f'<text x="540" y="1370" font-size="74" fill="{RED}" transform="rotate(-7 540 1342)">GEWÄHLT</text></g></g>' + VIGN)
-    sid = scene(t0, t1, inner, cam=(1.0, 1.07), origin="50% 30%", bg="#060508")
-    tween(t0, "#cfm", 0.45, ease="back.out(1.6)", frm={"scale": 0.42, "x": 0, "y": -260, "opacity": 0.3, "svgOrigin": "540 1530"}, scale=1, y=0, opacity=1)
-    tween(t0, "#cfr", t1 - t0, ease="none", frm={"rotation": 0, "svgOrigin": "540 900"}, rotation=25)
-    tween(6.86, "#cfn", 0.25, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.8, "svgOrigin": "540 200"}, opacity=1, scale=1)
-    tween(7.2, "#cfa", 0.3, frm={"opacity": 0, "y": 20}, opacity=1, y=0)
-    tween(7.35, "#cfs", 0.2, ease="back.out(3)", frm={"opacity": 0, "scale": 2.2, "svgOrigin": "540 1342"}, opacity=1, scale=1)
-    shake(f"#{sid}c", 7.38, 18)
-    monster_life("hollow", "cfH", t0, t1, seed=4)
-    tween(6.9, "#cfH .glow", 0.3, ease="power2.out", frm={"opacity": 0.2, "scale": 1, "transformOrigin": "50% 50%"}, opacity=1, scale=1.35)
-    tween(7.9, f"#{sid}", 0.55, ease="power1.in", opacity=0)
-    TICKS.extend([(t0, "whoosh"), (6.86, "boom"), (7.38, "stamp")])
-
-
-def combo(t0, t1):
-    inner = (f'<rect width="{W}" height="{H}" fill="#060508"/><circle cx="700" cy="930" r="1000" fill="url(#redglow)" opacity=".5"/>'
-             f'<g id="cbm"><g transform="translate(300,1560) scale(0.82)">{C.hollow("cbH")}</g></g>'
-             f'<g id="cbl"><g transform="translate(720,960) scale(1.35)">{C.lantern("cbL")}</g></g>'
-             f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             f'<text id="cb1" x="540" y="200" font-size="84" fill="{RED}" stroke="#000" stroke-width="5" paint-order="stroke">THE HOLLOW</text>'
-             f'<text id="cb2" x="540" y="278" font-size="64" fill="#fff">+</text>'
-             f'<text id="cb3" x="540" y="360" font-size="72" fill="#ff6a3a" stroke="#000" stroke-width="5" paint-order="stroke">THE BLOOD LANTERN</text>'
-             f'<text id="cb4" x="740" y="1420" font-size="60" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">ÜBERLEBE</text>'
-             f'<text id="cb5" x="740" y="1490" font-size="60" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">DIE <tspan fill="{RED}">NACHT.</tspan></text></g>' + VIGN)
-    sid = scene(t0, t1, inner, cam=None, bg="#060508")
-    tween(t0, "#cbm", 0.4, ease="power3.out", frm={"x": -500, "opacity": 0}, x=0, opacity=1)
-    tween(t0 + 0.05, "#cbl", 0.45, ease="back.out(1.8)", frm={"y": 900, "scale": 0.4, "svgOrigin": "720 960"}, y=0, scale=1)
-    for k, n in enumerate(("cb1", "cb2", "cb3")):
-        tween(t0 + 0.1 + k * 0.14, f"#{n}", 0.22, ease="back.out(2.5)", frm={"opacity": 0, "scale": 1.7, "svgOrigin": "540 300"}, opacity=1, scale=1)
-    for k, n in enumerate(("cb4", "cb5")):
-        tween(t0 + 0.9 + k * 0.15, f"#{n}", 0.25, ease="back.out(2)", frm={"opacity": 0, "y": 30}, opacity=1, y=0)
-    monster_life("hollow", "cbH", t0, t1, seed=12)
-    lantern_life("cbL", t0, t1, swing=6)
-    # zoom into the lantern flame -> the story starts inside its red light
-    tween(13.45, f"#{sid}", t1 - 13.45, ease="power3.in", scale=7, x=-180 * 7 + 180, y=-60 * 7 + 60, transformOrigin="50% 50%")
-    tween(13.45, "#cbl", 0.1, ease="none", opacity=1)
-    flash(t1 - 0.18, "#ff3a1a", 0.9, 0.5)
-    TICKS.extend([(t0, "whoosh"), (t0 + 0.1, "boom"), (13.45, "rise")])
 
 
 # ----------------------------------------------------------------- story scenes
@@ -690,7 +900,7 @@ def lantern_close(t0, t1, flame0, flame1, x=540, y=880, s=2.1, flick=None, out_a
 
 def hollow_at(x, y, s, extra=""):
     p = uid("H")
-    return p, f'<g transform="translate({x},{y}) scale({s})" {extra}>{C.hollow(p)}</g>'
+    return p, f'<g transform="translate({x},{y}) scale({s})" {extra}>{C.hollow(p, eyes=True)}</g>'
 
 
 def frozen(p, t0, t1):
@@ -769,7 +979,7 @@ def build_story():
     road = info["road"]
     hp, h = hero_at(330, road + 160, 0.8, "neutral")
     rl = f'<g id="rl4">{redpool(330, road - 120, 520)}</g>'
-    face = f'<g id="peek" opacity="0" transform="translate(880,{1080 + 30}) scale(0.16)">{C.hollow("pk")}</g>'
+    face = f'<g id="peek" opacity="0" transform="translate(880,{1080 + 30}) scale(0.16)">{C.hollow("pk", eyes=True)}</g>'
     inner = w.replace(f'<g id="{wp}mid">', f'<g id="{wp}mid">{face}') + rl + h + MOON + VIGN
     t0, t1 = S(18.7), S(20.32)
     scene(t0, t1, inner, cam=None)
@@ -1032,11 +1242,11 @@ def cta():
          '<text id="q2" x="540" y="410" font-size="66" fill="#fff" stroke="#000" stroke-width="4" paint-order="stroke">HÄTTE DIE BESTEN</text>'
          f'<text id="q3" x="540" y="500" font-size="78" fill="{RED}" stroke="#000" stroke-width="4" paint-order="stroke">ÜBERLEBENSCHANCEN?</text></g>']
     for i, k in enumerate(M_ORDER):
-        x = 140 + i * 210
-        s = {"hollow": 0.26, "wraith": 0.27, "puppet": 0.28, "watcher": 0.21}[k]
-        o.append(f'<g id="ctm{i}"><rect x="{x-92}" y="600" width="184" height="380" rx="14" fill="#101119" stroke="{C.MONSTERS[k]["accent"]}" stroke-width="4"/>'
-                 f'<g transform="translate({x},950) scale({s})">{C.monster(k, f"ct{k}")}</g>'
-                 f'<text x="{x}" y="1015" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="22" fill="{C.MONSTERS[k]["accent"]}">{C.MONSTERS[k]["name"].replace("THE ", "")}</text></g>')
+        x = 115 + i * 170
+        s = round(300 / max(C.MONSTERS[k]["height"], 1100), 4)
+        o.append(f'<g id="ctm{i}"><rect x="{x-80}" y="600" width="160" height="380" rx="14" fill="#1a1d29" stroke="{C.MONSTERS[k]["accent"]}" stroke-width="4"/>'
+                 f'<g transform="translate({x},955) scale({s})">{C.monster(k, f"ct{k}", **({"eyes": True} if k == "hollow" else {}))}</g>'
+                 f'<text x="{x}" y="1015" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{20 if len(C.MONSTERS[k]["name"]) < 12 else 17}" fill="{C.MONSTERS[k]["accent"]}">{C.MONSTERS[k]["name"].replace("THE ", "")}</text></g>')
     o.append(f'<text x="540" y="1090" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="64" fill="#fff">+</text>')
     for i, k in enumerate(I_ORDER):
         x = 140 + i * 210
@@ -1052,10 +1262,11 @@ def cta():
     tween(t0, f"#{oid}", 0.35, ease="power2.out", frm={"opacity": 0}, opacity=1)
     for k, n in enumerate(("q1", "q2", "q3")):
         tween(t0 + 0.1 + k * 0.12, f"#{n}", 0.25, ease="back.out(2.2)", frm={"opacity": 0, "scale": 1.5, "svgOrigin": "540 420"}, opacity=1, scale=1)
-    for i in range(4):
-        tween(t0 + 0.5 + i * 0.08, f"#ctm{i}", 0.3, ease="back.out(1.8)", frm={"opacity": 0, "y": 60}, opacity=1, y=0)
-        tween(t0 + 0.9 + i * 0.08, f"#cti{i}", 0.3, ease="back.out(1.8)", frm={"opacity": 0, "y": 60}, opacity=1, y=0)
+    for i in range(6):
+        tween(t0 + 0.5 + i * 0.06, f"#ctm{i}", 0.3, ease="back.out(1.8)", frm={"opacity": 0, "y": 60}, opacity=1, y=0)
         monster_life(M_ORDER[i], f"ct{M_ORDER[i]}", t0, TOTAL, seed=30 + i)
+    for i in range(4):
+        tween(t0 + 0.9 + i * 0.08, f"#cti{i}", 0.3, ease="back.out(1.8)", frm={"opacity": 0, "y": 60}, opacity=1, y=0)
         item_life(I_ORDER[i], f"cti{I_ORDER[i]}", t0, TOTAL, seed=40 + i)
     tween(t0 + 1.4, "#cta", 0.35, ease="back.out(2)", frm={"opacity": 0, "scale": 0.6, "svgOrigin": "540 1480"}, opacity=1, scale=1)
     loop(t0 + 1.8, TOTAL, "#ctar", 0.35, {"y": 0}, {"y": 14})
@@ -1063,7 +1274,7 @@ def cta():
     rng = random.Random(77)
     t, pm, pi = t0 + 2.0, None, None
     while t < TOTAL - 0.4:
-        m, it = rng.randrange(4), rng.randrange(4)
+        m, it = rng.randrange(6), rng.randrange(4)
         if pm is not None:
             at(t, f"#ctm{pm} rect", attr={"stroke-width": 4}); at(t, f"#cti{pi} rect", attr={"stroke-width": 4})
         at(t, f"#ctm{m} rect", attr={"stroke-width": 12}); at(t, f"#cti{it} rect", attr={"stroke-width": 12})

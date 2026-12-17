@@ -5,23 +5,26 @@ Gezeichnet sind sie **nur** in `videos/_serie/cast.py` (Monster, Gegenstände) u
 Neue Folgen importieren diese Dateien (`sys.path` auf `videos/_serie`) und zeichnen nie eigene Varianten.
 Modellblatt zum Nachschauen: `videos/_serie/modelsheet.png` (neu erzeugen mit `python3 videos/_serie/modelsheet.py`).
 
-Gemeinsamer Stil (alle gehören in ein Universum): dicke schwarze Kontur (`#0b0b0e`), flache Farbflächen mit genau einer
-Schattenfläche auf der rechten Seite, leuchtende Augen mit Lichthof (Klasse `glow`), einfache klare Formen.
+`[FB]` Gemeinsamer Stil (Nutzer-Vorgabe, 17.12.2026): **dünne schwarze Kontur** (`#0b0b0e`), **flache Farben ohne Schattenflächen**,
+einfache runde oder ungewöhnliche Kopfformen, minimale Gesichter, einfache Proportionen, ganzer Körper sichtbar, leicht animierbar,
+kein Realismus, kein 3D, keine Texturen. Leuchtende Augen mit Lichthof (Klasse `glow`).
 Proportionen nie pro Szene ändern, nur als Ganzes skalieren.
 
-## Die vier Monster
+## Die sechs Monster `[FB]` (Designs vom Nutzer, ersetzen Puppet und Watcher)
 
-| | THE HOLLOW | THE WRAITH | THE PUPPET | THE WATCHER |
-|---|---|---|---|---|
-| Silhouette | extrem groß und dünn (1330), Arme bis unter die Knie, glatter Eierkopf ohne Haare/Hut | Rauchkörper ohne Beine, schwebt, zwei verdrehte asymmetrische Hörner + Dornenkranz | menschengroße Marionette (Kopf bei ca. 880), Fäden zum Spielkreuz darüber | riesige gebückte Masse, sehr breit, schleifende Arme, kleiner Kopf, 6 schwebende Augen um ihn |
-| Palette | Anthrazit-Blau `#20253a`, Porzellan `#f1ede4`, Rot `#ff2a2a` | Violett-Schwarz `#1a1427`/`#2a2040`, Horn `#a8afc4`, Eisblau `#4fd8ff` | Anzug `#1a1820`, Porzellan `#f2eadc`, Fliege `#8a1218`, Rouge `#d96a78` | Bleich-Oliv `#cdd1ba`, Schatten `#a7ac93`, Gelb `#ffd23a` |
-| Gesicht (aus der Ferne erkennbar) | weißes Porzellan, schwarze Mandel-Augenhöhlen mit roten Glutpupillen, feiner Riss | schwarze Kapuzenleere mit zwei blau glühenden Schlitzaugen | gesprungenes Porzellan, ausgebrochenes Loch, zu breites gemaltes Lächeln, Kieferlinien | Augen zugenäht, Mund-Naht mit kleinen Zähnen (die Augen schweben frei) |
-| Bewegung | lautlos, langsam: kaum Atmen, Kopf neigt sich sehr langsam, Finger krümmen sich, Augen pulsieren. **Im Licht friert er komplett ein**, bewegt sich nur im Dunkeln (zwischen zwei Bildern steht er anders) | schwebt auf und ab, Rauchschichten verformen sich ständig gegeneinander, Schwaden peitschen, Augen flackern | ruckartig wie an Fäden: Kopf schnappt, Arme werden hochgerissen und fallen, Kiefer klappt, Beine baumeln, nie weich | sehr langsam, schweres Atmen; jedes der 6 Augen schwebt, blinzelt und schaut einzeln umher |
-| Fähigkeit (Auswahltext) | BEWEGT SICH NUR IM DUNKELN | WIRD ZU RAUCH. KEINE TÜR HÄLT IHN. | LÄCHELT IMMER. FOLGT DEINER STIMME. | SECHS AUGEN. SIEHT DICH ÜBERALL. |
-| Kurzwort | LAUTLOS | FORMLOS | AN FÄDEN | ALLSEHEND |
+| | THE HOLLOW | THE WHISPER | THE WRAITH | THE STRAWMAN | THE PALE GIRL | THE GRIN |
+|---|---|---|---|---|---|---|
+| Design (Nutzer) | sehr groß, extrem dünn, **komplett weißer Kopf ohne Gesicht**, schwarzer Anzug (weißes Hemd, schwarze Krawatte), lange dünne Arme, schwarze Hände mit langen Fingern | **schwebender blasser Kopf ohne Körper**, lange glatte schwarze Haare (Mittelscheitel, Strähnen hängen spitz nach unten), winzige rote Augen, rätselhaftes schiefes Lächeln | großer dünner **schwarzer** Humanoid, **riesiges geschwungenes Geweih** (Knochenfarbe), leuchtend blaue Augen, sehr lange Arme mit Krallen | dünne **Vogelscheuche**: alter brauner Strohhut, Sackkopf mit Zickzack-Naht-Mund, rot glühende Augen, schmales grünes Hemd mit Flicken, lange Arme, Stroh an Händen und Füßen | **Geistermädchen**: großer runder weißer Kopf, lange schwarze Haare mit Pony, kleine schwarze Punktaugen, schlichtes weißes Kleid, dünne blasse Arme und Beine | großer dünner **schwarzer Schatten**-Humanoid, **riesiges weißes unnatürliches Lächeln** mit Zähnen, winzige weiße Punktaugen, lange Arme und Beine |
+| Palette | Anzug `#262630`, Kopf `#f4f3ee`, Augen Rot `#ff2a2a` | Haut `#ece8de`, Haar `#0d0d12`, Rot | Körper `#1c1c25`, Geweih `#ddd3bb`, Blau `#4fd8ff` | Sack `#cdb689`, Hut `#7a5530`, Hemd `#4f5f42`, Stroh `#e2c565`, Rot | Kopf/Kleid `#f6f6f2`, Haar `#0d0d12` | Körper `#121219`, Zähne `#f6f6f2` |
+| Akzent (Name, Rahmen) | `#ff2a2a` | `#ff5fa2` | `#4fd8ff` | `#ffb02a` | `#a8d8ff` | `#f2f2f2` |
+| Bewegung | lautlos, langsam, Kopf neigt sich, Finger krümmen sich. **Ohne Gesicht** – rote Augen glühen nur auf, wenn er erwacht/jagt (`hollow(p, eyes=True)`). Im Licht friert er ein | schwebt auf und ab, Haare treiben wie unter Wasser, Kopf neigt sich, Augen pulsieren | steht still wie ein Jäger, Geweih-Kopf schwenkt langsam, Arme pendeln, Augen pulsieren | steif wie am Pfahl, Kopf schnappt ruckartig zur Seite, Arme baumeln, Hut wackelt | neigt den großen Kopf sehr weit, blinzelt langsam, wiegt sich wie ein wartendes Kind | Lächeln wird zu breit (pulsiert), Kopf zuckt, lange Glieder pendeln |
+| Fähigkeit (Auswahltext) | KEIN GESICHT. BEWEGT SICH NUR IM DUNKELN. | FLÜSTERT DEINEN NAMEN. DREH DICH NIE UM. | JAGT IM NEBEL. SIEHT DICH IM DUNKELN. | STEHT NIE DORT, WO DU IHN ZULETZT SAHST. | ZÄHLT BIS ZEHN. DANN SUCHT SIE DICH. | SEIN LÄCHELN IST DAS LETZTE, WAS DU SIEHST. |
+| Kurzwort | LAUTLOS | SCHWEBT | JÄGER | REGLOS | SPIELT | LÄCHELT |
 
-Code: `C.monster(kind, prefix)`, Drehpunkte `C.PIVOT[kind]`, Bewegung `monster_life()` in `videos/03_hollow_laterne/build.py`.
-Für Nahaufnahmen gibt es bisher `C.hollow_face()`. Weitere Gesichter (Puppet, Watcher, Wraith) beim ersten Einsatz in `cast.py` ergänzen, mit gleichen Farben und Merkmalen.
+Code: `C.monster(kind, prefix)`, Reihenfolge `C.ORDER`, Kuppel-/Auswahl-Reihenfolge `C.ORDER_SWIPE`, Drehpunkte `C.PIVOT[kind]`,
+Bewegung `monster_life()` in `videos/03_hollow_laterne/build.py`. Nahaufnahme bisher nur `C.hollow_face()` (weißer Kopf ohne Gesicht, rote Augen + Risse).
+Weitere Nahaufnahmen beim ersten Einsatz in `cast.py` ergänzen, gleiche Farben und Merkmale.
+Hinweis: THE HOLLOW erinnert an bekannte „Slender“-Creepypasta-Figuren; Name, Krawatte und rote Augen bleiben eigen, keine Tentakel, kein „Slender“-Name.
 
 ## Die vier übernatürlichen Gegenstände („Waffen“)
 
@@ -44,7 +47,7 @@ Trägt den gewählten Gegenstand in der rechten Hand (`hold=`; Laterne in Skala 
 
 Jede Geschichte = **Regel des Monsters × Mechanik des Gegenstands**. Daraus entstehen Spannung, Wendepunkt und Pointe.
 Der Gegenstand ist das ganze Video sichtbar (in der Hand, als HUD-Zähler) und verbraucht sich. Die Pointe bricht genau die Sicherheit,
-die der Gegenstand versprochen hat. Ideen für die 16 Kombinationen (Folge 03 erledigt):
+die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 erledigt):
 
 | Monster + Gegenstand | Mechanik / Pointe |
 |---|---|
@@ -56,24 +59,32 @@ die der Gegenstand versprochen hat. Ideen für die 16 Kombinationen (Folge 03 er
 | Wraith + Spiegel | Nur im Spiegel hat er eine feste Form. Nur dann hält ihn eine Tür auf. |
 | Wraith + Uhr | Im Zeitstopp gefriert der Rauch zu einer Wand, durch die du gehen musst. |
 | Wraith + Maske | Mit der Maske kannst du in seinem Rauch atmen, bis sie zu glühen aufhört. |
-| Puppet + Laterne | Das Licht zeigt die Fäden. Einer führt nicht zu ihm, sondern zu dir. |
-| Puppet + Spiegel | Im Spiegel hängst du an Fäden. |
-| Puppet + Uhr | Er bewegt sich nur, wenn die Uhr tickt. Du musst sie anhalten, dreimal. |
-| Puppet + Maske | Mit der Maske hält er dich für eine Puppe und nimmt dich mit. |
-| Watcher + Laterne | Licht zieht die Augen an. Löschst du es, siehst du sie nicht mehr kommen. |
-| Watcher + Spiegel | Seine Augen sehen keine Spiegelbilder: du gehst rückwärts, nur mit dem Spiegel. |
-| Watcher + Uhr | Im Zeitstopp bewegen sich nur noch seine Augen. |
-| Watcher + Maske | Die Maske versteckt dich, nur eines seiner Augen findet immer die Augenlöcher der Maske. |
+| Whisper + Laterne | Im Licht flüstert sie nicht – aber die Flamme flackert jedes Mal, wenn sie deinen Namen sagt. |
+| Whisper + Spiegel | Der Spiegel zeigt, was hinter dir ist, ohne dass du dich umdrehst. Bis sie im Spiegel vor dir ist. |
+| Whisper + Uhr | Im Zeitstopp hörst du endlich, was sie flüstert. |
+| Whisper + Maske | Die Maske macht dich unsichtbar, aber nicht stumm: sie hört dich atmen. |
+| Strawman + Laterne | Im Licht steht er immer still auf dem Feld. Jedes Mal ein Feld näher. |
+| Strawman + Spiegel | Im Spiegel ist sein Pfahl leer. |
+| Strawman + Uhr | Jeder Zeitstopp: er ist schon woanders. |
+| Strawman + Maske | Mit der Maske hält er dich für eine Vogelscheuche – und stellt sich neben dich. |
+| Pale Girl + Laterne | Versteckspiel: die Laterne verrät dein Versteck. |
+| Pale Girl + Spiegel | Sie zählt nur, solange du sie im Spiegel ansiehst. |
+| Pale Girl + Uhr | Sie zählt bis zehn, die Uhr hält bei neun an. Dreimal. |
+| Pale Girl + Maske | Sie findet dich nicht. Sie findet die Maske. |
+| Grin + Laterne | Im Licht ist er nur ein Schatten. Nur das Lächeln bleibt, wenn die Flamme ausgeht. |
+| Grin + Spiegel | Im Spiegel lächelst du auch. |
+| Grin + Uhr | Im Zeitstopp ist nur sein Lächeln nicht eingefroren. |
+| Grin + Maske | Unter der Maske beginnst du zu lächeln. |
 
 ## Fester Ablauf jeder Folge (55–70 s)
 
 | Zeit | Teil |
 |---|---|
-| 0–2 s | Hook: „DU HAST 10 SEKUNDEN.“ + „WÄHLE DEIN MONSTER UND SEINE WAFFE.“ (Stimme sagt es), Herzschlag, Bass-Hits, Monster-Silhouetten im Dunkeln |
-| 2–12 s | sichtbarer 10-Sekunden-Countdown (Ring oben rechts, Piepen, letzte 3 rot) |
-| 1,9–6,5 s | **Runde 1: Monster**: 4 Karten in einer Reihe, Name + Kurzwort, großes Infofeld mit Fähigkeit; roter Rahmen + Lichtschein springt wie ein Glücksrad (Tick-Sound), bremst, landet; die anderen dunkeln ab |
-| 6,5–8,4 s | **Bestätigung**: dunkel, gewähltes Monster groß in der Mitte, rote Strahlen, Name knallt rein (Stimme sagt ihn), Stempel „GEWÄHLT“ |
-| 8,3–12 s | **Runde 2: Waffe**: eigene Szene, Kartenreihe fährt von unten rein, gewähltes Monster bleibt groß und blass im Hintergrund, gleiche Highlight-Mechanik |
-| 12–14 s | **Kombination**: Monster + Gegenstand zusammen, „ÜBERLEBE DIE NACHT.“, Kamera fährt in den Gegenstand → Geschichte |
-| ca. 14–60 s | Geschichte mit HUD oben: links Kombination, rechts Zähler des Gegenstands |
-| letzte 5–6 s | CTA: Frage „WELCHE KOMBINATION HÄTTE DIE BESTEN ÜBERLEBENSCHANCEN?“, alle 4 Monster + 4 Gegenstände, Kasten „SCHREIB DEINE MONSTER-WAFFEN-KOMBI IN DIE KOMMENTARE“, Stimme fragt natürlich nach |
+| 0–7,3 s | `[FB]` **Intro „EIN MONSTER BRICHT AUS.“**: Glaskuppel-Halle, Swipe durch 3 Kuppeln (je ca. 0,6 s Halt), beim 4. Swipe unerwartet Riss → Swipe zurückgerissen, Licht flackert, Kopf dreht sich, Augen glühen, Zoom, Kuppel zerspringt, Rauch, „AUSGEBROCHEN“ |
+| 7,4–17,4 s | „Du hast zehn Sekunden. Wähle dein Monster.“ + sichtbarer 10-Sekunden-Countdown (Ring oben rechts, letzte 3 rot) über beide Runden |
+| 7,3–10,8 s | **Runde 1: Monster**: 6 Glaskuppeln im 3×2-Raster (ausgebrochene Kuppel zerbrochen), Name + Kurzwort, großes Infofeld mit Fähigkeit; roter Rahmen + Lichtschein springt wie ein Glücksrad (Tick-Sound), bremst, landet; die anderen dunkeln ab |
+| 10,7–12,6 s | **Bestätigung**: dunkel, gewähltes Monster groß in der Mitte, rote Strahlen, Name knallt rein (Stimme sagt ihn), Stempel „GEWÄHLT“ |
+| 12,4–15,7 s | **Runde 2: Waffe**: eigene Szene, Kartenreihe fährt von unten rein, gewähltes Monster bleibt groß und blass im Hintergrund, gleiche Highlight-Mechanik |
+| 15,6–17,7 s | **Kombination**: Monster + Gegenstand zusammen, „ÜBERLEBE DIE NACHT.“, Kamera fährt in den Gegenstand → Geschichte |
+| ca. 17,7–64 s | Geschichte mit HUD oben: links Kombination, rechts Zähler des Gegenstands |
+| letzte 5–6 s | CTA: Frage „WELCHE KOMBINATION HÄTTE DIE BESTEN ÜBERLEBENSCHANCEN?“, alle 6 Monster + 4 Gegenstände, Kasten „SCHREIB DEINE MONSTER-WAFFEN-KOMBI IN DIE KOMMENTARE“, Stimme fragt natürlich nach |
