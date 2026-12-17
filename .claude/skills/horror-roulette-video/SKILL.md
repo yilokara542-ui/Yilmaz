@@ -55,7 +55,7 @@ Festgelegt mit Video 02: Serientitel `[FB]` deutsch **„GRUSEL ZIEHUNG“** (we
 
 `[FB]` **Intro-Animation (Pflicht-Ablauf, 8 s):** Hallenlichter klacken nacheinander an (0–0,5 s) → Titel knallt mit Wackler rein → LED-Anzeige oben zeigt live den Namen unter dem Zeiger → Glücksrad mit horizontaler Bewegungsunschärfe, Zeiger tickt bei jeder Zelle, rote Rundumleuchten drehen sich, Kreaturen atmen/wippen, Augen pulsieren → grüner Blitz + „NUR EIN TRAUM?“ beim Fast-Stopp auf LEER → roter Glitch, Rad rutscht eine Zelle weiter → Boom: Weißblitz, Spot, Kamerawackler, Kreatur springt nach vorn, Name knallt mit Wackler rein.
 
-`[FB]` **Spielfigur realistischer:** halbrealistischer 2D-Stil mit menschlichen Proportionen (Kiefer, Ohren, Nase, Lippen, Augen mit brauner Iris, Pupille und Glanzlicht, dicke Brauen, Hautschattierung), volle dunkelbraune Haare. Kleidung: grauer Hoodie unter dunkeloliv Bomberjacke, Jeans, weiße Sneaker. Kein Rot an der Figur (Rot ist für Gefahr reserviert). Vorgaben in `videos/02_kuchisake/art.py` (`hero_closeup`, `hero_body`, `hero_back`).
+`[FB]` **Spielfigur schlicht wie im Genre (ersetzt die halbrealistische Figur):** runder weißer Kopf mit leichter bläulicher Schattierung, dicke schwarze Kontur, schwarze Punkt-/Ovalaugen, kleine Brauen-Striche, Strichmund, Schweißtropfen bei Angst, Hals und Beine als schwarze Striche, schwarze Kugelhände. Kleidung eigen und unauffällig: schlichter schiefergrauer Hoodie (Kapuze liegt auf den Schultern, Kordeln, Bauchtasche) und kurze dunkle Haare als flache Kappe. Kein Pyjama, keine Mütze (so sieht die Figur des Referenz-Accounts aus), keine kräftigen Farben, kein Rot. Der Fokus liegt auf den Monstern, die Figur bleibt schlicht. Code: `art.py` (`hero_closeup`, `hero_body`, `hero_back`).
 
 Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **Nicht** den Namen „Nightmare Roulette“, die Figur oder das Layout des Referenz-Accounts 1:1 übernehmen, sonst drohen Reupload-/Originalitätsprobleme und keine Rewards. Struktur übernehmen, Look eigen.
 
@@ -145,7 +145,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Eigener Serientitel und eigene Figur, nichts 1:1 vom Referenz-Account
 - [ ] Roulette-Figuren nur gemeinfrei, Folklore oder eigener Archetyp, keine geschützte Film-/Spielfigur `[FB]`
 - [ ] Intro-Animation nach Pflicht-Ablauf (Lichter, Titel-Slam, LED-Anzeige, Unschärfe, Fast-Stopp, Glitch, Boom) `[FB]`
-- [ ] Spielfigur halbrealistisch, Bomberjacke + grauer Hoodie `[FB]`
+- [ ] Spielfigur schlicht (runder weißer Kopf, Punktaugen, Strichbeine), grauer Hoodie, nichts lenkt von den Monstern ab `[FB]`
 - [ ] Jedes Monster mit gruseligem Namen, Kopf/Teile bewegen sich (Zucken, Atmen, Extra-Teil) `[FB]`
 - [ ] Untertitel-Snapshot gegen Wort-Zeitstempel geprüft: Wort erscheint beim Sprechen, keine Regie-Tags `[FB]`
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
@@ -154,6 +154,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 Neueste Einträge oben. Format: `- JJJJ-MM-TT – Feedback: "…" → Regel geändert: Abschnitt X, …`
 
+- 2026-12-17 – Feedback zu Video 02 v3 (mit Referenzbild der schlichten Genre-Figur): "Mache den Charakter so aber änder die Kleidung, sodass der Fokus auf den Monster liegt und der Charakter schlicht gehalten ist" → Regel geändert: Abschnitt 2 (Spielfigur schlicht im Genre-Stil, eigene unauffällige Kleidung: grauer Hoodie statt Pyjama/Mütze), Checkliste. Ersetzt die Regel „Spielfigur realistischer“.
 - 2026-12-17 – Feedback zu Video 02 v2: "Gebe jeden Monster einen gruseligeren Namen und animieren ihn auch gruseliger. Passe die Untertitel auf die Stimme an. Mache Monster besser und realistischer animiert" → Regel geändert: Abschnitt 2 (gruselige Namen, Animationsregeln für Monster), Abschnitt 4 (Wort-genaue Untertitel, keine Regie-Tags), 8b (Fehlerursache), Checkliste. Ursache der Asynchronität: deutsche Wortzeiten wurden fälschlich durch die Englisch→Deutsch-Umrechnung geschickt.
 - 2026-12-17 – Feedback zu Video 02: "Benutze Charakter aus Horror Filme und spielen, wie Granny, pennywise, the nun … Mache den Anfang wo der Monster ausgewählt wird besser animiert … ändere den Charakter und mache ihn realistischer und ändere die Kleidung" → Regel geändert: Abschnitt 2 (Horror-Figuren, aber nur gemeinfrei/Folklore/eigene Archetypen, keine geschützten Figuren; Pflicht-Ablauf der Intro-Animation; realistische Spielfigur mit neuer Kleidung). Video 02 v2 gerendert.
 - 2026-12-17 – Feedback zu Video 02: "Mache den Anfang mit den Monstern länger und ändere das Video komplett auf Deutsch" → Regel geändert: Abschnitt 1 (Aufteilung 8 s Intro, Sprache Deutsch), Abschnitt 2 (Ablauf verlängertes Intro, deutscher Serientitel), 8b (deutsche Stimme), Checkliste.
