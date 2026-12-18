@@ -126,3 +126,55 @@ Feedback: Der Nutzer hat den kompletten Auftrag noch einmal eingefügt. Auf Rüc
 | kammern_e01_FAILED_DE.mp4 | 102,57 s | 1080×1920, 30 fps, H.264 + AAC | −15,5 / −1,1 dB | 0 |
 
 `hyperframes check`: bestanden. Geprüfte Bilder: Gang-Einfahrt, K-01, K-04, K-09 (Puppen-Gag), K-15, K-20, Leitstand, Auswahl auf der Wand, K-11-Enthüllung, Wald, Funk, Enden.
+
+## v3 (18.12.2026): Schnelle Monsterauswahl
+
+Feedback: „WICHTIGE ÄNDERUNG – SCHNELLE MONSTERAUSWAHL“. Die Kreaturen sollen nicht mehr einzeln vorgestellt und gezählt werden. Gewünscht ist eine schnelle Kamerafahrt über alle 20 Kammern, ein plötzlicher Stopp auf einer zufälligen Kammer, Alarm, Ausbruch und Nahaufnahme.
+
+**Der Kammergang aus v2 ist entfernt**, ebenso die 17 gesprochenen Namen und die Dateien `vo_names*.mp3` und `names_f.json`.
+
+**Ablauf jetzt (Filmzeit):**
+- **0–4,5 s:** Die ganze Wand mit 20 Kammern ist ab dem ersten Bild zu sehen. Die Lichter gehen Reihe für Reihe an, der Hook wird gesprochen. Die Uhr springt bei „Zufällig“ von 03:16 auf 03:17 (rot).
+- **4,5–9,6 s:** Der gelbe Rahmen fährt die ganze Wand ab. Er springt alle 0,15 s eine Kammer weiter, mit einem Tick bei jedem Sprung. Die Kamera folgt, die übrigen Kammern sind abgedunkelt. Danach kommt ein zweiter Lauf, der immer langsamer wird (Faktor 1,16 pro Schritt). Er zögert kurz auf der Kammer davor und springt dann plötzlich auf K-11.
+- **9,6–10,2 s:** Der Rahmen wird rot, ein Spot geht an und alle anderen Kammern werden fast schwarz. Dazu kommen Blitz, Wackeln und Sting.
+- **10,2–12,7 s:**
+  - Die Kamera fährt in K-11, der Hirsch dreht den Kopf.
+  - Es erscheint „WARNUNG · KAMMER K-11 · EINDÄMMUNG VERLETZT“, mit Rotlicht, Rundumleuchten und Alarm.
+  - Der Hirsch stößt dreimal gegen das Glas, die Risse werden größer.
+- **12,7 s:** Das Glas springt (Splitter, Blitz).
+- **12,7–18,9 s:**
+  - Der Hirsch tritt in vier Schritten heraus, größer (Skalierung 1,3).
+  - Der Name „THE HOLLOW DEER“ erscheint.
+  - Bei „Schädel“ folgt die Nahaufnahme des Kopfes (Kamera 1,8×).
+  - Danach erscheinen Fähigkeit und Schwäche, und er macht noch einen Schritt näher.
+- Ab 18,9 s geht die Folge unverändert weiter (Funkgerät, Wald, Entscheidung, beide Enden).
+
+**Technik:**
+- Die Opening-Szenen sind in Filmzeit gebaut (`with raw()`). Der Rest wird über `TM()` mit ANCH `(29,70 → 18,90)` um −10,8 s verschoben.
+- Die Sprechstücke kommen aus dem vorhandenen Take und werden neu angeordnet (`VO_R`). Es gab keine neue Generierung.
+- Der Weg des Rahmens ist eine Schlangenlinie über alle 20 Zellen. Er endet immer auf der gespeicherten Ziehung (`draw20`, K-11). So wirkt die Auswahl zufällig, und das Ergebnis passt zur erzählten Geschichte.
+- **Gefundene Fehler:**
+  - Die Wandbeschriftung überlappte die HUD-Uhr. Sie ist jetzt rechtsbündig.
+  - Der Kopf des Hirsches wurde beim Heraustreten von der Glasform abgeschnitten. Jetzt übernimmt eine Kopie außerhalb des Beschnitts.
+  - Die Vergrößerung lag zuerst auf der inneren Gruppe in Zeichnungs-Koordinaten und wirkte deshalb nicht. Sie liegt jetzt auf der Hülle `RV3ox` in Bildkoordinaten.
+
+**Ehrlich:**
+- Die Sprechertexte sind dieselbe Aufnahme in neuer Reihenfolge. Die Zeile „Zwanzig Kammern“ steht deshalb im Hook.
+- Die Länge ist 75,3 s (SUCCESS) und 69,9 s (FAILED). Damit liegt SUCCESS 5 s über der Regel von 55–70 s, weil Geschichte und Ende unverändert bleiben sollten.
+- Nach dem Heraustreten verdecken die Beine des Hirsches teilweise das Kammerschild.
+
+| Datei | Länge | Bild | Lautheit (mittel / Spitze) | Stille > 0,8 s |
+|---|---|---|---|---|
+| kammern_e01_SUCCESS_DE.mp4 | 75,30 s | 1080×1920, 30 fps, H.264 + AAC | −17,0 / −2,1 dB | 0 |
+| kammern_e01_FAILED_DE.mp4 | 69,93 s | 1080×1920, 30 fps, H.264 + AAC | −17,2 / −2,1 dB | 0 |
+
+`hyperframes check`: bestanden (0 Fehler, 0 Warnungen). Aus dem fertigen MP4 geprüfte Bilder:
+- 0,5 s Wand
+- 6 s Scroll
+- 9,8 s Stopp auf K-11
+- 12 s Alarm mit Rissen
+- 13,6 s Heraustreten
+- 15,5 s Nahaufnahme
+- 30 s Wald
+- 74 s Ende
+- FAILED bei 68 s
