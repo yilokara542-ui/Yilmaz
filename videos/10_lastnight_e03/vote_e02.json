@@ -1,0 +1,8 @@
+{
+ "episode": 2,
+ "question": "GEHST DU IN DIE TANKSTELLE ODER ZURÜCK AUF DIE STRASSE?",
+ "result": "A",
+ "method": "secrets.SystemRandom",
+ "drawn_at": "2026-12-18T06:11:17+00:00",
+ "note": "Kommentar-Ergebnis von Folge 2 lag nicht vor; per Zufall gezogen, ehrlich markiert."
+}

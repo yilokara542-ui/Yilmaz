@@ -169,6 +169,25 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 
 ## `[FB]` THE LAST NIGHT – Survival-Universum (ab Folge 1 v2, Video 05; ersetzt Nummerierung und Gegenstände des Abschnitts darunter)
 
+### `[FB]` Folge 3 „DIE SPUR“: Großkuppel-Halle + Begegnung im großen Raum (18.12.2026, hat Vorrang vor Labor v4)
+- **Halle:**
+  - Zwei Reihen GROSSER Glaskuppeln (Sockel mit Nummer und Farblicht), Nebel am Boden, Laufstege, Kabel.
+  - Die Kamera fährt seitlich; im Bild sind immer 2–3 Kuppeln, jede Kreatur ist groß und bewegt sich.
+  - Auswahl: Ein Suchscheinwerfer springt von Kuppel zu Kuppel, die Kamera reißt hinterher, Beinahe-Stopp, Stopp.
+- **Grund der Wahl:** Ein Fetzen der roten Jacke „005“ (Folge 2) hängt in Kuppel 008. Die Asthunde kennen den Geruch des Outcast.
+- **THE BRANCH HOUNDS (008), erste Zeichnung:**
+  - drei Hunde aus verflochtenen schwarzen Ästen, drei Beine, keine Augen, Moos an der Schnauze
+  - der Anführer trägt ein rostiges Halsband mit Marke
+  - Größe: bis zur Brust des Outcast
+  - Bewegung: Dreibein-Galopp, ruckartiges Schnüffeln
+- **Besonderheit im Bild:** Mit der UV-Lampe sichtbare Pfotenabdrücke zeigen, wo die Hunde gleich sein werden. Das ist die Kernregel der Folge.
+- **UV-LAMPE (ITM-018):** zeigt Unsichtbares, leuchtet aber kaum. Die Grenze wird gesagt.
+- **Entscheidung:**
+  - A: Waschanlage (nah, aber Spuren davor + Jaulen = Lockruf) → FAILED
+  - B: See (weit, keine Spuren, Wasser löscht die Spur) → SUCCESS
+  - Cliffhanger: UV-Pfeil mit „005“ am Bootshaus. Nächste Frage (`NEXT_QUESTION[3]`): Bootshaus oder Ufer.
+- **Vergangenheit (Hinweis 3):** CCTV-Standbild der Tankstelle, 10 Jahre alt, Kind mit roter Kapuze und Kerbe.
+
 ### `[FB]` Labor v4: farbige Kammern + Monitor-Scanner + Item-Tresor (ab Folge 2 v4, 18.12.2026, hat Vorrang vor dem Kuppel-Labor darunter)
 
 Baustein `videos/_serie/scanlab.py`, Vorlage `videos/09_lastnight_e02_v4/build.py`.

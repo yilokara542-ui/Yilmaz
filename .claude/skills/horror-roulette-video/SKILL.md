@@ -95,6 +95,41 @@ Vorlage: `videos/06_lastnight_e02/` (Folge 2, neueste; Start am Abstimmungs-Ort)
   - dunkle ausdrucksstarke Augen, getragene Kleidung
   - Körpersprache angespannt (Schultern hoch)
   - Rote Kapuze, 2D-Stil und Silhouette bleiben.
+- `[FB]` **MASTER FEEDBACK „KOMPLETTE ÜBERARBEITUNG“ (18.12.2026, ab Folge 3, hat Vorrang vor OVERHAUL v4 und allem darunter).** Vorlage: `videos/10_lastnight_e03/` (zuerst `DREHBUCH.md`, dann Produktion).
+  - **Zuerst Drehbuch, dann Bild:** Vor jeder Produktion ein komplett neues `DREHBUCH.md` mit diesen Teilen:
+    - Hook-Varianten und Begründung der Wahl
+    - vollständiger Sprechertext
+    - Szenenfolge mit Animation, Kamera, SFX, Text im Bild und Übergang
+    - beide Enden und die Entscheidung
+    - Vergleich mit dem alten Video
+
+    Die Bilder folgen dem Skript, nie umgekehrt.
+  - **Hook:**
+    - erklärt in einem Satz die REGEL der Serie („Jede Nacht öffnet dieses Labor genau eine Kammer.“), keine Oberfläche
+    - zeigt in unter 2 s viele Kreaturen
+    - endet mit Bedrohung („Wen es jagt, steht schon fest. Dich.“)
+  - **Monster in GROSSEN Glaskuppeln:** max. 2–3 Kuppeln pro Bild, jede Kreatur bildfüllend, eigenes Licht und eigene Bewegung. Mindestens 10 Kreaturen werden in der Galerie sichtbar. Kachel-/Monitor-Übersichten sind nur Ergänzung.
+  - **Auswahl als Ereignis:**
+    - Licht springt durch die Halle, die Kamera reißt hinterher (Whip-Pans), wird langsamer, Fehlstopp, dann Stopp
+    - Ton: Tick, Puls, Stille vor dem Stopp
+    - Die Wahl muss einen erzählten GRUND bekommen (z. B. Jackenfetzen in der Kuppel = sie kennen deinen Geruch).
+  - **Ausbruch in einer durchgehenden Einstellung:**
+    - Ablauf: bemerkt die Wahl → Bewegung ändert sich → Strom fällt aus → Warnlicht → Glas bricht → verlässt die Kuppel SICHTBAR und läuft aus dem Bild
+    - Kein Teleport. Der nächste Schnitt ist ein Bewegungsübergang.
+  - **Erste Begegnung nach „Du hast keine Chance“:**
+    - großer Raum, Held allein → Geräusch → Kamera dreht langsam → Monster am anderen Ende, VOLL sichtbar, mit Abstand → Reaktion des Helden in Nahaufnahme
+    - Größen nach Datenbank und Entfernung korrekt (Größenvergleich zum Outcast). Ein Monster ist nie Deko neben dem Helden.
+  - **Gegenstand in der Geschichte:**
+    - Er liegt an einem logischen Ort (z. B. Notfallkiste des Labors); die Zufallsauswahl findet dort statt.
+    - Enthüllung: Silhouette → Licht → Name → Fähigkeit → GRENZE, gesagt und gezeigt.
+    - Danach ist er eine Mechanik der Handlung, kein Inventar-Eintrag.
+  - **Skript:**
+    - kurze natürliche Sätze, eine neue Information pro Satz
+    - keine wiederholten Drohsätze, nie vorlesen, was im Bild steht
+    - Die Entscheidung muss mit einer vorher gezeigten Regel FAIR lösbar sein.
+  - **Orte:** Jeder Ortswechsel braucht einen erzählten Grund (warum hin, was entdeckt, warum weiter).
+  - **Retention:** keine Infoscreens über 2 s ohne Bewegung; alle 3–5 s eine neue Information.
+  - **Länge:** 65–80 s erlaubt, wenn jede Szene Neues bringt (ersetzt die 55–70-s-Grenze für THE LAST NIGHT).
 - `[FB]` **OVERHAUL v4 (18.12.2026, hat Vorrang vor allen Labor-, Auswahl- und Figuren-Regeln darunter).** Vorlage: `videos/09_lastnight_e02_v4/`, Baustein `_serie/scanlab.py`, Details in `serie-bibel.md`.
   - **Figur = Outcast Design v3 (minimalistisch):**
     - runder blassgrauer Kopf, dicke schwarze Kontur, schwarze Ovalaugen mit Glanzpunkt
@@ -422,6 +457,20 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-18 – Auftrag „MASTER FEEDBACK – KOMPLETTE ÜBERARBEITUNG DES HORROR-SURVIVAL-VIDEOS“ + „Erstelle mir erst das neue Drehbuch. Mache danach ein komplett neues Video mit einem neuen Zufall-Monster.“ Kritik:
+  - Hook unklar
+  - Monster zu klein und zu wenige sichtbar → große Glaskuppeln
+  - Auswahl ohne Spannung und ohne Grund
+  - Ausbruch unlogisch
+  - Szene nach „keine Chance“: winziges Monster neben dem Held → großer Raum, Monster am anderen Ende
+  - Skript neu, keine Wiederholungen
+  - Items in die Geschichte mit Grenzen
+  - Orte logisch verbinden
+  - Held minimalistisch, Monster mehr Aufmerksamkeit
+  - Animation, Kamera und Ton besser
+  - Retention, klare Entscheidung
+
+  → Regel geändert: Abschnitt 2 (neuer Block „MASTER FEEDBACK KOMPLETTE ÜBERARBEITUNG“ mit Vorrang), `serie-bibel.md` (Abschnitt Folge 3 / Großkuppel-Halle). Zuerst `videos/10_lastnight_e03/DREHBUCH.md` geschrieben. Folge 3 per echtem Zufall: 008 BRANCH HOUNDS + UV-LAMPE; Startort Tankstelle (Abstimmung von Folge 2 per Zufall ersetzt, `VOTES[2]`).
 - 2026-12-18 – Zwei Aufträge.
 
   **„MASTER PROMPT – KOMPLETTES CHARAKTERDESIGN“:**
