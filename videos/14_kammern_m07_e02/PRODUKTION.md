@@ -62,11 +62,11 @@ Auftrag (18.12.2026): „Mache mir teil 2 der Serie“.
 
 | Prüfung | SUCCESS (leise) | FAILED (rennen) |
 |---|---|---|
-| Länge | 69,90 s | 63,27 s |
+| Länge | 69,30 s (v1: 69,90) | 61,67 s (v1: 63,27) |
 | Bild | 1080×1920, 30 fps | 1080×1920, 30 fps |
-| Lautheit (Mittel/Spitze) | −17,0 / −1,9 dB | −17,1 / −1,9 dB |
+| Lautheit (Mittel/Spitze) | −17,9 / −2,6 dB | −17,9 / −2,6 dB |
 | Stille > 0,8 s (−45 dB) | 0 | 0 |
 | `hyperframes check` | bestanden | bestanden |
 
-Am fertigen MP4 angesehen: Kammerwand mit leerer K-07, Ausbruch K-08, Kiste, Vision, Zettel (Text erscheint Wort für Wort), Entscheidung mit Countdown, Barfuß-Gang, Fühler am Gesicht, Puppe mit Tafel, Renn-Ende mit Ringen und Ausbruch, FAILED-Karte, Abstimmung.
+v2 am fertigen MP4 angesehen: Stempel FOLGE 2 (0–3,5 s groß, danach oben rechts, über Monster- und Kugelkarte ausgeblendet), Pause nach „noch zu.“ kurz, Laughing Man in der Kugel, Endkarte „KAMMER 1 IST OFFEN.“ lesbar. v1: Kammerwand mit leerer K-07, Ausbruch K-08, Kiste, Vision, Zettel (Text erscheint Wort für Wort), Entscheidung mit Countdown, Barfuß-Gang, Fühler am Gesicht, Puppe mit Tafel, Renn-Ende mit Ringen und Ausbruch, FAILED-Karte, Abstimmung.
 Kleiner Rest: In der Zettel-Szene liegen die Untertitel knapp über den Schuhen; die Schuhe bleiben erkennbar.
