@@ -58,3 +58,11 @@ Ende A ab 101,6 s: Waschanlage, das Jaulen hört auf, von oben schließt sich ei
 - Probebilder aller Szenen beider Enden angesehen (siehe oben).
 - MP4-Prüfung (Länge, Lautheit, Stille): siehe Abschnitt QA unten.
 - Tests in `_serie/lastnight`: alle grün. Monster Memory mit `memory.py --record` für Folge 3 gespeichert.
+
+## QA der fertigen MP4s (ffprobe/ffmpeg)
+| Datei | Länge | Bild | Lautheit Mittel / Spitze | Stille > 0,8 s |
+|---|---|---|---|---|
+| SUCCESS | 128,0 s | 1080×1920, 30 fps, H.264 + AAC | −16,0 dB / −1,4 dB | keine |
+| FAILED | 119,6 s | 1080×1920, 30 fps, H.264 + AAC | −15,5 dB / −1,0 dB | keine |
+
+Einzelbilder aus beiden MP4s angesehen (Hook, Auswahl, Ausbruch, Tankstelle, UV-Lampe, Spuren, Entscheidung, Enden): Sie entsprechen den Probebildern. Lautheit liegt 3 dB unter dem Skill-Ziel (−11 bis −13 dB). Das ist bewusst so, damit die Spitzen nicht übersteuern; bei Bedarf in TikTok um +3 dB anheben.

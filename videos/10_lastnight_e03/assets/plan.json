@@ -4,12 +4,12 @@
   "monster": "hounds",
   "item": "uv_lamp",
   "decisions": {
-   "e3_lure": "A"
+   "e3_lure": "B"
   }
  },
- "ending": "FAILED",
- "reason": "Du bist dem Köder gefolgt: du suchst den hund.",
- "total": 119.6,
+ "ending": "SUCCESS",
+ "reason": "Schwäche von THE BRANCH HOUNDS entdeckt und am Ort genutzt: Du schwimmst über die Bucht; die Spur reißt ab, das Rudel verliert dich.",
+ "total": 128.0,
  "beats": [
   {
    "id": "hook",
@@ -135,41 +135,79 @@
    ]
   },
   {
-   "id": "follow_lure",
+   "id": "see_through_lure",
    "phase": "SURVIVAL",
    "loc": "gas",
-   "consequence": "DU SUCHST DEN HUND.",
    "t": [
     101.6,
-    108.075
+    102.4
    ]
   },
   {
-   "id": "caught",
-   "phase": "SURVIVAL",
+   "id": "hunt",
+   "phase": "HUNT",
    "loc": "gas",
+   "item_use": "UV-LAMPE im Einsatz auf der Flucht (info)",
    "t": [
-    108.075,
-    110.906
+    102.4,
+    105.882
+   ]
+  },
+  {
+   "id": "travel",
+   "phase": "HUNT",
+   "loc": "tower",
+   "t": [
+    101.6,
+    105.882
+   ]
+  },
+  {
+   "id": "travel",
+   "phase": "HUNT",
+   "loc": "lake",
+   "t": [
+    101.6,
+    105.882
+   ]
+  },
+  {
+   "id": "counter",
+   "phase": "FINAL",
+   "loc": "lake",
+   "how": "Du schwimmst über die Bucht; die Spur reißt ab, das Rudel verliert dich.",
+   "item_use": "UV-LAMPE hilft beim Plan",
+   "t": [
+    105.882,
+    112.738
    ]
   },
   {
    "id": "ending",
    "phase": "END",
-   "loc": "gas",
-   "ending": "FAILED",
+   "loc": "lake",
+   "ending": "SUCCESS",
    "t": [
-    110.906,
-    115.735
+    112.738,
+    115.2
+   ]
+  },
+  {
+   "id": "another_subject",
+   "phase": "END",
+   "loc": "lake",
+   "t": [
+    115.2,
+    121.401
    ]
   },
   {
    "id": "vote",
    "phase": "END",
-   "loc": "gas",
+   "loc": "lake",
    "t": [
-    115.735,
-    119.6
+    121.401,
+    128.0
    ]
   }
  ],
@@ -231,14 +269,14 @@
     85.9
    ],
    [
-    102.111,
-    110.864,
+    80.354,
+    91.125,
     101.8
    ],
    [
-    111.008,
-    116.92,
-    111.6
+    91.419,
+    101.892,
+    115.2
    ]
   ]
  },
@@ -412,42 +450,50 @@
    ",aecho=0.8:0.6:80:0.3,afade=t=out:st=3.2:d=0.8"
   ],
   [
-   "sfx_whine.mp3",
-   1.0,
-   2.6,
-   101.4,
-   -6,
-   ",afade=t=out:st=1.0:d=0.6"
-  ],
-  [
-   "sfx_sting3.mp3",
+   "sfx_run.mp3",
    0,
-   null,
-   106.43,
-   -6,
-   ""
+   3.6,
+   101.6,
+   -2,
+   ",afade=t=out:st=3.0:d=0.6"
   ],
   [
    "sfx_pack.mp3",
-   0.5,
-   4.0,
-   108.075,
    0,
-   ",afade=t=out:st=3.0:d=0.5"
+   3.0,
+   102.4,
+   -6,
+   ",afade=t=out:st=2.4:d=0.6"
   ],
   [
-   "sfx_sting4.mp3",
+   "sfx_splash.mp3",
+   0,
+   4.0,
+   106.382,
+   2,
+   ",afade=t=out:st=3.4:d=0.6"
+  ],
+  [
+   "sfx_pack.mp3",
+   3.0,
+   6.0,
+   108.199,
+   -10,
+   ",lowpass=f=1800,afade=t=out:st=2.4:d=0.6"
+  ],
+  [
+   "sfx_sting1.mp3",
    0,
    null,
-   109.983,
-   3,
+   113.138,
+   -6,
    ""
   ],
   [
-   "sfx_sting3.mp3",
+   "sfx_sting2.mp3",
    0,
    null,
-   111.006,
+   120.055,
    -4,
    ""
   ]
@@ -468,7 +514,7 @@
   "forest": [
    [
     85.85,
-    110.906
+    112.738
    ]
   ]
  },
@@ -547,13 +593,25 @@
   ],
   [
    101.6,
-   110.906,
-   1.0,
-   1.2
+   105.882,
+   1.2,
+   1.4
   ],
   [
-   110.906,
-   119.6,
+   105.882,
+   109.082,
+   0.1,
+   0.1
+  ],
+  [
+   109.082,
+   112.738,
+   0.6,
+   0.8
+  ],
+  [
+   112.738,
+   128.0,
    1.2,
    1.5
   ]
@@ -700,14 +758,14 @@
    "behavior",
    "abilities",
    "weakness",
-   "first_sighting"
+   "first_sighting",
+   "survival"
   ],
   "locked": [
    "SPUREN",
    "GEHEIMNIS",
-   "03:17-AM-VERBINDUNG",
-   "ÜBERLEBENSSTRATEGIE"
+   "03:17-AM-VERBINDUNG"
   ],
-  "survival_lost": true
+  "survival_lost": false
  }
 }
