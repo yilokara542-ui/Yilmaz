@@ -45,7 +45,7 @@ def draw(ep):
     return rec, True
 
 
-def draw_series(series, ep, monster=None):
+def draw_series(series, ep, monster=None, monster_quelle="Nutzer-Vorgabe"):
     """Eigene Serie (z. B. "m07": Start mit Monster Nr. 7). Monster kann vom Nutzer festgelegt sein,
     der Gegenstand wird immer echt gezogen. Gespeichert unter data["series"][series]["episodes"][ep]."""
     data = load()
@@ -61,7 +61,7 @@ def draw_series(series, ep, monster=None):
     if monster:
         if monster not in D.MONSTERS:
             raise SystemExit(f"unbekanntes Monster {monster}")
-        mq = "Nutzer-Vorgabe"
+        mq = monster_quelle
     else:
         monster, mq = rng.choice(pm), "secrets.SystemRandom"
     rec = {"monster": monster, "monster_quelle": mq, "item": rng.choice(pi), "reel_seed": rng.randrange(1, 2**31),
@@ -95,9 +95,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=int, required=True)
     ap.add_argument("--series", help="eigene Serie, z. B. m07")
-    ap.add_argument("--monster", help="vom Nutzer festgelegtes Monster (nur mit --series)")
+    ap.add_argument("--monster", help="festgelegtes Monster (nur mit --series)")
+    ap.add_argument("--monster-quelle", default="Nutzer-Vorgabe", help="warum das Monster feststeht, z. B. Cliffhanger der Vorfolge")
     a = ap.parse_args()
-    rec, new = draw_series(a.series, a.episode, a.monster) if a.series else draw(a.episode)
+    rec, new = draw_series(a.series, a.episode, a.monster, a.monster_quelle) if a.series else draw(a.episode)
     m, i = D.MONSTERS[rec["monster"]], D.ITEMS[rec["item"]]
     print(("NEU GEZOGEN" if new else "GESPEICHERT"), f"Folge {a.episode}: {m['name']} ({m['kammer']}) + {i['name']}")
     c = D.combo(rec["monster"], rec["item"])

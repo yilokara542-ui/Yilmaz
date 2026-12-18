@@ -22,6 +22,16 @@
      "pool_item": 20,
      "zeit": "2026-12-18T16:00:33+00:00",
      "quelle": "secrets.SystemRandom (Gegenstand)"
+    },
+    "2": {
+     "monster": "crawler",
+     "monster_quelle": "Kontinuität: Cliffhanger Folge 1 (KAMMER 8 IST OFFEN)",
+     "item": "seer_orb",
+     "reel_seed": 953949273,
+     "pool_monster": 19,
+     "pool_item": 19,
+     "zeit": "2026-12-18T17:42:26+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
     }
    }
   }
