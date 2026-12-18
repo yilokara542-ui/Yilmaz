@@ -549,6 +549,14 @@ def pov_lamp(p, x=560, y=1600):
             + K.hand_from_bottom(x, y + 360, 1.4, 0, hid=p + "hn") + '</g>')
 
 
+def lamp_bars(p, t, n):
+    """Akkubalken an der POV-Lampe passend zum HUD: oben verschwinden zuerst, der letzte wird rot."""
+    for k in range(3):
+        at(t, f"#{p}rb{k}", opacity=1 if k >= 3 - n else 0.12)
+    if n == 1:
+        at(t, f"#{p}rb2", fill=RED)
+
+
 def b_escape():
     t0 = WIN["item"][1]
     tw_ = wt("stockdunkel", t0) - 0.15
@@ -675,6 +683,7 @@ def b_carving():
     at(tfl + 0.12, f"#{p}dk", opacity=0.995)
     at(tfl + 0.22, f"#{p}dk", opacity=0.94)
     TICKS.append((round(tfl, 3), "static"))
+    lamp_bars(p, tfl + 0.12, 2)
 
 
 # ================================================================= 11  ENTSCHEIDUNG: umdrehen und leuchten – oder weitergehen und singen
@@ -841,6 +850,7 @@ def b_turn():
     inner2 = (Fo.forest_bg(q, seed=33, horizon=950, ground=1350, path=False, bushes=False)
               + drops(q + "t", pts, 19) + beam_mask(q, BEAM_POV) + pov_lamp(q) + VIGN)
     sid2 = scene(tl_, tdn, inner2, cam=None, bg="#010204")
+    lamp_bars(q, tl_, 1)
     at(tl_, f"#{q}bm", opacity=1)
     at(tl_, f"#{q}bg", opacity=0.5)
     tween(tl_, f"#{q}bm,#{q}bg", wt("leer", tl_) - tl_, ease="sine.inOut", frm={"x": -560}, x=300)
@@ -853,6 +863,7 @@ def b_turn():
               + f'<circle cx="540" cy="760" r="520" fill="url(#wgg)" opacity=".25"/>'
               + girl(gp, 540, 3000, 2.8) + beam_mask(r_, BEAM_POV) + pov_lamp(r_) + VIGN)
     sid3 = scene(tdn, t1, inner3, cam=None, bg="#010204")
+    lamp_bars(r_, tdn, 1)
     at(tdn, f"#{r_}bm", opacity=1)
     at(tdn, f"#{r_}bg", opacity=0.35)
     BM.life(MON, gp, tdn, t1, seed=91)
