@@ -146,7 +146,7 @@ def _o(pt):
 
 
 # Maßstab des Gegenstands in seiner Hand (Serien-Konstante; natürliche Proportionen -> kleiner als beim Sleepwalker)
-HELD = {"mirror": 0.18, "tracker": 0.16, "flashlight": 0.19, "keycard": 0.15, "timekeeper": 0.17}
+HELD = {"mirror": 0.18, "tracker": 0.16, "flashlight": 0.19, "keycard": 0.15, "timekeeper": 0.17, "uv_lamp": 0.2}
 MIRROR_HELD = HELD["mirror"]
 
 

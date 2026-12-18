@@ -187,6 +187,7 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
   - B: See (weit, keine Spuren, Wasser löscht die Spur) → SUCCESS
   - Cliffhanger: UV-Pfeil mit „005“ am Bootshaus. Nächste Frage (`NEXT_QUESTION[3]`): Bootshaus oder Ufer.
 - **Vergangenheit (Hinweis 3):** CCTV-Standbild der Tankstelle, 10 Jahre alt, Kind mit roter Kapuze und Kerbe.
+- **Stand 18.12.2026:** produziert in `videos/10_lastnight_e03/` (Bausteine `_serie/greatdome.py`, Hunde/UV-Lampe in `cast.py`), beide Enden gerendert (B 128 s, A 119,6 s), Memory gespeichert. Startzustand Folge 4 = Antwort auf „Bootshaus oder Ufer?“.
 
 ### `[FB]` Labor v4: farbige Kammern + Monitor-Scanner + Item-Tresor (ab Folge 2 v4, 18.12.2026, hat Vorrang vor dem Kuppel-Labor darunter)
 

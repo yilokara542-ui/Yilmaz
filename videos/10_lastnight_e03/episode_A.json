@@ -1,0 +1,8 @@
+{
+  "episode": 3,
+  "monster": "hounds",
+  "item": "uv_lamp",
+  "decisions": {
+    "e3_lure": "A"
+  }
+}

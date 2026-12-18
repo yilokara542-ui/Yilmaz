@@ -15,6 +15,14 @@
     "e2_lure": "B"
    },
    "ending": "SUCCESS"
+  },
+  "3": {
+   "monster": "hounds",
+   "item": "uv_lamp",
+   "decisions": {
+    "e3_lure": "B"
+   },
+   "ending": "SUCCESS"
   }
  },
  "monsters": {
@@ -168,11 +176,41 @@
     "class": {
      "ep": 1,
      "via": "menu"
+    },
+    "appearance": {
+     "ep": 3,
+     "via": "beat:subject_selected"
+    },
+    "abilities": {
+     "ep": 3,
+     "via": "beat:subject_selected"
+    },
+    "trait": {
+     "ep": 3,
+     "via": "beat:subject_selected"
+    },
+    "first_sighting": {
+     "ep": 3,
+     "via": "beat:breakout"
+    },
+    "weakness": {
+     "ep": 3,
+     "via": "beat:weakness_clue"
+    },
+    "behavior": {
+     "ep": 3,
+     "via": "beat:lure"
+    },
+    "survival": {
+     "ep": 3,
+     "via": "ending:SUCCESS"
     }
    },
    "notes": [],
-   "encounters": [],
-   "status": null,
+   "encounters": [
+    3
+   ],
+   "status": "ESCAPED",
    "lost": []
   },
   "shadow": {

@@ -344,7 +344,7 @@
       "id": "ITM-018",
       "name": "UV-LAMPE",
       "category": "investigation",
-      "draw": null,
+      "draw": "uv_lamp",
       "accent": "#b07cf0",
       "look": "kleine violett leuchtende Stablampe mit Laboraufkleber",
       "description": "Für Spurensuche im Labor.",

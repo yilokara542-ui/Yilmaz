@@ -422,6 +422,9 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - **Ablauf:** `python3 build.py` → `npx hyperframes check` → `npx hyperframes snapshot --at …` ansehen → `npx hyperframes render -o renders/….mp4`. Warnungen „line_unread“ bei Untertiteln sind gewollt (Genre-Tempo).
 - Untertitel bei y ≈ 1250–1330 px, HUD ab y = 150 px (außerhalb der TikTok-Kopfzeile).
 
+- **Sprecher-Blöcke dürfen nicht überlappen** (gelernt in Folge 3): `_segs` endet jeden Block vor dem Start des nächsten. Sonst steht ein Wort doppelt in den Untertiteln („DANN DANN“) und eine Silbe doppelt im Ton.
+- **GSAP auf SVG-Gruppen mit `transform`-Attribut:** Nie `x` direkt auf eine Gruppe mit `translate()/scale(-1)` tweenen, denn GSAP rechnet dann im falschen Raum und die Figur verschwindet. Außen eine leere Gruppe tweenen und den Transform innen lassen. Gespiegelte Figuren: Text (Marken, Nummern) zurückspiegeln.
+- **Kameraschwenk mit Zoom:** Ein seitlicher Schwenk über 1080 px hinaus zeigt schwarzen Rand. Entweder die Szene breiter zeichnen oder beim Schwenk auf mindestens 1,4 zoomen.
 - **Ton-Mix prüfen:** Nach `amix` immer zuerst `asetpts=N/SR/TB`, dann `atrim` (siehe `mix.py`). Sonst übernimmt ffmpeg den Zeitversatz der ersten Spur, und die Tonspur endet zu früh. In Folge 1 brach Ende A so bei 61 s statt 72 s ab. Danach die Länge von `assets/mix.m4a` mit `ffprobe` gegen die Videolänge prüfen.
 
 ## 9. Checkliste vor dem Export

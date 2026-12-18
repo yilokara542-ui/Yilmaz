@@ -104,7 +104,7 @@
       "id": "008",
       "name": "THE BRANCH HOUNDS",
       "category": "forest",
-      "draw": null,
+      "draw": "hounds",
       "accent": "#a57a4a",
       "danger": 4,
       "menu_tag": "RUDEL",

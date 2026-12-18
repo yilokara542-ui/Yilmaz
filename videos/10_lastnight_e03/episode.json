@@ -2,5 +2,7 @@
   "episode": 3,
   "monster": "hounds",
   "item": "uv_lamp",
-  "decisions": {}
+  "decisions": {
+    "e3_lure": "B"
+  }
 }

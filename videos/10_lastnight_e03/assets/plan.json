@@ -1,0 +1,713 @@
+{
+ "state": {
+  "episode": 3,
+  "monster": "hounds",
+  "item": "uv_lamp",
+  "decisions": {
+   "e3_lure": "A"
+  }
+ },
+ "ending": "FAILED",
+ "reason": "Du bist dem Köder gefolgt: du suchst den hund.",
+ "total": 119.6,
+ "beats": [
+  {
+   "id": "hook",
+   "phase": "INTRO",
+   "loc": "lab",
+   "t": [
+    0.0,
+    1.25
+   ]
+  },
+  {
+   "id": "monster_roulette",
+   "phase": "INTRO",
+   "loc": "lab",
+   "select": "monster",
+   "t": [
+    1.25,
+    17.1
+   ]
+  },
+  {
+   "id": "subject_selected",
+   "phase": "INTRO",
+   "loc": "lab",
+   "t": [
+    17.1,
+    28.4
+   ]
+  },
+  {
+   "id": "breakout",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "t": [
+    28.4,
+    36.3
+   ]
+  },
+  {
+   "id": "item_roulette",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "select": "item",
+   "t": [
+    53.0,
+    62.2
+   ]
+  },
+  {
+   "id": "item_selected",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "t": [
+    62.45,
+    70.0
+   ]
+  },
+  {
+   "id": "run_to_exit",
+   "phase": "ESCAPE",
+   "loc": "exit",
+   "t": null
+  },
+  {
+   "id": "arrival",
+   "phase": "SURVIVAL",
+   "loc": "gas",
+   "cut": true,
+   "t": [
+    36.3,
+    53.0
+   ]
+  },
+  {
+   "id": "item_first_use",
+   "phase": "SURVIVAL",
+   "loc": "gas",
+   "item_use": "UV-LAMPE: macht unsichtbare Spuren von THE BRANCH HOUNDS sichtbar",
+   "item_role": "info",
+   "t": [
+    70.0,
+    81.25
+   ]
+  },
+  {
+   "id": "secret_0317",
+   "phase": "SECRET",
+   "loc": "gas",
+   "clue": "03:17 – derselbe Zeitstempel wie beim Ausbruch",
+   "t": [
+    83.65,
+    85.85
+   ]
+  },
+  {
+   "id": "weakness_clue",
+   "phase": "SECRET",
+   "loc": "gas",
+   "clue": "Zwinger-Notiz: 'Ohne den mit dem Halsband laufen sie ziellos. Wasser löscht die Spur.'",
+   "t": [
+    81.25,
+    85.85
+   ]
+  },
+  {
+   "id": "lure",
+   "phase": "SURVIVAL",
+   "loc": "gas",
+   "lure": "Hecheln im Unterholz. Ein Hund jault wie verletzt.",
+   "t": [
+    94.792,
+    97.935
+   ]
+  },
+  {
+   "id": "decision_lure",
+   "phase": "SURVIVAL",
+   "loc": "gas",
+   "decision": "e3_lure",
+   "t": [
+    85.85,
+    101.6
+   ]
+  },
+  {
+   "id": "follow_lure",
+   "phase": "SURVIVAL",
+   "loc": "gas",
+   "consequence": "DU SUCHST DEN HUND.",
+   "t": [
+    101.6,
+    108.075
+   ]
+  },
+  {
+   "id": "caught",
+   "phase": "SURVIVAL",
+   "loc": "gas",
+   "t": [
+    108.075,
+    110.906
+   ]
+  },
+  {
+   "id": "ending",
+   "phase": "END",
+   "loc": "gas",
+   "ending": "FAILED",
+   "t": [
+    110.906,
+    115.735
+   ]
+  },
+  {
+   "id": "vote",
+   "phase": "END",
+   "loc": "gas",
+   "t": [
+    115.735,
+    119.6
+   ]
+  }
+ ],
+ "vote_before": {
+  "result": "A",
+  "method": "secrets.SystemRandom",
+  "note": "Das Kommentar-Ergebnis von Folge 2 lag bei der Produktion von Folge 3 nicht vor; per Zufall gezogen am 18.12.2026 (videos/10_lastnight_e03/vote_e02.json)."
+ },
+ "vo": {
+  "e03": [
+   [
+    0.13,
+    10.789,
+    0.45
+   ],
+   [
+    11.195,
+    22.186,
+    17.5
+   ],
+   [
+    22.186,
+    24.055,
+    34.0
+   ],
+   [
+    24.055,
+    27.756,
+    36.3
+   ],
+   [
+    27.756,
+    39.275,
+    40.9
+   ],
+   [
+    39.457,
+    45.63,
+    53.0
+   ],
+   [
+    45.812,
+    52.92,
+    62.4
+   ],
+   [
+    53.288,
+    62.864,
+    70.0
+   ],
+   [
+    63.008,
+    66.976,
+    81.4
+   ],
+   [
+    67.195,
+    79.985,
+    85.9
+   ],
+   [
+    102.111,
+    110.864,
+    101.8
+   ],
+   [
+    111.008,
+    116.92,
+    111.6
+   ]
+  ]
+ },
+ "sfx": [
+  [
+   "sfx_sting1.mp3",
+   0,
+   null,
+   0.02,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting2.mp3",
+   0,
+   null,
+   17.1,
+   -4,
+   ""
+  ],
+  [
+   "sfx_pack.mp3",
+   0.0,
+   3.0,
+   19.9,
+   -2,
+   ",afade=t=in:d=0.2,afade=t=out:st=2.5:d=0.5"
+  ],
+  [
+   "sfx_pack.mp3",
+   3.0,
+   7.0,
+   23.2,
+   -4,
+   ",afade=t=out:st=3.4:d=0.6"
+  ],
+  [
+   "sfx_alarm.mp3",
+   0,
+   4.5,
+   28.9,
+   -3,
+   ",afade=t=out:st=3.9:d=0.6"
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   0.6,
+   29.78,
+   -1,
+   ",afade=t=out:st=0.4:d=0.2"
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   0.6,
+   30.58,
+   -1,
+   ",afade=t=out:st=0.4:d=0.2"
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   0.6,
+   31.28,
+   -1,
+   ",afade=t=out:st=0.4:d=0.2"
+  ],
+  [
+   "sfx_shatter.mp3",
+   0,
+   null,
+   32.0,
+   3,
+   ""
+  ],
+  [
+   "sfx_run.mp3",
+   0,
+   2.6,
+   32.3,
+   -2,
+   ",afade=t=out:st=2.0:d=0.6"
+  ],
+  [
+   "sfx_crack.mp3",
+   0,
+   0.5,
+   40.37,
+   -4,
+   ",afade=t=out:st=0.3:d=0.2"
+  ],
+  [
+   "sfx_pack.mp3",
+   1.0,
+   5.0,
+   41.928,
+   -3,
+   ",afade=t=in:d=0.3,afade=t=out:st=3.2:d=0.8"
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   45.469,
+   -3,
+   ""
+  ],
+  [
+   "sfx_pack.mp3",
+   2.0,
+   4.2,
+   50.913,
+   -3,
+   ",afade=t=out:st=1.7:d=0.5"
+  ],
+  [
+   "sfx_door.mp3",
+   0,
+   0.8,
+   53.1,
+   -8,
+   ""
+  ],
+  [
+   "sfx_sting2.mp3",
+   0,
+   null,
+   62.2,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   75.204,
+   -8,
+   ""
+  ],
+  [
+   "sfx_shatter.mp3",
+   0,
+   null,
+   79.568,
+   1,
+   ""
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   79.568,
+   0,
+   ""
+  ],
+  [
+   "sfx_scratch.mp3",
+   0,
+   1.6,
+   82.55,
+   -4,
+   ",afade=t=out:st=1.2:d=0.4"
+  ],
+  [
+   "sfx_whine.mp3",
+   0,
+   4.0,
+   95.539,
+   -4,
+   ",aecho=0.8:0.6:80:0.3,afade=t=out:st=3.2:d=0.8"
+  ],
+  [
+   "sfx_whine.mp3",
+   1.0,
+   2.6,
+   101.4,
+   -6,
+   ",afade=t=out:st=1.0:d=0.6"
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   106.43,
+   -6,
+   ""
+  ],
+  [
+   "sfx_pack.mp3",
+   0.5,
+   4.0,
+   108.075,
+   0,
+   ",afade=t=out:st=3.0:d=0.5"
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   109.983,
+   3,
+   ""
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   111.006,
+   -4,
+   ""
+  ]
+ ],
+ "beds": {
+  "lab": [
+   [
+    0,
+    36.3
+   ]
+  ],
+  "station": [
+   [
+    36.3,
+    85.85
+   ]
+  ],
+  "forest": [
+   [
+    85.85,
+    110.906
+   ]
+  ]
+ },
+ "music": [
+  [
+   0,
+   1.25,
+   0.9,
+   1.0
+  ],
+  [
+   1.25,
+   11.2,
+   0.9,
+   1.1
+  ],
+  [
+   11.2,
+   17.1,
+   1.1,
+   1.9
+  ],
+  [
+   17.1,
+   28.4,
+   1.4,
+   1.1
+  ],
+  [
+   28.4,
+   36.3,
+   1.7,
+   1.7
+  ],
+  [
+   36.3,
+   39.77,
+   0.45,
+   0.3
+  ],
+  [
+   39.77,
+   40.77,
+   0.05,
+   0.05
+  ],
+  [
+   40.77,
+   53.0,
+   0.6,
+   0.9
+  ],
+  [
+   53.0,
+   70.0,
+   0.7,
+   0.9
+  ],
+  [
+   70.0,
+   81.3,
+   0.8,
+   1.2
+  ],
+  [
+   81.3,
+   85.85,
+   0.6,
+   0.6
+  ],
+  [
+   85.85,
+   101.6,
+   0.3,
+   0.25
+  ],
+  [
+   101.6,
+   110.906,
+   1.0,
+   1.2
+  ],
+  [
+   110.906,
+   119.6,
+   1.2,
+   1.5
+  ]
+ ],
+ "draw": {
+  "episode": 3,
+  "monster": "hounds",
+  "item": "uv_lamp",
+  "reel_seed": 230630437,
+  "method": "secrets.SystemRandom",
+  "pool": {
+   "monster": 26,
+   "item": 28
+  },
+  "candidates": {
+   "monster": 24,
+   "item": 26
+  },
+  "drawn_at": "2026-12-18T06:11:00+00:00"
+ },
+ "reel": {
+  "monster": [
+   "ferryman",
+   "miner",
+   "whisper",
+   "faceless",
+   "other",
+   "drowned",
+   "swarm",
+   "bellman",
+   "crawler",
+   "smiler",
+   "antler",
+   "underneath",
+   "elder",
+   "pale_girl",
+   "echo",
+   "deer",
+   "shadow",
+   "static",
+   "wick",
+   "guest",
+   "burrow",
+   "guest",
+   "smiler",
+   "shadow",
+   "antler",
+   "hounds"
+  ],
+  "item": [
+   "uv_lamp",
+   "keycard",
+   "glow_sticks",
+   "night_camera",
+   "radio",
+   "coin",
+   "recorder",
+   "tuning_fork",
+   "mask",
+   "hourglass",
+   "canary",
+   "rope",
+   "polaroid",
+   "binoculars",
+   "stay_awake",
+   "mirror",
+   "smelling_salts",
+   "chalk",
+   "thermal",
+   "camphor",
+   "time_watch",
+   "whistle",
+   "first_aid",
+   "compass",
+   "tracker",
+   "flashlight",
+   "blood_lantern",
+   "flare",
+   "thermal",
+   "first_aid",
+   "blood_lantern",
+   "canary",
+   "flashlight",
+   "stay_awake",
+   "recorder",
+   "hourglass",
+   "time_watch",
+   "uv_lamp"
+  ],
+  "system": "greatdome.py (Großkuppel-Halle, Pfad domelab.path) + Notfallkiste (draw.reel)"
+ },
+ "past_clue": "Ein Überwachungsbild der Tankstelle, 10 Jahre alt: ein Kind mit derselben roten Kapuze, Kerbe im Rand.",
+ "memory": {
+  "card": [
+   [
+    "SUBJECT SELECTED",
+    null
+   ],
+   [
+    "SUBJECT",
+    "THE BRANCH HOUNDS"
+   ],
+   [
+    "ID",
+    "008"
+   ],
+   [
+    "CLASS",
+    "FOREST CREATURES"
+   ],
+   [
+    "ABILITY",
+    "PACK HUNTERS"
+   ],
+   [
+    "SPECIAL TRAIT",
+    "PAWPRINTS AHEAD"
+   ],
+   [
+    "STATUS",
+    "UNKNOWN"
+   ],
+   [
+    "THREAT LEVEL",
+    "UNKNOWN"
+   ],
+   [
+    "WEAKNESS",
+    "UNKNOWN"
+   ],
+   [
+    "LAST SEEN",
+    "03:17 AM"
+   ]
+  ],
+  "trait": "PAWPRINTS AHEAD",
+  "trait_show": {
+   "type": "anim",
+   "how": "Im Schlamm drücken sich Abdrücke ein, ganz ohne Tier – Sekunden später rennt das Rudel genau darüber."
+  },
+  "unlocked": [
+   "appearance",
+   "trait",
+   "behavior",
+   "abilities",
+   "weakness",
+   "first_sighting"
+  ],
+  "locked": [
+   "SPUREN",
+   "GEHEIMNIS",
+   "03:17-AM-VERBINDUNG",
+   "ÜBERLEBENSSTRATEGIE"
+  ],
+  "survival_lost": true
+ }
+}

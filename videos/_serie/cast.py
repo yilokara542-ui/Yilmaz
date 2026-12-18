@@ -31,6 +31,7 @@ ITEMS = {
     "lantern": dict(name="THE BLOOD LANTERN", de="DIE BLUTLATERNE", ability="SCHÜTZT DICH, SOLANGE SIE BRENNT", accent="#ff4a2a"),
     "timekeeper": dict(name="THE TIMEKEEPER", de="DIE SANDUHR", ability="HÄLT DIE ZEIT AN, SOLANGE DER SAND FÄLLT.", accent="#e8be55"),
     "mask": dict(name="THE FORGOTTEN MASK", de="DIE VERGESSENE MASKE", ability="MACHT DICH UNSICHTBAR. FAST.", accent="#b07cf0"),
+    "uv_lamp": dict(name="UV-LAMPE", de="UV-LAMPE", ability="ZEIGT UNSICHTBARES. LEUCHTET KAUM.", accent="#b07cf0"),
 }
 
 # ---------------- THE LAST NIGHT – 03:17 AM (ab Folge 1 der Serie): feste Namen, IDs, Akten
@@ -41,6 +42,7 @@ MONSTERS.update({
     "smiler": dict(name="THE SMILER", tag="GESTALTLOS", ability="KANN SEINE GESTALT VERÄNDERN.", accent="#f2f2f2", height=1240),
     "crawler": dict(name="THE CRAWLER", tag="KRIECHT", ability="KRIECHT UNGESEHEN DURCH DIE DUNKELHEIT.", accent="#b6f06a", height=900),
     "underneath": dict(name="THE UNDERNEATH", tag="UNTER DIR", ability="WARTET UNTER JEDEM BODEN.", accent="#6a7186", height=1000),
+    "hounds": dict(name="THE BRANCH HOUNDS", tag="RUDEL", ability="JAGT IM RUDEL NACH GERUCH.", accent="#a57a4a", height=470),
 })
 # geheime Akten (werden Folge für Folge veröffentlicht; "?" = noch geheim)
 FILES = {
@@ -58,6 +60,7 @@ PIVOT = {
     "strawman": {"hd": (0, -890), "al": (-60, -860), "ar": (60, -860), "ll": (-22, -570), "lr": (22, -570), "bd": (0, -570), "ht": (0, -1010)},
     "girl": {"hd": (0, -590), "al": (-44, -555), "ar": (44, -555), "ll": (-24, -280), "lr": (24, -280), "bd": (0, -280), "hr": (0, -760)},
     "crawler": {"hd": (0, -470), "bd": (0, -470)},
+    "hounds": {"hd": (190, -370), "sn": (280, -440), "bd": (0, -350), "l0": (150, -340), "l1": (110, -330), "l2": (-200, -350), "tl": (-250, -370)},
     "underneath": {"hd": (0, -8), "bd": (0, 0), "al": (-70, -6), "ar": (70, -6)},
     "grin": {"hd": (0, -1050), "al": (-44, -1020), "ar": (44, -1020), "ll": (-18, -610), "lr": (18, -610), "bd": (0, -610), "sm": (0, -1110)},
 }
@@ -397,11 +400,89 @@ def slipper_svg(sid, x, y, s=1.0, wet=True):
                f'<circle cx="-30" cy="-24" r="4" fill="#e8f2ff" opacity=".8"/>' if wet else "") + '</g>')
 
 
+# THE BRANCH HOUNDS (008, Folge 3): drei magere Hunde aus verflochtenen schwarzen Ästen, je DREI Beine (zwei vorn, eins
+# hinten – humpelnder Galopp), KEINE Augen, lange Schnauze mit Moos; der Anführer trägt ein rostiges Halsband mit Marke.
+# Seitenansicht, Blick nach rechts (für links: scale(-1,1)). Ursprung = Boden unter der Körpermitte. Schulterhöhe ~400,
+# Kopf bis ~470 -> etwa Brusthöhe des Outcast (HEIGHT 760). ids: {p}, {p}bd Rumpf, {p}hd Kopf (Drehpunkt Nacken),
+# {p}sn Schnauze (Schnüffeln), {p}l0/{p}l1 Vorderbeine, {p}l2 Hinterbein, {p}tl Schwanz, {p}col Halsband (Anführer).
+HD_WOOD, HD_WOOD_L, HD_MOSS, HD_MOSS_L, HD_RUST, HD_TAG = "#17110c", "#5a4129", "#3f6b2c", "#7fa548", "#8a4a22", "#c99a52"
+HD_LEGS = {"l0": ((150, -340), [(150, -340), (185, -190), (165, -8)]),
+           "l1": ((110, -330), [(110, -330), (90, -180), (122, -8)]),
+           "l2": ((-200, -350), [(-200, -350), (-255, -205), (-215, -112), (-232, -8)])}
+
+
+def _branch(pts, w, twigs=(), col=HD_WOOD, hl=HD_WOOD_L):
+    d = "M" + " L".join(f"{x},{y}" for x, y in pts)
+    o = (f'<path d="{d}" stroke="{INK}" stroke-width="{w + 8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+         f'<path d="{d}" stroke="{col}" stroke-width="{w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+         f'<path d="{d}" stroke="{hl}" stroke-width="{max(2, w * 0.18):.0f}" fill="none" stroke-linecap="round" opacity=".8" transform="translate(-2,-{w * 0.22:.0f})"/>')
+    for x, y, dx, dy in twigs:          # kleine abstehende Zweige
+        o += (f'<path d="M{x},{y} l{dx},{dy}" stroke="{INK}" stroke-width="9" stroke-linecap="round"/>'
+              f'<path d="M{x},{y} l{dx},{dy}" stroke="{col}" stroke-width="4" stroke-linecap="round"/>')
+    return o
+
+
+def hound(p, leader=False, shade=0):
+    """ein Asthund. shade 0..2 macht die Mitläufer leicht heller/dunkler (Rudel bleibt unterscheidbar)."""
+    hl = (HD_WOOD_L, "#6b5034", "#4a3522")[shade % 3]
+    g = [f'<g id="{p}">', '<ellipse cx="0" cy="4" rx="300" ry="16" fill="#000" opacity=".45"/>']
+    g.append(f'<g id="{p}l2">' + _branch(HD_LEGS["l2"][1], 20, [(-245, -180, -30, 12), (-226, -60, 26, -8)], hl=hl)
+             + '<path d="M-232,-8 l-26,6 M-232,-8 l18,6" stroke="#0b0b0e" stroke-width="8" stroke-linecap="round"/></g>')
+    g.append(f'<g id="{p}tl">' + _branch([(-250, -370), (-320, -410), (-360, -470)], 10, [(-320, -410, -20, -34), (-345, -446, 22, -24)], hl=hl) + '</g>')
+    g.append(f'<g id="{p}bd">')
+    # dunkle Körpermasse hinter den Ästen (liest sich als Kreatur, nicht als Strichgerüst)
+    g.append('<path d="M-262,-360 Q-130,-418 40,-400 Q150,-392 196,-366 Q176,-312 110,-300 Q-20,-282 -150,-296 Q-236,-312 -262,-360z" fill="#0d0a07" opacity=".82"/>')
+    # Rumpf: mehrere verflochtene Äste, dazwischen Lücken (man sieht durch den Körper)
+    g.append(_branch([(-250, -360), (-120, -392), (40, -380), (170, -360)], 26, [(-120, -392, -10, -40), (40, -380, 14, -36)], hl=hl))
+    g.append(_branch([(-230, -335), (-110, -300), (30, -305), (160, -330)], 18, [(-40, -300, 0, 30)], hl=hl))
+    g.append(_branch([(-200, -320), (-60, -360), (90, -310), (180, -350)], 12, hl=hl))
+    for x in (-130, -60, 10, 80):                                 # Rippen
+        g.append(_branch([(x, -388), (x + 18, -345), (x + 4, -300)], 8, hl=hl))
+    g.append('</g>')
+    g.append(f'<g id="{p}l1">' + _branch(HD_LEGS["l1"][1], 18, [(92, -190, -26, -12)], hl=hl)
+             + '<path d="M122,-8 l24,6 M122,-8 l-14,6" stroke="#0b0b0e" stroke-width="8" stroke-linecap="round"/></g>')
+    g.append(f'<g id="{p}l0">' + _branch(HD_LEGS["l0"][1], 20, [(183, -200, 28, -10)], hl=hl)
+             + '<path d="M165,-8 l28,6 M165,-8 l-16,6" stroke="#0b0b0e" stroke-width="8" stroke-linecap="round"/></g>')
+    # Kopf: Nacken bei (190,-370); lange Schnauze nach rechts, KEINE Augen, Moos auf der Schnauze
+    g.append(f'<g id="{p}hd" transform="rotate(14 190 -370)">')                 # Kopf tief (Jagdhaltung)
+    g.append('<path d="M176,-352 Q214,-436 292,-454 Q300,-420 268,-402 Q230,-380 206,-340z" fill="#0d0a07" opacity=".85"/>')
+    g.append(_branch([(170, -360), (230, -420), (280, -440)], 24, [(250, -436, -6, -40), (268, -440, 10, -34)], hl=hl))
+    g.append(f'<g id="{p}sn">' + _branch([(270, -446), (360, -430), (450, -404)], 20, hl=hl)
+             + _branch([(275, -420), (360, -405), (440, -396)], 12, hl=hl)
+             + f'<path d="M300,-452 q20,-20 44,-6 q24,-14 40,6 q-40,10 -84,0z" fill="{HD_MOSS}" stroke="{INK}" stroke-width="4"/>'
+             + f'<path d="M382,-436 q14,-14 30,-2 q-14,8 -30,2z" fill="{HD_MOSS_L}" stroke="{INK}" stroke-width="3"/>'
+             + f'<path d="M318,-448 q8,-6 18,-2" stroke="{HD_MOSS_L}" stroke-width="4" fill="none"/>'
+             + f'<circle cx="452" cy="-402" r="7" fill="{INK}"/>'
+             + ''.join(f'<path d="M{x},-406 l5,12 l5,-12" fill="#d8ccb0" stroke="{INK}" stroke-width="2"/>' for x in (330, 352, 374, 396, 416))
+             + f'<path d="M300,-408 l120,6" stroke="{INK}" stroke-width="4"/></g>')     # Maulspalte, keine Augen
+    if leader:
+        g.append(f'<g id="{p}col"><path d="M196,-410 q-20,40 10,62 q34,-8 44,-58" fill="none" stroke="{INK}" stroke-width="22"/>'
+                 f'<path d="M196,-410 q-20,40 10,62 q34,-8 44,-58" fill="none" stroke="{HD_RUST}" stroke-width="13"/>'
+                 f'<circle cx="214" cy="-340" r="5" fill="{HD_TAG}" stroke="{INK}" stroke-width="3"/>'
+                 f'<g id="{p}tag"><path d="M214,-336 l0,14" stroke="{INK}" stroke-width="4"/>'
+                 f'<circle cx="214" cy="-306" r="17" fill="{HD_TAG}" stroke="{INK}" stroke-width="5"/>'
+                 f'<text x="214" y="-300" font-family="Montserrat,Arial" font-weight="900" font-size="15" text-anchor="middle" fill="{INK}">008</text></g></g>')
+    g.append('</g></g>')
+    return "".join(g)
+
+
+def hounds(p, eyes=False, pack=False):
+    """C.monster("hounds") = der Anführer; pack=True zeichnet das Rudel (Anführer vorn, zwei dahinter versetzt)"""
+    if not pack:
+        return hound(p, leader=True)
+    return (f'<g id="{p}">'
+            f'<g transform="translate(-330,-30) scale(.86)">{hound(p + "b", shade=1)}</g>'
+            f'<g transform="translate(320,-46) scale(.82)">{hound(p + "c", shade=2)}</g>'
+            f'<g>{hound(p + "a", leader=True)}</g></g>')
+
+
 def monster(kind, p, **kw):
     if kind == "crawler":
         return crawler(p)
     if kind == "underneath":
         return underneath(p, **kw)
+    if kind == "hounds":
+        return hounds(p, **kw)
     kind = ALIAS.get(kind, kind)
     return {"hollow": hollow, "whisper": whisper, "wraith": wraith, "strawman": strawman, "girl": girl, "grin": grin}[kind](p, **kw)
 
@@ -559,6 +640,31 @@ def tracker(p, dots=(("d", 40, -70),)):
     return "".join(g)
 
 
+UV_VIO, UV_VIO_L = "#b07cf0", "#e6d4ff"
+
+
+def uv_lamp(p, on=True):
+    """UV-LAMPE (ITM-018, Folge 3): kleine Stablampe mit violett leuchtender Röhre, schwarzer Griff mit Laboraufkleber.
+    Mittelpunkt (0,0), senkrecht ca. 120x400. ids: {p}gl Lichtschein (schwach!), {p}tb Röhre, {p}sw Schalter, {p}st Aufkleber"""
+    g = [f'<g id="{p}">']
+    g.append(f'<g id="{p}gl" opacity="{1 if on else 0}"><ellipse cx="0" cy="-110" rx="120" ry="150" fill="{UV_VIO}" opacity=".22"/>'
+             f'<ellipse cx="0" cy="-110" rx="62" ry="110" fill="{UV_VIO}" opacity=".35"/></g>')
+    g.append(f'<rect x="-34" y="-210" width="68" height="200" rx="30" fill="#2a2140" stroke="{INK}" stroke-width="7"/>')
+    g.append(f'<rect id="{p}tb" x="-20" y="-196" width="40" height="172" rx="18" fill="{UV_VIO_L if on else "#4a3f60"}" stroke="{UV_VIO}" stroke-width="5"/>')
+    g.append(f'<path d="M-8,-186 V-36" stroke="#fff" stroke-width="5" opacity="{.8 if on else .2}" stroke-linecap="round"/>')
+    g.append(f'<rect x="-42" y="-20" width="84" height="26" rx="6" fill="#3a3f4c" stroke="{INK}" stroke-width="6"/>')
+    g.append(f'<rect x="-36" y="6" width="72" height="200" rx="14" fill="#16171d" stroke="{INK}" stroke-width="7"/>')
+    for y in (150, 172, 194):
+        g.append(f'<path d="M-36,{y} H36" stroke="#2a2c36" stroke-width="5"/>')
+    g.append(f'<g id="{p}st"><rect x="-30" y="34" width="60" height="70" rx="4" fill="#f1e6b0" stroke="{INK}" stroke-width="4"/>'
+             f'<path d="M-30,34 h60 v12 h-60z" fill="#ffd23a"/>'
+             f'<text x="0" y="74" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="17" fill="{INK}">LAB</text>'
+             f'<text x="0" y="96" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="15" fill="#c0140f">03:17</text></g>')
+    g.append(f'<rect id="{p}sw" x="24" y="120" width="22" height="34" rx="6" fill="{UV_VIO if on else "#555"}" stroke="{INK}" stroke-width="4"/>')
+    g.append('</g>')
+    return "".join(g)
+
+
 def item(kind, p):
     return {"lantern": lantern, "mirror": mirror, "timekeeper": timekeeper, "mask": mask,
-            "flashlight": flashlight, "keycard": keycard, "tracker": tracker}[kind](p)
+            "flashlight": flashlight, "keycard": keycard, "tracker": tracker, "uv_lamp": uv_lamp}[kind](p)
