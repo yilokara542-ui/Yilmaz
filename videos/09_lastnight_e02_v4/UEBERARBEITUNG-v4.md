@@ -61,4 +61,26 @@ Renders:
 - **Die Geschichte ab „Raus“** (Turm, Keller, Jacke, Kreide, Entscheidung, Enden) ist inhaltlich die aus v3, nur neu getaktet. Die Bilder dort sind nicht neu gestaltet, sie zeigen aber den Outcast v3.
 
 ## Endkontrolle
-Wird nach dem Render in diesem Abschnitt ergänzt (Bilder aus den fertigen MP4s).
+Geprüft wurden Einzelbilder aus den fertigen MP4s: SUCCESS an 28 Zeitpunkten, FAILED an 10. Dazu Ton und Länge per ffprobe.
+
+| # | Punkt | Ergebnis |
+|---|---|---|
+| 1 | Erste 3 s | Bild 1 zeigt sofort 5 farbige Kammern mit Monstern. Der Hook-Text steht ab 0,7 s, Alarm ab 1,9 s. |
+| 2 | Monster-Präsentation | 10 Kammern in 7 Farben, jede Kreatur bewegt sich auf ihre Art. Im Scanner sind alle 26 Monster sichtbar. |
+| 3 | Zufallsauswahl | Schnell → langsam, Farbwechsel des Raumlichts, „SCAN-FEHLER“/„SYSTEM INSTABIL“, Stopp auf 011 (= gespeicherte Ziehung), „OFFEN“ + Piepton, Fahrt in den Feed. |
+| 4 | Gegenstand | Tresor mit 28 Silhouetten, Fach ITM-023 öffnet. Enthüllung Silhouette → Licht → Name → Fähigkeit → Erklärung in dieser Reihenfolge sichtbar. |
+| 5–7 | Animation, Kamera, Licht | Jede Szene hat eine Lichtstimmung: violett 011, rot Ausbruch, gold Sanduhr, kalt-blau Zeitstopp, warm Tankstelle, orange Cliffhanger. |
+| 8 | Skript | Untertitel laufen wortgenau mit der Stimme. Keine Regie-Tags. Wo der Satz groß im Bild steht, gibt es keine doppelten Untertitel. |
+| 9 | Ton | Mittelwert −16 dB, keine Stille über 0,8 s. |
+| 10 | Übergänge | Blitze, Glitch, Kamerafahrt in den Feed, Blackouts. |
+| 11 | Entscheidung | A/B-Karten, Countdown; B: „Du bleibst.“ |
+| 12 | Ende | SUCCESS: Memory-Karte, System-Meldung „ZWEITE KAMMER: OFFEN“, „ANOTHER SUBJECT IS AWAKE.“, Abstimmung. FAILED: Warum-Zeile, Memory „NICHT GEBORGEN“, Frage „Was hättest du getan?“. |
+
+**Bei der Kontrolle gefunden und behoben** (vor dem finalen Render):
+- Untertitel „EIN KIND.“ überlagerte die Einblendung „ES WAR NIE EIN KIND.“ → die Einblendung ist entfernt.
+- Die System-Meldung beim Cliffhanger lag unter den Untertiteln → nach oben verschoben.
+- „ANOTHER SUBJECT“ stand nur 0,28 s im Bild → steht jetzt 1,6 s.
+- Die Item-Silhouette war fast unsichtbar → hat jetzt einen Goldrand.
+- In der Akte stand noch „KUPPEL“ → jetzt „KAMMER“.
+- Der Hook-Text war im ersten Kamera-Zoom abgeschnitten → erscheint erst nach dem Zoom.
+- Das HUD überlagerte ein Monster → nach oben verlegt.
