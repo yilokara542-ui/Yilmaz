@@ -90,3 +90,39 @@ Länge: Ende A (SUCCESS) 86,1 s, Ende B (FAILED) 80,7 s.
 Bilder aus den fertigen MP4s geprüft (SUCCESS bei 3, 10, 20, 25, 29, 33, 43, 50, 58, 66, 72, 75, 80 s; FAILED bei 64, 68, 70,5, 73, 78 s): Kammerwand, Auswahl, Enthüllung, Ausbruch, Item, Wald, Funk, Entscheidung, beide Enden und Abstimmung sind wie geplant zu sehen.
 
 Panne beim Rendern: Während Ende B lief, wurde index.html für Ende A neu erzeugt. Der Render wurde abgebrochen und vollständig neu gestartet. Die gelieferten Dateien stammen aus dem sauberen zweiten Lauf.
+
+---
+
+## v2 (18.12.2026): Kammergang – jede Kreatur einzeln und groß
+
+Feedback: Der Nutzer hat den kompletten Auftrag noch einmal eingefügt. Auf Rückfrage hat er „Labor + Bildschirmzeit“ gewählt: Kamerafahrt durch das Labor, jede Kreatur einzeln groß, ca. 1,5 s pro Monster.
+
+**Vorher:** Fahrt über die 4×5-Wand, zwei Kammern pro Halt, ca. 0,4 s pro Kreatur, Kammern ca. 510 px breit.
+
+**Jetzt (Filmzeit 6,95–36,74 s):**
+- Neue Szene **Kammergang**:
+  - Ein Schild „SEKTOR K · KAMMERGANG“, dann 20 große Kuppeln in einer Reihe, je 820 × 1043 px, eine pro Bild. Es ist dieselbe Kammer-Zeichnung wie an der Wand (`kammern.chamber`).
+  - Hintergrund mit Parallax (Stützen, Warnleuchten).
+- **Tempo:** 1,25 s pro Kreatur (0,35 s Fahrt, dann Halt mit langsamem Gleiten). Das Licht geht bei der Ankunft an, jede Kreatur reagiert und bewegt sich in ihrem eigenen Stil (`beast_motion`).
+- **Kopfleiste:** „KAMMER n / 20 · GEFAHR ■■■■□“ (Bedrohung aus der Datenbank).
+- **Stimme:**
+  - Die Erzählzeilen sitzen an passenden Kuppeln: „Manche lachen.“ bei K-01 Laughing Man, „Manche warten.“ bei K-02 Tall One.
+  - „Manche bewegen sich nur, wenn du nicht hinsiehst.“ läuft bei K-09. Die Kamera schwenkt kurz zu K-10 und zurück; die Puppe hat Kopf und Position geändert.
+  - Die übrigen 17 Namen spricht derselbe Sprecher (`assets/vo_namesf.mp3`, 1 Generierung, eleven_v4, Viktor, atempo 1,08), mit Untertiteln.
+- Danach wie bisher: Leitstand 03:17, dann die Zufallsauswahl auf der Wand (unverändert echt, `draw20.path`).
+- **Technik:**
+  - Die Zeitachse wird verschoben: `TM()` bildet die alte Zeit (Sprachaufnahme) auf die Filmzeit ab, gesprochene Stücke immer mit Steigung 1.
+  - Die Galerie baut in Filmzeit (`with raw()`).
+  - Gefundener Fehler: Der Schalter hieß zuerst `RAW` wie die Wortliste, deshalb wurde nichts verschoben und die Wand war bei der Auswahl schwarz. Er heißt jetzt `RAWF`.
+- **Kontrast:** Die Wandbeschriftung „KAMMERWAND · 20 SUBJEKTE“ ist heller (Check-Fehler 1,8:1 behoben).
+
+**Ehrlich:**
+- 1,25 s statt 1,5 s pro Kreatur, sonst wäre das Video über 113 s lang.
+- Länge jetzt SUCCESS 107,9 s und FAILED 102,6 s, also deutlich über der Regel 55–70 s. Der Grund ist die gewünschte Bildschirmzeit (20 × 1,25 s).
+
+| Datei | Länge | Bild | Lautheit (mittel / Spitze) | Stille > 0,8 s |
+|---|---|---|---|---|
+| kammern_e01_SUCCESS_DE.mp4 | 107,93 s | 1080×1920, 30 fps, H.264 + AAC | −15,3 / −1,1 dB | 0 |
+| kammern_e01_FAILED_DE.mp4 | 102,57 s | 1080×1920, 30 fps, H.264 + AAC | −15,5 / −1,1 dB | 0 |
+
+`hyperframes check`: bestanden. Geprüfte Bilder: Gang-Einfahrt, K-01, K-04, K-09 (Puppen-Gag), K-15, K-20, Leitstand, Auswahl auf der Wand, K-11-Enthüllung, Wald, Funk, Enden.

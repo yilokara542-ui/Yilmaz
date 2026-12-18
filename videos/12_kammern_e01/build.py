@@ -26,6 +26,67 @@ import kammern as KM       # noqa: E402
 import db20 as D           # noqa: E402
 import draw20 as DR        # noqa: E402
 
+# ----------------------------------------------------------------- Zeitachse: Galerie-Fahrt eingeschoben
+# Alle Bausteine rechnen in der ALTEN Zeit (Sprachaufnahme); TM() bildet sie auf die Filmzeit ab. Die Galerie (20 große
+# Kuppeln nacheinander) wird direkt in Filmzeit gebaut (RAW). Gesprochene Stücke liegen immer in Abschnitten mit Steigung 1.
+ANCH = [(0.0, 0.0), (12.08, 12.08), (12.09, 20.11), (14.90, 22.92), (14.91, 36.74)]
+RAWF = [False]
+
+
+def TM(t):
+    if t <= 0:
+        return t
+    for (a0, b0), (a1, b1) in zip(ANCH, ANCH[1:]):
+        if t <= a1:
+            return round(b0 + (t - a0) * (b1 - b0) / (a1 - a0), 3)
+    a, b = ANCH[-1]
+    return round(t + b - a, 3)
+
+
+_at0, _tw0, _sc0, _ov0, _fl0, _bo0 = K.at, K.tween, K.scene, K.overlay, K.flash, K.blackout
+
+
+def _at_m(t, sel, **pr):
+    _at0(t if RAWF[0] else TM(t), sel, **pr)
+
+
+def _tw_m(t, sel, dur, ease="power2.out", frm=None, late=False, **pr):
+    if not RAWF[0]:
+        t2 = TM(t)
+        dur = dur if "repeat" in pr else max(0.001, round(TM(t + dur) - t2, 3))
+        t = t2
+    _tw0(t, sel, dur, ease, frm, late, **pr)
+
+
+def _raw(fn, mapped):
+    def w(*a, **kw):
+        if RAWF[0]:
+            return fn(*a, **kw)
+        a = list(a)
+        for k in mapped:
+            if k < len(a):
+                a[k] = TM(a[k])
+        RAWF[0] = True
+        try:
+            return fn(*a, **kw)
+        finally:
+            RAWF[0] = False
+    return w
+
+
+K.at, K.tween = _at_m, _tw_m
+BM.at, BM.tween = _at_m, _tw_m          # beast_motion hat at/tween beim Import gebunden
+K.scene, K.overlay, K.flash, K.blackout = _raw(_sc0, (0, 1)), _raw(_ov0, (0, 1)), _raw(_fl0, (0,)), _raw(_bo0, (0, 1))
+
+
+class raw:
+    def __enter__(self):
+        RAWF[0] = True
+
+    def __exit__(self, *a):
+        RAWF[0] = False
+
+
 at, tween, loop, flicker, shake, scene, overlay, flash, blackout, uid = (K.at, K.tween, K.loop, K.flicker, K.shake, K.scene,
                                                                        K.overlay, K.flash, K.blackout, K.uid)
 svg, TICKS = K.svg, K.TICKS
@@ -69,7 +130,7 @@ DEC_END = 60.15                            # Ende der Entscheidungsfrage; danach
 SHIFT_A = 2.75                             # Ende A: Take 60.15.. -> Film 62.9..
 SHIFT_B = 62.9 - 73.98                     # Ende B: Take 73.98.. -> Film 62.9..
 # (Take von, Take bis, Filmstart, Funk-Filter)
-_COMMON = [(0.20, 47.17, 0.20, ""), (47.19, 52.25, 47.19, "radio"), (52.62, 60.13, 52.62, "")]
+_COMMON = [(0.20, 12.08, 0.20, ""), (12.12, 14.90, 12.12, ""), (14.92, 47.17, 14.92, ""), (47.19, 52.25, 47.19, "radio"), (52.62, 60.13, 52.62, "")]
 _A = [(60.13, 72.44, 60.13 + SHIFT_A, ""), (72.50, 73.95, 72.50 + SHIFT_A, "radio")]
 _B = [(73.96, 78.20, 73.96 + SHIFT_B, ""), (78.24, 79.76, 78.24 + SHIFT_B, "whisper"), (79.80, 82.45, 79.80 + SHIFT_B, "")]
 if PATH == "run":
@@ -145,7 +206,7 @@ def pop(sel, t, origin="540 300", s0=1.7):
 
 # ================================================================= 1–4  LABOR: Hook, Kammerwand, Fahrt, System, Auswahl
 LAB_END = 22.75
-MON_T0, MON_T1 = 14.85, 18.0
+MON_T0, MON_T1 = 14.91, 18.0
 
 
 def wcam(t, sel, x, y, s, dur=0.0, ease="power2.inOut"):
@@ -206,21 +267,11 @@ def b_lab():
             flicker(f"#{p}lt{i}", tr + c * 0.03, [(0, 0.2), (0.05, 1), (0.1, 0.5), (0.15, 1)])
         TICKS.append((round(tr, 3), "click"))
     tween(5.2, wd, 1.6, ease="sine.out", frm={"x": 27, "y": 48, "scale": 0.95}, x=0, y=0, scale=1.0, late=True)
-    # --- Kamerafahrt: Schlangenlinie, zwei Kammern pro Halt, jede Kreatur ganz sichtbar
-    order = [(0, True), (0, False), (1, False), (1, True), (2, True), (2, False), (3, False), (3, True), (4, True), (4, False)]
-    t = 6.95
-    for k, (row, left) in enumerate(order):
-        x, y, s = KM.cam_pair(row, left)
-        wcam(t, wd, x, y, s, 0.42 if k else 0.6, ease="power3.inOut")
-        tween(t + 0.42, wd, 0.36, ease="sine.inOut", x=x - 14, y=y - 6, late=True)
-        TICKS.append((round(t + 0.05, 3), "whoosh"))
-        t += 0.78
     # „Manche bewegen sich nur, wenn du nicht hinsiehst.“: zurück auf die Totale – die Puppe (K-09) hat sich gedreht
     tbk = 14.75
     wcam(tbk, wd, 0, 0, 1.0, 0.1, ease="power2.out")
     at(tbk, f"#{p}m8_hd", rotation=-28, svgOrigin=BM._o("porcelain_doll", "hd"))
     at(tbk, f"#{p}m8_", x=40)
-    TICKS.append((tbk, "boom"))
     beat("selection", MON_T1, LAB_END)
     # --- Auswahl auf der ganzen Wand: Suchscheinwerfer springt (Weg aus draw20.path -> endet auf der Ziehung)
     seq = DR.path(DRAW["reel_seed"], TI)
@@ -262,6 +313,129 @@ def b_lab():
     wcam(t_stop + 0.35, wd, x, y, s, LAB_END - t_stop - 0.35, ease="power3.in")
     TICKS.extend([(t_stop, "land"), (t_stop + 0.35, "whoosh")])
     HOPS.update(seq=seq, times=times)
+
+# ================================================================= 2b  GALERIE: Kamerafahrt durch den Kammergang (Filmzeit, RAW)
+G0, GE = 6.95, TM(MON_T0)                       # 6.95 .. 36.74
+GW, GH, GY, GSTEP = 820, 1043, 236, 940          # eine Kuppel pro Bild, gleiche Zeichnung wie an der Wand (KM.chamber)
+NAMES = json.load(open(HERE / "assets" / "names_f.json"))["names"]
+TICKS_RAW, SFX_RAW, VO_RAW, CAP_RAW = [], [], [], []
+
+
+def _arrivals():
+    """Ankunftszeit an Kuppel k (0..19) in Filmzeit; K-09/K-10: Blick weiter, dann zurück (Puppe hat sich bewegt)"""
+    a = {0: 9.35, 1: 10.75}
+    for k in range(2, 9):
+        a[k] = round(12.1 + 1.25 * (k - 2), 3)               # K-03 .. K-09
+    for k in range(9, 20):
+        a[k] = round(22.95 + 1.25 * (k - 9), 3)              # K-10 .. K-20 (nach dem Zurückblicken)
+    return a
+
+
+ARR = _arrivals()
+PEEK = (20.85, 21.75)                              # weiter zu K-10, Peitschen-Schwenk zurück auf K-09
+GAG = 21.95                                       # „…nicht hinsiehst.“ – die Puppe steht anders
+
+
+def gx(i):
+    return 140 + i * GSTEP
+
+
+def gcam(i):
+    return round(540 - (gx(i) + GW / 2), 1)
+
+
+def b_gallery():
+    beat_raw = (G0, GE)
+    p = "GA"
+    o = [KM.defs(p), f'<g id="{p}far">']
+    # hintere Ebene (Parallax 0.55): Stützen, Rohre, Warnleuchten
+    for k in range(-2, 26):
+        x = k * GSTEP * 0.55
+        o.append(f'<rect x="{x}" y="0" width="70" height="1500" fill="#11131a"/><rect x="{x + 18}" y="0" width="10" height="1500" fill="#1a1d27"/>'
+                 f'<circle cx="{x + 35}" cy="210" r="12" fill="#ff3a3a" opacity=".55"/>')
+    o.append('</g>')
+    o.append(f'<g id="{p}wd">')
+    span = gx(20) + 600
+    o.append(f'<rect x="-900" y="0" width="{span + 900}" height="1920" fill="#0c0e14" fill-opacity=".72"/>'
+             f'<path d="M-900,132 H{span} M-900,176 H{span}" stroke="#262b38" stroke-width="14"/>'
+             f'<rect x="-900" y="1330" width="{span + 900}" height="600" fill="#07080b"/>'
+             f'<path d="M-900,1338 H{span}" stroke="#ffcf3a" stroke-opacity=".35" stroke-width="6" stroke-dasharray="40 26"/>')
+    # Eingang: Schild am Gang
+    o.append(f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
+             f'<rect x="-760" y="520" width="700" height="430" rx="18" fill="#101219" stroke="#3a404e" stroke-width="6"/>'
+             f'<text x="-410" y="640" font-size="44" letter-spacing="6" fill="#8a91a3">SEKTOR K</text>'
+             f'<text x="-410" y="760" font-size="96" fill="#fff">KAMMERGANG</text>'
+             f'<text x="-410" y="850" font-size="44" fill="{RED}">K-01 → K-20</text></g>')
+    for i in range(20):
+        x = gx(i)
+        o.append(f'<ellipse cx="{x + GW / 2}" cy="{GY + GH + 40}" rx="{GW * 0.55}" ry="46" fill="{KM.ACC[KM.ORDER[i]]}" opacity=".10"/>')
+        o.append(KM.chamber(p, i, x, GY, GW, GH, lit=True, dark=0.55))
+    o.append('</g>')
+    # Kopfleiste: Kammer n / 20 + Gefahrenstufe (wechselt pro Kuppel)
+    info = []
+    for i, key in enumerate(KM.ORDER):
+        m = D.MONSTERS[key]
+        lv = int(m["bedrohung"])
+        bars = "".join(f'<rect x="{700 + j * 52}" y="156" width="40" height="30" rx="4" fill="{RED if j < lv else "#2a2e38"}"/>' for j in range(5))
+        info.append(f'<g id="{p}if{i}" opacity="0"><text x="40" y="186" font-size="34" fill="#fff">KAMMER {i + 1:02d} / 20</text>'
+                    f'<text x="540" y="186" font-size="26" fill="#9aa0b0" text-anchor="end" dx="140">GEFAHR</text>{bars}</g>')
+    hudg = (f'<g font-family="Montserrat" font-weight="900"><rect x="20" y="138" width="1040" height="66" rx="12" fill="#07080c" fill-opacity=".85" stroke="#3a404e" stroke-width="3"/>'
+            + "".join(info) + '</g>')
+    inner = "".join(o) + hudg + VIGN
+    with raw():
+        sid = scene(G0, GE, inner, cam=None, bg="#05060a", z=2)
+        wd, far = f"#{p}wd", f"#{p}far"
+        at(G0, "#LWhd", opacity=0)            # Labor-Uhr liegt unter der Galerie: ausblenden, danach wieder da
+        at(GE, "#LWhd", opacity=1)
+        # Einfahrt: vom Schild in den Gang bis K-01
+        at(G0, wd, x=1300, y=0)
+        at(G0, far, x=600)
+        tween(G0, wd, ARR[0] - G0, ease="power2.inOut", x=gcam(0), late=True)
+        tween(G0, far, ARR[0] - G0, ease="power2.inOut", x=gcam(0) * 0.55, late=True)
+        TICKS_RAW.append((G0, "whoosh"))
+        stops = sorted(ARR.items(), key=lambda kv: kv[1])
+        moves = [(t, i) for i, t in stops] + [(PEEK[0] + 0.35, 9), (PEEK[1] + 0.2, 8)]
+        moves.sort()
+        shown = None
+        for n, (t, i) in enumerate(moves):
+            if n:   # Fahrt zur nächsten Kuppel
+                d = 0.2 if (t, i) == (PEEK[1] + 0.2, 8) else 0.35
+                tween(t - d, wd, d, ease="power3.inOut", x=gcam(i), late=True)
+                tween(t - d, far, d, ease="power3.inOut", x=gcam(i) * 0.55, late=True)
+                TICKS_RAW.append((round(t - d, 3), "whoosh"))
+            nxt = moves[n + 1][0] - 0.35 if n + 1 < len(moves) else GE
+            if nxt - t > 0.3:   # langsames Weitergleiten während des Halts
+                tween(t, wd, nxt - t, ease="sine.inOut", x=gcam(i) - 30, late=True)
+            if shown is not None:
+                at(t, f"#{p}if{shown}", opacity=0)
+            at(t, f"#{p}if{i}", opacity=1)
+            shown = i
+        # Licht jeder Kuppel geht an, wenn die Kamera ankommt; die Kreatur reagiert und lebt in ihrer eigenen Art
+        for i in range(20):
+            t = ARR[i]
+            at(t - 0.4, f"#{p}dk{i}", opacity=0.55)
+            K.flicker(f"#{p}dk{i}", t - 0.12, [(0, 0.3), (0.05, 0.0), (0.1, 0.25), (0.16, 0.0)])
+            TICKS_RAW.append((round(t - 0.12, 3), "click"))
+            key = KM.ORDER[i]
+            t1 = PEEK[0] if i == 8 else min(GE, t + 2.6)
+            BM.life(key, f"{p}m{i}_", max(G0, t - 1.4), t1, seed=40 + i)
+            BM.react(key, f"{p}m{i}_", t + 0.25)
+            if i == 9:
+                at(PEEK[0] + 0.35 - 0.4, f"#{p}dk9", opacity=0)
+        # die Puppe: beim Zurückblicken steht sie anders (Kopf gedreht, näher am Glas)
+        at(PEEK[1], f"#{p}m8_hd", rotation=-28, svgOrigin=BM._o("porcelain_doll", "hd"))
+        at(PEEK[1], f"#{p}m8_", x=60)
+        shake(f"#{sid}c", GAG, 14, 5)
+        TICKS_RAW.append((GAG, "boom"))
+        SFX_RAW.append(("sfx_sting3.mp3", 0, None, GAG - 0.05, -6, ""))
+        SFX_RAW.append(("sfx_sting1.mp3", 0, None, ARR[0], -12, ""))
+        # Namen: eigene Aufnahme (vo_namesf.mp3), je Kuppel einmal; K-01, K-02, K-09 tragen die Erzählzeilen
+        named = [i for i in range(20) if i not in (0, 1, 8)]
+        for i, nm in zip(named, NAMES):
+            f = round(ARR[i] + 0.12, 3)
+            a, b = nm["start"], nm["end"] + 0.05
+            VO_RAW.append((a, b, f, "", "vo_namesf.mp3"))
+            CAP_RAW.append((f, f + (b - a), nm["text"]))
 
 
 HOPS = {}
@@ -866,8 +1040,8 @@ def b_vote():
     TICKS.append((t0 + 0.1, "boom"))
 
 
-ORDER_RUN = [b_lab, b_system, b_reveal, b_item, b_escape, b_encounter, b_radio, b_decision, b_run, b_bank, b_cliff_a, b_ending, b_vote]
-ORDER_HIDE = [b_lab, b_system, b_reveal, b_item, b_escape, b_encounter, b_radio, b_decision, b_hide, b_ending, b_vote]
+ORDER_RUN = [b_lab, b_gallery, b_system, b_reveal, b_item, b_escape, b_encounter, b_radio, b_decision, b_run, b_bank, b_cliff_a, b_ending, b_vote]
+ORDER_HIDE = [b_lab, b_gallery, b_system, b_reveal, b_item, b_escape, b_encounter, b_radio, b_decision, b_hide, b_ending, b_vote]
 
 
 # ================================================================= HUD: Kombination, 03:17, Ort, Ausdauer
@@ -876,7 +1050,7 @@ def hud():
     locs = [("LABOR · NOTAUSGANG", t0), ("WALD", WIN["forest_stop"][0])]
     locs.append(("BACH", WIN["creek"][0]) if PATH == "run" else ("HÜTTE", WIN["hide"][0]))
     spans = "".join(f'<span id="loc{k}">{n}</span>' for k, (n, _) in enumerate(locs))
-    html = (f'<div id="hud" class="clip" data-start="{t0}" data-duration="{round(t1 - t0, 3)}" data-track-index="3">'
+    html = (f'<div id="hud" class="clip" data-start="{TM(t0)}" data-duration="{round(TM(t1) - TM(t0), 3)}" data-track-index="3">'
             f'<div class="hl"><span class="g">HOLLOW DEER</span> + <span class="o">FUNKGERÄT</span></div>'
             f'<div class="clk">03<b id="clkc">:</b>17 AM</div><div class="loc">{spans}</div>'
             f'<div id="sta" class="sta">AUSDAUER ' + "".join(f'<i id="st{k}"></i>' for k in range(5)) + '</div></div>')
@@ -932,7 +1106,7 @@ def captions(mute):
     for gi, g in enumerate(groups):
         start = round(g[0]["fs"] - 0.05, 3)
         nxt = round(groups[gi + 1][0]["fs"] - 0.05, 3) if gi + 1 < len(groups) else TOTAL
-        end = min(nxt, round(g[-1]["fe"] + 0.45, 3))
+        ds, de = TM(start), min(TM(nxt), round(TM(g[-1]["fe"]) + 0.45, 3))      # Filmzeit (alte Zeit -> M)
         cid = f"cap_{gi}"
         radio = g[0]["fx"] in ("radio", "whisper")
         parts, red = [], 0
@@ -947,8 +1121,17 @@ def captions(mute):
         body = " ".join(parts)
         if radio:
             body = f'<em>»</em>{body}<em>«</em>'
-        html.append(f'<div id="{cid}" class="clip cap{" rc" if radio else ""}" data-start="{start}" data-duration="{round(end - start, 3)}" data-track-index="4"><span>{body}</span></div>')
+        html.append(f'<div id="{cid}" class="clip cap{" rc" if radio else ""}" data-start="{ds}" data-duration="{round(de - ds, 3)}" data-track-index="4"><span>{body}</span></div>')
         tween(start, f"#{cid} span", 0.14, ease="power2.out", frm={"opacity": 0, "y": 16}, opacity=1, y=0)
+    # Namen in der Galerie (Filmzeit)
+    with raw():
+        for k, (a, b, txt) in enumerate(CAP_RAW):
+            cid = f"capn{k}"
+            nxt = CAP_RAW[k + 1][0] - 0.05 if k + 1 < len(CAP_RAW) else GE - 0.08
+            e = round(min(nxt, b + 0.35), 3)
+            html.append(f'<div id="{cid}" class="clip cap" data-start="{round(a - 0.05, 3)}" data-duration="{round(e - a + 0.05, 3)}" data-track-index="4">'
+                        f'<span>{txt.upper()}</span></div>')
+            tween(a - 0.05, f"#{cid} span", 0.14, ease="power2.out", frm={"opacity": 0, "y": 16}, opacity=1, y=0)
     return "".join(html)
 
 
@@ -975,7 +1158,6 @@ def sound_plan():
     add("sfx_sting2.mp3", 3.24, -8)
     add("sfx_bulb.mp3", 5.2, -10, 0, 2.0, ",afade=t=out:st=1.5:d=0.5")
     add("sfx_timestop.mp3", wt("siebzehn", 14.0) - 0.05, -6)
-    add("sfx_sting3.mp3", 14.75, -8)
     add("sfx_sting2.mp3", HOPS["times"][-1], -2)
     rv0, rv1 = WIN["breakout"]
     add("sfx_alarm.mp3", rv0, -4, 0, rv1 - rv0 + 0.4, f",afade=t=out:st={rv1 - rv0 - 0.2:.2f}:d=0.6")
@@ -998,6 +1180,7 @@ def sound_plan():
         add("sfx_scratch.mp3", WIN["caught"][0] + 0.4, -6, 0, 2.0, ",afade=t=out:st=1.5:d=0.5")
         add("sfx_sting4.mp3", wt("da", WIN["caught"][0] + 1.0) - 0.3, 3)
     add("sfx_sting3.mp3", END0 + 0.1, -4)
+    S = [(f, a, b, TM(t), g, fx) for f, a, b, t, g, fx in S] + [(f, a, b, round(t, 3), g, fx) for f, a, b, t, g, fx in SFX_RAW]
     return S
 
 
@@ -1008,29 +1191,36 @@ def music_plan():
          (LAB_END, WIN["breakout"][0], 0.8, 1.0), (WIN["breakout"][0], WIN["breakout"][1], 1.8, 1.8), (WIN["breakout"][1], WIN["escape"][0], 0.8, 0.9),
          (WIN["escape"][0], WIN["first_encounter"][0], 1.4, 0.6), (WIN["first_encounter"][0], d0, 0.5, 0.4), (d0, d1, 0.5, 0.9),
          (d1, END0, 1.3, 1.6), (END0, TOTAL, 1.2, 1.4)]
-    return [(round(a, 3), round(b, 3), la, lb) for a, b, la, lb in m if b > a]
+    return [(TM(a), TM(b), la, lb) for a, b, la, lb in m if b > a]
 
 
 def beds():
-    return {"lab": [(0, WIN["forest_stop"][0])], "forest": [(WIN["forest_stop"][0], END0)], "station": []}
+    return {"lab": [(0, TM(WIN["forest_stop"][0]))], "forest": [(TM(WIN["forest_stop"][0]), TM(END0))], "station": []}
 
 
 def main():
     for b in (ORDER_RUN if PATH == "run" else ORDER_HIDE):
         b()
-    K.finish_blinks()
-    d0, d1 = WIN["decision"]
+    for pid in K.EXPR:                    # Mimik-Zeiten in Filmzeit (HERO_WIN ist schon Filmzeit), dann Blinzeln roh setzen
+        K.EXPR[pid] = [(TM(t) if t >= 0 else t, n) for t, n in K.EXPR[pid]]
+    with raw():
+        K.finish_blinks()
     mute = [WIN["ending"], WIN["vote"]]
-    extra = hud() + K.film_grain(HERE, TOTAL) + captions(mute)
-    html = K.page(TOTAL, extra, CSS_EXTRA)
+    total = TM(TOTAL)
+    with raw():
+        grain = K.film_grain(HERE, total)
+    extra = hud() + grain + captions(mute)
+    html = K.page(total, extra, CSS_EXTRA)
     (HERE / "index.html").write_text(html)
-    json.dump(sorted(TICKS), open(HERE / "assets" / "ticks.json", "w"))
-    plan = dict(state=STATE, draw=DRAW, total=TOTAL, beats=[dict(id=k, t=v) for k, v in WIN.items()],
-                vo=VO, sfx=sound_plan(), beds=beds(), music=music_plan(),
-                selection=dict(seq=[KM.ORDER[i] for i in HOPS["seq"]], times=HOPS["times"], system="draw20.path(reel_seed, Ergebnis)"),
+    json.dump(sorted([(TM(t), k) for t, k in TICKS] + TICKS_RAW), open(HERE / "assets" / "ticks.json", "w"))
+    vo = [(a, b, TM(f), fx, "vo_k01f.mp3") for a, b, f, fx in VO] + VO_RAW
+    beats = [dict(id=k, t=[TM(v[0]), TM(v[1])]) for k, v in WIN.items()] + [dict(id="gallery", t=[G0, GE])]
+    plan = dict(state=STATE, draw=DRAW, total=total, beats=sorted(beats, key=lambda b: b["t"][0]),
+                vo=vo, sfx=sound_plan(), beds=beds(), music=music_plan(),
+                selection=dict(seq=[KM.ORDER[i] for i in HOPS["seq"]], times=[TM(t) for t in HOPS["times"]], system="draw20.path(reel_seed, Ergebnis)"),
                 combo=D.combo(MON, ITEM), item_role="Grundfunktion: empfängt Warnungen (keine Sonder-Kombination)")
     json.dump(plan, open(HERE / "assets" / "plan.json", "w"), ensure_ascii=False, indent=1)
-    print("path", PATH, "scenes", len(K.scenes), "tweens", len(K.tl), "bytes", len(html), "total", TOTAL)
+    print("path", PATH, "scenes", len(K.scenes), "tweens", len(K.tl), "bytes", len(html), "total", total)
 
 
 if __name__ == "__main__":

@@ -171,6 +171,15 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 
 Übersicht: `videos/_serie/db20/DATENBANK-20.md`, Bilder `DESIGNBOGEN-MONSTER.png` / `DESIGNBOGEN-ITEMS.png`.
 
+**Labor-Ablauf `[FB]` (18.12.):**
+1. Hook: drei Nahaufnahmen hinter Glas.
+2. Kammerwand: Die Lichter gehen Reihe für Reihe an.
+3. **Kammergang:** Die Kamera fährt an 20 großen Kuppeln vorbei, ca. 1,25 s pro Kreatur, mit „KAMMER n / 20 · GEFAHR“. Die Stimme nennt jeden Namen.
+4. Leitstand 03:17.
+5. Zufallsauswahl auf der Wand mit dem Suchscheinwerfer.
+
+Die Wand ist das Auswahl-Brett, der Gang die Vorstellung. Beide nutzen dieselbe Kammer-Zeichnung (`kammern.chamber`).
+
 | K | Monster | Fähigkeit (kurz) |
 |---|---|---|
 | K-01 | THE LAUGHING MAN | Verwandelt sich in eine vertraute Person (Wachmann, Freund). Nur die roten Schuhe bleiben gleich. |

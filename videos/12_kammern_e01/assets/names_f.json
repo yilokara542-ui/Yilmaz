@@ -1,0 +1,90 @@
+{
+ "source": "vo_names.mp3 (1 Generierung, eleven_v4, Viktor) -> vo_namesf.mp3 atempo 1.08; Zeiten aus der Generierung /1.08",
+ "names": [
+  {
+   "text": "The Hollow Sister.",
+   "start": 0.075,
+   "end": 1.371
+  },
+  {
+   "text": "The Broken Mascot.",
+   "start": 1.631,
+   "end": 2.927
+  },
+  {
+   "text": "The Abomination.",
+   "start": 3.186,
+   "end": 4.408
+  },
+  {
+   "text": "The Nightmare.",
+   "start": 4.668,
+   "end": 5.668
+  },
+  {
+   "text": "The Weeping Girl.",
+   "start": 5.927,
+   "end": 7.038
+  },
+  {
+   "text": "The Crawler.",
+   "start": 7.26,
+   "end": 8.149
+  },
+  {
+   "text": "The Mimic.",
+   "start": 8.371,
+   "end": 9.186
+  },
+  {
+   "text": "The Hollow Deer.",
+   "start": 9.408,
+   "end": 10.519
+  },
+  {
+   "text": "The Drowned.",
+   "start": 10.742,
+   "end": 11.631
+  },
+  {
+   "text": "The Widow.",
+   "start": 11.853,
+   "end": 12.631
+  },
+  {
+   "text": "The Scarecrow.",
+   "start": 12.816,
+   "end": 13.816
+  },
+  {
+   "text": "The Horned King.",
+   "start": 14.001,
+   "end": 15.112
+  },
+  {
+   "text": "The Doctor.",
+   "start": 15.334,
+   "end": 16.112
+  },
+  {
+   "text": "The Machine.",
+   "start": 16.297,
+   "end": 17.149
+  },
+  {
+   "text": "The Grinner.",
+   "start": 17.334,
+   "end": 18.112
+  },
+  {
+   "text": "The Raven.",
+   "start": 18.297,
+   "end": 19.149
+  },
+  {
+   "text": "The Forgotten.",
+   "start": 19.334,
+   "end": 20.297
+  }
+ ]
+}

@@ -137,8 +137,8 @@ def run(out="assets/mix.m4a"):
 
     FX = {"": "", "radio": ",highpass=f=450,lowpass=f=2900,acrusher=bits=10:mix=0.25,volume=2dB",
           "whisper": ",highpass=f=600,lowpass=f=2600,volume=1dB"}
-    for a, b, f, fx in vo:
-        add("vo_k01f.mp3", a, b, 4, f, FX[fx] + ",afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04" % (b - a - 0.04))
+    for a, b, f, fx, src in vo:
+        add(src, a, b, 4, f, FX[fx] + ",afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04" % (b - a - 0.04))
     for file, a, b, t, g, fx in plan["sfx"]:
         add(file, a, b, g, t, fx)
 
@@ -152,7 +152,7 @@ def run(out="assets/mix.m4a"):
     bed("sfx_station.mp3", win("station", 1.2), loops=3)
     # dynamische Musik: Kurve aus plan["music"], unter der Stimme auf 45 % (die Stimme wird nie verdeckt)
     curve = "+".join(f"between(t,{a},{b})*({la}+({lb}-{la})*(t-{a})/{max(0.01, b - a)})" for a, b, la, lb in plan["music"])
-    speak = "+".join(f"between(t,{f},{f + b - a})" for a, b, f, _ in vo)
+    speak = "+".join(f"between(t,{f},{f + b - a})" for a, b, f, _, _s in vo)
     bed("music_drone.mp3", f"({curve})*if(gt({speak},0),0.45,1)")
     ins.extend(["-i", "assets/ui.wav"])
     k = ins.count("-i") - 1
