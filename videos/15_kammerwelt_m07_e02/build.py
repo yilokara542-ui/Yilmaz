@@ -1092,6 +1092,16 @@ def b_run():
 
 
 # ================================================================= 10  ENDE: „KAMMER 08 ÜBERLEBT.“ / „NICHT ÜBERLEBT.“
+def unlocked_hut(pid):
+    """Hütte am SUCCESS-Ende: er ist drin – keine Kette, kein Schloss, Tür einen Spalt offen (Licht)"""
+    import re
+    h = Fo.hut(0, 0, 1.0, pid=pid)
+    h2 = re.sub(r'<path d="M40,-170[^>]*/>', "", h)
+    h2 = re.sub(r'<g id="%slk">.*?</g>' % re.escape(pid), "", h2, count=1, flags=re.S)
+    assert h2 != h and "lk" not in h2
+    return h2
+
+
 def b_ending():
     t0, t1 = END0, CLF
     beat("ending", t0, t1)
@@ -1100,8 +1110,9 @@ def b_ending():
     if ok:
         bg = (forest(p, seed=85, horizon=1150, ground=1500, path=False) + motes(p, 18, 19)
               + f'<circle cx="540" cy="1250" r="380" fill="url(#warmg)"/>'
-              + f'<g transform="translate(540,1500) scale(0.9)">{Fo.hut(0, 0, 1.0, pid=p + "hu")}</g>'
+              + f'<g transform="translate(540,1500) scale(0.9)">{unlocked_hut(p + "hu")}</g>'
               + f'<rect x="372" y="1200" width="126" height="108" fill="#ffd27a"/>'
+              + f'<rect x="684" y="1268" width="18" height="230" fill="#ffd27a"/>'
               + f'<circle cx="540" cy="700" r="600" fill="url(#fgreen)" opacity=".25"/>')
     else:
         bg = (f'<rect width="{W}" height="{H}" fill="#0a0203"/><circle cx="540" cy="900" r="800" fill="url(#redglow)" opacity=".35"/>'
