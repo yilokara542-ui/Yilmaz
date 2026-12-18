@@ -87,14 +87,23 @@ Zeichnungen: `_serie/beasts.py` (20 Monster), `_serie/relics.py` (20 Gegenständ
   - 20 gleich gebaute Kammern im Raster 4×5 (Stahlrahmen, gewölbtes Glas, Lampe, Sockel mit K-Nummer, Name und LED). Jede Kammer hat ihr eigenes Licht in der Farbe der Kreatur.
   - Jede Kreatur ist **ganz** sichtbar (Einpassen über `beasts.fitted`, SIZE/CX).
   - Die Kamera ist nur der Transform der Weltgruppe `{p}wd`. `svgOrigin` wird EINMAL gesetzt (`smoothOrigin:false`), sonst verschiebt GSAP die Welt aus dem Bild.
-- `[FB]` **Vorstellung = Kamerafahrt durch den Kammergang** (18.12., ersetzt die kleine Paar-Fahrt über die Wand). Die Wand bleibt nur Auswahl-Brett.
-  - Pro Kreatur **eine große Kuppel pro Bild** (`KM.chamber`, 820 × 1043 px, dieselbe Zeichnung wie an der Wand). Die Kuppeln stehen in einer Reihe, mit Parallax-Hintergrund.
-  - Pro Kreatur **ca. 1,25 s**: Fahrt 0,35 s, dann Halt mit langsamem Gleiten. Das Kammerlicht geht bei der Ankunft an, die Kreatur reagiert und lebt in ihrem Stil.
-  - Kopfleiste „KAMMER n / 20 · GEFAHR ■■■■□“. Die Stimme nennt jeden Namen (eigene Aufnahme `vo_namesf.mp3`, Untertitel dazu).
-  - Gag: Bei „…wenn du nicht hinsiehst“ schwenkt die Kamera weiter und zurück; die Puppe steht dann anders.
-  - Technik: Die Galerie wird in die Zeitachse **eingeschoben**. `TM()` bildet die alte Zeit der Sprachaufnahme auf die Filmzeit ab. Gesprochene Stücke liegen immer in Abschnitten mit Steigung 1. Die Galerie selbst baut in Filmzeit (`with raw()`).
-  - Der Schalter darf nicht `RAW` heißen, denn der Name ist schon die Wortliste. Sonst wird nichts verschoben.
-  - Folge: Das Video ist ca. 22 s länger. Der Nutzer hat ausdrücklich „ca. 1,5 s pro Monster“ gewählt; das hat Vorrang vor 55–70 s.
+- `[FB]` **SCHNELLE MONSTERAUSWAHL (ab 18.12.2026, ersetzt den Kammergang und das Durchzählen):** Der Zuschauer soll in wenigen Sekunden verstehen: 20 Monster sind eingesperrt, die Auswahl läuft zufällig durch alle Kammern, bei einem bleibt sie stehen, dieses bricht aus.
+  - **Kein** Durchzählen von 1 bis 20, **keine** 20 Einzelvorstellungen, keine Namen-Liste, keine langen Standbilder, kein Leitstand-Zwischenschnitt.
+  - **0–4,5 s, Bild 1 = die ganze Kammerwand** mit allen 20 Kammern. Die Lichter klacken Reihe für Reihe an (0,1–0,8 s), langsamer Push.
+  - **4,5–9,6 s, Scroll:** Die Kamera (Maßstab 2, zwei Kammern im Bild) fährt flüssig in Schlangenlinie über alle 20 Kammern, 0,15 s pro Kammer. Danach läuft sie noch einmal von vorn, immer langsamer (Faktor 1,16 pro Kammer), zögert auf der Kammer davor und springt dann plötzlich auf das Ergebnis.
+    - Die Kammer unter der Kamera ist hell und hat einen gelben Rahmen, alle anderen sind abgedunkelt.
+    - Kreaturen reagieren nur in der langsamen Phase. Bei jedem Wechsel ein Tick.
+  - **Stopp:** Rahmen und LED rot, Suchlicht, alle anderen Kammern auf 86 % dunkel, Blitz und Schlag. Danach fährt die Kamera in die Kammer.
+  - **Ausbruch sofort danach**, in der großen Kammer:
+    1. Der Kopf dreht sich zum Zuschauer (+0,15 s).
+    2. Rotlicht, Alarm und Warnung „EINDÄMMUNG VERLETZT“ (+0,5 s).
+    3. Drei Stöße gegen das Glas mit wachsenden Rissen.
+    4. Das Glas springt.
+    5. Die Kreatur steigt heraus.
+  - Danach eine **Nahaufnahme** mit Name, Kopf groß und Fähigkeit.
+  - **Beim Heraustreten** wird eine identische Kopie der Zeichnung außerhalb der Glasform eingeblendet (`{p}ox`). Die Kreatur in der Kammer ist auf die Kuppelform beschnitten (clip-path), sonst fehlt beim Wachsen der Kopf.
+  - **Zeitachse:** Der Anfang wird in Filmzeit gebaut (`with raw()`, `VO_R`, `wr()`). Ab dem Gegenstand gilt `TM()` (Take − 10,80 s). Sprechersätze aus der vorhandenen Aufnahme werden neu angeordnet, es gibt keine neue Generierung.
+  - Ergebnis: Auswahl bis Stopp ca. 5 s, Ausbruch 2,4 s nach dem Stopp, Video SUCCESS 75 s, FAILED 70 s.
 - `[FB]` **Echte Zufallsauswahl, nie per Schnitt vorgetäuscht:**
   - `python3 draw20.py --episode N` zieht Monster und Item mit `secrets.SystemRandom` und speichert sie atomar in `draws20.json`. Bereits gezogene werden gemieden.
   - Im Bild springt ein Suchscheinwerfer über die Wand. Der Weg ist `draw20.path(reel_seed, Ergebnis)`: schnell, dann langsamer, ein Fehlstopp, dann das Ergebnis. Jede beleuchtete Kreatur reagiert (`beast_motion.react`).
@@ -506,6 +515,18 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
+
+- 2026-12-18 – Feedback „WICHTIGE ÄNDERUNG – SCHNELLE MONSTERAUSWAHL“. Kern:
+  - Das langsame Durchzählen der 20 Monster entfernen, es dauert zu lange und kostet Zuschauer.
+  - Neuer Ablauf: direkt das große Labor mit allen 20 Kammern; schnelles, flüssiges Durchscrollen ohne Einzelvorstellung; die Kamera wird langsamer und stoppt plötzlich zufällig; die gewählte Kammer wird hervorgehoben, die anderen dunkler.
+  - Danach sofort: kurzer Spannungsmoment, Rotlicht, Alarm, beschädigte Kuppel, Ausbruch, Nahaufnahme. Alles in wenigen Sekunden, ohne unnötige Übergänge.
+
+  → Regel geändert: Abschnitt 2, Block 20 KAMMERN. „SCHNELLE MONSTERAUSWAHL“ ersetzt „Kammergang“; `serie-bibel.md` angepasst.
+
+  Gebaut:
+  - Labor/Scroll/Ausbruch neu, Galerie, Leitstand und Hook-Nahaufnahmen entfernt
+  - Namen-Aufnahme entfernt (vo_names*.mp3)
+  - beide Enden neu gerendert
 
 - 2026-12-18 – Feedback zu Folge 1 (20 KAMMERN): Der Nutzer hat den kompletten Auftrag noch einmal eingefügt. Auf Rückfrage hat er als Schwachstelle **„Labor + Bildschirmzeit“** gewählt: Kamerafahrt durch das Labor, jede Kreatur einzeln groß im Bild, ca. 1,5 s pro Monster (Auftrag Abschnitt 5: „Jedes Monster wird groß genug präsentiert“, „Jede Kreatur bekommt ausreichend Bildschirmzeit“).
   → Regel neu: Abschnitt 2, Block 20 KAMMERN, Punkt „Vorstellung = Kamerafahrt durch den Kammergang“; `serie-bibel.md` ergänzt.

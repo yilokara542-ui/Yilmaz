@@ -26,10 +26,10 @@ import kammern as KM       # noqa: E402
 import db20 as D           # noqa: E402
 import draw20 as DR        # noqa: E402
 
-# ----------------------------------------------------------------- Zeitachse: Galerie-Fahrt eingeschoben
-# Alle Bausteine rechnen in der ALTEN Zeit (Sprachaufnahme); TM() bildet sie auf die Filmzeit ab. Die Galerie (20 große
-# Kuppeln nacheinander) wird direkt in Filmzeit gebaut (RAW). Gesprochene Stücke liegen immer in Abschnitten mit Steigung 1.
-ANCH = [(0.0, 0.0), (12.08, 12.08), (12.09, 20.11), (14.90, 22.92), (14.91, 36.74)]
+# ----------------------------------------------------------------- Zeitachse
+# Ab dem Gegenstand rechnen die Bausteine in der Zeit der Sprachaufnahme (Take); TM() bildet sie auf die Filmzeit ab.
+# Der Anfang (Kammerwand, schneller Scroll, Stopp, Ausbruch, Nahaufnahme) wird direkt in Filmzeit gebaut (with raw()).
+ANCH = [(0.0, 0.0), (29.70, 18.90)]      # Take bis 29.70 (Labor/Ausbruch) wird in Filmzeit neu gebaut, danach -10.80
 RAWF = [False]
 
 
@@ -41,6 +41,12 @@ def TM(t):
             return round(b0 + (t - a0) * (b1 - b0) / (a1 - a0), 3)
     a, b = ANCH[-1]
     return round(t + b - a, 3)
+
+
+def TMinv(f):
+    """Filmzeit -> Take-Zeit (für Beat-Fenster, die in Filmzeit gebaut werden)"""
+    (a0, b0), (a1, b1) = ANCH
+    return round(f * a1 / b1, 3) if f <= b1 else round(f + a1 - b1, 3)
 
 
 _at0, _tw0, _sc0, _ov0, _fl0, _bo0 = K.at, K.tween, K.scene, K.overlay, K.flash, K.blackout
@@ -130,7 +136,7 @@ DEC_END = 60.15                            # Ende der Entscheidungsfrage; danach
 SHIFT_A = 2.75                             # Ende A: Take 60.15.. -> Film 62.9..
 SHIFT_B = 62.9 - 73.98                     # Ende B: Take 73.98.. -> Film 62.9..
 # (Take von, Take bis, Filmstart, Funk-Filter)
-_COMMON = [(0.20, 12.08, 0.20, ""), (12.12, 14.90, 12.12, ""), (14.92, 47.17, 14.92, ""), (47.19, 52.25, 47.19, "radio"), (52.62, 60.13, 52.62, "")]
+_COMMON = [(29.75, 47.17, 29.75, ""), (47.19, 52.25, 47.19, "radio"), (52.62, 60.13, 52.62, "")]
 _A = [(60.13, 72.44, 60.13 + SHIFT_A, ""), (72.50, 73.95, 72.50 + SHIFT_A, "radio")]
 _B = [(73.96, 78.20, 73.96 + SHIFT_B, ""), (78.24, 79.76, 78.24 + SHIFT_B, "whisper"), (79.80, 82.45, 79.80 + SHIFT_B, "")]
 if PATH == "run":
@@ -142,9 +148,13 @@ else:
 CTA0 = END0 + 4.7                          # Abstimmung
 VO.append((83.00, 85.80, CTA0 + 0.25, ""))
 TOTAL = round(CTA0 + 0.25 + 2.8 + 1.4, 2)
+# Anfang in FILMZEIT (Take von, Take bis, Filmstart, Filter): Hook-Sätze, „Zufällig.“, Scroll-Sätze, Ausbruch, Nahaufnahme
+VO_R = [(0.20, 4.95, 0.20, ""), (17.12, 17.98, 5.10, ""), (18.10, 22.66, 6.00, ""),
+        (28.315, 29.66, 11.90, ""), (22.76, 28.315, 13.30, "")]
 
 
-def _words():
+def _words(vo=None):
+    vo = VO if vo is None else vo
     out, tag = [], False
     for w in RAW:
         if w["text"].startswith("["):        # Regie-Tag nie in die Untertitel ([FB])
@@ -152,13 +162,14 @@ def _words():
         if tag:
             tag = not w["text"].endswith("]")
             continue
-        for a, b, f, fx in VO:
+        for a, b, f, fx in vo:
             if a <= w["start"] < b:
                 out.append(dict(w, fs=round(f + w["start"] - a, 3), fe=round(f + min(w["end"], b) - a, 3), fx=fx))
     return sorted(out, key=lambda w: w["fs"])
 
 
 WORDS = _words()
+WORDS_R = _words(VO_R)
 
 
 def _key(w):
@@ -168,6 +179,14 @@ def _key(w):
 def wt(text, after=0.0):
     """Filmzeit des ersten gesprochenen Worts `text` ab Filmzeit `after`"""
     for w in WORDS:
+        if w["fs"] >= after - 1e-6 and _key(w) == text.lower():
+            return w["fs"]
+    raise KeyError(text)
+
+
+def wr(text, after=0.0):
+    """wie wt, aber für den Anfang (Filmzeit)"""
+    for w in WORDS_R:
         if w["fs"] >= after - 1e-6 and _key(w) == text.lower():
             return w["fs"]
     raise KeyError(text)
@@ -204,9 +223,23 @@ def pop(sel, t, origin="540 300", s0=1.7):
     tween(t, sel, 0.22, ease="back.out(2.5)", frm={"opacity": 0, "scale": s0, "svgOrigin": origin}, opacity=1, scale=1)
 
 
-# ================================================================= 1–4  LABOR: Hook, Kammerwand, Fahrt, System, Auswahl
-LAB_END = 22.75
-MON_T0, MON_T1 = 14.91, 18.0
+# ================================================================= 1–6  LABOR: Kammerwand -> schneller Scroll -> Stopp -> Ausbruch -> Nahaufnahme
+# [FB 18.12.] Kein Durchzählen, keine 20 Einzelvorstellungen: die Kamera scrollt schnell über alle 20 Kammern (Schlangenlinie),
+# wird langsamer, zögert, und bleibt plötzlich auf der gespeicherten Ziehung stehen. Danach sofort Rotlicht, Alarm, Risse, Ausbruch.
+# Alles hier in FILMZEIT (with raw()).
+TICKS_RAW, SFX_RAW = [], []
+HOPS = {}
+SC0 = 4.45                                   # Scroll beginnt (Ende von „…öffnet sich eine.“)
+STOP = round(wr("kammer", 9.0) - 0.05, 3)    # „Kammer elf.“ – hier bleibt die Kamera stehen
+LAB_END = round(STOP + 0.62, 3)              # Schnitt in die Ausbruch-Kammer
+TSH = round(wr("glas", 11.0) - 0.05, 3)      # „Dann springt das Glas.“
+BO_END = 18.90                                # Ende Nahaufnahme -> Notfallschrank
+SCROLL_S = 2.0                                # Kamera-Maßstab beim Scrollen: zwei Kammern im Bild
+
+
+def beat_f(bid, f0, f1):
+    """Beat-Fenster aus Filmzeit (WIN speichert Take-Zeit, TM() bildet zurück)"""
+    WIN[bid] = (TMinv(f0), TMinv(f1))
 
 
 def wcam(t, sel, x, y, s, dur=0.0, ease="power2.inOut"):
@@ -216,294 +249,142 @@ def wcam(t, sel, x, y, s, dur=0.0, ease="power2.inOut"):
         tween(t, sel, dur, ease=ease, x=x, y=y, scale=s, late=True)
 
 
+def scroll_plan():
+    """Weg der Kamera: einmal alle 20 Kammern (Schlangenlinie), dann von vorn bis zur gezogenen Kammer, immer langsamer;
+    kurzes Zögern auf der Kammer davor, dann der Sprung auf das Ergebnis. Endpunkt = gespeicherte Ziehung (draws20.json)."""
+    snake = [r * KM.COLS + (c if r % 2 == 0 else KM.COLS - 1 - c) for r in range(KM.ROWS) for c in range(KM.COLS)]
+    pos = snake.index(TI)
+    path = snake + snake[:pos + 1]
+    t = SC0 + 0.4
+    times, durs = [t], [0.4]
+    for k in range(1, 20):                    # Durchgang 1: schnell, gleichmäßig
+        t += 0.15; times.append(round(t, 3)); durs.append(0.15)
+    t += 0.2; times.append(round(t, 3)); durs.append(0.2)   # zurück nach oben links
+    n_slow = len(path) - 1 - 21               # Hops bis zur Kammer VOR dem Ergebnis
+    span = (STOP - 0.42) - t
+    r = 1.16
+    base = span * (r - 1) / (r ** n_slow - 1)
+    for j in range(n_slow):
+        d = base * r ** j
+        t += d; times.append(round(t, 3)); durs.append(round(d, 3))
+    times.append(STOP); durs.append(0.14)     # plötzlicher Sprung auf das Ergebnis
+    assert path[-1] == TI and len(times) == len(path)
+    return path, times, durs
+
+
 def b_lab():
-    """EINE Kammerwand (kammern.py) für das ganze Labor; Kamera = Transform der Weltgruppe {p}wd."""
-    beat("hook", 0.0, 5.2)
-    beat("lab", 5.2, MON_T0)
     p = "LW"
+    path, times, durs = scroll_plan()
+    beat_f("lab", 0.0, SC0)
+    beat_f("selection", SC0, LAB_END)
     wall = KM.wall(p, lit=True, dark=0.0)
     hud = (f'<g id="{p}hd" font-family="Montserrat" font-weight="900">'
            f'<rect x="36" y="150" width="250" height="56" rx="10" fill="#07080c" fill-opacity=".85" stroke="{RED}" stroke-width="3"/>'
-           f'<circle id="{p}rec" cx="64" cy="178" r="10" fill="{RED}"/><text x="86" y="190" font-size="30" fill="#fff">03:16 AM</text></g>')
-    inner = (wall + f'<rect id="{p}bk" width="{W}" height="{H}" fill="#000" opacity="0"/>' + hud + VIGN)
-    sid = scene(0.0, LAB_END, inner, cam=None, bg="#05060a")
-    cam = f"#{sid}c"
-    wd = f"#{p}wd"
-    at(0.0, wd, svgOrigin="0 0", smoothOrigin=False)      # Ursprung EINMAL setzen (sonst verschiebt GSAP die Welt)
-    loop(0, MON_T0, f"#{p}rec", 0.5, {"opacity": 1}, {"opacity": 0.15}, ease="steps(1)")
-    # Leben: jede Kreatur auf ihre Art, die ganze Laborzeit
-    for i, key in enumerate(KM.ORDER):
-        BM.life(key, f"{p}m{i}_", 0.0, LAB_END, seed=10 + i)
-    # --- Hook: drei extreme Nahaufnahmen hinter Glas, Dunkel ringsum
-    shots = [(0, 0.0, 1.62, 5.2), (17, 1.62, 3.24, 5.0), (12, 3.24, 4.95, 4.6)]
-    for i in range(20):
-        at(0.0, f"#{p}dk{i}", opacity=0.82)
-    for i, t0, t1, s in shots:
-        hx, hy = KM.head_pt(i)
-        x, y, _ = KM.cam_for(hx, hy, s, fy=880)
-        at(t0, f"#{p}dk{i}", opacity=0.0)
-        wcam(t0, wd, x + 40, y + 30, s)
-        tween(t0, wd, t1 - t0, ease="sine.inOut", x=x - 40, y=y - 20, scale=s * 1.08, late=True)
-        flicker(f"#{p}lt{i}", t0 + 0.1, [(0, 0.3), (0.06, 1), (0.12, 0.4), (0.2, 1)])
-        shake(cam, t0 + 0.02, 18, 5)
-        TICKS.extend([(t0 + 0.01, "boom"), (t0 + 0.1, "glitch")])
-        if t1 < 4.9:
-            at(t1, f"#{p}dk{i}", opacity=0.82)
-    # die Kreaturen der Nahaufnahmen reagieren auf die Kamera
-    BM.react("laughing_man", f"{p}m0_", 0.55)
-    BM.react("grinner", f"{p}m17_", 2.3)
-    BM.react("widow", f"{p}m12_", 3.9)
-    # --- Totale: Schwarz -> Wand, die Kammerlichter klacken Reihe für Reihe an
-    tb = 4.95
-    at(tb, f"#{p}bk", opacity=1)
-    at(tb, f"#{p}dk12", opacity=0.82)
-    wcam(tb, wd, 0, 0, 1.0)
-    at(5.2, f"#{p}bk", opacity=0)
-    for r in range(KM.ROWS):
-        tr = 5.25 + r * 0.22
-        for c in range(KM.COLS):
-            i = r * KM.COLS + c
-            at(tr + c * 0.03, f"#{p}dk{i}", opacity=0.0)
-            flicker(f"#{p}lt{i}", tr + c * 0.03, [(0, 0.2), (0.05, 1), (0.1, 0.5), (0.15, 1)])
-        TICKS.append((round(tr, 3), "click"))
-    tween(5.2, wd, 1.6, ease="sine.out", frm={"x": 27, "y": 48, "scale": 0.95}, x=0, y=0, scale=1.0, late=True)
-    # „Manche bewegen sich nur, wenn du nicht hinsiehst.“: zurück auf die Totale – die Puppe (K-09) hat sich gedreht
-    tbk = 14.75
-    wcam(tbk, wd, 0, 0, 1.0, 0.1, ease="power2.out")
-    at(tbk, f"#{p}m8_hd", rotation=-28, svgOrigin=BM._o("porcelain_doll", "hd"))
-    at(tbk, f"#{p}m8_", x=40)
-    beat("selection", MON_T1, LAB_END)
-    # --- Auswahl auf der ganzen Wand: Suchscheinwerfer springt (Weg aus draw20.path -> endet auf der Ziehung)
-    seq = DR.path(DRAW["reel_seed"], TI)
-    assert seq[-1] == TI and seq[-2] != TI
-    n = len(seq)
-    t_fast, t_slow0, t_stop = MON_T1 + 0.15, 20.6, wt("kammer", 21.0) - 0.05
-    # Zeiten: schnell (0,09 s), ab „langsamer“ immer länger, Fehlstopp auf seq[-2], dann Sprung auf das Ergebnis
-    times, tt = [], t_fast
-    for k in range(n - 1):
-        times.append(round(tt, 3))
-        tt += 0.11 if tt < t_slow0 else 0.11 + (tt - t_slow0) * 0.55
-    times[-1] = min(times[-1], t_stop - 0.75)
-    times.append(round(t_stop, 3))
-    wcam(MON_T1, wd, 0, 0, 1.0)
-    tween(MON_T1, wd, t_stop - MON_T1, ease="sine.inOut", x=-27, y=-48, scale=1.05, late=True)
-    for i in range(20):
-        at(MON_T1, f"#{p}dk{i}", opacity=0.5)
-    prev = None
-    for k, (i, tt) in enumerate(zip(seq, times)):
-        if prev is not None:
-            at(tt, f"#{p}sp{prev}", opacity=0)
-            at(tt, f"#{p}mk{prev}", opacity=0)
-            at(tt, f"#{p}dk{prev}", opacity=0.5)
-            at(tt, f"#{p}led{prev}", attr={"fill": "#2bd46a"})
-        at(tt, f"#{p}sp{i}", opacity=1)
-        at(tt, f"#{p}dk{i}", opacity=0)
-        at(tt, f"#{p}mk{i}", opacity=1)
-        at(tt, f"#{p}led{i}", attr={"fill": "#ffd23a"})
-        BM.react(KM.ORDER[i], f"{p}m{i}_", tt + 0.02)
-        TICKS.append((tt, "tick"))
-        prev = i
-    # Ergebnis: Marker rot, LED rot, Blitz, Kamera stürzt auf Kammer elf
-    at(t_stop, f"#{p}mk{TI}", attr={"stroke": RED})
-    at(t_stop, f"#{p}led{TI}", attr={"fill": RED})
-    loop(t_stop, LAB_END, f"#{p}mk{TI}", 0.25, {"opacity": 1}, {"opacity": 0.4}, ease="steps(1)")
-    flash(t_stop, "#ffffff", 0.5, 0.18)
-    shake(cam, t_stop, 16, 6)
-    x, y, s = KM.cam_cell(TI, 3.3, fy=980)
-    wcam(t_stop + 0.35, wd, x, y, s, LAB_END - t_stop - 0.35, ease="power3.in")
-    TICKS.extend([(t_stop, "land"), (t_stop + 0.35, "whoosh")])
-    HOPS.update(seq=seq, times=times)
-
-# ================================================================= 2b  GALERIE: Kamerafahrt durch den Kammergang (Filmzeit, RAW)
-G0, GE = 6.95, TM(MON_T0)                       # 6.95 .. 36.74
-GW, GH, GY, GSTEP = 820, 1043, 236, 940          # eine Kuppel pro Bild, gleiche Zeichnung wie an der Wand (KM.chamber)
-NAMES = json.load(open(HERE / "assets" / "names_f.json"))["names"]
-TICKS_RAW, SFX_RAW, VO_RAW, CAP_RAW = [], [], [], []
-
-
-def _arrivals():
-    """Ankunftszeit an Kuppel k (0..19) in Filmzeit; K-09/K-10: Blick weiter, dann zurück (Puppe hat sich bewegt)"""
-    a = {0: 9.35, 1: 10.75}
-    for k in range(2, 9):
-        a[k] = round(12.1 + 1.25 * (k - 2), 3)               # K-03 .. K-09
-    for k in range(9, 20):
-        a[k] = round(22.95 + 1.25 * (k - 9), 3)              # K-10 .. K-20 (nach dem Zurückblicken)
-    return a
-
-
-ARR = _arrivals()
-PEEK = (20.85, 21.75)                              # weiter zu K-10, Peitschen-Schwenk zurück auf K-09
-GAG = 21.95                                       # „…nicht hinsiehst.“ – die Puppe steht anders
-
-
-def gx(i):
-    return 140 + i * GSTEP
-
-
-def gcam(i):
-    return round(540 - (gx(i) + GW / 2), 1)
-
-
-def b_gallery():
-    beat_raw = (G0, GE)
-    p = "GA"
-    o = [KM.defs(p), f'<g id="{p}far">']
-    # hintere Ebene (Parallax 0.55): Stützen, Rohre, Warnleuchten
-    for k in range(-2, 26):
-        x = k * GSTEP * 0.55
-        o.append(f'<rect x="{x}" y="0" width="70" height="1500" fill="#11131a"/><rect x="{x + 18}" y="0" width="10" height="1500" fill="#1a1d27"/>'
-                 f'<circle cx="{x + 35}" cy="210" r="12" fill="#ff3a3a" opacity=".55"/>')
-    o.append('</g>')
-    o.append(f'<g id="{p}wd">')
-    span = gx(20) + 600
-    o.append(f'<rect x="-900" y="0" width="{span + 900}" height="1920" fill="#0c0e14" fill-opacity=".72"/>'
-             f'<path d="M-900,132 H{span} M-900,176 H{span}" stroke="#262b38" stroke-width="14"/>'
-             f'<rect x="-900" y="1330" width="{span + 900}" height="600" fill="#07080b"/>'
-             f'<path d="M-900,1338 H{span}" stroke="#ffcf3a" stroke-opacity=".35" stroke-width="6" stroke-dasharray="40 26"/>')
-    # Eingang: Schild am Gang
-    o.append(f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             f'<rect x="-760" y="520" width="700" height="430" rx="18" fill="#101219" stroke="#3a404e" stroke-width="6"/>'
-             f'<text x="-410" y="640" font-size="44" letter-spacing="6" fill="#8a91a3">SEKTOR K</text>'
-             f'<text x="-410" y="760" font-size="96" fill="#fff">KAMMERGANG</text>'
-             f'<text x="-410" y="850" font-size="44" fill="{RED}">K-01 → K-20</text></g>')
-    for i in range(20):
-        x = gx(i)
-        o.append(f'<ellipse cx="{x + GW / 2}" cy="{GY + GH + 40}" rx="{GW * 0.55}" ry="46" fill="{KM.ACC[KM.ORDER[i]]}" opacity=".10"/>')
-        o.append(KM.chamber(p, i, x, GY, GW, GH, lit=True, dark=0.55))
-    o.append('</g>')
-    # Kopfleiste: Kammer n / 20 + Gefahrenstufe (wechselt pro Kuppel)
-    info = []
-    for i, key in enumerate(KM.ORDER):
-        m = D.MONSTERS[key]
-        lv = int(m["bedrohung"])
-        bars = "".join(f'<rect x="{700 + j * 52}" y="156" width="40" height="30" rx="4" fill="{RED if j < lv else "#2a2e38"}"/>' for j in range(5))
-        info.append(f'<g id="{p}if{i}" opacity="0"><text x="40" y="186" font-size="34" fill="#fff">KAMMER {i + 1:02d} / 20</text>'
-                    f'<text x="540" y="186" font-size="26" fill="#9aa0b0" text-anchor="end" dx="140">GEFAHR</text>{bars}</g>')
-    hudg = (f'<g font-family="Montserrat" font-weight="900"><rect x="20" y="138" width="1040" height="66" rx="12" fill="#07080c" fill-opacity=".85" stroke="#3a404e" stroke-width="3"/>'
-            + "".join(info) + '</g>')
-    inner = "".join(o) + hudg + VIGN
+           f'<circle id="{p}rec" cx="64" cy="178" r="10" fill="{RED}"/><text id="{p}c6" x="86" y="190" font-size="30" fill="#fff">03:16 AM</text>'
+           f'<text id="{p}c7" x="86" y="190" font-size="30" fill="{RED}" opacity="0">03:17 AM</text></g>')
+    inner = wall + f'<rect id="{p}bk" width="{W}" height="{H}" fill="#000" opacity="0"/>' + hud + VIGN
     with raw():
-        sid = scene(G0, GE, inner, cam=None, bg="#05060a", z=2)
-        wd, far = f"#{p}wd", f"#{p}far"
-        at(G0, "#LWhd", opacity=0)            # Labor-Uhr liegt unter der Galerie: ausblenden, danach wieder da
-        at(GE, "#LWhd", opacity=1)
-        # Einfahrt: vom Schild in den Gang bis K-01
-        at(G0, wd, x=1300, y=0)
-        at(G0, far, x=600)
-        tween(G0, wd, ARR[0] - G0, ease="power2.inOut", x=gcam(0), late=True)
-        tween(G0, far, ARR[0] - G0, ease="power2.inOut", x=gcam(0) * 0.55, late=True)
-        TICKS_RAW.append((G0, "whoosh"))
-        stops = sorted(ARR.items(), key=lambda kv: kv[1])
-        moves = [(t, i) for i, t in stops] + [(PEEK[0] + 0.35, 9), (PEEK[1] + 0.2, 8)]
-        moves.sort()
-        shown = None
-        for n, (t, i) in enumerate(moves):
-            if n:   # Fahrt zur nächsten Kuppel
-                d = 0.2 if (t, i) == (PEEK[1] + 0.2, 8) else 0.35
-                tween(t - d, wd, d, ease="power3.inOut", x=gcam(i), late=True)
-                tween(t - d, far, d, ease="power3.inOut", x=gcam(i) * 0.55, late=True)
-                TICKS_RAW.append((round(t - d, 3), "whoosh"))
-            nxt = moves[n + 1][0] - 0.35 if n + 1 < len(moves) else GE
-            if nxt - t > 0.3:   # langsames Weitergleiten während des Halts
-                tween(t, wd, nxt - t, ease="sine.inOut", x=gcam(i) - 30, late=True)
-            if shown is not None:
-                at(t, f"#{p}if{shown}", opacity=0)
-            at(t, f"#{p}if{i}", opacity=1)
-            shown = i
-        # Licht jeder Kuppel geht an, wenn die Kamera ankommt; die Kreatur reagiert und lebt in ihrer eigenen Art
+        sid = scene(0.0, LAB_END, inner, cam=None, bg="#05060a")
+        cam, wd = f"#{sid}c", f"#{p}wd"
+        at(0.0, wd, svgOrigin="0 0", smoothOrigin=False)      # Ursprung EINMAL setzen
+        loop(0, LAB_END, f"#{p}rec", 0.5, {"opacity": 1}, {"opacity": 0.15}, ease="steps(1)")
+        for i, key in enumerate(KM.ORDER):
+            BM.life(key, f"{p}m{i}_", 0.0, LAB_END, seed=10 + i)
+        # --- Bild 1: die ganze Wand, Lichter klacken Reihe für Reihe an
+        at(0.0, f"#{p}bk", opacity=1)
+        at(0.1, f"#{p}bk", opacity=0)
         for i in range(20):
-            t = ARR[i]
-            at(t - 0.4, f"#{p}dk{i}", opacity=0.55)
-            K.flicker(f"#{p}dk{i}", t - 0.12, [(0, 0.3), (0.05, 0.0), (0.1, 0.25), (0.16, 0.0)])
-            TICKS_RAW.append((round(t - 0.12, 3), "click"))
-            key = KM.ORDER[i]
-            t1 = PEEK[0] if i == 8 else min(GE, t + 2.6)
-            BM.life(key, f"{p}m{i}_", max(G0, t - 1.4), t1, seed=40 + i)
-            BM.react(key, f"{p}m{i}_", t + 0.25)
-            if i == 9:
-                at(PEEK[0] + 0.35 - 0.4, f"#{p}dk9", opacity=0)
-        # die Puppe: beim Zurückblicken steht sie anders (Kopf gedreht, näher am Glas)
-        at(PEEK[1], f"#{p}m8_hd", rotation=-28, svgOrigin=BM._o("porcelain_doll", "hd"))
-        at(PEEK[1], f"#{p}m8_", x=60)
-        shake(f"#{sid}c", GAG, 14, 5)
-        TICKS_RAW.append((GAG, "boom"))
-        SFX_RAW.append(("sfx_sting3.mp3", 0, None, GAG - 0.05, -6, ""))
-        SFX_RAW.append(("sfx_sting1.mp3", 0, None, ARR[0], -12, ""))
-        # Namen: eigene Aufnahme (vo_namesf.mp3), je Kuppel einmal; K-01, K-02, K-09 tragen die Erzählzeilen
-        named = [i for i in range(20) if i not in (0, 1, 8)]
-        for i, nm in zip(named, NAMES):
-            f = round(ARR[i] + 0.12, 3)
-            a, b = nm["start"], nm["end"] + 0.05
-            VO_RAW.append((a, b, f, "", "vo_namesf.mp3"))
-            CAP_RAW.append((f, f + (b - a), nm["text"]))
+            at(0.0, f"#{p}dk{i}", opacity=0.9)
+        for r in range(KM.ROWS):
+            tr = 0.12 + r * 0.13
+            for c in range(KM.COLS):
+                i = r * KM.COLS + c
+                at(tr + c * 0.025, f"#{p}dk{i}", opacity=0.0)
+                flicker(f"#{p}lt{i}", tr + c * 0.025, [(0, 0.2), (0.05, 1), (0.1, 0.5), (0.15, 1)])
+            TICKS_RAW.append((round(tr, 3), "click"))
+        SFX_RAW.append(("sfx_sting1.mp3", 0, None, 0.02, -4, ""))
+        SFX_RAW.append(("sfx_bulb.mp3", 0, 2.0, 0.12, -10, ",afade=t=out:st=1.5:d=0.5"))
+        tween(0.0, wd, SC0, ease="sine.inOut", frm={"x": 27, "y": 48, "scale": 0.95}, x=-16, y=-29, scale=1.03, late=False)
+        # Uhr springt bei „Zufällig.“ auf 03:17
+        tz = wr("zufällig", 4.9) - 0.05
+        at(tz, f"#{p}c6", opacity=0)
+        at(tz, f"#{p}c7", opacity=1)
+        SFX_RAW.append(("sfx_timestop.mp3", 0, None, tz, -8, ""))
+        # --- Scroll: alle Kammern abgedunkelt, die Kammer unter der Kamera hell + gelber Rahmen
+        for i in range(20):
+            at(SC0, f"#{p}dk{i}", opacity=0.38)
+        prev = None
+        for k, (c, ta, d) in enumerate(zip(path, times, durs)):
+            x, y, sc = KM.cam_cell(c, SCROLL_S, fy=880)
+            ease = "power2.in" if k == 0 else ("none" if d < 0.17 else "power2.out")
+            if k == len(path) - 1:
+                ease = "power4.out"
+            tween(ta - d, wd, d, ease=ease, x=x, y=y, scale=sc, late=True)
+            if prev is not None and prev != c:
+                at(ta - d * 0.5, f"#{p}mk{prev}", opacity=0)
+                at(ta - d * 0.5, f"#{p}dk{prev}", opacity=0.38)
+                at(ta - d * 0.5, f"#{p}led{prev}", attr={"fill": "#2bd46a"})
+            at(ta - d * 0.5, f"#{p}mk{c}", opacity=1)
+            at(ta - d * 0.5, f"#{p}dk{c}", opacity=0)
+            at(ta - d * 0.5, f"#{p}led{c}", attr={"fill": "#ffd23a"})
+            TICKS_RAW.append((round(ta - d * 0.5, 3), "tick"))
+            if d >= 0.16 and k < len(path) - 1:
+                BM.react(KM.ORDER[c], f"{p}m{c}_", ta)
+            prev = c
+        # Zögern auf der Kammer davor: Kamera kriecht noch ein Stück weiter, als ob sie hier stehen bliebe
+        c9 = path[-2]
+        x9, y9, _ = KM.cam_cell(c9, SCROLL_S, fy=880)
+        tween(times[-2], wd, STOP - 0.14 - times[-2], ease="sine.out", x=x9 - 70, late=True)
+        # --- Stopp: Ergebnis rot, alle anderen dunkel, Suchlicht, Schlag
+        at(STOP, f"#{p}mk{TI}", attr={"stroke": RED})
+        at(STOP, f"#{p}led{TI}", attr={"fill": RED})
+        at(STOP, f"#{p}sp{TI}", opacity=1)
+        for i in range(20):
+            if i != TI:
+                tween(STOP, f"#{p}dk{i}", 0.25, ease="power2.out", opacity=0.86, late=True)
+        loop(STOP, LAB_END, f"#{p}mk{TI}", 0.2, {"opacity": 1}, {"opacity": 0.45}, ease="steps(1)")
+        flash(STOP, "#ffffff", 0.45, 0.16)
+        shake(cam, STOP, 18, 6)
+        BM.react(MON, f"{p}m{TI}_", STOP + 0.05)
+        TICKS_RAW.append((STOP, "land"))
+        SFX_RAW.append(("sfx_sting2.mp3", 0, None, STOP, -2, ""))
+        x, y, s = KM.cam_cell(TI, 3.3, fy=980)
+        wcam(STOP + 0.3, wd, x, y, s, LAB_END - STOP - 0.3, ease="power3.in")
+        TICKS_RAW.append((round(STOP + 0.3, 3), "whoosh"))
+    HOPS.update(seq=path, times=times)
 
 
-HOPS = {}
+def _head_in(x0, y0, w, h):
+    """Kopfpunkt der gezogenen Kreatur in einer Kammer (x0, y0, w, h) – wie kammern.head_pt, für jede Größe"""
+    u = w / KM.CW
+    gx, gy, gw, gh = x0 + 14 * u, y0 + 30 * u, w - 28 * u, h - 82 * u
+    base = y0 + h - 52 * u - 8 * u
+    bw, bh = B.SIZE[MON]
+    s = min(gw * 0.86 / bw, gh * 0.86 / bh)
+    hx, hy = B.PIVOT[MON]["hd"]
+    cx = gx + gw / 2 - B.CX.get(MON, 0) * s
+    return cx + hx * s, base + (hy + (-bh - hy) * 0.45) * s, base
 
 
-def b_system():
-    """Leitstand: ZUFALLSAUSWAHL · 20 SUBJEKTE, Uhr 03:16:59 -> 03:17:00, alle 20 Kammern als Raster"""
-    t0, t1 = MON_T0, MON_T1
-    beat("system", t0, t1)
-    p = uid("SY")
-    cells = []
-    for i, key in enumerate(KM.ORDER):
-        c, r = i % 4, i // 4
-        x, y = 190 + c * 180, 860 + r * 118
-        cells.append(f'<g id="{p}c{i}"><rect x="{x}" y="{y}" width="160" height="100" rx="8" fill="#0b1a12" stroke="{RADC}" stroke-opacity=".5" stroke-width="3"/>'
-                     f'<text x="{x + 80}" y="{y + 62}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="34" fill="{RADC}">{D.MONSTERS[key]["kammer"]}</text></g>')
-    inner = (f'<rect width="{W}" height="{H}" fill="#050807"/>'
-             f'<rect x="110" y="300" width="860" height="1420" rx="30" fill="#0e1311" stroke="#2a3530" stroke-width="12"/>'
-             f'<rect x="140" y="330" width="800" height="1360" rx="16" fill="#03100a"/>'
-             + "".join(f'<path d="M140,{y} H940" stroke="{RADC}" stroke-opacity=".05" stroke-width="3"/>' for y in range(340, 1690, 8))
-             + f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             f'<text x="540" y="430" font-size="34" letter-spacing="6" fill="{RADC}">SYSTEM · KAMMERWAND</text>'
-             f'<text id="{p}a" x="540" y="610" font-size="120" fill="#fff">03:16:59</text>'
-             f'<text id="{p}b" x="540" y="610" font-size="120" fill="{RED}" opacity="0">03:17:00</text>'
-             f'<text x="540" y="730" font-size="44" fill="{RADC}">ZUFALLSAUSWAHL · 20 SUBJEKTE</text></g>'
-             + "".join(cells)
-             + f'<g id="{p}rn" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-             f'<rect x="190" y="1480" width="700" height="150" rx="12" fill="#1a0505" stroke="{RED}" stroke-width="5"/>'
-             f'<text x="540" y="1545" font-size="40" fill="#fff">AUSWAHL LÄUFT</text>'
-             f'<text x="540" y="1600" font-size="24" letter-spacing="2" fill="#9aa0b0">ZUFALLSGENERATOR · ERGEBNIS WIRD GESPEICHERT</text></g>'
-             + VIGN)
-    sid = scene(t0, t1, inner, cam=(1.0, 1.08), origin="50% 45%", bg="#050807")
-    ts = wt("siebzehn", t0) - 0.05
-    at(ts, f"#{p}a", opacity=0)
-    at(ts, f"#{p}b", opacity=1)
-    shake(f"#{sid}c", ts, 12, 4)
-    TICKS.extend([(t0 + 0.05, "beep"), (ts, "boom")])
-    tz = wt("zufällig", ts) - 0.1
-    pop(f"#{p}rn", tz, "540 1555", 1.3)
-    rng = random.Random(4)
-    t = tz
-    while t < t1 - 0.05:
-        i = rng.randrange(20)
-        flicker(f"#{p}c{i}", t, [(0, 0.2), (0.06, 1)])
-        t += 0.07
-    TICKS.append((tz, "beep"))
-
-
-# ================================================================= 5–6  ENTHÜLLUNG + AUSBRUCH (große Kammer K-11)
 def b_reveal():
-    t0, t1 = LAB_END, wt("im", 29.5) - 0.12
-    tbr = wt("dann", 28.0) - 0.2
-    beat("reveal", t0, tbr)
-    beat("breakout", tbr, t1)
+    """Spannung -> Rotlicht + Alarm -> Risse -> Glas springt -> Hirsch steigt heraus -> Nahaufnahme mit Name und Fähigkeit"""
+    t0, t1 = LAB_END, BO_END
+    tal = round(t0 + 0.5, 3)
+    beat_f("reveal", t0, tal)
+    beat_f("breakout", tal, t1)
     p = uid("RV")
     u = 740 / KM.CW
     cx0, cy0, cw, ch = 170, 330, 740, KM.CH * u
     gx, gy, gw, gh = cx0 + 14 * u, cy0 + 30 * u, cw - 28 * u, ch - 82 * u
+    hx, hy, base = _head_in(cx0, cy0, cw, ch)
     cracks = [f"M{540},{gy + gh * 0.45} l-80,-120 l40,-90 l-70,-110", f"M{540},{gy + gh * 0.45} l110,-60 l50,-150",
               f"M{540},{gy + gh * 0.45} l-150,50 l-80,150 l-110,40", f"M{540},{gy + gh * 0.45} l40,160 l-50,190",
               f"M{540},{gy + gh * 0.45} l200,-210 l120,-50", f"M{540},{gy + gh * 0.45} l190,120 l60,160"]
     shards, _ = K.shards(p, 540, gy + gh * 0.45, n=26, seed=7)
     card = (f'<g id="{p}cd" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-            f'<rect x="60" y="1440" width="960" height="0" fill="none"/>'
             f'<text id="{p}n0" x="540" y="196" font-size="30" letter-spacing="8" fill="#9aa0b0" opacity="0">KAMMER {M["kammer"]} · BEDROHUNG {"●" * M["bedrohung"]}{"○" * (5 - M["bedrohung"])}</text>'
             f'<text id="{p}n1" x="540" y="276" font-size="88" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" opacity="0">THE <tspan fill="{DEERC}">HOLLOW DEER</tspan></text></g>')
     info = (f'<g id="{p}if" opacity="0" font-family="Montserrat" font-weight="900">'
-            f'<rect x="60" y="1640" width="960" height="0"/>'
             f'<rect x="80" y="1300" width="920" height="170" rx="14" fill="#07080c" fill-opacity=".9" stroke="{DEERC}" stroke-width="4"/>'
             f'<text x="110" y="1355" font-size="28" letter-spacing="3" fill="#9aa0b0">FÄHIGKEIT</text>'
             f'<text x="110" y="1402" font-size="34" fill="#fff">KOMMT NÄHER, SOLANGE DU</text><text x="110" y="1446" font-size="34" fill="#fff"><tspan fill="{RED}">STILLSTEHST.</tspan></text>'
@@ -514,64 +395,90 @@ def b_reveal():
             f'<text x="540" y="206" font-size="30" letter-spacing="5" fill="{WARN}">WARNUNG · KAMMER {M["kammer"]}</text>'
             f'<text x="540" y="264" font-size="50" fill="#fff">EINDÄMMUNG <tspan fill="{RED}">VERLETZT</tspan></text></g>')
     big = KM.defs(p) + KM.chamber(p, TI, cx0, cy0, cw, ch, lit=True, glass=True)
+    mx = f"{p}x_"                                   # dieselbe Zeichnung AUSSERHALB der Kuppel (sonst schneidet die Glasform ab)
     inner = (f'<rect width="{W}" height="{H}" fill="#07080c"/>'
              + "".join(f'<rect x="{x}" y="0" width="26" height="{H}" fill="#101219"/>' for x in range(-20, 1100, 140))
              + f'<circle cx="540" cy="900" r="700" fill="url(#deerg)" opacity=".22"/>' + big
              + f'<g id="{p}cr">' + "".join(f'<path id="{p}k{k}" d="{d}" stroke="#e8fff0" stroke-width="7" fill="none" stroke-dasharray="500" stroke-dashoffset="500" style="filter:drop-shadow(0 0 6px {DEERC})"/>' for k, d in enumerate(cracks)) + '</g>'
              + shards
+             + f'<g id="{p}ox" opacity="0">{B.fitted(MON, mx, 540, base, gw * 0.86, gh * 0.86)[0]}</g>'
              + f'<rect id="{p}rl" width="{W}" height="{H}" fill="{RED}" opacity="0" style="mix-blend-mode:screen"/>'
              + K.beacon(70, 360, 24) + K.beacon(1010, 360, 24) + card + info + warn + VIGN)
-    sid = scene(t0, t1, inner, cam=None, bg="#07080c")
-    cam = f"#{sid}c"
     mp = f"{p}m{TI}_"
-    BM.life(MON, mp, t0, tbr, seed=31)
-    at(t0, f"#{p}sp{TI}", opacity=0.6)
-    tween(t0, cam, 1.4, ease="power2.out", frm={"scale": 1.35, "transformOrigin": "50% 45%"}, scale=1.0)
-    tw_ = wt("the", t0) - 0.1
-    tween(tw_, f"#{p}n0", 0.3, frm={"opacity": 0, "y": 16}, opacity=1, y=0)
-    pop(f"#{p}n1", tw_ + 0.1, "540 250")
-    TICKS.extend([(tw_ + 0.1, "stamp")])
-    # „Ein Schädel statt eines Kopfes.“: Zoom auf den Kopf, der Kopf dreht sich zu dir
-    tsk = wt("schädel", tw_)
-    tween(tsk - 0.15, cam, 0.9, ease="power2.inOut", scale=1.9, transformOrigin="44% 34%", late=True)
-    tween(tsk + 0.2, f"#{mp}hd", 0.5, ease="power3.out", rotation=-16, svgOrigin=BM._o(MON, "hd"), late=True)
-    TICKS.append((tsk, "breath"))
-    # „Es kommt näher, solange du stillstehst.“: zurück, Fähigkeit groß
-    tn = wt("kommt", tsk)
-    tween(tn - 0.2, cam, 0.8, ease="power2.inOut", scale=1.0, transformOrigin="50% 50%", late=True)
-    tween(tn, f"#{p}if", 0.3, ease="back.out(2)", frm={"opacity": 0, "y": 40}, opacity=1, y=0)
-    tst = wt("stillstehst", tn)
-    tween(tst, f"#{mp}", 0.25, ease="power3.out", y=-40, scale=1.04, svgOrigin="0 0", late=True)   # ein gestelzter Schritt
-    TICKS.append((tst, "wood"))
-    # --- Ausbruch: Alarm, Rotlicht, Risse, Glas springt, der Hirsch steigt gestelzt heraus
-    tween(tbr - 0.1, f"#{p}if", 0.2, opacity=0, late=True)
-    tween(tbr - 0.1, f"#{p}n0,#{p}n1", 0.2, opacity=0, late=True)
-    tween(tbr, f"#{p}wn", 0.2, ease="back.out(3)", frm={"opacity": 0, "scale": 1.3, "svgOrigin": "540 220"}, opacity=1, scale=1)
-    loop(tbr, t1, f"#{p}rl", 0.5, {"opacity": 0.0}, {"opacity": 0.3})
-    loop(tbr, t1, f"#{sid} .bcn", 0.5, {"opacity": 0.2}, {"opacity": 1})
-    at(tbr, f"#{p}led{TI}", attr={"fill": RED})
-    TICKS.extend([(tbr, "alarm")])
-    for k in range(6):
-        tween(tbr + 0.15 + k * 0.07, f"#{p}k{k}", 0.15, ease="power2.out", attr={"stroke-dashoffset": 0})
-    TICKS.extend([(tbr + 0.15, "crack"), (tbr + 0.35, "crack")])
-    tsh = wt("glas", tbr) - 0.05
-    at(tsh, f"#{p}gl{TI}", opacity=0)
-    at(tsh, f"#{p}cr", opacity=0)
-    at(tsh, f"#{p}sh", opacity=1)
-    for k in range(26):
-        rng = random.Random(k)
-        tween(tsh, f"#{p}s{k}", 0.9, ease="power2.out", x=rng.uniform(-520, 520), y=rng.uniform(-300, 520), rotation=rng.uniform(-200, 200), opacity=0)
-    flash(tsh, "#e8fff0", 0.7, 0.2)
-    shake(cam, tsh, 26, 8)
-    TICKS.append((tsh, "shatter"))
-    # gestelzt heraus: wird größer, nach vorn/unten, Beine einzeln
-    tween(tsh + 0.1, f"#{mp}", t1 - tsh - 0.1, ease="power2.in", y=120, scale=1.45, svgOrigin="0 0", late=True)
-    for k, leg in enumerate(("lf", "lb", "lf2", "lb2")):
-        tl = tsh + 0.15 + k * 0.16
-        tween(tl, f"#{mp}{leg}", 0.14, ease="power2.out", rotation=-14, svgOrigin=BM._o(MON, leg), late=True)
-        tween(tl + 0.14, f"#{mp}{leg}", 0.14, ease="power2.in", rotation=0, svgOrigin=BM._o(MON, leg), late=True)
-        TICKS.append((round(tl, 3), "wood"))
-    tween(tsh, cam, t1 - tsh, ease="power2.in", scale=1.25, transformOrigin="50% 40%", late=True)
+    org = f"540 {base:.0f}"                          # Wachsen aus den Füßen
+    with raw():
+        sid = scene(t0, t1, inner, cam=None, bg="#07080c")
+        cam = f"#{sid}c"
+        BM.life(MON, mp, t0, TSH, seed=31)
+        at(t0, f"#{p}sp{TI}", opacity=0.6)
+        tween(t0, cam, 1.0, ease="power2.out", frm={"scale": 1.3, "transformOrigin": "50% 45%"}, scale=1.0)
+        tween(t0 + 1.0, cam, TSH - t0 - 1.0, ease="sine.in", scale=1.08, late=True)
+        # Spannung: der Kopf dreht sich zu dir, dann Rotlicht + Alarm
+        tween(t0 + 0.15, f"#{mp}hd", 0.45, ease="power3.out", rotation=-16, svgOrigin=BM._o(MON, "hd"), late=True)
+        TICKS_RAW.append((round(t0 + 0.15, 3), "breath"))
+        tween(tal, f"#{p}wn", 0.2, ease="back.out(3)", frm={"opacity": 0, "scale": 1.3, "svgOrigin": "540 220"}, opacity=1, scale=1)
+        loop(tal, t1, f"#{p}rl", 0.5, {"opacity": 0.0}, {"opacity": 0.3})
+        loop(tal, t1, f"#{sid} .bcn", 0.5, {"opacity": 0.2}, {"opacity": 1})
+        at(tal, f"#{p}led{TI}", attr={"fill": RED})
+        at(tal, f"#{p}lt{TI}", opacity=0.55)
+        TICKS_RAW.append((tal, "alarm"))
+        SFX_RAW.append(("sfx_alarm.mp3", 0, TSH - tal + 1.2, tal, -4, f",afade=t=out:st={TSH - tal + 0.6:.2f}:d=0.6"))
+        # der Hirsch drückt gegen das Glas: Risse in drei Stößen
+        hits = [round(tal + 0.55, 3), round(tal + 1.05, 3), round(wr("springt", 11.5) - 0.05, 3)]
+        for n, th in enumerate(hits):
+            tween(th - 0.12, f"#{mp}", 0.12, ease="power2.in", y=-18, scale=1.03, svgOrigin=org, late=True)
+            tween(th, f"#{mp}", 0.25, ease="power2.out", y=0, scale=1.0, svgOrigin=org, late=True)
+            for k in (2 * n, 2 * n + 1):
+                tween(th, f"#{p}k{k}", 0.15, ease="power2.out", attr={"stroke-dashoffset": 0})
+            shake(cam, th, 10 + 4 * n, 4)
+            TICKS_RAW.append((th, "crack"))
+        SFX_RAW.append(("sfx_crack.mp3", 0, None, hits[0], -2, ""))
+        SFX_RAW.append(("sfx_crack.mp3", 0, None, hits[2], 0, ""))
+        # Glas springt
+        at(TSH, f"#{p}gl{TI}", opacity=0)
+        at(TSH, f"#{p}cr", opacity=0)
+        at(TSH, f"#{p}sh", opacity=1)
+        for k in range(26):
+            rng = random.Random(k)
+            tween(TSH, f"#{p}s{k}", 0.9, ease="power2.out", x=rng.uniform(-520, 520), y=rng.uniform(-300, 520), rotation=rng.uniform(-200, 200), opacity=0)
+        flash(TSH, "#e8fff0", 0.7, 0.2)
+        shake(cam, TSH, 26, 8)
+        TICKS_RAW.append((TSH, "shatter"))
+        SFX_RAW.append(("sfx_shatter.mp3", 0, None, TSH - 0.05, 3, ""))
+        tween(TSH + 0.5, f"#{p}wn", 0.3, opacity=0, late=True)
+        tween(TSH, cam, 0.5, ease="power2.out", scale=1.0, late=True)
+        # gestelzt heraus: Kopie ohne Glas-Beschnitt übernimmt, größer, nach vorn, Beine einzeln
+        at(TSH, f"#{p}mw{TI}", opacity=0)
+        at(TSH, f"#{p}ox", opacity=1)
+        at(TSH, f"#{mx}hd", rotation=-16, svgOrigin=BM._o(MON, "hd"))
+        mp = mx
+        to = TSH + 0.1
+        tween(to, f"#{p}ox", 0.9, ease="power2.inOut", y=170, scale=1.3, svgOrigin=org, late=True)   # Hülle in Bildkoordinaten
+        for k, leg in enumerate(("lf", "lb", "lf2", "lb2")):
+            tl_ = to + 0.05 + k * 0.18
+            tween(tl_, f"#{mp}{leg}", 0.14, ease="power2.out", rotation=-14, svgOrigin=BM._o(MON, leg), late=True)
+            tween(tl_ + 0.14, f"#{mp}{leg}", 0.14, ease="power2.in", rotation=0, svgOrigin=BM._o(MON, leg), late=True)
+            TICKS_RAW.append((round(tl_, 3), "wood"))
+        BM.life(MON, mp, to + 1.0, t1, seed=33)
+        # Nahaufnahme: Name, Schädel groß, dann Fähigkeit
+        hx2, hy2 = 540 + (hx - 540) * 1.3, base + (hy - base) * 1.3 + 170
+        tw_ = wr("the", 13.0) - 0.1
+        tween(tw_, f"#{p}n0", 0.3, frm={"opacity": 0, "y": 16}, opacity=1, y=0)
+        pop(f"#{p}n1", tw_ + 0.1, "540 250")
+        TICKS_RAW.append((round(tw_ + 0.1, 3), "stamp"))
+        tsk = wr("schädel", tw_)
+        ox, oy = round(100 * hx2 / W, 1), 20.0          # Ursprung oben: Kopf bleibt im Bild, Sockel verlässt es nach unten
+        tween(tsk - 0.25, cam, 0.8, ease="power2.inOut", scale=1.8, transformOrigin=f"{ox}% {oy}%", late=True)
+        tween(tsk - 0.25, f"#{p}cd", 0.3, opacity=0, late=True)
+        TICKS_RAW.append((tsk, "breath"))
+        tn = wr("kommt", tsk)
+        tween(tn - 0.2, cam, 0.8, ease="power2.inOut", scale=1.0, late=True)
+        tween(tn - 0.2, f"#{p}cd", 0.3, opacity=1, late=True)
+        tween(tn, f"#{p}if", 0.3, ease="back.out(2)", frm={"opacity": 0, "y": 40}, opacity=1, y=0)
+        tst = wr("stillstehst", tn)
+        tween(tst, f"#{p}ox", 0.3, ease="power3.out", y=200, scale=1.36, svgOrigin=org, late=True)   # ein gestelzter Schritt
+        TICKS_RAW.append((tst, "wood"))
+        SFX_RAW.append(("sfx_sting4.mp3", 0, None, tsk - 0.1, -8, ""))
 
 
 # ================================================================= 7  GEGENSTAND: Notfallschrank -> FUNKGERÄT
@@ -1040,8 +947,8 @@ def b_vote():
     TICKS.append((t0 + 0.1, "boom"))
 
 
-ORDER_RUN = [b_lab, b_gallery, b_system, b_reveal, b_item, b_escape, b_encounter, b_radio, b_decision, b_run, b_bank, b_cliff_a, b_ending, b_vote]
-ORDER_HIDE = [b_lab, b_gallery, b_system, b_reveal, b_item, b_escape, b_encounter, b_radio, b_decision, b_hide, b_ending, b_vote]
+ORDER_RUN = [b_lab, b_reveal, b_item, b_escape, b_encounter, b_radio, b_decision, b_run, b_bank, b_cliff_a, b_ending, b_vote]
+ORDER_HIDE = [b_lab, b_reveal, b_item, b_escape, b_encounter, b_radio, b_decision, b_hide, b_ending, b_vote]
 
 
 # ================================================================= HUD: Kombination, 03:17, Ort, Ausdauer
@@ -1081,8 +988,9 @@ for cls, words in (("r", "monster offen. bleiben. stillstehst. stehen. riegel gr
         CAP_COL[w_.strip(".")] = cls
 
 
-def captions(mute):
-    words = [w for w in WORDS if not any(a <= w["fs"] < b for a, b in mute)]
+def captions(mute, src=None, tmap=None, pfx="cap_", last=None):
+    tmap = tmap or TM
+    words = [w for w in (WORDS if src is None else src) if not any(a <= w["fs"] < b for a, b in mute)]
     sents, cur = [], []
     for w in words:
         if cur and w["fs"] - cur[-1]["fe"] > 1.2:
@@ -1105,9 +1013,9 @@ def captions(mute):
     html = []
     for gi, g in enumerate(groups):
         start = round(g[0]["fs"] - 0.05, 3)
-        nxt = round(groups[gi + 1][0]["fs"] - 0.05, 3) if gi + 1 < len(groups) else TOTAL
-        ds, de = TM(start), min(TM(nxt), round(TM(g[-1]["fe"]) + 0.45, 3))      # Filmzeit (alte Zeit -> M)
-        cid = f"cap_{gi}"
+        nxt = round(groups[gi + 1][0]["fs"] - 0.05, 3) if gi + 1 < len(groups) else (last or TOTAL)
+        ds, de = tmap(start), min(tmap(nxt), round(tmap(g[-1]["fe"]) + 0.45, 3))      # Filmzeit
+        cid = f"{pfx}{gi}"
         radio = g[0]["fx"] in ("radio", "whisper")
         parts, red = [], 0
         for wi, w in enumerate(g):
@@ -1123,15 +1031,6 @@ def captions(mute):
             body = f'<em>»</em>{body}<em>«</em>'
         html.append(f'<div id="{cid}" class="clip cap{" rc" if radio else ""}" data-start="{ds}" data-duration="{round(de - ds, 3)}" data-track-index="4"><span>{body}</span></div>')
         tween(start, f"#{cid} span", 0.14, ease="power2.out", frm={"opacity": 0, "y": 16}, opacity=1, y=0)
-    # Namen in der Galerie (Filmzeit)
-    with raw():
-        for k, (a, b, txt) in enumerate(CAP_RAW):
-            cid = f"capn{k}"
-            nxt = CAP_RAW[k + 1][0] - 0.05 if k + 1 < len(CAP_RAW) else GE - 0.08
-            e = round(min(nxt, b + 0.35), 3)
-            html.append(f'<div id="{cid}" class="clip cap" data-start="{round(a - 0.05, 3)}" data-duration="{round(e - a + 0.05, 3)}" data-track-index="4">'
-                        f'<span>{txt.upper()}</span></div>')
-            tween(a - 0.05, f"#{cid} span", 0.14, ease="power2.out", frm={"opacity": 0, "y": 16}, opacity=1, y=0)
     return "".join(html)
 
 
@@ -1153,16 +1052,6 @@ def sound_plan():
 
     def add(f, t, g=0, a=0, b=None, fx=""):
         S.append((f, a, b, round(t, 3), g, fx))
-    add("sfx_sting1.mp3", 0.02, -4)
-    add("sfx_sting4.mp3", 1.62, -8)
-    add("sfx_sting2.mp3", 3.24, -8)
-    add("sfx_bulb.mp3", 5.2, -10, 0, 2.0, ",afade=t=out:st=1.5:d=0.5")
-    add("sfx_timestop.mp3", wt("siebzehn", 14.0) - 0.05, -6)
-    add("sfx_sting2.mp3", HOPS["times"][-1], -2)
-    rv0, rv1 = WIN["breakout"]
-    add("sfx_alarm.mp3", rv0, -4, 0, rv1 - rv0 + 0.4, f",afade=t=out:st={rv1 - rv0 - 0.2:.2f}:d=0.6")
-    add("sfx_crack.mp3", rv0 + 0.15, -2)
-    add("sfx_shatter.mp3", wt("glas", rv0) - 0.05, 3)
     add("sfx_door.mp3", wt("notfallschrank", 29.0) + 0.3, -6, 0, 1.5)
     add("sfx_sting2.mp3", WIN["item"][0], -6)
     add("sfx_run.mp3", WIN["escape"][0], -2, 0, WIN["forest_stop"][0] - WIN["escape"][0] + 1.8, ",afade=t=out:st=%.2f:d=0.6" % (WIN["forest_stop"][0] - WIN["escape"][0] + 1.2))
@@ -1185,13 +1074,12 @@ def sound_plan():
 
 
 def music_plan():
-    sel0, stop = MON_T1, HOPS["times"][-1]
     d0, d1 = WIN["decision"]
-    m = [(0, 5.2, 1.3, 1.3), (5.2, MON_T0, 0.9, 1.1), (MON_T0, sel0, 0.9, 1.2), (sel0, stop, 1.2, 2.0), (stop, LAB_END, 1.6, 1.4),
-         (LAB_END, WIN["breakout"][0], 0.8, 1.0), (WIN["breakout"][0], WIN["breakout"][1], 1.8, 1.8), (WIN["breakout"][1], WIN["escape"][0], 0.8, 0.9),
+    raw_ = [(0, SC0, 1.2, 1.3), (SC0, STOP, 1.2, 2.0), (STOP, LAB_END, 1.8, 1.6), (LAB_END, TSH, 1.4, 1.9), (TSH, BO_END, 1.6, 0.9)]
+    m = [(WIN["breakout"][1], WIN["escape"][0], 0.8, 0.9),
          (WIN["escape"][0], WIN["first_encounter"][0], 1.4, 0.6), (WIN["first_encounter"][0], d0, 0.5, 0.4), (d0, d1, 0.5, 0.9),
          (d1, END0, 1.3, 1.6), (END0, TOTAL, 1.2, 1.4)]
-    return [(TM(a), TM(b), la, lb) for a, b, la, lb in m if b > a]
+    return [(round(a, 3), round(b, 3), la, lb) for a, b, la, lb in raw_] + [(TM(a), TM(b), la, lb) for a, b, la, lb in m if b > a]
 
 
 def beds():
@@ -1209,15 +1097,17 @@ def main():
     total = TM(TOTAL)
     with raw():
         grain = K.film_grain(HERE, total)
-    extra = hud() + grain + captions(mute)
+    with raw():
+        caps_r = captions([], WORDS_R, lambda t: t, "capr_", last=BO_END + 0.05)
+    extra = hud() + grain + caps_r + captions(mute)
     html = K.page(total, extra, CSS_EXTRA)
     (HERE / "index.html").write_text(html)
     json.dump(sorted([(TM(t), k) for t, k in TICKS] + TICKS_RAW), open(HERE / "assets" / "ticks.json", "w"))
-    vo = [(a, b, TM(f), fx, "vo_k01f.mp3") for a, b, f, fx in VO] + VO_RAW
-    beats = [dict(id=k, t=[TM(v[0]), TM(v[1])]) for k, v in WIN.items()] + [dict(id="gallery", t=[G0, GE])]
+    vo = [(a, b, f, fx, "vo_k01f.mp3") for a, b, f, fx in VO_R] + [(a, b, TM(f), fx, "vo_k01f.mp3") for a, b, f, fx in VO]
+    beats = [dict(id=k, t=[TM(v[0]), TM(v[1])]) for k, v in WIN.items()]
     plan = dict(state=STATE, draw=DRAW, total=total, beats=sorted(beats, key=lambda b: b["t"][0]),
                 vo=vo, sfx=sound_plan(), beds=beds(), music=music_plan(),
-                selection=dict(seq=[KM.ORDER[i] for i in HOPS["seq"]], times=[TM(t) for t in HOPS["times"]], system="draw20.path(reel_seed, Ergebnis)"),
+                selection=dict(seq=[KM.ORDER[i] for i in HOPS["seq"]], times=HOPS["times"], system="Schlangenlinie über alle 20 Kammern, endet auf der gespeicherten Ziehung (draws20.json)"),
                 combo=D.combo(MON, ITEM), item_role="Grundfunktion: empfängt Warnungen (keine Sonder-Kombination)")
     json.dump(plan, open(HERE / "assets" / "plan.json", "w"), ensure_ascii=False, indent=1)
     print("path", PATH, "scenes", len(K.scenes), "tweens", len(K.tl), "bytes", len(html), "total", total)

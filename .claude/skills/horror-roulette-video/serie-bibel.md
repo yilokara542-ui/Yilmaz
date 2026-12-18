@@ -171,14 +171,14 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 
 Übersicht: `videos/_serie/db20/DATENBANK-20.md`, Bilder `DESIGNBOGEN-MONSTER.png` / `DESIGNBOGEN-ITEMS.png`.
 
-**Labor-Ablauf `[FB]` (18.12.):**
-1. Hook: drei Nahaufnahmen hinter Glas.
-2. Kammerwand: Die Lichter gehen Reihe für Reihe an.
-3. **Kammergang:** Die Kamera fährt an 20 großen Kuppeln vorbei, ca. 1,25 s pro Kreatur, mit „KAMMER n / 20 · GEFAHR“. Die Stimme nennt jeden Namen.
-4. Leitstand 03:17.
-5. Zufallsauswahl auf der Wand mit dem Suchscheinwerfer.
+**Labor-Ablauf `[FB]` (18.12., SCHNELLE MONSTERAUSWAHL):**
+1. Bild 1: die ganze Kammerwand, alle 20 Kammern, Lichter gehen an.
+2. Schneller Scroll der Kamera in Schlangenlinie über alle 20 Kammern.
+3. Die Kamera wird langsamer, zögert und stoppt plötzlich auf der gezogenen Kammer. Die anderen werden dunkel.
+4. Sofort der Ausbruch: Kopf dreht sich, Rotlicht, Alarm, Risse, Glas springt.
+5. Nahaufnahme mit Name und Fähigkeit.
 
-Die Wand ist das Auswahl-Brett, der Gang die Vorstellung. Beide nutzen dieselbe Kammer-Zeichnung (`kammern.chamber`).
+Keine Einzelvorstellung, kein Durchzählen. Die Auswahl dauert ca. 5 s.
 
 | K | Monster | Fähigkeit (kurz) |
 |---|---|---|
