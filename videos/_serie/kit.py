@@ -176,14 +176,29 @@ def _attach(sid, start, end):
         tween(start, f"#{pid}hd", round(dur, 3), ease="sine.inOut", frm={"rotation": -1.2, "svgOrigin": _o(HP["hd"])}, rotation=1.2)
         loop(start, end, f"#{pid}hr", 1.9, {"skewX": -2, "svgOrigin": "0 -720"}, {"skewX": 2.5})
         loop(start + 0.3, end, f"#{pid}hood", 2.3, {"scale": 1, "svgOrigin": "0 -600"}, {"scale": 1.008})
-        loop(start + 0.1, end, f"#{pid}ds", 1.3, {"rotation": -3, "svgOrigin": "0 -590"}, {"rotation": 3})
+        loop(start + 0.1, end, f"#{pid}ds", 1.3, {"rotation": -3, "svgOrigin": "0 -486"}, {"rotation": 3})
+        # kleine Blicksprünge der Augen (kein starrer Blick): alle ~1,7 s ein kurzer Sprung, dann zurück
+        t, k = start + 0.9 + (int(pid[1:]) % 3) * 0.4, 0
+        while t < end - 0.5:
+            dx = (3, -3, 2, -2)[k % 4]
+            tween(t, f"#{pid}ey", 0.06, ease="power2.out", x=dx)
+            tween(t + 0.7, f"#{pid}ey", 0.08, ease="power2.out", x=0)
+            t += 1.7 + (k % 3) * 0.35; k += 1
 
 
-def expr(pid, t, name):
+def expr(pid, t, name, fade=0.1):
+    """Ausdruck wechseln: kurze Überblendung (fade s) statt hartem Umschalten"""
+    prev = _expr_at(pid, t) if EXPR.get(pid) else None
     EXPR[pid].append((t, name))
     on = _EXPRS[name]
+    old = _EXPRS.get(prev, ()) if prev else ()
     for g in _EXPR_GROUPS:
-        at(t, f"#{pid}{g}", opacity=1 if g in on else 0)
+        if g in on and g not in old:
+            tween(t, f"#{pid}{g}", fade, ease="power1.out", opacity=1, late=True)
+        elif g in old and g not in on:
+            tween(t, f"#{pid}{g}", fade, ease="power1.in", opacity=0, late=True)
+        else:
+            at(t, f"#{pid}{g}", opacity=1 if g in on else 0)
 
 
 def _expr_at(pid, t):
@@ -199,15 +214,17 @@ def finish_blinks():
         t = t0 + 0.6 + (int(pid[1:]) % 3) * 0.35
         while t < t1 - 0.3:
             near = any(abs(tt - t) < 0.3 for tt, _ in EXPR[pid][1:])
-            if not near and _expr_at(pid, t) in O.BLINKABLE:
-                at(t, f"#{pid}e_n", opacity=0); at(t, f"#{pid}e_c", opacity=1)
-                at(t + 0.12, f"#{pid}e_n", opacity=1); at(t + 0.12, f"#{pid}e_c", opacity=0)
+            cur = _expr_at(pid, t)
+            if not near and cur in O.BLINKABLE:
+                eg = O.eye_group(cur)
+                at(t, f"#{pid}{eg}", opacity=0); at(t, f"#{pid}e_c", opacity=1)
+                at(t + 0.12, f"#{pid}{eg}", opacity=1); at(t + 0.12, f"#{pid}e_c", opacity=0)
             t += 2.6 + (int(pid[1:]) % 4) * 0.3
 
 
 def look(pid, t, dx, dur=0.12):
     """Blick zur Seite: Gesicht wandert ein wenig, der Kopf dreht mit (dx wie früher, ±40 = ganz zur Seite)"""
-    tween(t, f"#{pid}fc", dur, ease="steps(2)", x=round(dx * 0.22, 1))
+    tween(t, f"#{pid}fc", dur, ease="power2.out", x=round(dx * 0.5, 1))
     tween(t, f"#{pid}hd", max(dur, 0.25), ease="power2.out", rotation=round(dx * 0.12, 1), svgOrigin=_o(HP["hd"]))
 
 
@@ -268,9 +285,15 @@ def startle(pid, t, back=-14):
 
 
 def hide(pid, t, dur=0.45):
-    """Verstecken: in die Hocke, Kopf eingezogen"""
-    tween(t, f"#{pid}", dur, ease="power2.out", scaleY=0.78, svgOrigin="0 0")
-    tween(t, f"#{pid}hd", dur, ease="power2.out", y=18)
+    """Ducken / Verstecken: nur die Beine knicken ein (keine Verzerrung von Kopf und Körper), Oberkörper sinkt und
+    neigt sich vor, Kopf eingezogen"""
+    for side, x in (("ll", -20), ("lr", 20)):
+        tween(t, f"#{pid}{side}", dur, ease="power2.out", scaleY=0.64, rotation=16 if x < 0 else -16, svgOrigin=f"{x} 0")
+    tween(t, f"#{pid}bd", dur, ease="power2.out", y=107, rotation=7, svgOrigin=BODY)
+    tween(t, f"#{pid}hd", dur, ease="power2.out", y=10)
+
+
+duck = hide
 
 
 def peek(pid, t, deg=-10, dur=0.5):
@@ -280,7 +303,9 @@ def peek(pid, t, deg=-10, dur=0.5):
 
 
 def stand_up(pid, t, dur=0.5):
-    tween(t, f"#{pid}", dur, ease="power2.inOut", scaleY=1, svgOrigin="0 0")
+    for side, x in (("ll", -20), ("lr", 20)):
+        tween(t, f"#{pid}{side}", dur, ease="power2.inOut", scaleY=1, rotation=0, svgOrigin=f"{x} 0")
+    tween(t, f"#{pid}bd", dur, ease="power2.inOut", y=0, rotation=0, svgOrigin=BODY)
     tween(t, f"#{pid}hd", dur, ease="power2.inOut", y=0)
     lean(pid, t, 0, dur)
 
@@ -318,6 +343,57 @@ def relief(pid, t):
     tween(t, f"#{pid}bd", 0.25, ease="power2.out", scaleY=1.025, svgOrigin=BODY)
     tween(t + 0.25, f"#{pid}bd", 0.9, ease="sine.inOut", scaleY=0.975, y=4, svgOrigin=BODY)
     tween(t + 1.15, f"#{pid}bd", 0.6, ease="sine.inOut", scaleY=1, y=0, svgOrigin=BODY)
+
+
+# ---- v3-Bewegungen (Charakter-Vorgabe 18.12.2026): vorsichtig gehen, abrupt anhalten, über die Schulter schauen,
+#      zeigen, erschöpft stehen. Körpersprache passt immer zum Ausdruck.
+def cautious_walk(pid, t0, t1, dx):
+    """vorsichtiges Gehen: kleine langsame Schritte, Oberkörper leicht vor, Arme nah am Körper, unsicherer Blick"""
+    expr(pid, t0, "unsure")
+    walk(pid, t0, t1, dx, step=0.7)
+    lean(pid, t0, 4, 0.5)
+    tween(t0, f"#{pid}al", 0.4, ease="power2.out", rotation=10, svgOrigin=_o(HP["al"]))
+    lean(pid, t1, 0, 0.4)
+
+
+def abrupt_stop(pid, t, name="surprise"):
+    """abruptes Anhalten: Körper kippt kurz nach vorn und federt zurück, Arme schwingen nach, Ausdruck springt"""
+    expr(pid, t, name, fade=0.05)
+    tween(t, f"#{pid}bd", 0.1, ease="power3.out", rotation=8, svgOrigin=BODY)
+    tween(t + 0.1, f"#{pid}bd", 0.4, ease="back.out(3)", rotation=0, svgOrigin=BODY)
+    for side, d in (("al", -18), ("ar", 18)):
+        tween(t, f"#{pid}{side}", 0.1, ease="power3.out", rotation=d, svgOrigin=_o(HP[side]))
+        tween(t + 0.1, f"#{pid}{side}", 0.5, ease="back.out(2)", rotation=0, svgOrigin=_o(HP[side]))
+    for side, x in (("ll", -20), ("lr", 20)):
+        tween(t, f"#{pid}{side}", 0.08, ease="power3.out", rotation=0, svgOrigin=f"{x} -298")
+
+
+def look_over_shoulder(pid, t, dur=1.0, name="fear"):
+    """über die Schulter schauen: Rückansicht, der Kopf dreht sich zur Kamera, dann wieder nach vorn"""
+    at(t, f"#{pid}bkt", opacity=1)
+    tween(t, f"#{pid}bkh", 0.25, ease="power2.out", opacity=0)
+    expr(pid, t, name)
+    tween(t, f"#{pid}hd", 0.3, ease="power2.out", rotation=-8, svgOrigin=_o(HP["hd"]))
+    tween(t + dur, f"#{pid}bkh", 0.2, ease="power2.in", opacity=1)
+    tween(t + dur, f"#{pid}hd", 0.3, ease="sine.inOut", rotation=0, svgOrigin=_o(HP["hd"]))
+
+
+def point(pid, t, hold=0.8, side="ar"):
+    """auf etwas zeigen: Arm geht gerade zur Seite hoch, Blick folgt"""
+    sgn = -1 if side == "ar" else 1
+    tween(t, f"#{pid}{side}", 0.3, ease="back.out(1.6)", rotation=-95 * sgn, svgOrigin=_o(HP[side]))
+    look(pid, t, 30 if side == "ar" else -30, 0.25)
+    tween(t + 0.3 + hold, f"#{pid}{side}", 0.4, ease="sine.inOut", rotation=0, svgOrigin=_o(HP[side]))
+    look(pid, t + 0.3 + hold, 0, 0.3)
+
+
+def exhausted_stand(pid, t0, t1):
+    """erschöpft stehen: Schultern hängen, Kopf gesenkt, schweres Atmen"""
+    expr(pid, t0, "exhausted")
+    tween(t0, f"#{pid}hd", 0.6, ease="sine.inOut", rotation=7, y=8, svgOrigin=_o(HP["hd"]))
+    for side, d in (("al", 5), ("ar", -5)):
+        tween(t0, f"#{pid}{side}", 0.6, ease="sine.inOut", rotation=d, svgOrigin=_o(HP[side]))
+    loop(t0, t1, f"#{pid}bd", 0.8, {"scaleY": 0.99, "svgOrigin": BODY}, {"scaleY": 1.025})
 
 
 def parallax(p, t0, t1, dx, dy=0):

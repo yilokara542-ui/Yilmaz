@@ -12,47 +12,58 @@ HERO = dict(
     name="THE OUTCAST",
     draw="outcast.outcast",
     replaces="THE SLEEPWALKER",
-    look="junger Mann, schlank, natürliche Proportionen (Kopf = 1/7 der Höhe); helle, leicht blasse Haut (#e6dcd3); "
-         "zerzauste schwarze Haare, spitze Strähnen fallen ins Gesicht, eine lange Strähne über seinem LINKEN Auge; "
-         "dunkle, müde Augen, halb bedeckte Iris, leichte Augenringe; ernster, geheimnisvoller Ausdruck; "
-         "dunkelrote Kapuzenjacke (#7c1820) mit hochgezogener Kapuze, offen, graue Kordeln; schwarzes Shirt darunter; "
-         "schlichte dunkle Hose (#1e2028), schwarze Schuhe; keine Accessoires",
-    signature=["dunkelrote Kapuzenjacke, Kapuze meist auf",
-               "kleine Narbe senkrecht durch seine RECHTE Augenbraue (Bild links), mit zwei feinen Querstrichen, Braue geteilt"],
-    never=["andere Frisur", "andere Augenfarbe", "andere Gesichtsform", "andere Kleidung oder Kleidungsfarbe",
-           "andere Körperproportionen", "Narbe auf der anderen Seite oder fehlend", "realistischer oder 3D-Stil"],
-    style="dunkle 2D-Illustration, feine schwarze Kontur, Zellschatten (Licht von links oben), dunkle Farben, rote Lichtakzente",
-    personality=["geheimnisvoll", "ruhig und zurückhaltend", "beobachtet genau", "intelligent und aufmerksam",
-                 "zeigt Gefühle selten", "vertraut niemandem leicht", "gibt nicht sofort auf"],
-    behaviour="schreit nicht und gerät nicht ständig in Panik: erst verstehen (Umsehen, Untersuchen), dann handeln",
-    scale_rule="nur als Ganzes skalieren, nie Proportionen ändern; Nahaufnahmen = dieselbe Figur größer",
-    expressions={"neutral": "ruhig, halb offene Augen, gerader Mund", "suspicious": "Augen schmal, eine Braue hoch, Mundwinkel schief",
-                 "focused": "Augen schmal, Brauen tief und gerade, Lippen gepresst", "shock": "Augen weit, kleine Pupillen, Mund offen",
-                 "fear": "Brauen innen hoch, Mund angespannt offen, Schweißtropfen", "angry": "Brauen innen tief, Zähne zusammen",
-                 "determined": "fester Blick, Brauen tief, Lippen gepresst", "exhausted": "schwere Lider, dunkle Ringe, atmet durch den Mund",
-                 "unsure": "Brauen innen hoch, schiefer Mund", "closed": "Augen zu (Blinzeln)", "relief": "Augen zu, Mund entspannt"},
-    moves={"walk/run": "K.walk", "umsehen": "K.look_around", "zurückweichen": "K.back_away", "erschrecken": "K.startle",
-           "verstecken": "K.hide", "beobachten": "K.peek", "untersuchen": "K.inspect", "Tür öffnen": "K.reach",
-           "umdrehen bei Geräusch": "K.turn_around", "Erleichterung": "K.relief"},
+    version="v3 (18.12.2026): minimalistischer 2D-Cartoon-Stil, ersetzt v1/v2 (halbrealistisch)",
+    look="nahezu kreisrunder, blassgrauer Kopf (#d8d7dc) mit dicker schwarzer Kontur; zwei schwarze ovale Augen mit kleinem "
+         "weißem Glanzpunkt; kurze dicke Brauen; kleiner Mund; keine Nase; drei kurze dunkle Stirnfransen unter dem Kapuzenrand; "
+         "dunkelrote Kapuze (#7c1820), die den Kopf rahmt und das Gesicht ganz frei lässt; kompakter schlichter Kapuzenpulli "
+         "mit Bauchtasche und dezenter Abnutzung; rote Ärmel bis zum Ellbogen, dünne schwarze Unterarme und Beine, "
+         "schwarze Kugelhände, schlichte schwarze Schuhe",
+    signature=["dunkelrote Kapuze, immer auf (wichtigstes Wiedererkennungsmerkmal)",
+               "kleine Spitze hinten oben an der Kapuze und eine Kerbe im linken Kapuzenrand",
+               "zwei ungleich lange helle Kordeln"],
+    never=["andere Kopfform", "andere Augenform oder Augenfarbe", "andere Gesichtsfarbe", "andere Kapuzenform",
+           "andere Kleidungsfarbe", "andere Körperproportionen", "andere Konturstärke", "Logos, Schriftzüge, Muster, Accessoires",
+           "realistischer oder 3D-Stil", "übertriebene Cartoon-Verformungen"],
+    style="minimalistischer 2D-Cartoon: saubere schwarze Konturen (einheitlich), flache Farbflächen, eine gezielte "
+          "Schattenfläche pro Teil (Licht von links oben). Einfaches Aussehen, starke Ausdruckskraft.",
+    personality=["ruhig und aufmerksam", "vorsichtig", "zeigt Gefühle deutlich, aber nie lächerlich", "gibt nicht auf"],
+    behaviour="erst verstehen (umsehen, untersuchen), dann handeln. Gesicht und Körperhaltung zeigen immer dasselbe Gefühl.",
+    attention="Er trägt die Geschichte, überstrahlt aber nie die Monster: Rangfolge Monster > Gefahr > Umgebung > Handlung > Held",
+    scale_rule="nur als Ganzes skalieren, nie Proportionen ändern; Ducken nur über die Beine (Kopf nie stauchen)",
+    expressions={"neutral": "entspannt, natürliche ovale Augen, kleiner neutraler Mund",
+                 "unsure": "Brauen innen leicht hoch, Augen etwas größer, Wellenmund, Kopf neigt sich",
+                 "fear": "Augen deutlich offen, Brauen hoch, Mund leicht offen, Schweißtropfen",
+                 "panic": "weit aufgerissene Augen (Weiß um kleine Pupillen), Brauen hoch, Mund weit offen",
+                 "surprise": "plötzlich runde Augen, kleiner runder Mund, Brauen kurz hoch",
+                 "exhausted": "halb geschlossene Lider, gesenkte Brauen, müder Mund, Kopf hängt",
+                 "relief": "entspannt geschlossene Augen, leichtes Lächeln, Schultern sinken",
+                 "determined": "Brauen zusammengezogen, Lider gesenkt, Mund geschlossen, aufrecht",
+                 "suspicious": "ein Auge schmal, eine Braue hoch", "focused": "Lider gesenkt, Mund gerade",
+                 "shock": "runde Augen, Mund weit offen", "angry": "Brauen stark innen tief", "closed": "Blinzeln"},
+    moves={"gehen/rennen": "K.walk", "vorsichtig gehen": "K.cautious_walk", "abrupt anhalten": "K.abrupt_stop",
+           "sich umdrehen": "K.turn_around", "über die Schulter schauen": "K.look_over_shoulder",
+           "erschrocken zurückweichen": "K.back_away", "erschrecken": "K.startle", "zittern": "K.tremble",
+           "ducken": "K.hide", "nach etwas greifen": "K.reach", "zeigen": "K.point", "umsehen": "K.look_around",
+           "erschöpft stehen": "K.exhausted_stand", "erleichtert aufatmen": "K.relief", "untersuchen": "K.inspect"},
     # NUR PROMPT für externe Bild-/Animations-Tools (damit wurde nichts erzeugt). Jeder neue Prompt beginnt mit diesem Block.
-    prompt=("THE OUTCAST, the fixed protagonist of the series THE LAST NIGHT – 03:17 AM: slim young man with natural proportions, "
-            "pale light skin, messy black hair with pointed strands falling into his face (one long strand over his left eye), "
-            "dark tired eyes with half-covered irises, serious mysterious expression, a small vertical scar through his RIGHT eyebrow "
-            "(the brow is split, two tiny stitch marks), dark red zip hoodie (#7c1820) with the hood up, black t-shirt underneath, "
-            "plain dark trousers, black sneakers, no accessories. Dark 2D illustration, fine black outlines, cel shading with light "
-            "from the upper left, dark desaturated surroundings with red light accents, misty horror atmosphere, 9:16. "
-            "Keep exactly the same face, hair, scar, clothes and proportions in every shot. NOT realistic, NOT 3D, NOT anime chibi."),
+    prompt=("THE OUTCAST, the fixed protagonist of the series THE LAST NIGHT – 03:17 AM: minimalist 2D cartoon character, "
+            "almost perfectly round pale grey head (#d8d7dc) with a thick even black outline, two black oval eyes with a small "
+            "white highlight, short thick eyebrows, tiny mouth, no nose, three short dark fringe spikes under the hood rim, "
+            "dark wine-red hood (#7c1820) framing the round head with a small point at the back and a notch in the left rim, "
+            "compact plain hoodie with a front pocket and subtle wear, two uneven light drawstrings, red sleeves to the elbow, "
+            "thin black forearms and legs, black round hands, plain black shoes. Flat colours, one shadow shape per part, "
+            "light from the upper left, dark horror surroundings, 9:16. Same design in every shot. NOT realistic, NOT 3D, NOT chibi."),
     # Seine Vergangenheit: in jeder Folge EIN kleiner Hinweis, warum er mit dem Labor verbunden ist. Nie alles auf einmal.
     # Auflösung frühestens in Staffel 2. Folge 8 deutet nur an.
     past_clues={
         1: "Der Notausgang öffnet sich ohne Karte. Das Türpanel zeigt kurz: „WILLKOMMEN ZURÜCK“. (im Video, 30,25 s)",
         2: "Im fehlenden Raum hängt eine zweite dunkelrote Kapuzenjacke. Auf dem Etikett nur: „005“.",
-        3: "Ein Überwachungsbild der Tankstelle, 10 Jahre alt: ein Junge mit derselben Narbe in der Braue.",
+        3: "Ein Überwachungsbild der Tankstelle, 10 Jahre alt: ein Kind mit derselben roten Kapuze, Kerbe im Rand.",
         4: "Das Ortungsgerät zeigt einen dritten Punkt – genau dort, wo er selbst steht.",
-        5: "Akte SUBJECT 005: Foto mit Narbe, Name geschwärzt, Status „ENTKOMMEN – ERINNERUNG GELÖSCHT“.",
+        5: "Akte SUBJECT 005: Foto einer roten Kapuze mit Kerbe, Name geschwärzt, Status „ENTKOMMEN – ERINNERUNG GELÖSCHT“.",
         6: "In der Stadt ein altes Vermisstenplakat. Das Gesicht ist abgerissen, die Kapuzenjacke nicht.",
-        7: "Der Ranger: „Du bist schon einmal entkommen. Daher die Narbe.“",
-        8: "Die Narbe ist dort, wo ein Chip entfernt wurde. Wer ihn entfernt hat, bleibt offen (Staffel 2).",
+        7: "Der Ranger: „Du bist schon einmal entkommen. Daher die Kerbe in deiner Kapuze.“",
+        8: "In der Kerbe der Kapuze steckte einmal ein Chip. Wer ihn entfernt hat, bleibt offen (Staffel 2).",
     },
 )
 

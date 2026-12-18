@@ -19,14 +19,27 @@ class Definition(unittest.TestCase):
     def test_hero_is_the_outcast(self):
         self.assertEqual(U.HERO["name"], "THE OUTCAST")
         self.assertEqual(U.HERO["draw"], "outcast.outcast")
-        for k in ("look", "signature", "never", "style", "personality", "behaviour", "expressions", "moves", "past_clues"):
+        for k in ("look", "signature", "never", "style", "personality", "behaviour", "expressions", "moves", "past_clues", "attention"):
             self.assertIn(k, U.HERO)
 
     def test_the_eight_required_expressions_exist(self):
-        for e in ("neutral", "suspicious", "focused", "shock", "fear", "angry", "determined", "exhausted"):
+        # Nutzer-Liste 18.12.2026
+        for e in ("neutral", "unsure", "fear", "panic", "surprise", "exhausted", "relief", "determined"):
             self.assertIn(e, O.EXPRS)
             self.assertIn(e, U.HERO["expressions"])
             self.assertIn(e, O.EXPR_DE)
+        # ältere Szenen benutzen diese Namen weiter
+        for e in ("suspicious", "focused", "shock", "angry", "closed"):
+            self.assertIn(e, O.EXPRS)
+
+    def test_each_expression_changes_eyes_brows_and_mouth(self):
+        base = O.EXPRS["neutral"]
+        for e in O.EXPR_DE:
+            if e == "neutral":
+                continue
+            diff = set(O.EXPRS[e]) ^ set(base)
+            kinds = {g[0] for g in diff if g != "sw"}
+            self.assertGreaterEqual(len(kinds), 2, f"{e}: nur {kinds} ändert sich")
 
     def test_expressions_only_use_rig_groups(self):
         for e, groups in O.EXPRS.items():
@@ -56,26 +69,37 @@ class Drawing(unittest.TestCase):
                 self.assertIsNotNone(m, g)
                 self.assertEqual(m.group(1), "1" if g in on else "0", f"{e}/{g}")
 
-    def test_signature_colors_and_scar_everywhere(self):
-        for svg in (O.outcast("a"), O.outcast("b", "angry", sitting=True), O.outcast_side("c"), O.outcast_side("d", "shock")):
-            self.assertIn(O.HOOD, svg)          # dunkelrote Jacke
-            self.assertIn(O.SCAR, svg)          # Narbe
-            self.assertIn(O.HAIR, svg)
+    def test_signature_colors_everywhere(self):
+        for svg in (O.outcast("a"), O.outcast("b", "angry", sitting=True), O.outcast_side("c"), O.outcast_side("d", "panic"),
+                    O.outcast("e", turn=1.0)):
+            self.assertIn(O.HOOD, svg)          # dunkelrote Kapuze
+            self.assertIn(O.SKIN, svg)          # blassgraues Gesicht
+            self.assertIn(O.LIMB, svg)          # schwarze Glieder
         self.assertEqual(O.HOOD, "#7c1820")
 
-    def test_scar_is_on_his_right_eyebrow(self):
-        self.assertLess(O.SCAR_X, 0)            # Bildschirm links = seine rechte Seite
-        self.assertLess(O.EYES[0], 0)
+    def test_round_head_and_uniform_outline(self):
+        svg = O.outcast("t")
+        self.assertIn(f'r="{O.FR}" fill="none" stroke="{O.INK}" stroke-width="{O.LW}"', svg)
+        self.assertIn(f'stroke-width="{O.LW}"', O.outcast_side("t"))
+
+    def test_eyes_are_ovals_with_highlight(self):
+        svg = O._eye(-O.EX, "n")
+        self.assertIn("<ellipse", svg)
+        self.assertIn(O.HILITE, svg)
 
     def test_back_view_is_in_the_same_rig(self):
         self.assertIn('id="tbkh" opacity="1"', O.outcast("t", back=True))
         self.assertIn('id="tbkh" opacity="0"', O.outcast("t"))
 
-    def test_natural_proportions(self):
-        # Kopf (Kapuzenspitze bis Kinn ~ -745..-604) ≈ 1/5 inkl. Kapuze, Gesicht allein ≈ 1/7 der Höhe
-        face_h = 724 - 604
-        self.assertAlmostEqual(face_h / O.HEIGHT, 1 / 7, delta=0.03)
-        self.assertLess(O.PIVOT["ll"][1], -O.HEIGHT * 0.42)     # Beine fast die halbe Höhe
+    def test_simple_proportions(self):
+        head = 2 * O.FR
+        self.assertAlmostEqual(head / O.HEIGHT, 0.26, delta=0.04)      # großer runder Kopf, aber nicht chibi
+        self.assertLess(O.PIVOT["ll"][1], -O.HEIGHT * 0.35)             # dünne Beine ca. 40 % der Höhe
+
+    def test_crouch_never_squashes_the_head(self):
+        svg = O.outcast("t", pose={"crouch": 1})
+        head = svg[svg.index('id="thd"'):]
+        self.assertNotIn("scale(1,0.", head)
 
     def test_item_hangs_from_his_hand(self):
         svg = O.outcast("t", hold="<g id='ITEM'/>")
@@ -88,7 +112,8 @@ class Usage(unittest.TestCase):
         self.assertIn("O.outcast(", src)
         self.assertNotIn("F.sleepwalker(", src)
         self.assertNotIn("F.hero(", src)
-        for fn in ("look_around", "back_away", "startle", "hide", "peek", "inspect", "reach", "turn_around", "relief", "walk"):
+        for fn in ("look_around", "back_away", "startle", "hide", "peek", "inspect", "reach", "turn_around", "relief", "walk",
+                   "cautious_walk", "abrupt_stop", "look_over_shoulder", "point", "exhausted_stand", "tremble"):
             self.assertIn(f"def {fn}(", src)
 
     def test_moves_in_canon_exist_in_kit(self):
