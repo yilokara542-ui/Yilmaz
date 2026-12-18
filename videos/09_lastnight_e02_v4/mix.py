@@ -1,4 +1,4 @@
-"""Ton für THE LAST NIGHT Folge 2 v3 (Kuppel-Labor, EINE Sprachaufnahme vo_v3.mp3). Liest assets/plan.json (Sprachplatzierung + Effektplan aus build.py) und
+"""Ton für THE LAST NIGHT Folge 2 v4 (farbiges Labor + Monitor-Scanner, EINE Sprachaufnahme vo_v4.mp3). Liest assets/plan.json (Sprachplatzierung + Effektplan aus build.py) und
 assets/ticks.json (synthetische UI-/Radar-Sounds auf Bildzeiten) -> assets/mix.m4a
 Betten: Labor-Brummen bis zum Notausgang, danach Nachtwald; Drone-Musik laut im Intro, leise unter der Stimme."""
 import json
@@ -31,6 +31,17 @@ def sound(kind, k):
         return M4.P((0.32, M4._sine(1760, 1760, 0.09, 0.04)), (0.12, M4._sine(3520, 3520, 0.05, 0.02)))
     if kind == "wood":            # wet planks creak
         return 0.5 * M4._sine(140, 95, 0.5, 0.18) * (1 + 0.5 * np.sin(np.arange(int(0.5 * SR)) / SR * 2 * np.pi * 23))
+    if kind == "scan":            # Scanner-Strahl: steigender Sweep mit Flattern
+        n = int(0.9 * SR); t = np.arange(n) / SR
+        f = 300 + 900 * t / 0.9
+        env = np.sin(np.pi * t / 0.9) ** 2 * (0.6 + 0.4 * np.sin(2 * np.pi * 18 * t))
+        return 0.11 * env * np.sin(2 * np.pi * np.cumsum(f) / SR)
+    if kind == "breath":          # Atmen der Kreatur: tiefes, gefiltertes Rauschen, ein Zug ein, einer aus
+        n = int(1.6 * SR); t = np.arange(n) / SR
+        r = np.random.default_rng(k).standard_normal(n)
+        r = np.convolve(r, np.ones(60) / 60, mode="same")
+        env = np.where(t < 0.7, np.sin(np.pi * t / 1.4), 0) + np.where(t >= 0.8, np.sin(np.pi * (t - 0.8) / 1.6) * 0.8, 0)
+        return 0.9 * env * r * (1 + 0.3 * np.sin(2 * np.pi * 55 * t))
     if kind in ("rustle", "rattle", "click", "sting"):
         return np.zeros(1)        # these come from recorded effects in the sound plan
     return M4.sound(kind, k)
@@ -71,8 +82,8 @@ def run(out="assets/mix.m4a"):
         fl.append(f"[{k}]atrim=0:{TOTAL},asetpts=PTS-STARTPTS,volume='{gain_expr}':eval=frame,afade=t=in:d=0.4[a{k}]")
         labels.append(f"[a{k}]")
 
-    for a, b, f in vo["v3"]:
-        add("vo_v3.mp3", a, b, 4, f, ",afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04" % (b - a - 0.04))
+    for a, b, f in vo["v4"]:
+        add("vo_v4.mp3", a, b, 4, f, ",afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04" % (b - a - 0.04))
     for file, a, b, t, g, fx in plan["sfx"]:
         add(file, a, b, g, t, fx)
     end = [b["t"] for b in plan["beats"] if b["id"] == "ending"][0]
@@ -85,7 +96,10 @@ def run(out="assets/mix.m4a"):
     bed("sfx_lab.mp3", win("lab", 0.8))
     bed("sfx_forest.mp3", win("forest", 1.4))
     bed("sfx_station.mp3", win("station", 1.2), loops=3)
-    bed("music_drone.mp3", f"if(lt(t,{plan['beds']['lab'][0][1]}),1.3,if(lt(t,{end[0]}),0.5,if(lt(t,{end[1]}),1.3,0.9)))")
+    # dynamische Musik: Kurve aus plan["music"], unter der Stimme auf 45 % (die Stimme wird nie verdeckt)
+    curve = "+".join(f"between(t,{a},{b})*({la}+({lb}-{la})*(t-{a})/{max(0.01, b - a)})" for a, b, la, lb in plan["music"])
+    speak = "+".join(f"between(t,{f},{f + b - a})" for a, b, f in vo["v4"])
+    bed("music_drone.mp3", f"({curve})*if(gt({speak},0),0.45,1)")
     ins.extend(["-i", "assets/ui.wav"])
     k = ins.count("-i") - 1
     fl.append(f"[{k}]volume=0dB[a{k}]"); labels.append(f"[a{k}]")

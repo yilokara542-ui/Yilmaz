@@ -95,6 +95,36 @@ Vorlage: `videos/06_lastnight_e02/` (Folge 2, neueste; Start am Abstimmungs-Ort)
   - dunkle ausdrucksstarke Augen, getragene Kleidung
   - Körpersprache angespannt (Schultern hoch)
   - Rote Kapuze, 2D-Stil und Silhouette bleiben.
+- `[FB]` **OVERHAUL v4 (18.12.2026, hat Vorrang vor allen Labor-, Auswahl- und Figuren-Regeln darunter).** Vorlage: `videos/09_lastnight_e02_v4/`, Baustein `_serie/scanlab.py`, Details in `serie-bibel.md`.
+  - **Figur = Outcast Design v3 (minimalistisch):**
+    - runder blassgrauer Kopf, dicke schwarze Kontur, schwarze Ovalaugen mit Glanzpunkt
+    - dunkelrote Kapuze mit Spitze und Kerbe, kompakter Hoodie, dünne schwarze Arme und Beine, schwarze Hände und Schuhe
+    - **keine Narbe mehr**
+    - 8 Ausdrücke: neutral, unsicher, Angst, Panik, Überraschung, erschöpft, Erleichterung, entschlossen
+    - 14 Bewegungen
+    - Er überstrahlt nie die Monster.
+    - Immer zuerst den Designbogen anpassen (`outcast_sheet.py`), dann erst im Video verwenden.
+  - **Start in 3 s:** farbiges Labor, harter Kamerastart, Hook-Satz groß; danach Alarm und „letzte Sicherheitskammer geöffnet“.
+  - **Farbige Monster:**
+    - jede Kammer mit eigener Lichtfarbe und eigener Bewegungsart; viele Monster gleichzeitig im Bild
+    - Umgebung mit Rohren, Kabeln, Kameras, Monitoren, Warnlichtern, Nebel, Staub und Bodenspiegelung
+    - Parallax in 4 Ebenen
+  - **Zufall glaubwürdig zeigen (Monitor-Scanner):**
+    - alle Feeds, Fadenkreuz schnell → langsam, Lichtwechsel pro Feed
+    - 2 Systemfehler, Beinahe-Treffer, Bestätigung mit Ton
+    - Ergebnis = gespeicherte Ziehung
+  - **Items:**
+    - Tresor mit allen Gegenständen als Silhouetten im Licht ihrer Kategorie
+    - Enthüllung immer: Silhouette → Licht → Name → Fähigkeit → kurze Erklärung
+  - **Skript kürzer und direkter:**
+    - Hook „Du bist in einem Labor gefangen …“
+    - Monster mit Drohsatz („Du hast wirklich Pech.“)
+    - Item, Ereignisse, A/B mit echten Folgen
+    - Cliffhanger „… eine zweite offene Kammer gemeldet.“
+  - **Ehrlich bleiben:**
+    - 17 Monster sind eingefärbte Silhouetten.
+    - Kein 3D.
+    - Länge über 70 s offen nennen.
 - `[FB]` **HAUPTFIGUR = THE OUTCAST (ab 17.12.2026, ersetzt den Sleepwalker vollständig, Gesicht der Marke):**
   - **Eine zentrale Definition:** Zeichnung nur in `videos/_serie/outcast.py`, Kanon-Text in `universe.HERO`, Prüfung in `lastnight/test_hero.py`.
     - Verbindliche Vorlage: `_serie/outcast_reference.png` (Front, Seite, Rücken, Ganzkörper, Gesicht, Farben) und `outcast_expressions.png`.
@@ -282,6 +312,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 ## 4. Untertitel (Text auf dem Bild)
 
 - `[FB]` **Ganze Sinneinheiten statt Einzelwörter** (ab Video 03): ein kurzer Satz pro Einblendung, längere Sätze (>5 Wörter) in zwei Hälften, einzelne Wörter nur, wenn sie allein Sinn ergeben („STILLE.“), zwei Ein-Wort-Sätze zusammen („GROSS. DÜNN.“). Groß (76 px), weiß, **max. 2 Schlüsselwörter rot**, das gerade gesprochene Wort ploppt kurz auf. Position y ≈ 1215–1400, max. 820 px breit. ~~1–4 Wörter pro Einblendung~~, wechselt synchron zur Stimme. `[FB]` **Jedes Wort erscheint genau in dem Moment, in dem es gesprochen wird** (Wort-Zeitstempel aus der Transkription der fertigen Stimme, keine Umrechnung). Regie-Tags in eckigen Klammern (z. B. „[flüsternd]“) gehören nie in die Untertitel. Ganzer Text in GROSSBUCHSTABEN, fett, serifenlos, weiß mit dünnem schwarzem Rand/Schatten.
+- `[FB]` **Schlüsselwort-Farben nach Bedeutung (ab 18.12.2026):** GEFAHR **rot**, ÜBERLEBEN **grün**, UNBEKANNT **violett**, WARNUNG **orange** (`CAP_COL` in build.py, max. 2 farbige Wörter pro Einblendung). Wo der Satz schon groß im Bild steht (Hook, Scanner, Tresor-Frage, Endkarten), keine Untertitel.
 - Position: unteres Drittel, mittig, ca. 75–80 % Bildhöhe. Nie verdeckt von TikTok-UI (rechte Spalte frei lassen).
 - **1 Schlüsselwort pro Einblendung in Rot** (Gefahr, Ort, Sinneseindruck): „OLD **FENCE** POST“, „ONE **WINDOW LIT**“, „**RED** PAPER“, „HER **ELBOWS**“. Farbe passend zum Inhalt ist erlaubt („OR **BLUE** PAPER?“ in Blau).
 - Zitate/gelesene Schrift in Anführungszeichen: „"TAPPING DON'T RUN"“.
@@ -322,6 +353,11 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - „Stille als Effekt“: Atmo bricht weg („No crickets.“, „Dies the sound“) kurz vor dem Höhepunkt.
 - Hits/Stingers auf Schnitt-Spikes.
 - `[FB]` **Ab Video 03:** dunkle Hintergrundmusik (Drone-Loop `music_drone.mp3`) **ca. 18–20 dB unter der Stimme**, in der Auswahl lauter, bei „Stille“ weg. Auswahl-Sounds (Tick pro Rahmen-Sprung, Countdown-Piepen, Landungs-Hit, Stempel, Whoosh bei Szenenwechsel) werden in `mix.py` synthetisch genau auf die Bildzeiten (`assets/ticks.json`) gesetzt. Tiefe Bass-Hits bei wichtigen Momenten.
+
+- `[FB]` **Dynamische Musik (ab 18.12.2026):**
+  - Verlauf: dunkler Start → steigt während der Auswahl → Schlag bei der Enthüllung → stärker in Gefahr → zurückgenommen bei Entscheidungen → stark beim Cliffhanger.
+  - Unter jeder Sprechzeile automatisch auf 45 %, damit die Stimme nie verdeckt wird (`music_plan()` in build.py, `mix.py`).
+  - Labor-Sounds: Brummen, Alarm, Scanner-Sweep pro Strahl (`scan`), Atmen der Kreatur (`breath`), Bestätigungs-Piepton, Item-Aktivierung.
 
 ## 8. Spannungsbogen bis zum Ende (Watchtime)
 
@@ -386,6 +422,38 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-18 – Zwei Aufträge.
+
+  **„MASTER PROMPT – KOMPLETTES CHARAKTERDESIGN“:**
+  - neue minimalistische Hauptfigur, an der Einfachheit eines Referenz-Accounts orientiert, ohne Kopie
+  - runder blassgrauer Kopf, dicke Kontur, schwarze Ovalaugen mit Glanzpunkt, dunkelrote Kapuze und Hoodie, dünne schwarze Glieder
+  - 8 Ausdrücke mit fließenden Übergängen, 14 Bewegungen
+  - in jeder Folge identisch, darf die Monster nicht überstrahlen
+  - zuerst den Designbogen, dann im Video verwenden
+
+  **„MASTER-PROMPT: COMPLETE HORROR SURVIVAL VIDEO OVERHAUL“:**
+  - Monster farbig, jedes mit eigener Identität und Bewegung, viele Monster
+  - Labor mit farbigen Kammern, Kamerafahrt, Flackern, Warnsystem, Scan
+  - glaubwürdiger Zufall am großen Bildschirm (Scanner, Tempo, Glitches, Bestätigung)
+  - Items mit Silhouette → Licht → Name → Fähigkeit → Erklärung und großem Inventar
+  - Kamera, Parallax und Umgebungsdetails
+  - kürzeres, direkteres Skript mit Hook, Drohsatz, A/B und Cliffhanger „zweite Kreatur registriert“
+  - dynamische Musik, die die Stimme nie verdeckt
+  - farbige Untertitel-Schlüsselwörter, 9:16, Endkontrolle des gerenderten Videos
+
+  → Regel geändert: Abschnitt 2 (neuer Block „OVERHAUL v4“ mit Vorrang), Abschnitt 4 (Schlüsselwort-Farben), Abschnitt 7 (dynamische Musik), `serie-bibel.md` (Outcast Design v3, Labor v4).
+
+  Gebaut:
+  - `outcast.py` v3 mit Designbogen und Tests
+  - `kit.py`: 5 neue Bewegungen, weiche Ausdrucks-Übergänge
+  - `scanlab.py` (Hook-Labor, Monitor-Scanner)
+  - Tresor-Silhouetten in `containment.py`
+  - Folge 2 v4: neue Stimme (1 Generierung), beide Enden gerendert
+
+  Ehrlich:
+  - Das Referenzbild lag nicht bei.
+  - 17 Monster sind Silhouetten.
+  - SUCCESS ist 83 s lang (über 70 s).
 - 2026-12-17 – Auftrag „KOMPLETTES VIDEO-FEEDBACK & ÜBERARBEITUNG – HORROR SURVIVAL SERIE“. Inhalt:
   - Zellenwand durch ein großes dunkles Glaskuppel-Labor ersetzen: Totale, Fahrten, viele große erkennbare Monster.
   - Zufallsauswahl als springendes Lichtsignal mit Close-up, nachvollziehbar, jede Kuppel möglich.

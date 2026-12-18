@@ -108,6 +108,23 @@ def _cell_panel(p, i, ep, seed):
             f'<text id="{p}pok" x="{x + 12}" y="{y + 90}" font-family="\'Special Elite\'" font-size="17" fill="{RED}" opacity="0">TREFFER</text></g>')
 
 
+SILHOUETTES = False          # v4 ([FB] 18.12.): Tresorfächer zeigen die Silhouette des Gegenstands im Licht seiner Kategorie
+CAT_COL = ["#a35bff", "#46ff6e", "#ff2a3a", "#2ef0d8", "#ff8a1e", "#8fd4ff", "#ffd23a"]
+
+
+def _sil(key, pid, x, y):
+    if not SILHOUETTES:
+        return ""
+    it = D.ITEMS[key]
+    cats = sorted(D.CATEGORIES["item"])
+    col = CAT_COL[cats.index(it["category"]) % len(CAT_COL)] if it["category"] in cats else GREEN
+    svg, _ = G.item_glyph(key, pid, it.get("draw"))
+    s, dx, dy = G.fit("item", key, 46, 46)
+    cx, cy = x + CW - 62, y + 38
+    return (f'<circle cx="{cx}" cy="{cy}" r="30" fill="{col}" opacity=".28"/>'
+            f'<g transform="translate({cx + dx:.1f},{cy + dy:.1f}) scale({s:.4f})" style="filter:brightness(0) drop-shadow(0 0 3px {col}) drop-shadow(0 0 8px {col})">{svg}</g>')
+
+
 def _locker(p, i, key):
     x, y = cell_xy(i)
     it = D.ITEMS[key]
@@ -120,7 +137,8 @@ def _locker(p, i, key):
             f'<g id="{p}dr{i}"><rect x="{x + 4}" y="{y + 4}" width="{CW - 8}" height="{CH - 8}" rx="5" fill="#1c2620" stroke="#2d4636" stroke-width="3"/>{slots}'
             f'<text x="{x + 14}" y="{y + 58}" font-family="Montserrat" font-weight="900" font-size="20" fill="{GREEN}">{it["id"]}</text>'
             f'<text x="{x + 14}" y="{y + 88}" font-family="Montserrat" font-weight="900" font-size="{min(18, int(200 / (0.62 * max(4, len(it["name_en"])))))}" fill="#dfe6e0">{it["name_en"]}</text>'
-            f'<circle id="{p}led{i}" cx="{x + CW - 20}" cy="{y + CH / 2}" r="6" fill="{RED}"/></g>'
+            + _sil(key, f"{p}sg{i}", x, y)
+            + f'<circle id="{p}led{i}" cx="{x + CW - 20}" cy="{y + CH / 2}" r="6" fill="{RED}"/></g>'
             f'<rect id="{p}hl{i}" x="{x}" y="{y}" width="{CW}" height="{CH}" rx="6" fill="{GREEN}" opacity="0"/></g>')
 
 

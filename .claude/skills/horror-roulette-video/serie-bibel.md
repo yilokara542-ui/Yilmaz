@@ -55,6 +55,19 @@ Noch in keinem Video eingesetzt.
 
 ### `[FB]` THE OUTCAST – Protagonist und Gesicht der Serie (ab 17.12.2026, ersetzt alle früheren Spielfiguren)
 
+**`[FB]` DESIGN v3 – minimalistisch (18.12.2026, Master-Prompt „Komplettes Charakterdesign“, gilt ab Folge 2 v4 für ALLE Folgen, hat Vorrang vor Aussehen/Redesign v2 darunter):**
+- Orientierung an der Einfachheit eines Referenz-Accounts, **ohne ihn zu kopieren**. Das Referenzbild lag nicht bei; die Figur ist aus dem Text gebaut.
+- **Kopf:** fast rund, blassgrau `#d8d7dc`, dicke schwarze Kontur (LW 6), keine realistischen Merkmale.
+- **Gesicht:** schwarze ovale Augen mit weißem Glanzpunkt, kleiner Mund, einfache Brauen.
+- **Kapuze:** dunkelrot `#7c1820`, umrahmt den Kopf, Gesicht bleibt ganz sichtbar.
+- **Erkennungszeichen** (statt der Narbe, für Minimalismus): kleine Spitze hinten an der Kapuze, **Kerbe im linken Kapuzenrand**, zwei ungleich lange helle Kordeln.
+- **Körper:** kompakter Hoodie ohne Logos und Muster mit leichter Abnutzung (Bauchtasche, ausgefranste Bündchen); dünne schwarze Arme und Beine; schwarze Kugelhände; schwarze Schuhe.
+- **8 Ausdrücke** (`outcast.EXPRS`, weiche Übergänge mit `K.expr`): neutral, unsicher, Angst, Panik, Überraschung, erschöpft, Erleichterung, entschlossen. Jeder ändert mindestens 2 Merkmale; keine Emoji-Gesichter.
+- **Bewegungen:** gehen (`walk`), vorsichtig gehen (`cautious_walk`), rennen (`walk(run=True)`), abrupt stoppen (`abrupt_stop`), umdrehen (`turn_around`), über die Schulter schauen (`look_over_shoulder`), erschrocken zurückweichen (`startle`, `back_away`), zittern (`tremble`), ducken (`duck`/`hide`; nur die Beine knicken, der Kopf wird nie gestaucht), greifen (`reach`), zeigen (`point`), umsehen (`look_around`), erschöpft stehen (`exhausted_stand`), Erleichterung (`relief`).
+- **Er darf die Monster nie überstrahlen:** keine Leuchtfarben, kein Glow auf der Figur.
+- **Designbogen:** `_serie/outcast_reference.png` (Front, Dreiviertel, Seite, Rücken, 6 Posen) und `outcast_expressions.png` (8 Ausdrücke). Tests: `lastnight/test_hero.py`.
+- **Vergangenheit:** Die Hinweise 3/5/7/8 zeigen jetzt auf die Kapuzen-Kerbe statt auf die Narbe (`universe.HERO["past_clues"]`).
+
 **Quelle:** `videos/_serie/outcast.py` (einzige Zeichnung), Kanon `lastnight/universe.py` → `HERO`, Test `lastnight/test_hero.py`.
 Referenzblätter: `_serie/outcast_reference.png`, `outcast_expressions.png`, `outcast_lighttest.png` (neu: `python3 videos/_serie/outcast_sheet.py`).
 
@@ -155,6 +168,43 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 ---
 
 ## `[FB]` THE LAST NIGHT – Survival-Universum (ab Folge 1 v2, Video 05; ersetzt Nummerierung und Gegenstände des Abschnitts darunter)
+
+### `[FB]` Labor v4: farbige Kammern + Monitor-Scanner + Item-Tresor (ab Folge 2 v4, 18.12.2026, hat Vorrang vor dem Kuppel-Labor darunter)
+
+Baustein `videos/_serie/scanlab.py`, Vorlage `videos/09_lastnight_e02_v4/build.py`.
+
+**Farben:**
+- Jede Kammer hat ihr eigenes Licht (`SL.chamber_col`, fest für jedes Monster): Violett, Giftgrün, Blutrot, Türkis, Orange, Eisblau, Gelb.
+- THE UNDERNEATH = Violett.
+- Kalte Grautöne nur für Wände und Metall.
+- Rot bleibt Alarm und Gefahr, Orange ist Warnung.
+
+**Eigene Bewegung pro Kammer** (`SL.life_kind`): langsamer Kopf, Ruck, unabhängige Augen, Umsetzen, Stillstand. Alle atmen.
+
+**Umgebung** (Pflicht in jeder Labor-Szene):
+- Rohre, Kabel, Kameras, Monitore, Warnleuchten, Warnstreifen
+- Nebel, Staub
+- Bodenspiegelung jeder Kammer
+- Parallax in 4 Ebenen
+
+**Ablauf v4:**
+
+| Zeit | Teil |
+|---|---|
+| 0–1,9 s | Harter Start nah an den Kammern, Rückfahrt, „DU BIST IN EINEM LABOR GEFANGEN.“ |
+| 1,9–5,3 s | Kammern flackern, WARNUNG (orange), Rotlicht, „LETZTE SICHERHEITSKAMMER“ → Stempel „GEÖFFNET“ |
+| 5,3–12,2 s | Großer Monitor mit allen 28 Feeds (26 Monster in Kammerfarbe, 005 gesperrt, Systemfeld mit Fortschrittsbalken). Fadenkreuz springt schnell → langsam, das Licht wechselt in die Farbe des Feeds, 2× SCAN-FEHLER (Glitch, Rauschen, „SYSTEM INSTABIL“), Beinahe-Treffer, Bestätigung „OFFEN“ + „KAMMER 011 · VERRIEGELUNG OFFEN“ + Piepton, Kamera fährt in den Feed |
+| 12,2–16,2 s | Die echte Kammer 011 (violett), Akte, Besonderheit, „Du hast wirklich Pech.“ |
+| 16,2–24,1 s | Ausbruch (Nachbarkammern farbig), Held: „Du hast keine Chance …“ |
+| 24,1–27,2 s | Inventar-Tresor: 28 Fächer, jedes mit der Silhouette des Gegenstands im Licht seiner Kategorie, Scan, Fach öffnet |
+| 27,2–30,7 s | Enthüllung in fester Reihenfolge: **Silhouette → Licht → Name → Fähigkeit → kurze Erklärung** |
+
+**Regeln:**
+- Der Scanner-Pfad ist `DL.path(entry)`: jede Kammer kann gewinnen, und das Ergebnis ist immer die gespeicherte Ziehung.
+- Ehrlich:
+  - Monster ohne Zeichnung bleiben eingefärbte Silhouetten.
+  - Nur der gezogene Gegenstand bekommt die große Illustration; die anderen 27 sind Icon-Silhouetten.
+- **Cliffhanger:** „Aber das System hat gerade eine zweite offene Kammer gemeldet.“ → Monitor mit orangem Feed „KAMMER ???“, LED springt auf Rot, SYSTEM-MELDUNG, „ANOTHER SUBJECT IS AWAKE.“
 
 ### `[FB]` Glaskuppel-Labor statt Zellenwand (ab Folge 2 v3, 17.12.2026, hat Vorrang vor Roulette-Karten)
 
