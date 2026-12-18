@@ -1,0 +1,6 @@
+.hyperframes/
+renders/work-*/
+renders/.*transaction*/
+node_modules/
+__pycache__/
+__pycache__/

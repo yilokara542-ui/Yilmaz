@@ -25,7 +25,7 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 | Gesamtlänge | `[FB]` **55–70 s** (neue Vorgabe 17.12., ersetzt 70–90 s). Geschichte ca. 105–110 Wörter (Viktor ≈ 45 s), dazu 14 s Auswahl und 5–6 s CTA. ~~70–90 s~~ Referenzen liefen 2:37–3:08; nie unter 1 min (Creator Rewards). Bei 70–90 s: ca. 160–180 Wörter Sprechertext, 4 s Intro, 1–2 s Halten am Schluss. |
 | Aufteilung | `[FB]` **2 s Hook → 2 Auswahlrunden (Monster, dann Waffe) bis ca. 14 s → Geschichte → Cliffhanger → CTA** (Ablauf: `serie-bibel.md`) |
 | Sprache | `[FB]` **Komplett Deutsch**: Stimme, Untertitel und jeder Text im Bild (HUD, Schilder, Handy, Warnung, Zellen-Schilder). Nur Eigennamen bleiben: `[FB]` die festen Serien-Namen **THE HOLLOW / THE WRAITH / THE PUPPET / THE WATCHER** und **THE BLOOD LANTERN / THE BROKEN MIRROR / THE TIMEKEEPER / THE FORGOTTEN MASK** (vom Nutzer so benannt), Beschreibungen darunter deutsch. |
-| Ton | durchgehend Ton, keine Stille über 0,8 s bis zum Ende (Referenzen: keine einzige Stille vor der Endkarte). Lautheit ca. −11 bis −13 dB Mittelwert. |
+| Ton | `[FB]` KAMMERWELT: bewusste Stille 0,5–1,0 s nur direkt vor einem Schreck (siehe Abschnitt 2, KAMMERWELT), sonst durchgehend Ton, keine Stille über 0,8 s bis zum Ende (Referenzen: keine einzige Stille vor der Endkarte). Lautheit ca. −11 bis −13 dB Mittelwert. |
 | Faceless | Kein echtes Gesicht. Eine gezeichnete Spielfigur steht für „du“. |
 
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
@@ -73,6 +73,52 @@ Vorlage: `videos/07_lastnight_e02_v2/` (build.py, KONZEPT-2.0.md mit Analyse, Ko
   9. Keine Präsentationsfolien.
   10. Alles wirkt wie Teil einer gestalteten Horror-Survival-Welt.
 - `[FB]` **Arbeitsweise bei großen Überarbeitungen:** Analyse → Konzept → Drehbuch → Storyboard → Produktionsplan → Qualitätskontrolle. Ehrlich trennen, was gerendert ist und was nur Plan oder Prompt ist.
+
+### `[FB]` KAMMERWELT – Film-Standard (ab 18.12.2026, hat Vorrang vor allen Ablauf-, HUD-, Untertitel- und Ton-Regeln darunter)
+Vorlage: `videos/15_kammerwelt_m07_e02/` (build.py, mix.py, KONZEPT-KAMMERWELT.md, DREHBUCH.md mit 11 Feldern pro Szene, PRODUKTION.md).
+- `[FB]` **Serienname KAMMERWELT** (ersetzt „THE LAST NIGHT · 20 KAMMERN“ im Bild). Badge klein oben links „KAMMERWELT · FOLGE N“ erst ab der ersten Waldszene; groß „KAMMERWELT / FOLGE N“ im Titel.
+- `[FB]` **Kein Menü, ein animierter Horror-Kurzfilm.** 2D-Cartoon-Horror in Ebenen, wechselnde Einstellungen. Pflicht in jeder Folge:
+  - Totale mit kleiner Figur
+  - langsamer Push-in auf das Gesicht
+  - Detailaufnahme (Füße, Fühler, Gegenstand)
+  - **Monster-POV**
+  - Monster nur in Teilen bis zum Höhepunkt
+- `[FB]` **Ablauf:**
+  - 0–2 s: sofortiges Ereignis (Monster schlägt gegen das Glas, Risse, roter Alarm), kein Text.
+  - 2–5 s: Titel „19 MONSTER. EIN AUSBRUCH. KEINER IST SICHER.“ groß, Zeile für Zeile.
+  - 5–9 s: lebendige Wand mit allen Monstern.
+  - ca. 10 s: zufälliger Stopp (Pfad aus `draw20.path(reel_seed)`, nie der Reihe nach, schnell → langsam → harter Stopp).
+  - Danach: Steckbrief durch Bild (nicht durch Karten), Gegenstand, Vision, Beweis der Regel, Entscheidung mit Countdown, Konsequenz.
+  - Ende: „KAMMER 08 / ÜBERLEBT.“ bzw. „NICHT ÜBERLEBT.“ + Warum-Zeile.
+  - Cliffhanger: Pause, „ABER ETWAS HAT SICH IN KAMMER 0X BEWEGT.“ plus kurzer Blick auf das nächste (echt gezogene) Monster.
+  - Abstimmung A/B.
+- `[FB]` **Farbsystem, fest:**
+
+  | Farbe | Bedeutung |
+  |---|---|
+  | ROT `#ff2a2a` | Gefahr |
+  | ORANGE `#ff8a2a` | Warnung / Labor |
+  | VIOLETT `#b07cff` | Vision / Kugel |
+  | BLAU `#5a8cff` | Nacht / Sicherheit |
+  | GRÜN `#5dff9a` | Erfolg |
+
+  Gilt für Licht, Karten und das farbige Schlüsselwort im Untertitel (CSS-Klassen `.b` violett, `.o` orange, `.c` blau, rot = Standard).
+- `[FB]` **Kein Mini-HUD.** Keine kleinen Zähler, Minikarten oder Statuszeilen. Eine Aussage pro Szene, groß.
+- `[FB]` **Untertitel max. 4 Wörter pro Einblendung**, ein farbiges Schlüsselwort, y ≈ 1460–1600. Gesperrt, solange großer Bildtext steht (Titel, Auswahl, Ende, Cliffhanger, Abstimmung).
+- `[FB]` **Show, don't tell:** Die Regel des Monsters wird im Bild bewiesen (Folge 2: ein fallender Zapfen; das blinde Monster schnappt nach dem Aufprall, nicht nach dir). Erst Regel, dann Beweis, dann Vision, dann die Wahl. So ist die Wahl fair.
+- `[FB]` **Seherkugel-Vision in 8 Schritten:** Glühen → Unschärfe (feGaussianBlur) → Partikel → Push-in → Handlung in der Kugel → Hinweis (Ringe) → Stille → Schreck + Glasriss.
+- `[FB]` **Bewusste Stille statt Dauer-Ton:** 0,5–1,0 s Stille (Atmo um 70 % abgesenkt, `plan["silence"]` in mix.py) direkt vor jedem Schreck. Ersetzt für KAMMERWELT die Regel „keine Stille über 0,8 s“. Sonst keine Lücken.
+- `[FB]` **Gelerntes aus dem Referenzvideo** (El Silbón):
+  - langsame Gesichts-Push-ins
+  - Totalen mit winziger Figur
+  - Umgebungs-Inserts
+  - Monster in Teilen
+  - blaue, gut lesbare Nacht
+  - 2–4 Wörter pro Untertitel
+  - kein HUD
+
+  Nur die Machart übernehmen, nie Figuren, Namen oder Layout.
+- `[FB]` **SVG-Kamera:** Für Zoom auf eine Kammer der Wand die Szenen-Div (`#{sid}c`) mit Pixel-`transformOrigin` bewegen, nicht die SVG-Gruppe mit `svgOrigin` (das war versetzt). `.cam svg{overflow:visible}`, damit beim Zoom kein schwarzer Rand entsteht. Vollflächige Overlays größer als das Bild anlegen.
 
 ### `[FB]` 20 KAMMERN – Datenbank 20/20 (ab 18.12.2026, hat Vorrang vor allen Monster-, Item- und Auswahl-Regeln darunter)
 Vorlage: `videos/12_kammern_e01/` (build.py, mix.py, episode.json / episode_B.json, DREHBUCH.md, PRODUKTION.md).
@@ -411,7 +457,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 4. Untertitel (Text auf dem Bild)
 
-- `[FB]` **Ganze Sinneinheiten statt Einzelwörter** (ab Video 03): ein kurzer Satz pro Einblendung, längere Sätze (>5 Wörter) in zwei Hälften, einzelne Wörter nur, wenn sie allein Sinn ergeben („STILLE.“), zwei Ein-Wort-Sätze zusammen („GROSS. DÜNN.“). Groß (76 px), weiß, **max. 2 Schlüsselwörter rot**, das gerade gesprochene Wort ploppt kurz auf. Position y ≈ 1215–1400, max. 820 px breit. ~~1–4 Wörter pro Einblendung~~, wechselt synchron zur Stimme. `[FB]` **Jedes Wort erscheint genau in dem Moment, in dem es gesprochen wird** (Wort-Zeitstempel aus der Transkription der fertigen Stimme, keine Umrechnung). Regie-Tags in eckigen Klammern (z. B. „[flüsternd]“) gehören nie in die Untertitel. Ganzer Text in GROSSBUCHSTABEN, fett, serifenlos, weiß mit dünnem schwarzem Rand/Schatten.
+- `[FB]` **KAMMERWELT: max. 4 Wörter pro Einblendung, ein farbiges Schlüsselwort nach Farbsystem** (hat Vorrang). `[FB]` **Ganze Sinneinheiten statt Einzelwörter** (ab Video 03): ein kurzer Satz pro Einblendung, längere Sätze (>5 Wörter) in zwei Hälften, einzelne Wörter nur, wenn sie allein Sinn ergeben („STILLE.“), zwei Ein-Wort-Sätze zusammen („GROSS. DÜNN.“). Groß (76 px), weiß, **max. 2 Schlüsselwörter rot**, das gerade gesprochene Wort ploppt kurz auf. Position y ≈ 1215–1400, max. 820 px breit. ~~1–4 Wörter pro Einblendung~~, wechselt synchron zur Stimme. `[FB]` **Jedes Wort erscheint genau in dem Moment, in dem es gesprochen wird** (Wort-Zeitstempel aus der Transkription der fertigen Stimme, keine Umrechnung). Regie-Tags in eckigen Klammern (z. B. „[flüsternd]“) gehören nie in die Untertitel. Ganzer Text in GROSSBUCHSTABEN, fett, serifenlos, weiß mit dünnem schwarzem Rand/Schatten.
 - `[FB]` **Schlüsselwort-Farben nach Bedeutung (ab 18.12.2026):** GEFAHR **rot**, ÜBERLEBEN **grün**, UNBEKANNT **violett**, WARNUNG **orange** (`CAP_COL` in build.py, max. 2 farbige Wörter pro Einblendung). Wo der Satz schon groß im Bild steht (Hook, Scanner, Tresor-Frage, Endkarten), keine Untertitel.
 - Position: unteres Drittel, mittig, ca. 75–80 % Bildhöhe. Nie verdeckt von TikTok-UI (rechte Spalte frei lassen).
 - **1 Schlüsselwort pro Einblendung in Rot** (Gefahr, Ort, Sinneseindruck): „OLD **FENCE** POST“, „ONE **WINDOW LIT**“, „**RED** PAPER“, „HER **ELBOWS**“. Farbe passend zum Inhalt ist erlaubt („OR **BLUE** PAPER?“ in Blau).
@@ -528,6 +574,40 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-18 – Feedback zum Video: „Analysiere den prompt und höre auf jedes einzelne Wort und setzte es genau so um.“ mit dem MASTER-PRODUCTION-PROMPT „KAMMERWELT – KOMPLETTE VIDEOOPTIMIERUNG“ (17 Teile) und danach dem Referenzvideo („Das ist das Referenz Video“).
+
+  Inhalt des Auftrags:
+  - Animierter Horror-Kurzfilm statt Menü.
+  - Neue Intro-Zeiten 0–2 / 2–5 / 5–9 / 9–12 s.
+  - Echte, sichtbare Zufallsauswahl.
+  - Story durch Bild.
+  - Kugel in 8 Schritten.
+  - Farbsystem Rot/Orange/Violett/Blau/Grün.
+  - Große Untertitel, kein Mini-HUD.
+  - Stille vor Überraschungen.
+  - Entscheidung mit klaren Folgen.
+  - Cliffhanger „KAMMER 08 ÜBERLEBT.“ / „ABER ETWAS HAT SICH IN KAMMER 0X BEWEGT.“.
+  - 1080×1920, 30 fps, sichere Zonen.
+  - Arbeitsschritte 1–9 (Analyse bis QA), Identität behalten.
+
+  → Regel neu: Abschnitt 2 „KAMMERWELT – Film-Standard“ (Vorrang). Abschnitt 1 Ton (bewusste Stille) und Abschnitt 4 (max. 4 Wörter, Farbsystem) angepasst. `serie-bibel.md` (KAMMERWELT). `mix.py` mit Stille-Fenstern.
+
+  Gebaut: Folge 2 komplett neu als Film in `videos/15_kammerwelt_m07_e02/`:
+  - neuer Sprechertext (1 Generierung)
+  - 13 Szenen mit Monster-POV, Zapfen-Beweis und 8-Schritt-Vision
+  - beide Enden
+
+  Bei der Prüfung gefunden und behoben:
+  - Hook verriet „08 CRAWLER“.
+  - Titel lief aus dem Bild.
+  - Badge über dem Wandkopf.
+  - Untertitel über der Namenskarte.
+  - Leere Schuh-Einstellung.
+  - Countdown über dem Kopf.
+  - Cliffhanger-Kamera versetzt und schwarzer Rand.
+  - „NICHT ÜBERLEBT.“ zu breit.
+
+  Ehrlich: Das Referenzvideo kam erst mitten in der Arbeit; seine Machart wurde danach eingearbeitet. Es wurden keine neuen Soundeffekte generiert (vorhandene Effekte plus synthetische Ticks).
 - 2026-12-18 – Feedback zu m07 Folge 2: „nach dem Satz "19 sind noch zu" ist die Pause zulang bis es weiter geht verkürze das. Gehe nicht nach der Reihenfolge bei den Monstern es soll durcheinander sein und nicht immer die nächste Zahl.“ und „Schreibe bei dem Video am Anfang auch Folge 2 drauf um deutlich zu machen bei welchen Folgen wir schon sind“ → Regel neu: Abschnitt 2 „MONSTER DURCHEINANDER“, „FOLGE N GROSS AM ANFANG“, „KEINE LANGEN PAUSEN IM EINSTIEG“; `draw20.py` schließt Nachbarkammern der Vorfolge aus; `serie-bibel.md` (m07). Folge 2 überarbeitet: Pause 2,2 s → 0,75 s, Cliffhanger jetzt K-01 THE LAUGHING MAN (echt gezogen für Folge 3) statt K-09, der Satz „Kammer neun ist offen“ ist aus dem Ton geschnitten, Stempel „FOLGE 2“. Ohne neue Sprachgenerierung.
 - 2026-12-18 – Auftrag „Mache mir teil 2 der Serie“ → Regel neu: Abschnitt 2 „FOLGEN EINER SERIE“ (Monster aus dem Cliffhanger der Vorfolge, Quelle `--monster-quelle`, geleerte Kammern sichtbar, nächste Kammer als Cliffhanger, keine doppelten Figuren für Kleidungswechsel); `serie-bibel.md` (m07 Folge 2). Gebaut: `draw20.py --monster-quelle`, Folge 2 der Serie m07 (THE CRAWLER aus der Kontinuität + SEHERKUGEL, gezogen) in `videos/14_kammern_m07_e02/` mit neuem Sprechertext (1 Generierung), beiden Enden (Schuhe aus und leise = SUCCESS, rennen = FAILED) und Cliffhanger K-09 THE PORCELAIN DOLL. Bei der Prüfung gefunden: doppelte Bewegung des rennenden Helden (lief aus dem Bild), Barfuß-Kopie bewegte die Beine nicht, Tafel „KAMMER 9“ überdeckte das HUD, Schuhe vom Zettel verdeckt – alles vor dem Render behoben.
 - 2026-12-18 – Auftrag „Das passt. Mache mir jetzt ein komplette tik tok Serie aber fange mit dem Monster Nr 7 an.“ und danach „Erstelle mir ein komplettes Video mit Folge 1 und dem Monster nr7“ → Regel neu: Abschnitt 2 „NEUE SERIE MIT VORGEGEBENEM MONSTER“ (Monster vom Nutzer, Gegenstand echt gezogen, Speicherung unter `series`) und „HUD-IDs dürfen nie mit Kammer-IDs kollidieren“; `serie-bibel.md` (Serie m07). Gebaut: `draw20.py --series/--monster`, Folge 1 der Serie m07 (THE WEEPING GIRL + TASCHENLAMPE, gezogen) in `videos/13_kammern_m07_e01/` mit neuem Sprechertext (1 Generierung), beiden Enden (singen = SUCCESS, umdrehen = FAILED) und Cliffhanger K-08 THE CRAWLER. Bei der Prüfung gefunden: Uhr-ID überschrieb Kammer K-07 (auch im HOLLOW-DEER-Video; Quelle repariert, dort nicht neu gerendert).

@@ -167,6 +167,38 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 
 ---
 
+## `[FB]` KAMMERWELT – Name, Look und Ablauf der Serie (ab 18.12.2026, Folge 2 v3; hat Vorrang vor dem Labor-Ablauf darunter)
+
+- **Serienname:** KAMMERWELT. Die 20 Kammern, die Datenbank 20/20, THE OUTCAST und die Ziehung bleiben (Identität).
+- **Farbsystem:**
+
+  | Farbe | Bedeutung |
+  |---|---|
+  | ROT | Gefahr |
+  | ORANGE | Warnung / Labor |
+  | VIOLETT | Vision / Kugel |
+  | BLAU | Nacht / Sicherheit |
+  | GRÜN | Erfolg |
+
+- **Ablauf jeder Folge (55–75 s):**
+  1. Hook-Ereignis (0–2 s, kein Text)
+  2. Titel „19 MONSTER. EIN AUSBRUCH. KEINER IST SICHER.“ (Zahl = verbliebene Monster)
+  3. lebendige Wand
+  4. zufälliger Stopp
+  5. Ausbruch und Steckbrief durch Bild
+  6. Wald + Gegenstand
+  7. Vision / Hinweis
+  8. Beweis der Regel
+  9. Entscheidung A/B mit 3-2-1
+  10. Folge
+  11. „KAMMER 0X / ÜBERLEBT.“ oder „NICHT ÜBERLEBT.“ + Warum
+  12. Pause
+  13. „ABER ETWAS HAT SICH IN KAMMER 0Y BEWEGT.“ (nächstes, echt gezogenes Monster, kurz zu sehen)
+  14. „WAS HÄTTEST DU GETAN? SCHREIB A ODER B“
+- **Bildsprache:** Totale mit kleiner Figur, Gesichts-Push-in, Details, Monster-POV, Monster in Teilen. Kein Mini-HUD. Untertitel max. 4 Wörter.
+- **Ton:** bewusste Stille (0,5–1 s) nur vor Schrecks.
+- **Folge 2:** `videos/15_kammerwelt_m07_e02/` (CRAWLER + SEHERKUGEL, Cliffhanger K-01 THE LAUGHING MAN). Die alte Fassung `14_kammern_m07_e02` bleibt als Archiv.
+
 ## `[FB]` 20 KAMMERN – neue Datenbank (ab 18.12.2026, ersetzt alle früheren Monster und Gegenstände)
 
 Übersicht: `videos/_serie/db20/DATENBANK-20.md`, Bilder `DESIGNBOGEN-MONSTER.png` / `DESIGNBOGEN-ITEMS.png`.

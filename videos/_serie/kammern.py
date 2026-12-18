@@ -92,7 +92,7 @@ def wall(p, lit=True, dark=0.0):
          "".join(f'<rect x="{x}" y="-300" width="26" height="2600" fill="#12141a"/>' for x in range(-380, 1480, 132)),
          f'<path d="M-400,120 H1480 M-400,150 H1480" stroke="#1c1f28" stroke-width="10"/>',
          f'<path d="M-400,96 H1480" stroke="#2a3040" stroke-width="16"/>',
-         f'<text x="1040" y="160" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="30" letter-spacing="6" fill="#8a91a3">KAMMERWAND · 20 SUBJEKTE</text>']
+         f'<text id="{p}hdr" x="1040" y="160" text-anchor="end" font-family="Montserrat" font-weight="900" font-size="30" letter-spacing="6" fill="#8a91a3">KAMMERWAND · 20 SUBJEKTE</text>']
     for r in range(ROWS + 1):
         yb = Y0 + r * (CH + GAP) - GAP / 2
         o.append(f'<rect x="-400" y="{yb - 4}" width="1880" height="10" fill="#1b1e27"/>'
