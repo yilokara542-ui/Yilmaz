@@ -53,4 +53,13 @@ Auftrag (18.12.2026): „Mache mir teil 2 der Serie“.
 
 ## QA
 
-QA_TABELLE
+| Prüfung | SUCCESS (leise) | FAILED (rennen) |
+|---|---|---|
+| Länge | 69,90 s | 63,27 s |
+| Bild | 1080×1920, 30 fps | 1080×1920, 30 fps |
+| Lautheit (Mittel/Spitze) | −17,0 / −1,9 dB | −17,1 / −1,9 dB |
+| Stille > 0,8 s (−45 dB) | 0 | 0 |
+| `hyperframes check` | bestanden | bestanden |
+
+Am fertigen MP4 angesehen: Kammerwand mit leerer K-07, Ausbruch K-08, Kiste, Vision, Zettel (Text erscheint Wort für Wort), Entscheidung mit Countdown, Barfuß-Gang, Fühler am Gesicht, Puppe mit Tafel, Renn-Ende mit Ringen und Ausbruch, FAILED-Karte, Abstimmung.
+Kleiner Rest: In der Zettel-Szene liegen die Untertitel knapp über den Schuhen; die Schuhe bleiben erkennbar.
