@@ -1,0 +1,8 @@
+{
+ "episode": 4,
+ "monster": "static",
+ "item": "flashlight",
+ "decisions": {
+  "e4_lure": "B"
+ }
+}

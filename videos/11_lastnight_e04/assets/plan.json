@@ -1,0 +1,624 @@
+{
+ "state": {
+  "episode": 4,
+  "monster": "static",
+  "item": "flashlight",
+  "decisions": {
+   "e4_lure": "A"
+  }
+ },
+ "ending": "FAILED",
+ "reason": "Du bist dem Köder gefolgt: du schaltest es ein.",
+ "total": 87.6,
+ "beats": [
+  {
+   "id": "hook",
+   "phase": "INTRO",
+   "loc": "lab",
+   "t": [
+    0.0,
+    1.25
+   ]
+  },
+  {
+   "id": "monster_roulette",
+   "phase": "INTRO",
+   "loc": "lab",
+   "select": "monster",
+   "t": [
+    1.25,
+    11.9
+   ]
+  },
+  {
+   "id": "subject_selected",
+   "phase": "INTRO",
+   "loc": "lab",
+   "t": [
+    11.9,
+    19.9
+   ]
+  },
+  {
+   "id": "breakout",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "t": [
+    19.9,
+    23.4
+   ]
+  },
+  {
+   "id": "item_roulette",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "select": "item",
+   "t": [
+    30.9,
+    38.45
+   ]
+  },
+  {
+   "id": "item_selected",
+   "phase": "ESCAPE",
+   "loc": "lab",
+   "t": [
+    38.7,
+    46.5
+   ]
+  },
+  {
+   "id": "run_to_exit",
+   "phase": "ESCAPE",
+   "loc": "exit",
+   "t": [
+    22.8,
+    23.4
+   ]
+  },
+  {
+   "id": "arrival",
+   "phase": "SURVIVAL",
+   "loc": "lake",
+   "cut": true,
+   "t": [
+    23.4,
+    30.9
+   ]
+  },
+  {
+   "id": "item_first_use",
+   "phase": "SURVIVAL",
+   "loc": "lake",
+   "item_use": "TASCHENLAMPE: blendet THE STATIC kurz und leuchtet den Fluchtweg aus",
+   "item_role": "distract",
+   "t": [
+    46.5,
+    50.55
+   ]
+  },
+  {
+   "id": "secret_0317",
+   "phase": "SECRET",
+   "loc": "lake",
+   "clue": "03:17 – derselbe Zeitstempel wie beim Ausbruch",
+   "t": [
+    52.155,
+    53.855
+   ]
+  },
+  {
+   "id": "weakness_clue",
+   "phase": "SECRET",
+   "loc": "lake",
+   "clue": "Stromschema: 'Geerdeter Mast zieht ihn an und hält ihn.'",
+   "t": [
+    51.655,
+    58.35
+   ]
+  },
+  {
+   "id": "lure",
+   "phase": "SURVIVAL",
+   "loc": "lake",
+   "lure": "Das Funkgerät im Rangerhaus rauscht deinen Namen.",
+   "t": [
+    58.35,
+    63.257
+   ]
+  },
+  {
+   "id": "decision_lure",
+   "phase": "SURVIVAL",
+   "loc": "lake",
+   "decision": "e4_lure",
+   "t": [
+    63.257,
+    69.2
+   ]
+  },
+  {
+   "id": "follow_lure",
+   "phase": "SURVIVAL",
+   "loc": "lake",
+   "consequence": "DU SCHALTEST ES EIN.",
+   "t": [
+    69.2,
+    73.072
+   ]
+  },
+  {
+   "id": "caught",
+   "phase": "SURVIVAL",
+   "loc": "lake",
+   "t": [
+    73.072,
+    79.405
+   ]
+  },
+  {
+   "id": "ending",
+   "phase": "END",
+   "loc": "lake",
+   "ending": "FAILED",
+   "t": [
+    79.405,
+    83.3
+   ]
+  },
+  {
+   "id": "vote",
+   "phase": "END",
+   "loc": "lake",
+   "t": [
+    83.3,
+    87.6
+   ]
+  }
+ ],
+ "vote_before": {
+  "result": "A",
+  "method": "secrets.SystemRandom",
+  "note": "Das Kommentar-Ergebnis von Folge 3 lag bei der Produktion von Folge 4 nicht vor; per Zufall gezogen am 18.12.2026 (videos/11_lastnight_e04/vote_e03.json)."
+ },
+ "vo": {
+  "e04": [
+   [
+    0.055,
+    7.691,
+    0.45
+   ],
+   [
+    8.055,
+    15.654,
+    12.3
+   ],
+   [
+    15.907,
+    18.209,
+    20.7
+   ],
+   [
+    20.055,
+    23.32,
+    25.6
+   ],
+   [
+    18.351,
+    19.802,
+    29.1
+   ],
+   [
+    23.536,
+    28.691,
+    30.9
+   ],
+   [
+    28.944,
+    36.579,
+    38.8
+   ],
+   [
+    36.796,
+    40.505,
+    46.6
+   ],
+   [
+    41.018,
+    48.654,
+    50.6
+   ],
+   [
+    48.796,
+    56.616,
+    58.4
+   ],
+   [
+    78.351,
+    88.135,
+    69.3
+   ],
+   [
+    88.277,
+    91.394,
+    83.3
+   ]
+  ]
+ },
+ "sfx": [
+  [
+   "sfx_sting1.mp3",
+   0,
+   null,
+   0.02,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting2.mp3",
+   0,
+   null,
+   11.9,
+   -4,
+   ""
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   19.085,
+   -6,
+   ""
+  ],
+  [
+   "sfx_alarm.mp3",
+   0,
+   2.8,
+   21.562,
+   -3,
+   ",afade=t=out:st=2.2:d=0.6"
+  ],
+  [
+   "sfx_shatter.mp3",
+   0,
+   null,
+   22.362,
+   3,
+   ""
+  ],
+  [
+   "sfx_bulb.mp3",
+   0,
+   5.0,
+   23.4,
+   -8,
+   ",afade=t=in:d=0.3,afade=t=out:st=4.4:d=0.6"
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   25.42,
+   -3,
+   ""
+  ],
+  [
+   "sfx_sting2.mp3",
+   0,
+   null,
+   38.45,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   47.3,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   48.953,
+   -6,
+   ""
+  ],
+  [
+   "sfx_child.mp3",
+   0,
+   2.0,
+   49.253,
+   -16,
+   ",lowpass=f=2400,aecho=0.8:0.6:60:0.3,afade=t=out:st=1.4:d=0.6"
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   62.957,
+   -10,
+   ""
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   73.672,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting4.mp3",
+   0,
+   null,
+   78.805,
+   3,
+   ""
+  ],
+  [
+   "sfx_sting3.mp3",
+   0,
+   null,
+   79.505,
+   -4,
+   ""
+  ]
+ ],
+ "beds": {
+  "lab": [
+   [
+    0,
+    23.4
+   ]
+  ],
+  "station": [],
+  "forest": [
+   [
+    23.4,
+    79.405
+   ]
+  ]
+ },
+ "music": [
+  [
+   0,
+   1.25,
+   0.9,
+   1.0
+  ],
+  [
+   1.25,
+   7.3,
+   0.9,
+   1.1
+  ],
+  [
+   7.3,
+   11.9,
+   1.1,
+   1.9
+  ],
+  [
+   11.9,
+   19.9,
+   1.4,
+   1.1
+  ],
+  [
+   19.9,
+   23.4,
+   1.7,
+   1.7
+  ],
+  [
+   23.4,
+   25.4,
+   0.4,
+   0.2
+  ],
+  [
+   25.4,
+   30.9,
+   0.8,
+   1.0
+  ],
+  [
+   30.9,
+   46.5,
+   0.7,
+   0.9
+  ],
+  [
+   46.5,
+   50.6,
+   1.0,
+   1.1
+  ],
+  [
+   50.6,
+   58.35,
+   0.35,
+   0.35
+  ],
+  [
+   58.35,
+   63.257,
+   0.3,
+   0.3
+  ],
+  [
+   63.257,
+   69.2,
+   0.4,
+   0.3
+  ],
+  [
+   69.2,
+   79.405,
+   1.2,
+   1.4
+  ],
+  [
+   79.405,
+   87.6,
+   1.2,
+   1.5
+  ]
+ ],
+ "draw": {
+  "episode": 4,
+  "monster": "static",
+  "item": "flashlight",
+  "reel_seed": 1415521556,
+  "method": "secrets.SystemRandom",
+  "pool": {
+   "monster": 26,
+   "item": 28
+  },
+  "candidates": {
+   "monster": 23,
+   "item": 25
+  },
+  "drawn_at": "2026-12-18T08:50:23+00:00"
+ },
+ "reel": {
+  "monster": [
+   "smiler",
+   "echo",
+   "other",
+   "burrow",
+   "miner",
+   "elder",
+   "pale_girl",
+   "antler",
+   "wick",
+   "faceless",
+   "whisper",
+   "minute",
+   "swarm",
+   "twins",
+   "drowned",
+   "strawman",
+   "ferryman",
+   "wisp",
+   "hounds",
+   "deer",
+   "underneath",
+   "burrow",
+   "drowned",
+   "swarm",
+   "crawler",
+   "static"
+  ],
+  "item": [
+   "binoculars",
+   "canary",
+   "smelling_salts",
+   "mask",
+   "stay_awake",
+   "night_camera",
+   "uv_lamp",
+   "compass",
+   "recorder",
+   "time_watch",
+   "glow_sticks",
+   "tuning_fork",
+   "tracker",
+   "blood_lantern",
+   "rope",
+   "keycard",
+   "hourglass",
+   "thermal",
+   "whistle",
+   "camphor",
+   "mirror",
+   "first_aid",
+   "flare",
+   "radio",
+   "coin",
+   "flashlight",
+   "polaroid",
+   "chalk",
+   "binoculars",
+   "chalk",
+   "canary",
+   "rope",
+   "time_watch",
+   "flare",
+   "hourglass",
+   "mirror",
+   "polaroid",
+   "flashlight"
+  ],
+  "system": "greatdome.py (Großkuppel-Halle) + Spind 005 (draw.reel)"
+ },
+ "past_clue": "Das Ortungsgerät zeigt einen dritten Punkt – genau dort, wo er selbst steht.",
+ "past_clue_shown": "angepasst: nicht das Ortungsgerät, sondern der Bildschirm des Static zeigt ein Signal 005 genau dort, wo der Held steht; an seiner Jacke blinkt etwas rot",
+ "memory": {
+  "card": [
+   [
+    "SUBJECT SELECTED",
+    null
+   ],
+   [
+    "SUBJECT",
+    "THE STATIC"
+   ],
+   [
+    "ID",
+    "012"
+   ],
+   [
+    "CLASS",
+    "EXPERIMENTAL CREATURES"
+   ],
+   [
+    "ABILITY",
+    "DRAWN TO DEVICES"
+   ],
+   [
+    "SPECIAL TRAIT",
+    "1987 BEDROOM"
+   ],
+   [
+    "STATUS",
+    "UNKNOWN"
+   ],
+   [
+    "THREAT LEVEL",
+    "UNKNOWN"
+   ],
+   [
+    "WEAKNESS",
+    "UNKNOWN"
+   ],
+   [
+    "LAST SEEN",
+    "03:17 AM"
+   ]
+  ],
+  "trait": "1987 BEDROOM",
+  "trait_show": {
+   "type": "anim",
+   "how": "Funkgerät-Display, Kamera, Ortungsgerät flackern – überall dasselbe Zimmer: Bett, Teddy, Kalender 'OKT 1987'."
+  },
+  "unlocked": [
+   "appearance",
+   "trait",
+   "behavior",
+   "abilities",
+   "weakness",
+   "first_sighting",
+   "link_0317"
+  ],
+  "locked": [
+   "SPUREN",
+   "GEHEIMNIS",
+   "ÜBERLEBENSSTRATEGIE"
+  ],
+  "survival_lost": true
+ }
+}

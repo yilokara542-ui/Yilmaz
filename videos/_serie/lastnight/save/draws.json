@@ -43,6 +43,22 @@
     "item": 26
    },
    "drawn_at": "2026-12-18T06:11:00+00:00"
+  },
+  "4": {
+   "episode": 4,
+   "monster": "static",
+   "item": "flashlight",
+   "reel_seed": 1415521556,
+   "method": "secrets.SystemRandom",
+   "pool": {
+    "monster": 26,
+    "item": 28
+   },
+   "candidates": {
+    "monster": 23,
+    "item": 25
+   },
+   "drawn_at": "2026-12-18T08:50:23+00:00"
   }
  }
 }

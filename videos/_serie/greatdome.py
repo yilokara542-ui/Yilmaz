@@ -109,6 +109,11 @@ def _dome(i, key, p):
         body = (f'<g id="{mp}w"><g transform="translate({cx},{BASE - 8})" style="filter:drop-shadow(0 0 3px #ffb060) drop-shadow(0 0 12px #ff8a1ecc)">{pack_svg(mp, 0.5)}</g>'
                 f'<g id="{p}cl">{cloth_svg(cx + 10, BASE - DH + 150, 0.7)}</g></g>')
         eyes = None
+    elif key == "static":                     # Folge 4: echte Zeichnung (cast.static_m), blaues Leuchten
+        sc = DH * 0.8 / 1500
+        body = (f'<g id="{mp}w"><g transform="translate({cx},{BASE - 8}) scale({sc:.4f})" '
+                f'style="filter:drop-shadow(0 0 4px #8ad8ff) drop-shadow(0 0 16px #8ad8ffaa)">{C.static_m(mp)}</g></g>')
+        eyes = None
     else:
         body, eyes = SL.tinted(key, mp, cx, BASE, DW * 0.86, DH * 0.84, colname)
     o.append(f'<clipPath id="{p}cp{i}"><path d="{shape}"/></clipPath><g clip-path="url(#{p}cp{i})">{body}</g>')

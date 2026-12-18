@@ -189,6 +189,23 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 - **Vergangenheit (Hinweis 3):** CCTV-Standbild der Tankstelle, 10 Jahre alt, Kind mit roter Kapuze und Kerbe.
 - **Stand 18.12.2026:** produziert in `videos/10_lastnight_e03/` (Bausteine `_serie/greatdome.py`, Hunde/UV-Lampe in `cast.py`), beide Enden gerendert (B 128 s, A 119,6 s), Memory gespeichert. Startzustand Folge 4 = Antwort auf „Bootshaus oder Ufer?“.
 
+#### Folge 4 „DAS SIGNAL“ (THE STATIC + TASCHENLAMPE, Start Bootshaus)
+- **Gezogen:** 012 THE STATIC + ITM-001 TASCHENLAMPE (`draw.py --episode 4`). Startort Bootshaus = Antwort A aus Folge 3 (keine Kommentare → Zufall, `vote_e03.json`).
+- **Grund der Wahl:** Sein Bildschirm zeigt den Outcast live im Bootshaus (REC 03:17). Er sieht dich schon.
+- **THE STATIC (012), erste Zeichnung** (`cast.static_m`):
+  - Kopf ist ein Röhrenfernseher; der Bildschirm schaltet um: Auge, Kinderzimmer OKT 1987, Live-Bild, Signal-Radar
+  - Körper aus grauen Rausch-Streifen, Kabel-Arme mit Steckern, blaue Funken
+  - ca. 2× so groß wie der Outcast
+  - Bewegung: springt in Bildfehlern (`glitch_to`), Streifen zucken ständig
+- **Taschenlampe:** blendet, aber 3 Akku-Balken (HUD „AKKU“ zählt sichtbar runter) und sie ist ein Gerät: Er spürt sie.
+- **Drei Regeln vor der Entscheidung (gesagt und gezeigt):** Er folgt eingeschalteten Geräten. Geräte in seiner Nähe gehen von allein an (Fernseher, Funkgerät). Der geerdete Stahlmast am Turm hält ihn fest (Schaltplan).
+- **Lockruf:** Das Funkgerät spricht mit deiner Stimme: „Bleib hier. Licht aus.“ Die Anzeige zeigt kurz sein Auge.
+- **Entscheidung:** A: im Boot verstecken → FAILED (die Lampe geht von allein an, er steht über dir). B: mit Licht zum Turm → SUCCESS (er greift die Lampe am Mast und bleibt hängen).
+- **Geheimnis 03:17:** Stromzähler im Bootshaus zeigt 0317.
+- **Vergangenheit (Hinweis 4, angepasst):** Sein Bildschirm zeigt ein Signal „005“ genau dort, wo der Outcast steht; unter seiner Jacke blinkt etwas rot. (Kanon nennt das Ortungsgerät, das war nicht gezogen.)
+- **Nächste Frage (`NEXT_QUESTION[4]`):** A „IN ZONE 03:17“ (Start zone) oder B „ZURÜCK ZUR TANKSTELLE“ (Start gas).
+- **Stand 18.12.2026:** produziert in `videos/11_lastnight_e04/`, beide Enden gerendert (B 95,0 s, A 87,6 s), Memory gespeichert.
+
 ### `[FB]` Labor v4: farbige Kammern + Monitor-Scanner + Item-Tresor (ab Folge 2 v4, 18.12.2026, hat Vorrang vor dem Kuppel-Labor darunter)
 
 Baustein `videos/_serie/scanlab.py`, Vorlage `videos/09_lastnight_e02_v4/build.py`.
@@ -243,7 +260,7 @@ Baustein `videos/_serie/domelab.py`, Vorlage `videos/08_lastnight_e02_v3/build.p
 
 **Regeln:**
 - Jede Kuppel kann gewinnen. Der Pfad (`DL.path`) beleuchtet in der ersten Runde jede Kuppel einmal, dann zufällige Sprünge und 4 Beinahe-Treffer bei den Nachbarn. Er endet immer auf der Ziehung aus `draw.py`.
-- In jeder Kuppel ist ein Monster sichtbar. Gezeichnet (cast.py) sind 8 (SMILER, ANTLER, FACELESS, CRAWLER, STRAWMAN, WHISPER, PALE GIRL, UNDERNEATH). Die übrigen 17 erscheinen als Silhouette mit Randlicht und leuchtenden Augen. Einige bewegen sich, einige schauen in die Kamera.
+- In jeder Kuppel ist ein Monster sichtbar. Gezeichnet (cast.py) sind 10 (SMILER, ANTLER, FACELESS, CRAWLER, STRAWMAN, WHISPER, PALE GIRL, UNDERNEATH, BRANCH HOUNDS, THE STATIC). Die übrigen erscheinen als Silhouette mit Randlicht und leuchtenden Augen. Einige bewegen sich, einige schauen in die Kamera.
 - Kamera: Welt-Gruppe `{p}w`, `svgOrigin` **nur einmal** mit `at()` setzen. Wird es in jedem Tween neu gesetzt, verschiebt GSAP x/y und die Halle verschwindet.
 - Ton: Labor-Brummen, Piepton pro Sprung, Alarm, Risse, Glas, Monster-Stinger, kurze Stille vor Stopp und vor dem Zerspringen.
 

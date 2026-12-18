@@ -49,6 +49,9 @@ NEXT_QUESTION = {
     3: dict(question="GEHST DU INS BOOTSHAUS ODER WEITER AM UFER?", A="INS BOOTSHAUS", B="WEITER AM UFER",
             effect={"A": "Folge 4 beginnt am Bootshaus des Sees (Ort: lake).", "B": "Folge 4 beginnt am Ufer Richtung Turm (Ort: tower)."},
             start={"A": "lake", "B": "tower"}),
+    4: dict(question="ZONE 03:17 ODER ZURÜCK ZUR TANKSTELLE?", A="IN ZONE 03:17", B="ZURÜCK ZUR TANKSTELLE",
+            effect={"A": "Folge 5 beginnt an ZONE 03:17 (Ort: zone).", "B": "Folge 5 beginnt an der Tankstelle (Ort: gas)."},
+            start={"A": "zone", "B": "gas"}),
 }
 # Ergebnis der Kommentar-Frage einer Folge (bestimmt den Startort der nächsten). Ehrlich markiert, wie es zustande kam.
 VOTES = {
@@ -58,6 +61,9 @@ VOTES = {
     2: dict(result="A", method="secrets.SystemRandom",
             note="Das Kommentar-Ergebnis von Folge 2 lag bei der Produktion von Folge 3 nicht vor; per Zufall gezogen "
                  "am 18.12.2026 (videos/10_lastnight_e03/vote_e02.json)."),
+    3: dict(result="A", method="secrets.SystemRandom",
+            note="Das Kommentar-Ergebnis von Folge 3 lag bei der Produktion von Folge 4 nicht vor; per Zufall gezogen "
+                 "am 18.12.2026 (videos/11_lastnight_e04/vote_e03.json)."),
 }
 # Kanon-Geheimnis einer Folge (universe.SEASON): ein eigener SECRET-Beat am Startort, für jedes Monster gleich
 SECRET_ROOM = {

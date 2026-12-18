@@ -23,6 +23,14 @@
     "e3_lure": "B"
    },
    "ending": "SUCCESS"
+  },
+  "4": {
+   "monster": "static",
+   "item": "flashlight",
+   "decisions": {
+    "e4_lure": "B"
+   },
+   "ending": "SUCCESS"
   }
  },
  "monsters": {
@@ -300,11 +308,45 @@
     "class": {
      "ep": 1,
      "via": "menu"
+    },
+    "appearance": {
+     "ep": 4,
+     "via": "beat:subject_selected"
+    },
+    "abilities": {
+     "ep": 4,
+     "via": "beat:subject_selected"
+    },
+    "trait": {
+     "ep": 4,
+     "via": "beat:subject_selected"
+    },
+    "first_sighting": {
+     "ep": 4,
+     "via": "beat:breakout"
+    },
+    "link_0317": {
+     "ep": 4,
+     "via": "beat:secret_0317"
+    },
+    "weakness": {
+     "ep": 4,
+     "via": "beat:weakness_clue"
+    },
+    "behavior": {
+     "ep": 4,
+     "via": "beat:lure"
+    },
+    "survival": {
+     "ep": 4,
+     "via": "ending:SUCCESS"
     }
    },
    "notes": [],
-   "encounters": [],
-   "status": null,
+   "encounters": [
+    4
+   ],
+   "status": "ESCAPED",
    "lost": []
   },
   "swarm": {

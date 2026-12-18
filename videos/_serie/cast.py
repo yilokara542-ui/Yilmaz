@@ -43,6 +43,7 @@ MONSTERS.update({
     "crawler": dict(name="THE CRAWLER", tag="KRIECHT", ability="KRIECHT UNGESEHEN DURCH DIE DUNKELHEIT.", accent="#b6f06a", height=900),
     "underneath": dict(name="THE UNDERNEATH", tag="UNTER DIR", ability="WARTET UNTER JEDEM BODEN.", accent="#6a7186", height=1000),
     "hounds": dict(name="THE BRANCH HOUNDS", tag="RUDEL", ability="JAGT IM RUDEL NACH GERUCH.", accent="#a57a4a", height=470),
+    "static": dict(name="THE STATIC", tag="STROM", ability="WIRD VON JEDEM EINGESCHALTETEN GERÄT ANGEZOGEN.", accent="#8ad8ff", height=1500),
 })
 # geheime Akten (werden Folge für Folge veröffentlicht; "?" = noch geheim)
 FILES = {
@@ -61,6 +62,7 @@ PIVOT = {
     "girl": {"hd": (0, -590), "al": (-44, -555), "ar": (44, -555), "ll": (-24, -280), "lr": (24, -280), "bd": (0, -280), "hr": (0, -760)},
     "crawler": {"hd": (0, -470), "bd": (0, -470)},
     "hounds": {"hd": (190, -370), "sn": (280, -440), "bd": (0, -350), "l0": (150, -340), "l1": (110, -330), "l2": (-200, -350), "tl": (-250, -370)},
+    "static": {"hd": (0, -1150), "al": (-140, -1100), "ar": (140, -1100), "ll": (-30, -620), "lr": (30, -620), "bd": (0, -620)},
     "underneath": {"hd": (0, -8), "bd": (0, 0), "al": (-70, -6), "ar": (70, -6)},
     "grin": {"hd": (0, -1050), "al": (-44, -1020), "ar": (44, -1020), "ll": (-18, -610), "lr": (18, -610), "bd": (0, -610), "sm": (0, -1110)},
 }
@@ -476,6 +478,110 @@ def hounds(p, eyes=False, pack=False):
             f'<g>{hound(p + "a", leader=True)}</g></g>')
 
 
+
+# ================================================================== THE STATIC (012), Folge 4
+ST_GREY = ("#8a909e", "#5c626e", "#b4bac6", "#70768a")
+ST_GLOW = "#8ad8ff"
+ST_CASE = "#2a2d35"
+
+
+def _stripes(x0, y0, x1, y1, h=22, seed=1, gap=0.18):
+    """Rausch-Streifen in einem Trapez/Rechteck (x0..x1 oben gleich breit), mit Lücken"""
+    import random
+    r = random.Random(seed)
+    o = []
+    y = y0
+    while y < y1:
+        hh = r.choice((h, h * 0.6, h * 1.3))
+        if r.random() > gap:
+            dx = r.uniform(-14, 14)
+            col = r.choice(ST_GREY)
+            o.append(f'<rect x="{x0 + dx:.0f}" y="{y:.0f}" width="{x1 - x0:.0f}" height="{hh * .82:.0f}" fill="{col}"/>')
+        y += hh
+    return "".join(o)
+
+
+def static_screen(p, x, y, w, h):
+    """Bildschirm-Inhalte (übereinander, umschaltbar per Opazität): {p}se Auge, {p}sr Kinderzimmer 1987,
+    {p}sl Live-Bild Bootshaus, {p}sg Signal-Radar. {p}nz Rauschen (immer)."""
+    cx, cy = x + w / 2, y + h / 2
+    o = [f'<clipPath id="{p}scl"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34"/></clipPath><g clip-path="url(#{p}scl)">',
+         f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#1b2230"/>']
+    o.append(f'<g id="{p}nz" opacity=".55">' + "".join(
+        f'<rect x="{x}" y="{y + k * 9}" width="{w}" height="4" fill="{("#cfd6e4", "#6b7385", "#a4acbd")[k % 3]}" opacity="{(.5, .25, .4, .15)[k % 4]}"/>'
+        for k in range(int(h / 9) + 2)) + '</g>')
+    # Auge
+    o.append(f'<g id="{p}se"><ellipse cx="{cx}" cy="{cy}" rx="{w*.34:.0f}" ry="{h*.2:.0f}" fill="#eef3ff" stroke="{INK}" stroke-width="7"/>'
+             f'<g id="{p}pu"><circle cx="{cx}" cy="{cy}" r="{h*.17:.0f}" fill="{ST_GLOW}" stroke="{INK}" stroke-width="5"/>'
+             f'<circle cx="{cx}" cy="{cy}" r="{h*.08:.0f}" fill="{INK}"/><circle cx="{cx + 12}" cy="{cy - 12}" r="7" fill="#fff"/></g>'
+             f'<path id="{p}lid" d="M{cx - w*.36:.0f},{cy} Q{cx},{cy - h*.3:.0f} {cx + w*.36:.0f},{cy}" fill="none" stroke="{INK}" stroke-width="6"/></g>')
+    # Kinderzimmer 1987 (blaustichig)
+    o.append(f'<g id="{p}sr" opacity="0"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#3a4c6a"/>'
+             f'<rect x="{x}" y="{y + h*.68:.0f}" width="{w}" height="{h*.32:.0f}" fill="#2a3850"/>'
+             f'<rect x="{x + w*.08:.0f}" y="{y + h*.5:.0f}" width="{w*.5:.0f}" height="{h*.22:.0f}" rx="8" fill="#d9e2f2"/>'
+             f'<rect x="{x + w*.08:.0f}" y="{y + h*.44:.0f}" width="{w*.14:.0f}" height="{h*.1:.0f}" rx="6" fill="#f2f5fb"/>'
+             f'<circle cx="{x + w*.5:.0f}" cy="{y + h*.48:.0f}" r="{h*.06:.0f}" fill="#b08a5a"/><circle cx="{x + w*.5:.0f}" cy="{y + h*.39:.0f}" r="{h*.045:.0f}" fill="#b08a5a"/>'
+             f'<rect x="{x + w*.66:.0f}" y="{y + h*.12:.0f}" width="{w*.24:.0f}" height="{h*.28:.0f}" fill="#f2f5fb" stroke="{INK}" stroke-width="3"/>'
+             f'<text x="{x + w*.78:.0f}" y="{y + h*.23:.0f}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{h*.075:.0f}" fill="#c02a2a">OKT</text>'
+             f'<text x="{x + w*.78:.0f}" y="{y + h*.35:.0f}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="{h*.09:.0f}" fill="{INK}">1987</text>'
+             f'<rect x="{x + w*.1:.0f}" y="{y + h*.1:.0f}" width="{w*.3:.0f}" height="{h*.24:.0f}" fill="#9fb8e0" stroke="#2a3850" stroke-width="5"/></g>')
+    # Live-Bild: dunkles Bootshaus, kleine Figur mit roter Kapuze, REC
+    o.append(f'<g id="{p}sl" opacity="0"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#23303a"/>'
+             f'<path d="M{x},{y + h} L{cx - w*.12:.0f},{y + h*.45:.0f} L{cx + w*.12:.0f},{y + h*.45:.0f} L{x + w},{y + h}z" fill="#3a4a52"/>'
+             f'<rect x="{cx - w*.12:.0f}" y="{y + h*.25:.0f}" width="{w*.24:.0f}" height="{h*.2:.0f}" fill="#141c22"/>'
+             f'<g transform="translate({cx},{y + h*.82:.0f})"><rect x="-8" y="-30" width="16" height="30" fill="#7c1820"/><circle cx="0" cy="-40" r="12" fill="#7c1820"/><circle cx="0" cy="-38" r="7" fill="#e8e8ea"/></g>'
+             f'<circle cx="{x + 30}" cy="{y + 30}" r="9" fill="#ff2a2a"/><text x="{x + 46}" y="{y + 38}" font-family="Montserrat" font-weight="900" font-size="22" fill="#fff">REC 03:17</text></g>')
+    # Signal-Radar
+    o.append(f'<g id="{p}sg" opacity="0"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#06221a"/>'
+             + "".join(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="#3aff9a" stroke-opacity=".5" stroke-width="3"/>' for r in (h*.15, h*.3, h*.45))
+             + f'<path d="M{cx},{y} V{y + h} M{x},{cy} H{x + w}" stroke="#3aff9a" stroke-opacity=".35" stroke-width="2"/>'
+             f'<g id="{p}dot"><circle cx="{cx + w*.12:.0f}" cy="{cy + h*.1:.0f}" r="14" fill="#ff2a2a"/><circle cx="{cx + w*.12:.0f}" cy="{cy + h*.1:.0f}" r="28" fill="none" stroke="#ff2a2a" stroke-width="4"/></g>'
+             f'<text x="{cx + w*.12:.0f}" y="{cy + h*.1 + 58:.0f}" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="30" fill="#ff5a5a">005</text></g>')
+    o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="34" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="14"/></g>')
+    return "".join(o)
+
+
+def static_m(p, screen="eye"):
+    """THE STATIC: ca. 1500 hoch (2× Outcast). Ursprung = Füße Mitte.
+    ids: {p}ll {p}lr Beine, {p}bd Körper ({p}st Streifen), {p}al {p}ar Arme mit Kabeln, {p}sp1 {p}sp2 Funken,
+    {p}hd Kopf (Röhrenfernseher), Bildschirm-Inhalte siehe static_screen, {p}gl Lichthof."""
+    g = [f'<g id="{p}">', '<ellipse cx="0" cy="6" rx="230" ry="22" fill="#000" opacity=".5"/>']
+    for side, sx in (("ll", -1), ("lr", 1)):
+        g.append(f'<g id="{p}{side}"><path d="M{sx*40},-620 L{sx*62},-10 L{sx*112},-10 L{sx*96},10 L{sx*30},10 L{sx*18},-620z" fill="{INK}"/>'
+                 + _stripes(sx * 26 - 22 if sx > 0 else -66, -610, sx * 26 + 26 if sx > 0 else -22, -20, 18, seed=3 + sx) + '</g>')
+    g.append(f'<g id="{p}bd"><path d="M-150,-1130 L150,-1130 L110,-600 L-110,-600z" fill="{INK}"/>'
+             f'<clipPath id="{p}bcl"><path d="M-140,-1122 L140,-1122 L102,-608 L-102,-608z"/></clipPath>'
+             f'<g clip-path="url(#{p}bcl)"><g id="{p}st">{_stripes(-160, -1160, 160, -560, 24, seed=7)}</g></g>'
+             f'<path d="M-30,-1120 q-20,200 10,520 M40,-1110 q30,240 -6,500" stroke="{INK}" stroke-width="10" fill="none"/></g>')
+    for side, sx in (("al", -1), ("ar", 1)):
+        sh = sx * 140
+        g.append(f'<g id="{p}{side}"><path d="M{sh - sx*16},-1110 L{sh + sx*40},-560 L{sh + sx*76},-560 L{sh + sx*26},-1116z" fill="{INK}"/>'
+                 + _stripes(min(sh, sh + sx * 58) - 4, -1090, max(sh, sh + sx * 58) + 4, -580, 16, seed=11 + sx, gap=.3)
+                 + f'<path d="M{sh},-1080 q{sx*40},200 {sx*26},420 q{-sx*8},60 {sx*30},150" stroke="{INK}" stroke-width="12" fill="none"/>'
+                 f'<path d="M{sh + sx*30},-1060 q{sx*10},260 {sx*44},400" stroke="#1a1d24" stroke-width="8" fill="none"/>'
+                 + "".join(f'<g transform="translate({sh + sx*(34 + k*22)},-540) rotate({sx*(k*8 - 8)})"><rect x="-7" y="0" width="14" height="{56 - k*6}" fill="{INK}"/>'
+                           f'<rect x="-9" y="{50 - k*6}" width="18" height="16" fill="#c9ccd4" stroke="{INK}" stroke-width="3"/>'
+                           f'<path d="M-4,{66 - k*6} v12 M4,{66 - k*6} v12" stroke="#c9ccd4" stroke-width="4"/></g>' for k in range(3))
+                 + f'<g id="{p}sp{1 if sx < 0 else 2}" opacity="0"><path d="M{sh + sx*56},-470 l{sx*20},26 l{-sx*14},6 l{sx*26},30" stroke="{ST_GLOW}" stroke-width="6" fill="none"/>'
+                 f'<circle cx="{sh + sx*60}" cy="-470" r="18" fill="{ST_GLOW}" opacity=".45"/></g></g>')
+    g.append(f'<path d="M-24,-1130 q-6,-20 0,-34 M24,-1130 q6,-20 0,-34 M0,-1130 v-34" stroke="{INK}" stroke-width="12" fill="none"/>')
+    g.append(f'<g id="{p}hd"><g id="{p}gl"><circle cx="0" cy="-1330" r="300" fill="{ST_GLOW}" opacity=".12"/></g>'
+             f'<path d="M-40,-1500 L-110,-1600 M40,-1500 L120,-1610" stroke="{INK}" stroke-width="9"/><circle cx="-110" cy="-1600" r="9" fill="{INK}"/><circle cx="120" cy="-1610" r="9" fill="{INK}"/>'
+             f'<rect x="-200" y="-1505" width="400" height="345" rx="40" fill="{ST_CASE}" stroke="{INK}" stroke-width="10"/>'
+             f'<rect x="-200" y="-1505" width="400" height="40" rx="20" fill="#3a3e48"/>'
+             f'<rect x="120" y="-1460" width="62" height="270" rx="10" fill="#1e2027" stroke="{INK}" stroke-width="5"/>'
+             f'<circle cx="151" cy="-1410" r="18" fill="#5a5f6c" stroke="{INK}" stroke-width="5"/><circle cx="151" cy="-1350" r="18" fill="#5a5f6c" stroke="{INK}" stroke-width="5"/>'
+             + "".join(f'<rect x="132" y="{-1300 + k*16}" width="38" height="6" fill="{INK}"/>' for k in range(5))
+             + f'<rect x="-176" y="-1470" width="282" height="282" rx="38" fill="{INK}"/>'
+             + static_screen(p, -168, -1462, 266, 266)
+             + f'<rect x="-150" y="-1164" width="40" height="14" fill="{INK}"/><rect x="110" y="-1164" width="40" height="14" fill="{INK}"/></g>')
+    g.append('</g>')
+    out = "".join(g)
+    if screen != "eye":
+        out = out.replace(f'<g id="{p}se">', f'<g id="{p}se" opacity="0">').replace(
+            f'<g id="{p}s{dict(room="r", live="l", signal="g")[screen]}" opacity="0">', f'<g id="{p}s{dict(room="r", live="l", signal="g")[screen]}">')
+    return out
+
 def monster(kind, p, **kw):
     if kind == "crawler":
         return crawler(p)
@@ -483,6 +589,8 @@ def monster(kind, p, **kw):
         return underneath(p, **kw)
     if kind == "hounds":
         return hounds(p, **kw)
+    if kind == "static":
+        return static_m(p, **kw)
     kind = ALIAS.get(kind, kind)
     return {"hollow": hollow, "whisper": whisper, "wraith": wraith, "strawman": strawman, "girl": girl, "grin": grin}[kind](p, **kw)
 

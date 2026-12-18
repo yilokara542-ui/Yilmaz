@@ -114,6 +114,8 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 
 - **Folge 1:** THE FACELESS + ORTUNGSGERÄT, Entscheidungen {'e1_lure': 'B'}, Ende **SUCCESS** (kanonischer Weg)
 - **Folge 2:** THE UNDERNEATH + SANDUHR, Entscheidungen {'e2_lure': 'B'}, Ende **SUCCESS** (kanonischer Weg)
+- **Folge 3:** THE BRANCH HOUNDS + UV-LAMPE, Entscheidungen {'e3_lure': 'B'}, Ende **SUCCESS** (kanonischer Weg)
+- **Folge 4:** THE STATIC + TASCHENLAMPE, Entscheidungen {'e4_lure': 'B'}, Ende **SUCCESS** (kanonischer Weg)
 
 ### THE SMILER · 001 — Status: nur gesichtet (Menü)
 
@@ -217,22 +219,22 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 | 03:17-AM-VERBINDUNG | UNBEKANNT | — |
 | ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
 
-### THE BRANCH HOUNDS · 008 — Status: nur gesichtet (Menü)
+### THE BRANCH HOUNDS · 008 — Status: ESCAPED
 
 | Feld | Stand | seit Folge |
 |---|---|---|
 | NAME | THE BRANCH HOUNDS · ID 008 | 1 |
 | KLASSIFIZIERUNG | Waldwesen · GEFAHR 4/5 (SEHR HOCH) | 1 |
-| ERSCHEINUNG | UNBEKANNT | — |
-| BESONDERHEIT | UNBEKANNT | — |
-| VERHALTEN | UNBEKANNT | — |
-| FÄHIGKEITEN | UNBEKANNT | — |
-| SCHWÄCHE | UNBEKANNT | — |
+| ERSCHEINUNG | drei magere Hunde aus verflochtenen schwarzen Ästen, je nur drei Beine, keine Augen, nur eine lange Schnauze mit Moos; der Anführer trägt ein rostiges Halsband mit Marke | 3 |
+| BESONDERHEIT | Ihre Pfotenabdrücke erscheinen VOR ihnen – dort, wo sie gleich sein werden. | 3 |
+| VERHALTEN | Einer treibt dich, zwei warten seitlich. Sie bellen nie – das erste Geräusch ist das Hecheln direkt hinter dir. | 3 |
+| FÄHIGKEITEN | JAGEN IM RUDEL NACH GERUCH | 3 |
+| SCHWÄCHE | Wasser und starker Geruch löschen deine Spur. Ohne den Anführer (Halsband) laufen die anderen ziellos. | 3 |
 | SPUREN | UNBEKANNT | — |
-| ERSTE SICHTUNG | UNBEKANNT | — |
+| ERSTE SICHTUNG | Ausbruch aus Kuppel 008 um 03:17 AM · Revier: Gräben entlang der verlassenen Waldstraße | 3 |
 | GEHEIMNIS | UNBEKANNT | — |
 | 03:17-AM-VERBINDUNG | UNBEKANNT | — |
-| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+| ÜBERLEBENSSTRATEGIE | Lauf durch Wasser, nimm dem Anführer das Halsband. | 3 |
 
 ### THE SHADOW · 009 — Status: nur gesichtet (Menü)
 
@@ -285,22 +287,22 @@ Hintergrund-Felder mit Folgenangabe in `stories.json` (z. B. 03:17-Verbindung) w
 | 03:17-AM-VERBINDUNG | UNBEKANNT | — |
 | ÜBERLEBENSSTRATEGIE | Bleib auf erhelltem Boden. | 2 |
 
-### THE STATIC · 012 — Status: nur gesichtet (Menü)
+### THE STATIC · 012 — Status: ESCAPED
 
 | Feld | Stand | seit Folge |
 |---|---|---|
 | NAME | THE STATIC · ID 012 | 1 |
 | KLASSIFIZIERUNG | Laborschöpfungen · GEFAHR 4/5 (SEHR HOCH) | 1 |
-| ERSCHEINUNG | UNBEKANNT | — |
-| BESONDERHEIT | UNBEKANNT | — |
-| VERHALTEN | UNBEKANNT | — |
-| FÄHIGKEITEN | UNBEKANNT | — |
-| SCHWÄCHE | UNBEKANNT | — |
+| ERSCHEINUNG | humanoide Gestalt aus grauem Bildschirm-Rauschen, Körper flimmert in Streifen; Kabel hängen wie Adern aus den Armen; Kopf ist ein alter Röhrenfernseher mit einem einzigen Auge im Rauschen | 4 |
+| BESONDERHEIT | Alle Bildschirme in seiner Nähe zeigen dasselbe Standbild eines Kinderzimmers von 1987. | 4 |
+| VERHALTEN | Folgt Strom: Lampen flackern auf seinem Weg, Geräte schalten sich von selbst ein. Wer Elektronik trägt, wird zum Signal. | 4 |
+| FÄHIGKEITEN | WIRD VON JEDEM EINGESCHALTETEN GERÄT ANGEZOGEN | 4 |
+| SCHWÄCHE | Ein geerdeter Metallmast oder Zaun zieht ihn an und hält ihn fest, bis der Strom abgeleitet ist. | 4 |
 | SPUREN | UNBEKANNT | — |
-| ERSTE SICHTUNG | UNBEKANNT | — |
+| ERSTE SICHTUNG | Ausbruch aus Kuppel 012 um 03:17 AM · Revier: Strommasten an der Tankstelle und Trafohäuschen | 4 |
 | GEHEIMNIS | UNBEKANNT | — |
-| 03:17-AM-VERBINDUNG | UNBEKANNT | — |
-| ÜBERLEBENSSTRATEGIE | UNBEKANNT | — |
+| 03:17-AM-VERBINDUNG | Jeder Stromausfall im Labor begann um 03:17. | 4 |
+| ÜBERLEBENSSTRATEGIE | Führe ihn zu einem geerdeten Mast oder Zaun. | 4 |
 
 ### THE SWARM · 013 — Status: nur gesichtet (Menü)
 

@@ -1,0 +1,8 @@
+{
+ "episode": 3,
+ "question": "GEHST DU INS BOOTSHAUS ODER WEITER AM UFER?",
+ "result": "A",
+ "method": "secrets.SystemRandom",
+ "drawn_at": "2026-12-18T08:50:35+00:00",
+ "note": "Kommentar-Ergebnis von Folge 3 lag nicht vor; per Zufall gezogen, ehrlich markiert."
+}
