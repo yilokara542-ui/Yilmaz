@@ -63,7 +63,13 @@ def draw_series(series, ep, monster=None, monster_quelle="Nutzer-Vorgabe"):
             raise SystemExit(f"unbekanntes Monster {monster}")
         mq = monster_quelle
     else:
-        monster, mq = rng.choice(pm), "secrets.SystemRandom"
+        # [FB] durcheinander, nie die nächste Zahl: Nachbarkammern (±1) der Vorfolge sind ausgeschlossen
+        prev = ser["episodes"].get(str(ep - 1))
+        if prev:
+            k = D.M_ORDER.index(prev["monster"])
+            nb = {D.M_ORDER[j] for j in (k - 1, k + 1) if 0 <= j < len(D.M_ORDER)}
+            pm = [m for m in pm if m not in nb] or pm
+        monster, mq = rng.choice(pm), "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge)"
     rec = {"monster": monster, "monster_quelle": mq, "item": rng.choice(pi), "reel_seed": rng.randrange(1, 2**31),
            "pool_monster": len(pm), "pool_item": len(pi),
            "zeit": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),

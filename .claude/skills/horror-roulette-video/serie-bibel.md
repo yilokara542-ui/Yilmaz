@@ -222,9 +222,10 @@ Gegenstände (Reihenfolge fest): SANDUHR, TASCHENLAMPE, SCHUTZAMULETT, SPIEGEL, 
 - **Folge 2 „ER SPÜRT JEDEN SCHRITT“:** THE CRAWLER (K-08, aus dem Cliffhanger von Folge 1, nicht gezogen) + SEHERKUGEL (echt gezogen, `reel_seed` 953949273). Ordner `videos/14_kammern_m07_e02/`.
   - **Regel:** Er hat keine Augen und spürt jeden Schritt im Boden (Ringe im Boden bei jedem Schritt). Die Seherkugel zeigt zweimal, was gleich passiert (2 violette Ladungen im HUD).
   - **Ablauf:** Kammerwand (K-07 zerbrochen, „LEER“) → Stopp auf K-08 → Ausbruch, Nahaufnahme (Mandibeln), er taucht in den Boden → Laborkiste im Wald → SEHERKUGEL-Karte → Vision 1: der Held rennt, der Boden bricht auf → Querschnitt: der Crawler kriecht unter ihm → Schuhe + Zettel „ER IST BLIND. GEH LEISE.“ → Entscheidung: A rennen / B Schuhe aus und leise gehen.
-  - **Enden:** leise = SUCCESS (er geht barfuß, der Crawler bricht neben ihm auf, Fühler tasten am Gesicht vorbei, er verschwindet; die Kugel leuchtet ein letztes Mal: THE PORCELAIN DOLL, „KAMMER 9 IST OFFEN“). Rennen = FAILED (jeder Schritt dröhnt, genau wie in der Kugel; der Crawler bricht unter ihm hervor, schwarz).
+  - **Enden:** leise = SUCCESS (er geht barfuß, der Crawler bricht neben ihm auf, Fühler tasten am Gesicht vorbei, er verschwindet; die Kugel leuchtet ein letztes Mal: THE LAUGHING MAN, „KAMMER 1 IST OFFEN“). Rennen = FAILED (jeder Schritt dröhnt, genau wie in der Kugel; der Crawler bricht unter ihm hervor, schwarz).
   - **Hinweis zur Vergangenheit:** keiner neu (siehe PRODUKTION.md, ehrliche Abweichung).
-  - **Kontinuität Folge 2 → 3:** K-09 THE PORCELAIN DOLL ist offen („bewegt sich, wenn du wegsiehst“). Zuschauerfrage: „Wärst du gerannt?“
+  - **Kontinuität Folge 2 → 3:** K-01 THE LAUGHING MAN ist offen (echt gezogen am 18.12., `reel_seed` 1496367963; Gegenstand Folge 3: SCANNER, ebenfalls gezogen). Er sieht aus wie jemand, den du kennst; nur die roten Schuhe bleiben. Zuschauerfrage: „Wärst du gerannt?“
+- `[FB]` **Reihenfolge:** Die Monster der Serie kommen durcheinander, nie die nächste Kammernummer (Nachbarkammern der Vorfolge sind ausgeschlossen). Jede Folge trägt am Anfang groß „FOLGE N“, danach klein oben rechts.
 
 ## `[FB]` THE LAST NIGHT – Survival-Universum (ab Folge 1 v2, Video 05; ersetzt Nummerierung und Gegenstände des Abschnitts darunter)
 

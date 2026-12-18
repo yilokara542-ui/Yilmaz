@@ -2,6 +2,13 @@
 
 Auftrag (18.12.2026): „Mache mir teil 2 der Serie“.
 
+**Überarbeitung (v2) nach Feedback:** Pause nach „Neunzehn sind noch zu.“ zu lang; Monster nicht in Zahlenreihenfolge; „Folge 2“ am Anfang draufschreiben.
+- Pause von 2,2 s auf ca. 0,75 s verkürzt: Alles ab „Das Licht springt.“ liegt 1,6 s früher (`SH` in build.py).
+- Cliffhanger nicht mehr K-09 (wäre die nächste Zahl gewesen): Das Monster der Folge 3 ist echt gezogen, ohne Nachbarkammern der Vorfolge → **K-01 THE LAUGHING MAN** (Gegenstand Folge 3: SCANNER, `reel_seed` 1496367963). Die Kugel zeigt ihn, die Tafel sagt „KAMMER 1 IST OFFEN“. Den gesprochenen Satz „Kammer neun ist offen.“ habe ich aus dem Ton geschnitten, statt neu zu generieren.
+- Stempel „FOLGE 2“ ab Bild 1, nach 3,5 s klein oben rechts bis zum Ende (über den beiden Karten kurz ausgeblendet).
+- SUCCESS-Endkarte 1 s länger, damit die Zeile zur nächsten Kammer lesbar ist.
+- K-08 in dieser Folge bleibt: Folge 1 hat „KAMMER 8 IST OFFEN“ als Cliffhanger schon gezeigt.
+
 ## Ziehung
 
 - Monster **K-08 THE CRAWLER**: **nicht gezogen**. Es folgt aus dem Cliffhanger von Folge 1 („KAMMER 8 IST OFFEN“). Gespeichert als `monster_quelle: "Kontinuität: Cliffhanger Folge 1 (KAMMER 8 IST OFFEN)"`.
@@ -20,7 +27,7 @@ Auftrag (18.12.2026): „Mache mir teil 2 der Serie“.
 5. **Unter dir.** Querschnitt durch den Boden: der Crawler kriecht unter dem Helden durch.
 6. **Hinweis.** Schuhe am Weg und der Zettel „ER IST BLIND. GEH LEISE.“
 7. **Entscheidung.** Hütte in der Ferne, Ringe kommen näher. A RENNEN · ZUR HÜTTE / B SCHUHE AUS · UND LEISE GEHEN, Countdown.
-8. **Ende B (leise) = SUCCESS:** barfuß weiter, die Schuhe bleiben liegen. Der Crawler bricht neben ihm auf, die Fühler tasten an seinem Gesicht vorbei, er versinkt. Die Kugel leuchtet ein letztes Mal (Ladung 2): THE PORCELAIN DOLL dreht den Kopf. Tafel „KAMMER 9 IST OFFEN · K-09 · THE PORCELAIN DOLL“.
+8. **Ende B (leise) = SUCCESS:** barfuß weiter, die Schuhe bleiben liegen. Der Crawler bricht neben ihm auf, die Fühler tasten an seinem Gesicht vorbei, er versinkt. Die Kugel leuchtet ein letztes Mal (Ladung 2): THE LAUGHING MAN kippt den Kopf. Tafel „KAMMER 1 IST OFFEN · K-01 · THE LAUGHING MAN“.
 9. **Ende A (rennen) = FAILED:** Ringe bei jedem Schritt, der Crawler bricht unter ihm hervor, Blitz, schwarz. Warum-Zeile: „DU BIST GERANNT. ER SPÜRT JEDEN SCHRITT IM BODEN. DIE KUGEL HATTE ES DIR GEZEIGT.“
 10. **Akte K-08 und Abstimmung** „WÄRST DU GERANNT?“, „18 KAMMERN SIND NOCH ZU“.
 

@@ -8,7 +8,7 @@ Held: THE OUTCAST (unverändert). Uhr: 03:17. Ort: Labor → Wald (Laborkiste, u
 
 | # | Beat | Bild | Sprecher (Viktor, eine Aufnahme) |
 |---|---|---|---|
-| 1 | Hook | Kammerwand mit 20 Kammern. K-07 ist zerbrochen, „LEER“, rote LED, roter Rahmenblitz. | „Kammer sieben ist leer. Neunzehn sind noch zu.“ |
+| 1 | Hook | Stempel „FOLGE 2“ groß, danach klein oben rechts. Kammerwand mit 20 Kammern. K-07 ist zerbrochen, „LEER“, rote LED, roter Rahmenblitz. | „Kammer sieben ist leer. Neunzehn sind noch zu.“ |
 | 2 | Auswahl | Scroll über die Wand, langsamer, Stopp auf K-08. | „Das Licht springt. Es wird langsamer. Kammer acht.“ |
 | 3 | Ausbruch | Der Crawler zerschlägt das Glas. | „Dann springt das Glas.“ |
 | 4 | Nahaufnahme | Name THE CRAWLER, Nahaufnahme (Mandibeln öffnen sich), er taucht in den Boden, Ringe laufen nach außen. Info-Karte. | „The Crawler. Er hat keine Augen. Er spürt jeden Schritt im Boden.“ |
@@ -17,7 +17,7 @@ Held: THE OUTCAST (unverändert). Uhr: 03:17. Ort: Labor → Wald (Laborkiste, u
 | 7 | Unter dir | Querschnitt: der Crawler kriecht unter dem Helden durch die Erde, Laub zittert. | „Unter deinen Füßen: ein Klicken.“ |
 | 8 | Hinweis | Ein Paar Schuhe am Weg, daneben der Zettel „ER IST BLIND. GEH LEISE.“ | „Am Weg stehen ein Paar Schuhe. Daneben ein Zettel: ‚Er ist blind. Geh leise.‘“ |
 | 9 | Entscheidung | Hütte in der Ferne, Ringe kommen näher. Karten A RENNEN · ZUR HÜTTE / B SCHUHE AUS · UND LEISE GEHEN, 3-2-1. | „Das Klicken kommt näher. Rennen? Oder Schuhe aus und leise gehen?“ |
-| 10A | ENDE leise (SUCCESS) | Er zieht die Schuhe aus, geht barfuß. Neben ihm bricht der Boden auf, Fühler tasten an seinem Gesicht vorbei, der Crawler versinkt. Die Kugel leuchtet (Ladung 2): THE PORCELAIN DOLL, Tafel „KAMMER 9 IST OFFEN“. | „Du ziehst die Schuhe aus. Schritt für Schritt. Neben dir bricht der Boden auf. Fühler tasten an deinem Gesicht vorbei. Dann ist er weg. Die Kugel leuchtet ein letztes Mal. Kammer neun ist offen.“ |
+| 10A | ENDE leise (SUCCESS) | Er zieht die Schuhe aus, geht barfuß. Neben ihm bricht der Boden auf, Fühler tasten an seinem Gesicht vorbei, der Crawler versinkt. Die Kugel leuchtet (Ladung 2): das echt gezogene Monster der Folge 3, K-01 THE LAUGHING MAN, Tafel „KAMMER 1 IST OFFEN“. | „Du ziehst die Schuhe aus. Schritt für Schritt. Neben dir bricht der Boden auf. Fühler tasten an deinem Gesicht vorbei. Dann ist er weg. Die Kugel leuchtet ein letztes Mal.“ (der aufgenommene Satz „Kammer neun ist offen.“ ist herausgeschnitten) |
 | 10B | ENDE rennen (FAILED) | Er rennt, bei jedem Schritt ein Ring im Boden. Der Crawler bricht unter ihm hervor, violetter Blitz, schwarz. Warum-Zeile. | „Du rennst. Jeder Schritt dröhnt durch den Boden. Genau wie in der Kugel.“ |
 | 11 | Kommentar | „WÄRST DU GERANNT?“ A/B, „18 KAMMERN SIND NOCH ZU“. | „Wärst du gerannt? Schreib es in die Kommentare.“ |
 

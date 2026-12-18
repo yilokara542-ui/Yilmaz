@@ -59,7 +59,11 @@ WGC = KM.ACC["weeping_girl"]      # Geisterblau (K-07, Folge 1)
 CRC = KM.ACC["crawler"]           # Glühorange des Crawlers
 ORB = "#b07cff"                   # Violett der Seherkugel
 LAMP = "#fff1b8"
-DOLL = KM.ACC["porcelain_doll"]
+# [FB 18.12.] Monster nicht in Zahlenreihenfolge: Das Monster der nächsten Folge ist echt gezogen (draws20.json, Folge 3)
+_NX = json.load(open(HERE.parent / "_serie" / "db20" / "draws20.json"))["series"]["m07"]["episodes"]["3"]["monster"]
+NXM = D.MONSTERS[_NX]
+NXK = int(NXM["kammer"].split("-")[1])
+NXC = KM.ACC[_NX]
 ORANGE = "#e86a1e"
 WARN = "#ffb020"
 TEAR = "#0a0b10"
@@ -87,18 +91,22 @@ assert D.combo(MON, ITEM) is None          # keine Sonder-Kombination: nur die G
 
 # ----------------------------------------------------------------- Sprachplatzierung (Take von, Take bis, Filmstart, Filter)
 RAW = json.load(open(HERE / "assets" / "words_m07e2.json"))["words"]
-VO_R = [(0.05, 3.75, 0.20, ""), (3.80, 6.60, 6.00, ""), (6.65, 7.90, 9.90, ""), (7.95, 10.0, 12.55, ""), (10.10, 15.30, 14.60, "")]
-_COMMON = [(15.30, 22.62, 20.55, ""), (22.62, 27.70, 28.05, ""), (27.70, 30.20, 33.45, ""),
-           (30.20, 35.72, 36.15, ""), (35.72, 40.00, 41.85, "")]
-DEC_END = 46.2                             # Ende der Entscheidungsfrage; danach 3-2-1
+# [FB 18.12.] Pause nach „Neunzehn sind noch zu.“ war zu lang (2,2 s): alles danach SH Sekunden früher (jetzt ca. 0,75 s Pause)
+SH = 1.6
+VO_R = [(0.05, 3.75, 0.20, ""), (3.80, 6.60, 6.00 - SH, ""), (6.65, 7.90, 9.90 - SH, ""), (7.95, 10.0, 12.55 - SH, ""),
+        (10.10, 15.30, 14.60 - SH, "")]
+_COMMON = [(a, b, round(f - SH, 2), x) for a, b, f, x in
+           [(15.30, 22.62, 20.55, ""), (22.62, 27.70, 28.05, ""), (27.70, 30.20, 33.45, ""),
+            (30.20, 35.72, 36.15, ""), (35.72, 40.00, 41.85, "")]]
+DEC_END = 46.2 - SH                            # Ende der Entscheidungsfrage; danach 3-2-1
 D1 = round(DEC_END + 2.7, 2)               # Folge der Entscheidung beginnt
 if PATH == "quiet":
-    VO = _COMMON + [(40.00, 52.95, D1 + 0.1, "")]
+    VO = _COMMON + [(40.00, 51.45, D1 + 0.1, "")]     # endet nach „ein letztes Mal.“
     END0 = round(D1 + 0.1 + 52.95 - 40.00 + 0.25, 2)
 else:
     VO = _COMMON + [(52.95, 57.30, D1 + 0.1, "")]
     END0 = round(D1 + 0.1 + 57.30 - 52.95 + 2.2, 2)
-CTA0 = round(END0 + 3.4, 2)
+CTA0 = round(END0 + (4.4 if PATH == "quiet" else 3.4), 2)   # SUCCESS: 1 s länger, damit die Zeile zur nächsten Kammer lesbar ist
 VO.append((57.40, 60.55, CTA0 + 0.25, ""))
 TOTAL = round(CTA0 + 0.25 + 3.15 + 0.9, 2)
 
@@ -292,11 +300,11 @@ def soil(p, y0, seed=3):
 # Alles hier in FILMZEIT (with raw()).
 TICKS_RAW, SFX_RAW = [], []
 HOPS = {}
-SC0 = 5.60                                   # Scroll beginnt („Das Licht springt.“)
-STOP = round(wr("kammer", 9.0) - 0.05, 3)    # „Kammer acht.“ – hier bleibt die Kamera stehen
+SC0 = 5.60 - SH                                   # Scroll beginnt („Das Licht springt.“)
+STOP = round(wr("kammer", 9.0 - SH) - 0.05, 3)    # „Kammer acht.“ – hier bleibt die Kamera stehen
 LAB_END = round(STOP + 0.62, 3)              # Schnitt in die Ausbruch-Kammer
-TSH = round(wr("glas", 11.0) - 0.05, 3)      # „Dann springt das Glas.“
-BO_END = 20.45                                # Ende Nahaufnahme / Abtauchen in den Boden -> Wald
+TSH = round(wr("glas", 11.0 - SH) - 0.05, 3)      # „Dann springt das Glas.“
+BO_END = 20.45 - SH                                # Ende Nahaufnahme / Abtauchen in den Boden -> Wald
 SCROLL_S = 2.0                                # Kamera-Maßstab beim Scrollen: zwei Kammern im Bild
 
 
@@ -510,7 +518,7 @@ def b_reveal():
         SFX_RAW.append(("sfx_alarm.mp3", 0, TSH - tal + 1.2, tal, -4, f",afade=t=out:st={TSH - tal + 0.6:.2f}:d=0.6"))
         SFX_RAW.append(("sfx_scratch.mp3", 0, 2.4, tal + 0.1, -6, ",afade=t=in:d=0.2,afade=t=out:st=1.8:d=0.6"))
         # er rammt das Glas mit dem Kopf: Risse in drei Stößen
-        hits = [round(tal + 0.45, 3), round(tal + 0.85, 3), round(wr("springt", 12.0) - 0.05, 3)]
+        hits = [round(tal + 0.45, 3), round(tal + 0.85, 3), round(wr("springt", 12.0 - SH) - 0.05, 3)]
         for n, th in enumerate(hits):
             tween(th - 0.12, f"#{mp}", 0.12, ease="power2.in", y=-24, scale=1.04, svgOrigin=org, late=True)
             tween(th, f"#{mp}", 0.25, ease="power2.out", y=0, scale=1.0, svgOrigin=org, late=True)
@@ -539,7 +547,7 @@ def b_reveal():
         BM.life(MON, mx, TSH, t1, seed=33)
         TICKS_RAW.append((round(TSH + 0.1, 3), "skitter"))
         # Name
-        tw_ = wr("the", 14.0) - 0.1
+        tw_ = wr("the", 14.0 - SH) - 0.1
         tween(tw_, f"#{p}n0", 0.3, frm={"opacity": 0, "y": 16}, opacity=1, y=0)
         pop(f"#{p}n1", tw_ + 0.1, "540 250")
         TICKS_RAW.append((round(tw_ + 0.1, 3), "stamp"))
@@ -574,7 +582,7 @@ def b_reveal():
 def b_item():
     t0 = WIN["breakout"][1]
     tf = wt("seherkugel", t0) - 0.12
-    t1 = wt("du", 27.9) - 0.12
+    t1 = wt("du", 27.9 - SH) - 0.12
     beat("item_crate", t0, tf)
     beat("item", tf, t1)
     p = uid("KI")
@@ -717,7 +725,7 @@ def b_click():
 # ================================================================= 10  Schuhe + Zettel am Weg (Lösung aus der Umgebung)
 def b_clue():
     t0 = WIN["click"][1]
-    t1 = wt("das", 41.5) - 0.12
+    t1 = wt("das", 41.5 - SH) - 0.12
     beat("clue", t0, t1)
     p = uid("ZT")
     G = 1260
@@ -853,17 +861,17 @@ def b_quiet():
     tween(tw_, f"#{q}gw", 0.45, opacity=0, late=True)
     K.expr(hp2, tw_ + 0.6, "relief")
     TICKS.append((round(tw_, 3), "whoosh"))
-    # 3) „Die Kugel leuchtet ein letztes Mal. Kammer neun ist offen.“ – in der Kugel: THE PORCELAIN DOLL
+    # 3) „Die Kugel leuchtet ein letztes Mal.“ – in der Kugel: das gezogene Monster der nächsten Folge
     r_ = uid("LM")
     dp = r_ + "D"
     doll = (f'<rect x="0" y="0" width="{W}" height="{H}" fill="#1a0f22"/>'
             f'<circle cx="540" cy="760" r="300" fill="url(#orbg)" opacity=".5"/>'
-            + B.fitted("porcelain_doll", dp, 540, 1150, 280, 470)[0])
+            + B.fitted(_NX, dp, 540, 1150, 280, 470)[0])
     orb, _ = big_orb(r_, 540, 1080, 3.0, doll)
     plate = (f'<g id="{r_}pl" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
              f'<rect x="150" y="420" width="780" height="150" rx="14" fill="#1a0505" fill-opacity=".92" stroke="{RED}" stroke-width="6"/>'
-             f'<text x="540" y="490" font-size="56" fill="{RED}">KAMMER 9 IST OFFEN</text>'
-             f'<text x="540" y="542" font-size="28" fill="#e8ebf2" letter-spacing="3">K-09 · THE PORCELAIN DOLL</text></g>')
+             f'<text x="540" y="490" font-size="56" fill="{RED}">KAMMER {NXK} IST OFFEN</text>'
+             f'<text x="540" y="542" font-size="28" fill="#e8ebf2" letter-spacing="3">{NXM["kammer"]} · {NXM["name"]}</text></g>')
     inner3 = f'<rect width="{W}" height="{H}" fill="#05030a"/>' + orb + plate + VIGN
     sid3 = scene(tk, t1, inner3, cam=None, bg="#05030a")
     tween(tk, f"#{sid3}c", t1 - tk, ease="sine.inOut", frm={"scale": 1.0, "transformOrigin": "50% 42%"}, scale=1.15, late=True)
@@ -872,13 +880,13 @@ def b_quiet():
     tween(tl_, f"#{r_}ha", 0.4, opacity=0.9, late=True)
     tween(tl_ + 0.1, f"#{r_}onb", 0.4, opacity=0.1, late=True)
     tween(tl_ + 0.1, f"#{r_}vs", 0.5, opacity=1, late=True)
-    BM.life("porcelain_doll", dp, tl_, t1, seed=93)
+    BM.life(_NX, dp, tl_, t1, seed=93)
     TICKS.append((round(tl_, 3), "orb"))
-    tka = wt("kammer", tl_)
+    tka = round(tl_ + 1.75, 3)                    # Tafel kurz nach „ein letztes Mal.“ (der Satz zur Kammer entfällt)
     tween(tka - 0.05, f"#{r_}pl", 0.25, ease="back.out(2)", frm={"opacity": 0, "scale": 1.3, "svgOrigin": "540 495"}, opacity=1, scale=1)
     loop(tka + 0.4, t1, f"#{r_}pl", 0.5, {"opacity": 1}, {"opacity": 0.55}, ease="steps(1)")
-    # die Puppe hat den Kopf gedreht, als man kurz nicht hinsah (sie bewegt sich nur ungesehen)
-    at(tka + 0.5, f"#{dp}hd", rotation=-18, svgOrigin=BM._o("porcelain_doll", "hd"))
+    # Kopf kippt ruckartig zur Seite (THE LAUGHING MAN: „Kopf kippt bis 40°“)
+    at(tka + 0.5, f"#{dp}hd", rotation=-24, svgOrigin=BM._o(_NX, "hd"))
     TICKS.extend([(round(tka, 3), "alarm"), (round(tka + 0.5, 3), "boom")])
 
 
@@ -969,8 +977,8 @@ def b_ending():
     o.append('</g>')
     if success:
         o.append(f'<g id="esx" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-                 f'<text x="540" y="1290" font-size="40" fill="{RED}">KAMMER 9 IST OFFEN.</text>'
-                 f'<text x="540" y="1340" font-size="28" fill="#9aa0b0">THE PORCELAIN DOLL BEWEGT SICH, WENN DU WEGSIEHST.</text></g>')
+                 f'<text x="540" y="1290" font-size="40" fill="{RED}">KAMMER {NXK} IST OFFEN.</text>'
+                 f'<text x="540" y="1340" font-size="28" fill="#9aa0b0">{NXM["name"]} SIEHT AUS WIE JEMAND, DEN DU KENNST.</text></g>')
     o.append(VIGN)
     sid = scene(t0, t1, "".join(o), cam=(1.0, 1.04), bg="#020303")
     tween(t0 + 0.1, "#es0", 0.3, frm={"opacity": 0, "y": 20}, opacity=1, y=0)
@@ -1063,8 +1071,8 @@ def hud():
     tr_ = wt("rennen", WIN["decision"][0])
     tween(tr_ - 0.15, "#hud", 0.2, opacity=0, late=True)
     tween(D1, "#hud", 0.3, opacity=1, late=True)
-    if PATH == "quiet":                               # Platz für die Tafel „KAMMER 9 IST OFFEN“
-        tween(wt("kammer", tl_) - 0.2, "#hud", 0.2, opacity=0, late=True)
+    if PATH == "quiet":                               # Platz für die Tafel „KAMMER N IST OFFEN“
+        tween(tl_ + 1.55, "#hud", 0.2, opacity=0, late=True)
     return html
 
 
@@ -1141,21 +1149,21 @@ def sound_plan():
 
     def add(f, t, g=0, a=0, b=None, fx=""):
         S.append((f, a, b, round(t, 3), g, fx))
-    add("sfx_door.mp3", wt("darin", 20.0) - 0.25, -8, 0, 1.2, ",highpass=f=200")
+    add("sfx_door.mp3", wt("darin", 20.0 - SH) - 0.25, -8, 0, 1.2, ",highpass=f=200")
     add("sfx_sting2.mp3", WIN["item"][0], -6)
     v0 = WIN["vision"][0]
     add("sfx_run.mp3", wt("rennen", v0) - 0.3, -12, 0, 1.6, ",lowpass=f=1400,afade=t=out:st=1.1:d=0.5")
     add("sfx_crack.mp3", wt("bricht", v0) - 0.05, -4, 0, None, ",lowpass=f=1200")
     add("sfx_shatter.mp3", wt("auf", wt("bricht", v0)) + 0.28, -10)
-    add("sfx_scratch.mp3", wt("klicken", 33.0) - 0.2, -6, 0, 2.2, ",highpass=f=900,afade=t=out:st=1.6:d=0.6")
-    add("sfx_scratch.mp3", wt("klicken", 41.0), -4, 0.5, 4.8, ",highpass=f=700,afade=t=in:d=0.6,afade=t=out:st=3.6:d=0.7")
-    add("sfx_sting3.mp3", wt("rennen", 42.0) - 0.2, -10)
+    add("sfx_scratch.mp3", wt("klicken", 33.0 - SH) - 0.2, -6, 0, 2.2, ",highpass=f=900,afade=t=out:st=1.6:d=0.6")
+    add("sfx_scratch.mp3", wt("klicken", 41.0 - SH), -4, 0.5, 4.8, ",highpass=f=700,afade=t=in:d=0.6,afade=t=out:st=3.6:d=0.7")
+    add("sfx_sting3.mp3", wt("rennen", 42.0 - SH) - 0.2, -10)
     if PATH == "quiet":
         tb = wt("bricht", D1)
         add("sfx_crack.mp3", tb - 0.05, -2, 0, None, ",lowpass=f=1400")
         add("sfx_sting4.mp3", tb, -6)
         add("sfx_scratch.mp3", wt("fühler", tb) - 0.2, -4, 0.2, 2.4, ",highpass=f=1200,afade=t=out:st=1.8:d=0.5")
-        add("sfx_sting1.mp3", wt("offen", tb) + 0.2, -4)
+        add("sfx_sting1.mp3", wt("leuchtet", tb) + 1.75, -4)          # Tafel „KAMMER N IST OFFEN“
     else:
         e0 = D1
         add("sfx_run.mp3", e0, -2, 0, wt("genau", e0) - e0 + 0.6, ",afade=t=out:st=%.2f:d=0.4" % (wt("genau", e0) - e0 + 0.2))
@@ -1180,9 +1188,26 @@ def beds():
     return {"lab": [(0, BO_END)], "forest": [(BO_END, END0)], "station": []}
 
 
+def ep_badge():
+    """[FB 18.12.] „Schreibe am Anfang Folge 2 drauf“: großer Stempel FOLGE N am Anfang, danach klein oben rechts bis zum Schluss"""
+    n = STATE["episode"]
+    g = (f'<g id="epb" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
+         f'<rect x="260" y="250" width="560" height="160" rx="18" fill="#0b0c10" fill-opacity=".94" stroke="{RED}" stroke-width="7"/>'
+         f'<text x="540" y="348" font-size="92" fill="#ffffff" letter-spacing="4">FOLGE <tspan fill="{RED}">{n}</tspan></text>'
+         f'<text x="540" y="392" font-size="24" fill="#9aa0b0" letter-spacing="5">20 KAMMERN · SERIE</text></g>')
+    K.overlay(0, TOTAL, K.svg(g), z=6)
+    tween(0.15, "#epb", 0.3, ease="back.out(2)", frm={"opacity": 0, "scale": 1.5, "svgOrigin": "540 330"}, opacity=1, scale=1)
+    tween(3.45, "#epb", 0.5, ease="power3.inOut", svgOrigin="540 330", scale=0.4, x=392, y=-160)   # -> oben rechts
+    # über Monster-Name/Info-Karte und Gegenstandskarte kurz ausblenden (die Karten brauchen die obere Bildhälfte)
+    for h0, h1 in ((wr("the", 14.0 - SH) - 0.35, BO_END), (WIN["item"][0] - 0.2, WIN["vision"][0])):
+        tween(h0, "#epb", 0.2, opacity=0, late=True)
+        tween(h1, "#epb", 0.3, opacity=1, late=True)
+
+
 def main():
     for b in (ORDER_QUIET if PATH == "quiet" else ORDER_RUN):
         b()
+    ep_badge()
     K.finish_blinks()
     mute = [WIN["ending"], WIN["vote"]]
     grain = K.film_grain(HERE, TOTAL)
@@ -1197,7 +1222,7 @@ def main():
                 vo=vo, sfx=sound_plan(), beds=beds(), music=music_plan(),
                 selection=dict(seq=[KM.ORDER[i] for i in HOPS["seq"]], times=HOPS["times"],
                                system="Schlangenlinie über alle 20 Kammern (K-07 leer seit Folge 1), endet auf K-08 (Kontinuität: Cliffhanger Folge 1)"),
-                combo=D.combo(MON, ITEM), item_role="Grundfunktion: zeigt zweimal einen möglichen nächsten Moment (Vision rennen -> Boden bricht auf; zuletzt K-09)")
+                combo=D.combo(MON, ITEM), item_role="Grundfunktion: zeigt zweimal einen möglichen nächsten Moment (Vision rennen -> Boden bricht auf; zuletzt das gezogene Monster der nächsten Folge)")
     json.dump(plan, open(HERE / "assets" / "plan.json", "w"), ensure_ascii=False, indent=1)
     print("path", PATH, "scenes", len(K.scenes), "tweens", len(K.tl), "bytes", len(html), "total", TOTAL)
 
