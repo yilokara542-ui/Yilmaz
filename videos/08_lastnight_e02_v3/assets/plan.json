@@ -4,12 +4,12 @@
   "monster": "underneath",
   "item": "hourglass",
   "decisions": {
-   "e2_lure": "A"
+   "e2_lure": "B"
   }
  },
- "ending": "FAILED",
- "reason": "Du bist dem Köder gefolgt: du beugst dich hinunter.",
- "total": 70.8,
+ "ending": "SUCCESS",
+ "reason": "Schwäche von THE UNDERNEATH entdeckt und am Ort genutzt: Die hell erleuchtete Tankstelle: auf beleuchtetem Boden bist du sicher.",
+ "total": 82.0,
  "beats": [
   {
    "id": "hook",
@@ -139,41 +139,70 @@
    ]
   },
   {
-   "id": "follow_lure",
+   "id": "see_through_lure",
    "phase": "SURVIVAL",
    "loc": "tower",
-   "consequence": "DU BEUGST DICH HINUNTER.",
    "t": [
     56.4,
-    58.9
+    59.65
    ]
   },
   {
-   "id": "caught",
-   "phase": "SURVIVAL",
+   "id": "hunt",
+   "phase": "HUNT",
    "loc": "tower",
+   "item_use": "SANDUHR im Einsatz auf der Flucht (escape)",
    "t": [
-    58.9,
-    61.6
+    59.65,
+    65.1
+   ]
+  },
+  {
+   "id": "travel",
+   "phase": "HUNT",
+   "loc": "gas",
+   "t": [
+    65.1,
+    67.0
+   ]
+  },
+  {
+   "id": "counter",
+   "phase": "FINAL",
+   "loc": "gas",
+   "how": "Die hell erleuchtete Tankstelle: auf beleuchtetem Boden bist du sicher.",
+   "item_use": "SANDUHR hilft beim Plan",
+   "t": [
+    67.0,
+    70.4
    ]
   },
   {
    "id": "ending",
    "phase": "END",
-   "loc": "tower",
-   "ending": "FAILED",
+   "loc": "gas",
+   "ending": "SUCCESS",
    "t": [
-    61.6,
-    66.4
+    70.4,
+    74.0
+   ]
+  },
+  {
+   "id": "another_subject",
+   "phase": "END",
+   "loc": "gas",
+   "t": [
+    74.0,
+    76.9
    ]
   },
   {
    "id": "vote",
    "phase": "END",
-   "loc": "tower",
+   "loc": "gas",
    "t": [
-    66.4,
-    70.8
+    76.9,
+    82.0
    ]
   }
  ],
@@ -230,19 +259,24 @@
     30.4
    ],
    [
-    67.1,
-    72.2,
+    45.58,
+    59.2,
     56.4
    ],
    [
-    72.2,
-    75.4,
-    62.0
+    59.2,
+    60.55,
+    70.6
    ],
    [
-    75.4,
-    78.4,
-    66.5
+    60.55,
+    63.25,
+    74.0
+   ],
+   [
+    63.25,
+    67.1,
+    77.0
    ]
   ]
  },
@@ -400,27 +434,83 @@
    ",lowpass=f=2400,aecho=0.8:0.6:60:0.3,afade=t=in:d=0.3,afade=t=out:st=5.2:d=0.8"
   ],
   [
-   "sfx_scratch.mp3",
+   "sfx_sting1.mp3",
    0,
-   2.2,
-   59.66,
-   3,
-   ",afade=t=out:st=1.7:d=0.4"
+   null,
+   57.49,
+   -6,
+   ""
+  ],
+  [
+   "sfx_bulb.mp3",
+   0,
+   2.5,
+   60.1,
+   2,
+   ""
   ],
   [
    "sfx_sting4.mp3",
    0,
    null,
-   60.69,
-   3,
+   60.6,
+   -2,
    ""
+  ],
+  [
+   "sfx_scratch.mp3",
+   1.0,
+   2.0,
+   60.6,
+   3,
+   ",afade=t=out:st=0.8:d=0.2"
+  ],
+  [
+   "sfx_timestop.mp3",
+   0,
+   3.6,
+   61.22,
+   2,
+   ",afade=t=out:st=3.0:d=0.6"
+  ],
+  [
+   "sfx_run.mp3",
+   0,
+   3.0,
+   64.0,
+   -4,
+   ",afade=t=out:st=2.4:d=0.6"
+  ],
+  [
+   "sfx_scratch.mp3",
+   4.0,
+   6.4,
+   67.04,
+   2,
+   ",afade=t=out:st=1.9:d=0.4"
   ],
   [
    "sfx_sting3.mp3",
    0,
    null,
-   61.7,
-   -4,
+   69.06,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting1.mp3",
+   0,
+   null,
+   70.8,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting2.mp3",
+   0,
+   null,
+   74.85,
+   -2,
    ""
   ]
  ],
@@ -435,9 +525,18 @@
    [
     32.1,
     35.2
+   ],
+   [
+    65.1,
+    67.0
    ]
   ],
-  "station": []
+  "station": [
+   [
+    66.69999999999999,
+    76.9
+   ]
+  ]
  },
  "draw": {
   "episode": 2,
@@ -581,14 +680,14 @@
    "behavior",
    "abilities",
    "weakness",
-   "first_sighting"
+   "first_sighting",
+   "survival"
   ],
   "locked": [
    "SPUREN",
    "GEHEIMNIS",
-   "03:17-AM-VERBINDUNG",
-   "ÜBERLEBENSSTRATEGIE"
+   "03:17-AM-VERBINDUNG"
   ],
-  "survival_lost": true
+  "survival_lost": false
  }
 }
