@@ -82,4 +82,11 @@ Länge: Ende A (SUCCESS) 86,1 s, Ende B (FAILED) 80,7 s.
 
 ## QA der fertigen MP4s
 
-(wird nach dem Render ergänzt)
+| Datei | Länge | Bild | Ton | Lautheit (mittel / Spitze) | Stille > 0,8 s (−50 dB) |
+|---|---|---|---|---|---|
+| `renders/kammern_e01_SUCCESS_DE.mp4` | 86,1 s | 1080×1920, 30 fps, H.264 | AAC | −16,0 dB / −1,3 dB | 0 |
+| `renders/kammern_e01_FAILED_DE.mp4` | 80,7 s | 1080×1920, 30 fps, H.264 | AAC | −16,1 dB / −1,3 dB | 0 |
+
+Bilder aus den fertigen MP4s geprüft (SUCCESS bei 3, 10, 20, 25, 29, 33, 43, 50, 58, 66, 72, 75, 80 s; FAILED bei 64, 68, 70,5, 73, 78 s): Kammerwand, Auswahl, Enthüllung, Ausbruch, Item, Wald, Funk, Entscheidung, beide Enden und Abstimmung sind wie geplant zu sehen.
+
+Panne beim Rendern: Während Ende B lief, wurde index.html für Ende A neu erzeugt. Der Render wurde abgebrochen und vollständig neu gestartet. Die gelieferten Dateien stammen aus dem sauberen zweiten Lauf.
