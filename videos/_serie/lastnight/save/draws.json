@@ -27,6 +27,22 @@
     "item": 27
    },
    "drawn_at": "2026-12-17T22:07:38+00:00"
+  },
+  "3": {
+   "episode": 3,
+   "monster": "hounds",
+   "item": "uv_lamp",
+   "reel_seed": 230630437,
+   "method": "secrets.SystemRandom",
+   "pool": {
+    "monster": 26,
+    "item": 28
+   },
+   "candidates": {
+    "monster": 24,
+    "item": 26
+   },
+   "drawn_at": "2026-12-18T06:11:00+00:00"
   }
  }
 }
