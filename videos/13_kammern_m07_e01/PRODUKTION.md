@@ -78,4 +78,12 @@ Auftrag (18.12.2026): „Mache mir jetzt ein komplette tik tok Serie aber fange 
 
 ## QA
 
-Siehe Tabelle unten (wird nach dem Render ausgefüllt).
+| Prüfung | SUCCESS (singen) | FAILED (umdrehen) |
+|---|---|---|
+| Länge | 77,67 s | 71,70 s |
+| Bild | 1080×1920, 30 fps | 1080×1920, 30 fps |
+| Lautheit (Mittel/Spitze) | −17,2 / −2,2 dB | −17,1 / −2,2 dB |
+| Stille > 0,8 s (−45 dB) | 0 | 0 |
+| `hyperframes check` | bestanden | bestanden |
+
+Beim Ansehen des ersten Renders gefunden: Die Akkubalken an der POV-Lampe zeigten immer 3 grüne Balken, während das HUD schon 2 bzw. 1 rote zeigte. Behoben mit `lamp_bars()`: Ab dem Flackern sind es 2 Balken, im Umdreh-Ende 1 roter. Danach neu gerendert und an den Bildern bei 44 s und 61 s geprüft.
