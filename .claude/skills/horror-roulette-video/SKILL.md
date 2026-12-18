@@ -74,6 +74,42 @@ Vorlage: `videos/07_lastnight_e02_v2/` (build.py, KONZEPT-2.0.md mit Analyse, Ko
   10. Alles wirkt wie Teil einer gestalteten Horror-Survival-Welt.
 - `[FB]` **Arbeitsweise bei großen Überarbeitungen:** Analyse → Konzept → Drehbuch → Storyboard → Produktionsplan → Qualitätskontrolle. Ehrlich trennen, was gerendert ist und was nur Plan oder Prompt ist.
 
+### `[FB]` 20 KAMMERN – Datenbank 20/20 (ab 18.12.2026, hat Vorrang vor allen Monster-, Item- und Auswahl-Regeln darunter)
+Vorlage: `videos/12_kammern_e01/` (build.py, mix.py, episode.json / episode_B.json, DREHBUCH.md, PRODUKTION.md).
+Daten: `videos/_serie/db20/` (monsters.json, items.json, combos.json, db20.py, draw20.py, test_db20.py, DATENBANK-20.md, Designbögen).
+Zeichnungen: `_serie/beasts.py` (20 Monster), `_serie/relics.py` (20 Gegenstände), `_serie/beast_motion.py` (Bewegungsstile), `_serie/kammern.py` (Kammerwand).
+- `[FB]` **Feste Datenbank: genau 20 Monster und 20 Gegenstände** in der vom Nutzer vorgegebenen Reihenfolge. Die alten Monster (SMILER, ANTLER, FACELESS, STATIC …) und Items gefallen dem Nutzer nicht und werden nicht mehr verwendet; sie sind nur noch Archiv.
+  - Jedes Monster hat 12 Profilfelder plus `abgrenzung`: nur Archetypen, keine geschützte Figur nachbauen; Namensgleichheiten (z. B. THE HORNED KING) ehrlich vermerken.
+  - Jedes Item hat 8 Felder, Ladungen und Grenzen. Nichts ist übermächtig.
+  - Kombinationen stehen in `combos.json` (stark / teilweise / nutzlos). Ohne Eintrag gilt nur die Grundfunktion des Items. Das wird so erzählt, ohne eine Sonderwirkung zu erfinden.
+  - Nach jeder Änderung `python3 -m unittest test_db20` ausführen (Vollständigkeit, eindeutige Fähigkeiten/Schwächen, jedes Monster hat einen starken Konter, jedes Item hilft mindestens zweimal).
+- `[FB]` **Glaskammer-Labor = Kammerwand** (`kammern.py`):
+  - 20 gleich gebaute Kammern im Raster 4×5 (Stahlrahmen, gewölbtes Glas, Lampe, Sockel mit K-Nummer, Name und LED). Jede Kammer hat ihr eigenes Licht in der Farbe der Kreatur.
+  - Jede Kreatur ist **ganz** sichtbar (Einpassen über `beasts.fitted`, SIZE/CX).
+  - Die Kamera ist nur der Transform der Weltgruppe `{p}wd`. `svgOrigin` wird EINMAL gesetzt (`smoothOrigin:false`), sonst verschiebt GSAP die Welt aus dem Bild.
+- `[FB]` **Echte Zufallsauswahl, nie per Schnitt vorgetäuscht:**
+  - `python3 draw20.py --episode N` zieht Monster und Item mit `secrets.SystemRandom` und speichert sie atomar in `draws20.json`. Bereits gezogene werden gemieden.
+  - Im Bild springt ein Suchscheinwerfer über die Wand. Der Weg ist `draw20.path(reel_seed, Ergebnis)`: schnell, dann langsamer, ein Fehlstopp, dann das Ergebnis. Jede beleuchtete Kreatur reagiert (`beast_motion.react`).
+  - Der Marker wird rot, die LED rot, danach fährt die Kamera auf die Kammer zu.
+  - `build.py` bricht ab, wenn `episode.json` nicht zur gespeicherten Ziehung passt.
+- `[FB]` **Eigene Bewegung für jede Kreatur** (`beast_motion.life`). Es gibt keine gemeinsame Animation. Ein Monster bewegt sich in jeder Szene auf dieselbe Weise.
+- `[FB]` **Inventar-Szene:** Der Gegenstand erscheint groß, mit Name, Kategorie, Fähigkeit, Grenze und eigener Animation. Danach hält der Held ihn (`K.HELD`, Fallback `relics.draw`), und er wird in der Handlung benutzt.
+- `[FB]` **Storyreihenfolge:**
+  1. Hook
+  2. Labor
+  3. Vorstellung (Fahrt)
+  4. Zufallsauswahl
+  5. Enthüllung
+  6. Ausbruch
+  7. Gegenstand
+  8. Erste Begegnung
+  9. Einsatz des Gegenstands
+  10. Schwere Entscheidung
+  11. Ende A/B
+  12. Kommentarfrage
+- `[FB]` **Ehrlich bleiben:** 2D-Vektorzeichnungen sind keine 3D-Modelle. Was technisch nicht geht, wird gesagt, und eine Alternative wird vorgeschlagen. Qualität und Konsistenz gehen vor der Zahl der Effekte.
+- `[FB]` **Schleifen in Szenen, die vor ihrem Start schon sichtbar sind, mit `late=True`** (kit.loop). Sonst leuchtet ihr Startwert sofort, z. B. der Ergebnis-Marker vor der Auswahl. Gefunden in Folge 1 auf den Probebildern.
+
 ### `[FB]` THE LAST NIGHT – Survival-Universum (ab Video 05 = Folge 1 v2, hat Vorrang vor dem Block darunter)
 Vorlage: `videos/06_lastnight_e02/` (Folge 2, neueste; Start am Abstimmungs-Ort) bzw. `videos/05_lastnight_e01_v2/` (build.py, mix.py, episode.json, PRODUKTION.md), Bausteine `videos/_serie/kit.py` + `forest.py` + `cast.py`, Logik `videos/_serie/lastnight/` (universe.py, story.py, Tests).
 - `[FB]` **GLASKUPPEL-LABOR + AUSBRUCH VOR DEM ITEM (ab Folge 2 v3, 17.12.2026, Vorrang vor dem Monster-Roulette mit Karten):**
@@ -462,6 +498,23 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
+
+- 2026-12-18 – Auftrag „ULTIMATE HORROR SURVIVAL DATABASE – 20 MONSTER UND 20 GEGENSTÄNDE“:
+  - „Die bisherigen Monster gefallen mir nicht.“
+  - Feste Datenbank mit 20 Monstern (Reihenfolge vorgegeben, je 12 Felder, nur Inspiration und keine Kopie geschützter Figuren) und 20 Gegenständen (je 8 Felder, logische Kombinationen, nicht übermächtig).
+  - Glaskammer-Labor mit 20 Kammern: einheitliche Architektur, eigenes Licht je Kammer, Kamerafahrt, jede Kreatur ganz sichtbar.
+  - Echte Zufallsauswahl mit Markierung, Lichtsignalen, Kamerabewegung und Reaktionen („darf nicht manipuliert oder nur durch einen Schnitt vorgetäuscht werden“).
+  - Inventar-Szene; feste Story-Reihenfolge; eigene Bewegungsstile je Monster; Phasen 1–8.
+  - „Wenn eine Funktion technisch nicht umsetzbar ist, erkläre das ehrlich“; „Qualität, Konsistenz und Storytelling über die bloße Anzahl der Effekte“.
+
+  → Regel neu: Abschnitt 2, Block „20 KAMMERN – Datenbank 20/20“ (Vorrang); `serie-bibel.md`, Abschnitt 20 KAMMERN.
+
+  Gebaut:
+  - `db20/` (Daten, Kombinationen, Ziehung, Tests, Doku, Designbögen)
+  - `beasts.py`, `relics.py`, `beast_motion.py`, `kammern.py`
+  - Folge 1 „BLEIB NICHT STEHEN“ (THE HOLLOW DEER + FUNKGERÄT, echt gezogen), beide Enden gerendert
+
+  Lehre: GSAP `svgOrigin` nur einmal setzen; Schleifen mit `late=True`; Python-Playwright fehlt → Bilder über `node -e` mit `require('playwright')`.
 
 - 2026-12-18 – Auftrag „MASTER FEEDBACK – KOMPLETTE ÜBERARBEITUNG DES HORROR-SURVIVAL-VIDEOS“ + „Erstelle mir erst das neue Drehbuch. Mache danach ein komplett neues Video mit einem neuen Zufall-Monster.“ Kritik:
   - Hook unklar

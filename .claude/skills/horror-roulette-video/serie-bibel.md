@@ -167,6 +167,41 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 
 ---
 
+## `[FB]` 20 KAMMERN – neue Datenbank (ab 18.12.2026, ersetzt alle früheren Monster und Gegenstände)
+
+Übersicht: `videos/_serie/db20/DATENBANK-20.md`, Bilder `DESIGNBOGEN-MONSTER.png` / `DESIGNBOGEN-ITEMS.png`.
+
+| K | Monster | Fähigkeit (kurz) |
+|---|---|---|
+| K-01 | THE LAUGHING MAN | Verwandelt sich in eine vertraute Person (Wachmann, Freund). Nur die roten Schuhe bleiben gleich. |
+| K-02 | THE TALL ONE | Dehnt den Raum: Wenn er nah ist, werden Gänge länger und Türen weiter weg. |
+| K-03 | THE HOLLOW SISTER | Ihr Gebet löscht jedes Licht im Raum. |
+| K-04 | THE BROKEN MASCOT | Läuft eine programmierte Route und öffnet jede Tür auf ihr. Lockt mit einem Kinderlied aus dem Lautsprecher. |
+| K-05 | THE ABOMINATION | Rammt durch Wände und Türen in gerader Linie. |
+| K-06 | THE NIGHTMARE | Schattensprung: Er taucht in jedem dunklen Bereich auf. |
+| K-07 | THE WEEPING GIRL | Für Augen unsichtbar: Man sieht nur ihre Tränenspur. Wer sich nach ihrem Weinen umdreht, wird markiert. |
+| K-08 | THE CRAWLER | Spürt jede Erschütterung im Boden und erreicht dich durch Schächte und Decken. |
+| K-09 | THE PORCELAIN DOLL | Bewegt sich nur, wenn niemand sie ansieht. |
+| K-10 | THE MIMIC | Ahmt jede Stimme nach, die es gehört hat, und ruft dich damit. |
+| K-11 | THE HOLLOW DEER | Kommt näher, solange du still stehst. |
+| K-12 | THE DROWNED | Reist durch jedes Wasser: Pfütze, Becken, Rohr. |
+| K-13 | THE WIDOW | Spannt unsichtbare Fäden. Jede Berührung meldet ihr, wo du bist. |
+| K-14 | THE SCARECROW | Tarnung: Er steht reglos zwischen echten Vogelscheuchen. Wer an ihm vorbeigeht, verliert ihn aus dem Blick. |
+| K-15 | THE HORNED KING | Befiehlt anderen Kreaturen: In seiner Nähe werden sie schneller und wütender. Waffen prallen an der Rüstung ab. |
+| K-16 | THE DOCTOR | Hört deinen Herzschlag durch Wände und folgt dem schnellsten Puls. |
+| K-17 | THE MACHINE | Scannt Wärme und Bewegung und verriegelt Türen per Funk. |
+| K-18 | THE GRINNER | Sein Blick lähmt: Wer ihm in die Augen sieht, erstarrt für drei Sekunden. |
+| K-19 | THE RAVEN | Ihre Raben sind ihre Augen: Sie sieht jeden Ort, an dem ein Rabe sitzt. |
+| K-20 | THE FORGOTTEN | Löscht Erinnerungen: Wer es sieht, vergisst den Weg, den er gekommen ist. |
+
+Gegenstände (Reihenfolge fest): SANDUHR, TASCHENLAMPE, SCHUTZAMULETT, SPIEGEL, FUNKGERÄT, ENERGIEKRISTALL, ALTER SCHLÜSSEL, ENERGIEFLASCHE, KOMPASS, STOPPUHR, GEISTERLATERNE, POLAROIDKAMERA, SILBERNE GLOCKE, BLUTKRISTALL, SPIELUHR, SCANNER, SEHERKUGEL, SICHERHEITSSCHLOSS, SCHATTENFEDER, WIEDERHOLUNGSUHR.
+
+- **Labor:** Kammerwand 4×5 unter dem Wald. Jede Kammer ist gleich gebaut und hat ihr eigenes Licht. Über der Wand steht „KAMMERWAND · 20 SUBJEKTE“, der Leitstand zeigt „ZUFALLSAUSWAHL“. Um 03:17 wählt das System.
+- **Auswahl:** Ein Suchscheinwerfer springt von Kammer zu Kammer (draw20.path), bremst ab, macht einen Fehlstopp und landet. Marker und LED werden rot.
+- **Gezogene Folgen:** Folge 1 = THE HOLLOW DEER (K-11) + FUNKGERÄT (keine Sonder-Kombination, nur Warnungen). Die Ziehung ist in `draws20.json` gespeichert.
+- **Kontinuität Folge 1 → 2:** In Ende A meldet das Funkgerät „Kammer zwölf ist offen“ (THE DROWNED reist durch jedes Wasser), während der Held im Bach steht. Die Zuschauerfrage lautet „Hättest du dich versteckt?“ (A/B).
+- **Held:** THE OUTCAST bleibt unverändert.
+
 ## `[FB]` THE LAST NIGHT – Survival-Universum (ab Folge 1 v2, Video 05; ersetzt Nummerierung und Gegenstände des Abschnitts darunter)
 
 ### `[FB]` Folge 3 „DIE SPUR“: Großkuppel-Halle + Begegnung im großen Raum (18.12.2026, hat Vorrang vor Labor v4)

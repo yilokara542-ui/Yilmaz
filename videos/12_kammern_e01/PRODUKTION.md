@@ -1,0 +1,85 @@
+# THE LAST NIGHT · 20 KAMMERN · Folge 1 „BLEIB NICHT STEHEN“ – Produktion
+
+Auftrag: „ULTIMATE HORROR SURVIVAL DATABASE – 20 MONSTER UND 20 GEGENSTÄNDE“ (18.12.2026), Phasen 1–8.
+
+## Phase 1–3: Datenbank
+
+Alles liegt in `videos/_serie/db20/`, die Übersicht in `DATENBANK-20.md`.
+
+- **20 Monster** in der vorgegebenen Reihenfolge K-01 bis K-20.
+  - Jedes hat 12 Profilfelder: Aussehen, Größe, Palette, Merkmale, Bewegung, Persönlichkeit, Fähigkeit, Schwäche, Bedrohung, Sound, Animation und Kammer.
+  - Dazu kommt das Feld `abgrenzung`: Inspiration ja, Kopie nein.
+- **20 Gegenstände** mit je 8 Feldern sowie Grenzen und Ladungen.
+- **83 Kombinationen** in `combos.json` (stark / teilweise / nutzlos).
+- **Tests:** `test_db20.py` (7 Tests) und `db20.validate()`.
+  - Prüft Vollständigkeit und Nummerierung.
+  - Fähigkeiten, Schwächen und Funktionen sind jeweils eindeutig.
+  - Jedes Monster hat mindestens einen starken Konter und mindestens ein nutzloses Item.
+  - Jedes Item hilft gegen mindestens 2 Monster.
+
+## Phase 4: Zeichnungen
+
+- **Monster:** `_serie/beasts.py`, 20 SVG-Rigs mit Teilen für Kopf, Körper, Arme, Beine und Effekte, plus Drehpunkten.
+- **Gegenstände:** `_serie/relics.py`, 20 Item-SVGs, jeweils mit eigener Effekt-Ebene.
+- **Bewegungsstile:** `_serie/beast_motion.py`, 20 eigene Stile. Es gibt keine gemeinsame Laufanimation.
+- **Designbögen:** `db20/DESIGNBOGEN-MONSTER.png` und `DESIGNBOGEN-ITEMS.png`.
+- **Kammerwand:** `_serie/kammern.py`, 4×5 gleich gebaute Glaskammern, jede mit eigenem Licht und Sockel (K-Nummer, Name, LED), mit Marker und Suchscheinwerfer.
+
+## Phase 5–6: Ziehung, Drehbuch, Ton
+
+- **Ziehung:** `python3 draw20.py --episode 1` (secrets.SystemRandom) am 2026-12-18T09:58:18Z.
+  - Ergebnis: **THE HOLLOW DEER (K-11) + FUNKGERÄT (ITEM 05)**, `reel_seed` 1524430712, gespeichert in `draws20.json`.
+- **Kombination:** Für dieses Paar gibt es keinen Eintrag in `combos.json`. Das Funkgerät wirkt deshalb nur mit seiner Grundfunktion: Es empfängt Warnungen. Die Warnung liefert die Regel und die Schwäche vor der Entscheidung.
+- **Drehbuch:** `DREHBUCH.md`.
+- **Sprecher:** ElevenLabs eleven_v4, Stimme Viktor, **eine** Generierung (786 Credits).
+  - Mit atempo 1.08 gestrafft: `vo_k01f.mp3`.
+  - Wortzeiten per Transkription: `words_k01f.json`.
+  - Die Funkstimme bekommt im Mix einen Bandpass (`mix.py`, Filter „radio“).
+
+## Phase 7: Szenenablauf (Filmzeit, Ende A)
+
+| Zeit | Szene | Inhalt |
+|---|---|---|
+| 0,0–5,2 | Hook | Drei extreme Nahaufnahmen hinter Glas (K-01 Clown, K-18 Grinner, K-13 Witwe), jede reagiert. HUD 03:16. |
+| 5,2–14,85 | Labor | Totale der Kammerwand, Lichter klacken Reihe für Reihe an. Kamerafahrt in einer Schlangenlinie durch alle 10 Kammerpaare, jede Kreatur ganz sichtbar und in eigener Bewegung. Zurück auf die Totale: Die Porzellanpuppe hat sich bewegt („… wenn du nicht hinsiehst“). |
+| 14,85–18,0 | System | Leitstand: 03:16:59 → 03:17:00, „ZUFALLSAUSWAHL · 20 SUBJEKTE“, „AUSWAHL LÄUFT · ERGEBNIS WIRD GESPEICHERT“. |
+| 18,0–22,75 | Auswahl | Der Suchscheinwerfer springt 23-mal (`draw20.path`), wird langsamer, macht einen Fehlstopp auf K-16 und landet auf K-11. Jede beleuchtete Kreatur reagiert, die LEDs werden gelb, das Ergebnis rot. Danach fährt die Kamera in die Kammer. |
+| 22,75–28,1 | Enthüllung | Große Kammer K-11: Name, Bedrohung ●●●○○, Zoom auf den Schädel, der Kopf dreht sich. Fähigkeit „KOMMT NÄHER, SOLANGE DU STILLSTEHST“, Schwäche ???. Ein gestelzter Schritt. |
+| 28,1–29,7 | Ausbruch | Warnung „EINDÄMMUNG VERLETZT“, Rotlicht, Risse, das Glas zerspringt, der Hirsch steigt Bein für Bein heraus. |
+| 29,7–34,9 | Gegenstand | Notfallschrank klappt auf. Karte „ITEM 05 · INFO · FUNKGERÄT“ mit Fähigkeit und Grenze, Display und Funkwellen laufen. |
+| 34,9–41,5 | Flucht | Der Held rennt durch den Notausgang in den Wald und bleibt erschöpft stehen. Ab hier hält er das Funkgerät (HUD: Ausdauer sinkt). |
+| 41,5–45,6 | Erste Begegnung | Über die Schulter: der Hirsch klein zwischen den Bäumen. Lidschlag (Schwarz), dann steht er deutlich näher. Er bewegt sich nur zwischen den Bildern. |
+| 45,6–52,6 | Einsatz Gegenstand | Funkgerät nah, das Display schreibt mit: „LEITSTELLE AN ALLE / KAMMER 11 IST OFFEN / NICHT STEHEN BLEIBEN / ÜBER FLIESSENDES WASSER KOMMT ES NICHT“. Bei jedem Knacken steht der Hirsch hinten näher. |
+| 52,6–62,9 | Entscheidung | Ausdauer leer (rot blinkend). Schwenk nach links zur Hütte mit Riegel (warmes Licht), nach rechts zum Bach im Dunkeln. Hinten taucht der Hirsch auf. Karten A/B, Countdown 3-2-1. |
+| A 62,9–76,95 | Weiterlaufen | Lauf mit Parallaxe. Wenn er langsamer wird, knacken Äste und der Hirsch blitzt hinter ihm auf. Im eiskalten Bach (Wasser bis zu den Knien) dreht er sich um. Am Ufer setzt der Hirsch einen Fuß an und zieht ihn zurück. Das Funkgerät meldet „KAMMER 12 IST OFFEN“, im Wasser hinter ihm leuchtet ein Taucherhelm-Licht (THE DROWNED). |
+| B 62,9–71,6 | Verstecken | Riegel vor, er kauert still. Das Funkgerät flüstert „Nicht stehen bleiben.“ Grünes Licht zwischen den Brettern, ein Auge im Spalt. Danach Schwarz, kein Gore. |
+| Ende | Endkarte | SUCCESS: „ÜBER FLIESSENDES WASSER KOMMT ES NICHT“ + Akte K-11 (Schwäche ✔) + „KAMMER 12 IST OFFEN“. FAILED: „WARUM? DU BIST STEHEN GEBLIEBEN.“ + Akte (Schwäche gehört, nicht genutzt ✖). |
+| Schluss | Kommentar | „HÄTTEST DU DICH VERSTECKT?“ A/B, „SCHREIB A ODER B IN DIE KOMMENTARE“, „19 KAMMERN SIND NOCH ZU“. |
+
+Länge: Ende A (SUCCESS) 86,1 s, Ende B (FAILED) 80,7 s.
+
+## Phase 8: Prüfung (vor dem Render)
+
+- `npx hyperframes@0.10.46 check` meldet für beide Enden **Check passed**.
+  - Übrig bleiben Warnungen „line_unread“ bei schnellen Untertiteln (Genre-Tempo) und überlappende Kopf-Tweens bei den Lichtreaktionen.
+- Probebilder angesehen; gefunden und behoben:
+  1. **Kammerwand ab 5,2 s unsichtbar.** GSAP hat bei jedem erneuten `svgOrigin` die Weltgruppe verschoben (y ≈ +4000). Jetzt wird `svgOrigin` einmal gesetzt (`smoothOrigin:false`).
+  2. **Ergebnis-Marker an K-11 leuchtete schon vor der Auswahl.** Die Blink-Schleife wurde sofort gerendert und hätte das Ergebnis vorweggenommen. Jetzt `loop(..., late=True)`; `kit.loop` hat dafür den Parameter `late` bekommen.
+  3. **Item-Infobox lag unter den Untertiteln.** Sie wurde nach oben versetzt.
+  4. **Funk-Display überdeckte das HUD.** Es wurde nach unten versetzt.
+  5. **Infobox überdeckte das Kammerschild K-11.** Die Kammer wurde verkleinert.
+  6. **Schwenk in der Entscheidung sprang nicht nach rechts zum Bach.** Er läuft jetzt über eine x-Verschiebung; der Bach ist deutlicher zu sehen.
+  7. **Im Bach war der Held nicht knietief im Wasser.** Die vordere Wasserkante wurde angehoben.
+  8. **Maschine und Witwe am Kammerrand angeschnitten.** SIZE/CX wurden angepasst.
+
+## Ehrliche Abweichungen
+
+- **Länge:** 80–86 s statt der Regel 55–70 s. Die Sprachaufnahme allein dauert 85,7 s (gestrafft). Die 20 Kammern brauchen Bildschirmzeit (Auftrag Punkt 5). Kürzen ginge nur mit einer neuen Sprachaufnahme.
+- **2D statt 3D:** Die Kreaturen und das Labor sind 2D-Vektorzeichnungen im Serienstil, keine 3D-Modelle. Die „Kamerafahrt“ ist ein 2D-Kameraschwenk über die Wand.
+- **THE HORNED KING:** Der Name wird auch für eine Disney-Figur verwendet. Das Design ist eigenständig (siehe `abgrenzung` in `monsters.json`). Wenn das Video monetarisiert wird, wäre eine Umbenennung sicherer.
+- **Funkgerät + Hirsch:** keine Sonder-Kombination, nur die Grundfunktion (Warnung). Die Lösung kommt aus der Umgebung (Bach).
+- Die Funkstimme ist dieselbe Sprecherstimme mit Funkfilter, keine zweite Stimme.
+
+## QA der fertigen MP4s
+
+(wird nach dem Render ergänzt)

@@ -840,8 +840,8 @@ FUNCS = dict(laughing_man=laughing_man, tall_one=tall_one, hollow_sister=hollow_
 SIZE = dict(laughing_man=(420, 1170), tall_one=(380, 1470), hollow_sister=(320, 1190), broken_mascot=(540, 1030),
             abomination=(680, 1130), nightmare=(460, 1150), weeping_girl=(220, 960), crawler=(640, 1080),
             porcelain_doll=(400, 900), mimic=(300, 1000), hollow_deer=(760, 1250), drowned=(420, 990),
-            widow=(860, 870), scarecrow=(480, 1160), horned_king=(520, 1250), doctor=(420, 930),
-            machine=(1000, 760), grinner=(320, 1000), raven=(660, 1060), forgotten=(1040, 1510))
+            widow=(1000, 900), scarecrow=(480, 1160), horned_king=(520, 1250), doctor=(420, 930),
+            machine=(1200, 760), grinner=(320, 1000), raven=(660, 1060), forgotten=(1040, 1510))
 
 # Drehpunkte der Teile
 PIVOT = dict(
@@ -869,7 +869,7 @@ PIVOT = dict(
 
 
 # horizontale Mitte der Zeichnung (für das Einpassen), wenn sie nicht bei x=0 liegt
-CX = dict(machine=-120, hollow_deer=-20, crawler=40)
+CX = dict(machine=-170, hollow_deer=-20, crawler=40)
 
 
 def draw(key, p):

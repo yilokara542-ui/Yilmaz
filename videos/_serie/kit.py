@@ -49,12 +49,13 @@ def tween(t, sel, dur, ease="power2.out", frm=None, late=False, **props):
         tl.append(f'tl.to("{sel}",{{{p},duration:{dur},ease:"{ease}"}},{t:.3f});')
 
 
-def loop(t0, t1, sel, period, frm, to, ease="sine.inOut"):
-    """yoyo loop that ends exactly inside [t0, t1]"""
+def loop(t0, t1, sel, period, frm, to, ease="sine.inOut", late=False):
+    """yoyo loop that ends exactly inside [t0, t1]. late=True: Startwert erst ab t0 (sonst sofort gerendert –
+    bei Szenen, die vor t0 schon sichtbar sind, leckt der Startwert nach vorn)."""
     n = int((t1 - t0) / period)
     if n < 1:
         return
-    tween(t0, sel, round(period, 3), ease=ease, frm=frm, yoyo=True, repeat=n - 1, **to)
+    tween(t0, sel, round(period, 3), ease=ease, frm=frm, late=late, yoyo=True, repeat=n - 1, **to)
 
 
 def flicker(sel, t0, pattern):
