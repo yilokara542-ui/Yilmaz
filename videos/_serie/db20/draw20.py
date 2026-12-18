@@ -45,6 +45,36 @@ def draw(ep):
     return rec, True
 
 
+def draw_series(series, ep, monster=None):
+    """Eigene Serie (z. B. "m07": Start mit Monster Nr. 7). Monster kann vom Nutzer festgelegt sein,
+    der Gegenstand wird immer echt gezogen. Gespeichert unter data["series"][series]["episodes"][ep]."""
+    data = load()
+    ser = data.setdefault("series", {}).setdefault(series, {"episodes": {}})
+    key = str(ep)
+    if key in ser["episodes"]:
+        return ser["episodes"][key], False
+    used_m = {e["monster"] for e in ser["episodes"].values()}
+    used_i = {e["item"] for e in ser["episodes"].values()}
+    pm = [m for m in D.M_ORDER if m not in used_m] or list(D.M_ORDER)
+    pi = [i for i in D.I_ORDER if i not in used_i] or list(D.I_ORDER)
+    rng = secrets.SystemRandom()
+    if monster:
+        if monster not in D.MONSTERS:
+            raise SystemExit(f"unbekanntes Monster {monster}")
+        mq = "Nutzer-Vorgabe"
+    else:
+        monster, mq = rng.choice(pm), "secrets.SystemRandom"
+    rec = {"monster": monster, "monster_quelle": mq, "item": rng.choice(pi), "reel_seed": rng.randrange(1, 2**31),
+           "pool_monster": len(pm), "pool_item": len(pi),
+           "zeit": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+           "quelle": "secrets.SystemRandom (Gegenstand)"}
+    ser["episodes"][key] = rec
+    tmp = SAVE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    tmp.replace(SAVE)
+    return rec, True
+
+
 def path(seed, target, n=20, hops=(18, 24)):
     """Lichtsprünge über die Kammern (Indizes 0..n-1), endet auf target. Abstände werden länger (Abbremsen)."""
     r = random.Random(seed)
@@ -64,8 +94,10 @@ def path(seed, target, n=20, hops=(18, 24)):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--episode", type=int, required=True)
+    ap.add_argument("--series", help="eigene Serie, z. B. m07")
+    ap.add_argument("--monster", help="vom Nutzer festgelegtes Monster (nur mit --series)")
     a = ap.parse_args()
-    rec, new = draw(a.episode)
+    rec, new = draw_series(a.series, a.episode, a.monster) if a.series else draw(a.episode)
     m, i = D.MONSTERS[rec["monster"]], D.ITEMS[rec["item"]]
     print(("NEU GEZOGEN" if new else "GESPEICHERT"), f"Folge {a.episode}: {m['name']} ({m['kammer']}) + {i['name']}")
     c = D.combo(rec["monster"], rec["item"])

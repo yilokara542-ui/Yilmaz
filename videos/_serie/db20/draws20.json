@@ -9,5 +9,21 @@
    "zeit": "2026-12-18T09:58:18+00:00",
    "quelle": "secrets.SystemRandom"
   }
+ },
+ "series": {
+  "m07": {
+   "episodes": {
+    "1": {
+     "monster": "weeping_girl",
+     "monster_quelle": "Nutzer-Vorgabe",
+     "item": "flashlight",
+     "reel_seed": 1319696962,
+     "pool_monster": 20,
+     "pool_item": 20,
+     "zeit": "2026-12-18T16:00:33+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
+    }
+   }
+  }
  }
 }

@@ -280,8 +280,8 @@ def b_lab():
     wall = KM.wall(p, lit=True, dark=0.0)
     hud = (f'<g id="{p}hd" font-family="Montserrat" font-weight="900">'
            f'<rect x="36" y="150" width="250" height="56" rx="10" fill="#07080c" fill-opacity=".85" stroke="{RED}" stroke-width="3"/>'
-           f'<circle id="{p}rec" cx="64" cy="178" r="10" fill="{RED}"/><text id="{p}c6" x="86" y="190" font-size="30" fill="#fff">03:16 AM</text>'
-           f'<text id="{p}c7" x="86" y="190" font-size="30" fill="{RED}" opacity="0">03:17 AM</text></g>')
+           f'<circle id="{p}rec" cx="64" cy="178" r="10" fill="{RED}"/><text id="{p}clk6" x="86" y="190" font-size="30" fill="#fff">03:16 AM</text>'
+           f'<text id="{p}clk7" x="86" y="190" font-size="30" fill="{RED}" opacity="0">03:17 AM</text></g>')
     inner = wall + f'<rect id="{p}bk" width="{W}" height="{H}" fill="#000" opacity="0"/>' + hud + VIGN
     with raw():
         sid = scene(0.0, LAB_END, inner, cam=None, bg="#05060a")
@@ -307,8 +307,8 @@ def b_lab():
         tween(0.0, wd, SC0, ease="sine.inOut", frm={"x": 27, "y": 48, "scale": 0.95}, x=-16, y=-29, scale=1.03, late=False)
         # Uhr springt bei „Zufällig.“ auf 03:17
         tz = wr("zufällig", 4.9) - 0.05
-        at(tz, f"#{p}c6", opacity=0)
-        at(tz, f"#{p}c7", opacity=1)
+        at(tz, f"#{p}clk6", opacity=0)
+        at(tz, f"#{p}clk7", opacity=1)
         SFX_RAW.append(("sfx_timestop.mp3", 0, None, tz, -8, ""))
         # --- Scroll: alle Kammern abgedunkelt, die Kammer unter der Kamera hell + gelber Rahmen
         for i in range(20):

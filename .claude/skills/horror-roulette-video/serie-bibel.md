@@ -211,6 +211,15 @@ Gegenstände (Reihenfolge fest): SANDUHR, TASCHENLAMPE, SCHUTZAMULETT, SPIEGEL, 
 - **Kontinuität Folge 1 → 2:** In Ende A meldet das Funkgerät „Kammer zwölf ist offen“ (THE DROWNED reist durch jedes Wasser), während der Held im Bach steht. Die Zuschauerfrage lautet „Hättest du dich versteckt?“ (A/B).
 - **Held:** THE OUTCAST bleibt unverändert.
 
+### `[FB]` Serie m07 – Start mit K-07 THE WEEPING GIRL (ab 18.12.2026)
+
+- **Folge 1:** THE WEEPING GIRL (vom Nutzer vorgegeben) + TASCHENLAMPE (echt gezogen). Gespeichert in `draws20.json["series"]["m07"]`. Ordner `videos/13_kammern_m07_e01/`.
+- **Regel der Folge:** Sie ist für Augen unsichtbar, man sieht nur ihre Tränen (fallende Tropfen, Pfützen). Wer sich nach ihrem Weinen umdreht, wird markiert. Die Taschenlampe zeigt die frischen Tropfen, der Akku sinkt sichtbar (3 → 2 → 1 Balken).
+- **Ablauf:** Kammerwand → Stopp auf K-07 → Ausbruch, Nahaufnahme (Augen hinter dem Haar) → Info-Karte → TASCHENLAMPE-Karte → Flucht in den dunklen Wald (POV, Lichtkegel) → Weinen hinter dem Helden → Schnitzerei „NICHT UMDREHEN. SING IHR ETWAS VOR.“ → Entscheidung bei 1 Balken: A umdrehen und leuchten / B weitergehen und singen.
+- **Enden:** singen = SUCCESS (sie bleibt zurück; über ihm in den Ästen hängt THE CRAWLER: „KAMMER 8 IST OFFEN“). Umdrehen = FAILED (der Lichtkegel findet nur ihr Gesicht, Blitz, schwarz).
+- **Hinweis zur Vergangenheit:** Der Held kennt das Wiegenlied, das er summt, ohne zu wissen woher.
+- **Kontinuität Folge 1 → 2:** THE CRAWLER (K-08) ist offen und spürt jede Erschütterung im Boden. Zuschauerfrage: „Hättest du dich umgedreht?“
+
 ## `[FB]` THE LAST NIGHT – Survival-Universum (ab Folge 1 v2, Video 05; ersetzt Nummerierung und Gegenstände des Abschnitts darunter)
 
 ### `[FB]` Folge 3 „DIE SPUR“: Großkuppel-Halle + Begegnung im großen Raum (18.12.2026, hat Vorrang vor Labor v4)

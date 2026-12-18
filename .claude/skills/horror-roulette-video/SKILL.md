@@ -87,6 +87,11 @@ Zeichnungen: `_serie/beasts.py` (20 Monster), `_serie/relics.py` (20 Gegenständ
   - 20 gleich gebaute Kammern im Raster 4×5 (Stahlrahmen, gewölbtes Glas, Lampe, Sockel mit K-Nummer, Name und LED). Jede Kammer hat ihr eigenes Licht in der Farbe der Kreatur.
   - Jede Kreatur ist **ganz** sichtbar (Einpassen über `beasts.fitted`, SIZE/CX).
   - Die Kamera ist nur der Transform der Weltgruppe `{p}wd`. `svgOrigin` wird EINMAL gesetzt (`smoothOrigin:false`), sonst verschiebt GSAP die Welt aus dem Bild.
+- `[FB]` **NEUE SERIE MIT VORGEGEBENEM MONSTER (ab 18.12.2026):** Der Nutzer darf für den Start einer neuen Serie das Monster festlegen („fange mit Monster Nr. 7 an“).
+  - Ziehung mit `python3 videos/_serie/db20/draw20.py --series <name> --monster <key> --episode N --state <ordner>/episode.json`. Das Monster wird als `monster_quelle: "Nutzer-Vorgabe"` gespeichert, der Gegenstand wird weiter echt gezogen (`secrets.SystemRandom`).
+  - Gespeichert unter `draws20.json["series"][<name>]["episodes"][N]`, nie neu berechnet. Erste Serie mit Vorgabe: `m07` (Folge 1 = WEEPING GIRL + TASCHENLAMPE, `videos/13_kammern_m07_e01/`).
+  - Die Kammerwand-Auswahl läuft trotzdem; sie endet auf der vorgegebenen Kammer. In PRODUKTION.md ehrlich angeben, dass das Monster vorgegeben war.
+  - `[FB]` **HUD-IDs dürfen nie mit Kammer-IDs kollidieren.** Die Uhr hieß `{p}c6/{p}c7` und überschrieb die Zelle K-07 (`{p}c6`), sodass K-07 beim Uhrwechsel von der Wand verschwand. Jetzt `{p}clk6/{p}clk7`. Neue Elemente immer mit eindeutigem Präfix benennen.
 - `[FB]` **SCHNELLE MONSTERAUSWAHL (ab 18.12.2026, ersetzt den Kammergang und das Durchzählen):** Der Zuschauer soll in wenigen Sekunden verstehen: 20 Monster sind eingesperrt, die Auswahl läuft zufällig durch alle Kammern, bei einem bleibt sie stehen, dieses bricht aus.
   - **Kein** Durchzählen von 1 bis 20, **keine** 20 Einzelvorstellungen, keine Namen-Liste, keine langen Standbilder, kein Leitstand-Zwischenschnitt.
   - **0–4,5 s, Bild 1 = die ganze Kammerwand** mit allen 20 Kammern. Die Lichter klacken Reihe für Reihe an (0,1–0,8 s), langsamer Push.
@@ -516,6 +521,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-18 – Auftrag „Das passt. Mache mir jetzt ein komplette tik tok Serie aber fange mit dem Monster Nr 7 an.“ und danach „Erstelle mir ein komplettes Video mit Folge 1 und dem Monster nr7“ → Regel neu: Abschnitt 2 „NEUE SERIE MIT VORGEGEBENEM MONSTER“ (Monster vom Nutzer, Gegenstand echt gezogen, Speicherung unter `series`) und „HUD-IDs dürfen nie mit Kammer-IDs kollidieren“; `serie-bibel.md` (Serie m07). Gebaut: `draw20.py --series/--monster`, Folge 1 der Serie m07 (THE WEEPING GIRL + TASCHENLAMPE, gezogen) in `videos/13_kammern_m07_e01/` mit neuem Sprechertext (1 Generierung), beiden Enden (singen = SUCCESS, umdrehen = FAILED) und Cliffhanger K-08 THE CRAWLER. Bei der Prüfung gefunden: Uhr-ID überschrieb Kammer K-07 (auch im HOLLOW-DEER-Video; Quelle repariert, dort nicht neu gerendert).
 - 2026-12-18 – Feedback „WICHTIGE ÄNDERUNG – SCHNELLE MONSTERAUSWAHL“. Kern:
   - Das langsame Durchzählen der 20 Monster entfernen, es dauert zu lange und kostet Zuschauer.
   - Neuer Ablauf: direkt das große Labor mit allen 20 Kammern; schnelles, flüssiges Durchscrollen ohne Einzelvorstellung; die Kamera wird langsamer und stoppt plötzlich zufällig; die gewählte Kammer wird hervorgehoben, die anderen dunkler.
