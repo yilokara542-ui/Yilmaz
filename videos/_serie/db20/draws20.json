@@ -1,0 +1,13 @@
+{
+ "episodes": {
+  "1": {
+   "monster": "hollow_deer",
+   "item": "radio",
+   "reel_seed": 1524430712,
+   "pool_monster": 20,
+   "pool_item": 20,
+   "zeit": "2026-12-18T09:58:18+00:00",
+   "quelle": "secrets.SystemRandom"
+  }
+ }
+}

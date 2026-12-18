@@ -1,0 +1,586 @@
+{
+ "_doc": "Monster-Gegenstand-Kombinationen. Nicht aufgeführt = keine besondere Wirkung (der Gegenstand tut nur seine Grundfunktion).",
+ "combos": [
+  {
+   "monster": "laughing_man",
+   "item": "flashlight",
+   "wirkung": "stark",
+   "wie": "Im Lichtkegel wirft die vertraute Person den Schatten eines Clowns: Du erkennst ihn.",
+   "grenze": "nur solange der Akku hält"
+  },
+  {
+   "monster": "laughing_man",
+   "item": "polaroid",
+   "wirkung": "stark",
+   "wie": "Das Foto zeigt seine wahre Gestalt, egal wen er spielt.",
+   "grenze": "2 Sekunden Entwicklung"
+  },
+  {
+   "monster": "laughing_man",
+   "item": "blood_crystal",
+   "wirkung": "teilweise",
+   "wie": "Pulsiert, wenn die 'vertraute Person' zu nah kommt.",
+   "grenze": "sagt nicht, wer es ist"
+  },
+  {
+   "monster": "laughing_man",
+   "item": "silver_bell",
+   "wirkung": "nutzlos",
+   "wie": "Er lacht über den Ton und kommt näher.",
+   "grenze": "-"
+  },
+  {
+   "monster": "tall_one",
+   "item": "stopwatch",
+   "wirkung": "stark",
+   "wie": "Ihr Ticken zählt die Zeit. Der Gang kann sich nicht dehnen.",
+   "grenze": "das Ticken lockt andere Kreaturen"
+  },
+  {
+   "monster": "tall_one",
+   "item": "hourglass",
+   "wirkung": "teilweise",
+   "wie": "In der angehaltenen Zeit ist auch der Raum fest. 3 Sekunden echter Weg.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "tall_one",
+   "item": "scanner",
+   "wirkung": "teilweise",
+   "wie": "Zeigt: 'REAGIERT AUF ZEIT'.",
+   "grenze": "nur Information"
+  },
+  {
+   "monster": "tall_one",
+   "item": "flashlight",
+   "wirkung": "nutzlos",
+   "wie": "Das Licht flackert und stirbt in seinem Rauschen.",
+   "grenze": "-"
+  },
+  {
+   "monster": "hollow_sister",
+   "item": "silver_bell",
+   "wirkung": "stark",
+   "wie": "Jeder Glockenschlag zwingt sie 3 Sekunden in Gebetsstarre.",
+   "grenze": "3 Schläge; lockt andere an"
+  },
+  {
+   "monster": "hollow_sister",
+   "item": "ghost_lantern",
+   "wirkung": "teilweise",
+   "wie": "Ihre blaue Flamme ist kein gewöhnliches Licht und erlischt nicht.",
+   "grenze": "zeigt nur Spuren, kein Schutz"
+  },
+  {
+   "monster": "hollow_sister",
+   "item": "amulet",
+   "wirkung": "teilweise",
+   "wie": "Hält ihre erste Berührung ab.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "hollow_sister",
+   "item": "flashlight",
+   "wirkung": "nutzlos",
+   "wie": "Ihr Gebet löscht die Lampe.",
+   "grenze": "-"
+  },
+  {
+   "monster": "broken_mascot",
+   "item": "music_box",
+   "wirkung": "stark",
+   "wie": "Seine alte Show-Melodie: Er tanzt 10 Sekunden am Platz.",
+   "grenze": "2 Sekunden Aufziehen"
+  },
+  {
+   "monster": "broken_mascot",
+   "item": "security_lock",
+   "wirkung": "stark",
+   "wie": "Diese Tür ist nicht in seinem Programm. Er kommt nicht durch.",
+   "grenze": "30 Sekunden"
+  },
+  {
+   "monster": "broken_mascot",
+   "item": "energy_crystal",
+   "wirkung": "teilweise",
+   "wie": "Überladung setzt sein Programm auf 'Showbeginn' zurück.",
+   "grenze": "einmal, danach läuft die Route neu"
+  },
+  {
+   "monster": "broken_mascot",
+   "item": "old_key",
+   "wirkung": "teilweise",
+   "wie": "Die Wartungstür liegt nicht auf seiner Route.",
+   "grenze": "nur eine Tür"
+  },
+  {
+   "monster": "broken_mascot",
+   "item": "stopwatch",
+   "wirkung": "teilweise",
+   "wie": "Zeigt, wann seine Route wieder vorbeikommt.",
+   "grenze": "nur Zeit, kein Schutz"
+  },
+  {
+   "monster": "broken_mascot",
+   "item": "amulet",
+   "wirkung": "nutzlos",
+   "wie": "Er ist Maschine, nicht Geist.",
+   "grenze": "-"
+  },
+  {
+   "monster": "abomination",
+   "item": "hourglass",
+   "wirkung": "stark",
+   "wie": "3 Sekunden Stillstand mitten im Ansturm: Du gehst zur Seite.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "abomination",
+   "item": "shadow_feather",
+   "wirkung": "teilweise",
+   "wie": "Lautlos von links (blinde Seite) an ihm vorbei.",
+   "grenze": "15 Sekunden"
+  },
+  {
+   "monster": "abomination",
+   "item": "rewind_watch",
+   "wirkung": "teilweise",
+   "wie": "Nach dem Ansturm zurückspulen und die andere Seite wählen.",
+   "grenze": "einmal, 10 Sekunden"
+  },
+  {
+   "monster": "abomination",
+   "item": "security_lock",
+   "wirkung": "nutzlos",
+   "wie": "Er rammt die Wand neben der Tür.",
+   "grenze": "-"
+  },
+  {
+   "monster": "nightmare",
+   "item": "flashlight",
+   "wirkung": "stark",
+   "wie": "Er kann nicht in den Lichtkreis springen.",
+   "grenze": "3 Akkubalken"
+  },
+  {
+   "monster": "nightmare",
+   "item": "energy_crystal",
+   "wirkung": "stark",
+   "wie": "Schaltet das Licht im ganzen Raum ein.",
+   "grenze": "einmal; nur Räume mit Fassung"
+  },
+  {
+   "monster": "nightmare",
+   "item": "ghost_lantern",
+   "wirkung": "teilweise",
+   "wie": "Kleiner Lichtkreis, 3 m.",
+   "grenze": "zu klein, um zu laufen"
+  },
+  {
+   "monster": "nightmare",
+   "item": "amulet",
+   "wirkung": "teilweise",
+   "wie": "Hält einen Griff aus dem Schatten ab.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "weeping_girl",
+   "item": "music_box",
+   "wirkung": "stark",
+   "wie": "Das Wiegenlied beruhigt sie. Sie hört auf zu suchen.",
+   "grenze": "10 Sekunden"
+  },
+  {
+   "monster": "weeping_girl",
+   "item": "ghost_lantern",
+   "wirkung": "stark",
+   "wie": "Ihre Tränenspur leuchtet blau: Du siehst, wo sie ist.",
+   "grenze": "3 m Radius"
+  },
+  {
+   "monster": "weeping_girl",
+   "item": "amulet",
+   "wirkung": "teilweise",
+   "wie": "Die Markierung trifft das Amulett statt dich.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "weeping_girl",
+   "item": "mirror",
+   "wirkung": "nutzlos",
+   "wie": "Sie hat kein Spiegelbild, nur Tropfen auf dem Glas.",
+   "grenze": "-"
+  },
+  {
+   "monster": "crawler",
+   "item": "shadow_feather",
+   "wirkung": "stark",
+   "wie": "Lautlose Schritte: Für ihn bist du nicht da.",
+   "grenze": "15 Sekunden; Atem bleibt hörbar"
+  },
+  {
+   "monster": "crawler",
+   "item": "silver_bell",
+   "wirkung": "teilweise",
+   "wie": "Ein Glockenton an der Wand lenkt ihn auf die Vibration.",
+   "grenze": "3 Schläge"
+  },
+  {
+   "monster": "crawler",
+   "item": "stopwatch",
+   "wirkung": "nutzlos",
+   "wie": "Das Ticken verrät dich.",
+   "grenze": "-"
+  },
+  {
+   "monster": "porcelain_doll",
+   "item": "mirror",
+   "wirkung": "stark",
+   "wie": "Im Spiegel siehst du sie hinter dir. Gesehen = erstarrt.",
+   "grenze": "zerbricht bei Stoß"
+  },
+  {
+   "monster": "porcelain_doll",
+   "item": "polaroid",
+   "wirkung": "teilweise",
+   "wie": "Das Foto hält sie 10 Sekunden lang im Blick.",
+   "grenze": "3 Fotos"
+  },
+  {
+   "monster": "porcelain_doll",
+   "item": "flashlight",
+   "wirkung": "teilweise",
+   "wie": "Im Licht siehst du sie. Wird es dunkel, bewegt sie sich.",
+   "grenze": "Akku"
+  },
+  {
+   "monster": "porcelain_doll",
+   "item": "scanner",
+   "wirkung": "teilweise",
+   "wie": "Zeigt: 'BEWEGT SICH UNBEOBACHTET'.",
+   "grenze": "nur Information"
+  },
+  {
+   "monster": "porcelain_doll",
+   "item": "rewind_watch",
+   "wirkung": "teilweise",
+   "wie": "Wer wegsieht, spult zurück und sieht wieder hin.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "mimic",
+   "item": "radio",
+   "wirkung": "stark",
+   "wie": "Echte Stimmen kommen im Funk an, seine nicht.",
+   "grenze": "nur in Reichweite"
+  },
+  {
+   "monster": "mimic",
+   "item": "mirror",
+   "wirkung": "teilweise",
+   "wie": "Es hat kein Spiegelbild. So erkennst du es.",
+   "grenze": "zeigt nur den Winkel"
+  },
+  {
+   "monster": "mimic",
+   "item": "scanner",
+   "wirkung": "teilweise",
+   "wie": "Zeigt: 'KEIN EIGENER STIMMABDRUCK'.",
+   "grenze": "nur Information"
+  },
+  {
+   "monster": "mimic",
+   "item": "seer_orb",
+   "wirkung": "teilweise",
+   "wie": "Zeigt, wer wirklich hinter der Tür ruft.",
+   "grenze": "zweimal"
+  },
+  {
+   "monster": "hollow_deer",
+   "item": "energy_drink",
+   "wirkung": "stark",
+   "wie": "Mit voller Ausdauer bleibst du in Bewegung, bis zum Bach.",
+   "grenze": "20 Sekunden"
+  },
+  {
+   "monster": "hollow_deer",
+   "item": "compass",
+   "wirkung": "teilweise",
+   "wie": "Zeigt die Richtung des nächsten Wassers.",
+   "grenze": "zeigt nicht den Weg"
+  },
+  {
+   "monster": "hollow_deer",
+   "item": "hourglass",
+   "wirkung": "teilweise",
+   "wie": "Du bewegst dich in der angehaltenen Zeit, er nicht.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "hollow_deer",
+   "item": "blood_crystal",
+   "wirkung": "teilweise",
+   "wie": "Warnt, bevor er zwischen den Bäumen steht.",
+   "grenze": "keine Richtung"
+  },
+  {
+   "monster": "drowned",
+   "item": "energy_crystal",
+   "wirkung": "stark",
+   "wie": "Strom ins Becken treibt ihn aus dem Wasser.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "drowned",
+   "item": "energy_drink",
+   "wirkung": "teilweise",
+   "wie": "Über trockenen Boden davonlaufen, bis er langsam wird.",
+   "grenze": "20 Sekunden"
+  },
+  {
+   "monster": "drowned",
+   "item": "blood_crystal",
+   "wirkung": "teilweise",
+   "wie": "Pulsiert, wenn er unter einer Pfütze wartet.",
+   "grenze": "keine Richtung"
+  },
+  {
+   "monster": "widow",
+   "item": "ghost_lantern",
+   "wirkung": "stark",
+   "wie": "Ihre unsichtbaren Fäden leuchten blau.",
+   "grenze": "3 m Radius"
+  },
+  {
+   "monster": "widow",
+   "item": "silver_bell",
+   "wirkung": "stark",
+   "wie": "Glocke an einen Faden: Sie rennt zum Ton.",
+   "grenze": "3 Schläge"
+  },
+  {
+   "monster": "widow",
+   "item": "shadow_feather",
+   "wirkung": "nutzlos",
+   "wie": "Sie spürt Berührung, nicht Geräusch.",
+   "grenze": "-"
+  },
+  {
+   "monster": "scarecrow",
+   "item": "blood_crystal",
+   "wirkung": "stark",
+   "wie": "Er pulsiert nur an der echten Vogelscheuche.",
+   "grenze": "keine Richtung"
+  },
+  {
+   "monster": "scarecrow",
+   "item": "polaroid",
+   "wirkung": "teilweise",
+   "wie": "Auf dem Foto glüht nur sein Auge.",
+   "grenze": "2 Sekunden Entwicklung"
+  },
+  {
+   "monster": "scarecrow",
+   "item": "flashlight",
+   "wirkung": "teilweise",
+   "wie": "Sein Glutauge spiegelt das Licht.",
+   "grenze": "Akku"
+  },
+  {
+   "monster": "horned_king",
+   "item": "polaroid",
+   "wirkung": "stark",
+   "wie": "Das Foto zeigt die leere Rüstung und den Glutstein im Rücken.",
+   "grenze": "3 Fotos"
+  },
+  {
+   "monster": "horned_king",
+   "item": "scanner",
+   "wirkung": "stark",
+   "wie": "Zeigt den Kern: 'GLUTSTEIN RÜCKEN'.",
+   "grenze": "3 Sekunden freie Sicht"
+  },
+  {
+   "monster": "horned_king",
+   "item": "hourglass",
+   "wirkung": "teilweise",
+   "wie": "3 Sekunden, um hinter ihn zu kommen.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "horned_king",
+   "item": "security_lock",
+   "wirkung": "teilweise",
+   "wie": "Hält ihn 30 Sekunden, dann bricht er das Tor.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "doctor",
+   "item": "energy_drink",
+   "wirkung": "stark",
+   "wie": "Ruhiger Puls: Für ihn bist du kein Patient.",
+   "grenze": "20 Sekunden"
+  },
+  {
+   "monster": "doctor",
+   "item": "seer_orb",
+   "wirkung": "teilweise",
+   "wie": "Zeigt, an welcher Wand er lauschen wird.",
+   "grenze": "zweimal"
+  },
+  {
+   "monster": "doctor",
+   "item": "shadow_feather",
+   "wirkung": "nutzlos",
+   "wie": "Er hört dein Herz, nicht deine Schritte.",
+   "grenze": "-"
+  },
+  {
+   "monster": "doctor",
+   "item": "stopwatch",
+   "wirkung": "nutzlos",
+   "wie": "Das Ticken lockt ihn wie ein Puls.",
+   "grenze": "-"
+  },
+  {
+   "monster": "machine",
+   "item": "radio",
+   "wirkung": "stark",
+   "wie": "Störsignal auf seiner Frequenz: 2 Sekunden blind.",
+   "grenze": "2 Ladungen"
+  },
+  {
+   "monster": "machine",
+   "item": "old_key",
+   "wirkung": "stark",
+   "wie": "Die alte Wartungstür hat kein Funkschloss.",
+   "grenze": "eine Tür"
+  },
+  {
+   "monster": "machine",
+   "item": "energy_crystal",
+   "wirkung": "teilweise",
+   "wie": "Überladung lässt ihn neu starten.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "machine",
+   "item": "stopwatch",
+   "wirkung": "teilweise",
+   "wie": "Zeigt die Zeit bis zur nächsten Patrouille.",
+   "grenze": "nur Zeit"
+  },
+  {
+   "monster": "machine",
+   "item": "amulet",
+   "wirkung": "nutzlos",
+   "wie": "Gegen Maschinen wirkt kein Schutzzauber.",
+   "grenze": "-"
+  },
+  {
+   "monster": "grinner",
+   "item": "polaroid",
+   "wirkung": "stark",
+   "wie": "Der Blitz blendet ihn 5 Sekunden, bevor er dich ansieht.",
+   "grenze": "3 Fotos"
+  },
+  {
+   "monster": "grinner",
+   "item": "mirror",
+   "wirkung": "teilweise",
+   "wie": "Ansehen ohne Augenkontakt: über den Spiegel.",
+   "grenze": "zeigt nur den Winkel"
+  },
+  {
+   "monster": "grinner",
+   "item": "amulet",
+   "wirkung": "teilweise",
+   "wie": "Bricht eine Lähmung.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "raven",
+   "item": "silver_bell",
+   "wirkung": "stark",
+   "wie": "Was glänzt und klingt, zieht sie weg.",
+   "grenze": "3 Schläge"
+  },
+  {
+   "monster": "raven",
+   "item": "mirror",
+   "wirkung": "teilweise",
+   "wie": "Ein Lichtreflex lockt ihre Raben.",
+   "grenze": "zeigt nur den Winkel"
+  },
+  {
+   "monster": "raven",
+   "item": "shadow_feather",
+   "wirkung": "teilweise",
+   "wie": "Ihre Raben halten dich für einen der ihren.",
+   "grenze": "15 Sekunden"
+  },
+  {
+   "monster": "forgotten",
+   "item": "compass",
+   "wirkung": "stark",
+   "wie": "Es löscht deinen Weg. Der Kompass weiß ihn noch.",
+   "grenze": "Richtung, nicht Weg"
+  },
+  {
+   "monster": "forgotten",
+   "item": "seer_orb",
+   "wirkung": "teilweise",
+   "wie": "Zeigt, wo es als Nächstes die Dunkelheit füllt.",
+   "grenze": "zweimal"
+  },
+  {
+   "monster": "forgotten",
+   "item": "rewind_watch",
+   "wirkung": "teilweise",
+   "wie": "Holt die letzte Erinnerung zurück.",
+   "grenze": "einmal"
+  },
+  {
+   "monster": "forgotten",
+   "item": "hourglass",
+   "wirkung": "nutzlos",
+   "wie": "Es steht außerhalb der Zeit.",
+   "grenze": "-"
+  },
+  {
+   "monster": "nightmare",
+   "item": "polaroid",
+   "wirkung": "nutzlos",
+   "wie": "Der Blitz ist zu kurz. Danach ist es dunkler als vorher.",
+   "grenze": "-"
+  },
+  {
+   "monster": "porcelain_doll",
+   "item": "silver_bell",
+   "wirkung": "nutzlos",
+   "wie": "Sie hört nicht. Sie wartet, bis du wegsiehst.",
+   "grenze": "-"
+  },
+  {
+   "monster": "mimic",
+   "item": "silver_bell",
+   "wirkung": "nutzlos",
+   "wie": "Es ahmt den Glockenton nach und verwirrt dich.",
+   "grenze": "-"
+  },
+  {
+   "monster": "hollow_deer",
+   "item": "security_lock",
+   "wirkung": "nutzlos",
+   "wie": "Im Wald gibt es keine Tür.",
+   "grenze": "-"
+  },
+  {
+   "monster": "horned_king",
+   "item": "amulet",
+   "wirkung": "nutzlos",
+   "wie": "Seine Klinge ist Eisen, kein Zauber.",
+   "grenze": "-"
+  }
+ ]
+}
