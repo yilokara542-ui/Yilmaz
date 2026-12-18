@@ -75,3 +75,12 @@ Wer aufpasst, weiß: Die Stimme im Funk ist er. Im Dunkeln verstecken hilft nich
 - `npx hyperframes check`: bestanden für beide Enden (0 Fehler). Übrig sind nur Warnungen „line_unread“ bei schnellen Untertiteln (gewolltes Genre-Tempo) und überlappende Tweens in der Kuppel-Halle (aus `greatdome.py`, wie in Folge 3).
 - Probebilder aller Szenen beider Enden angesehen.
 - Tests in `_serie/lastnight` grün (75). Monster Memory für Folge 4 mit `memory.py --record` gespeichert.
+
+## QA der fertigen MP4s
+
+| Datei | Länge | Bild | Ton Mittel / Spitze | Stillen > 0,8 s (−50 dB) | Sichtprüfung (6 Bilder je Ende) |
+|---|---|---|---|---|---|
+| `renders/lastnight_e04_SUCCESS_DE.mp4` | 95,0 s | 1080×1920, 30 fps, H.264 + AAC | −16,4 dB / −1,3 dB | 0 | Kuppel-Halle, Kuppel 004, Item-Karte, Bootshaus, Ufer/Turm, Signal 005: ok |
+| `renders/lastnight_e04_FAILED_DE.mp4` | 87,6 s | 1080×1920, 30 fps, H.264 + AAC | −16,4 dB / −1,3 dB | 0 | gleicher Anfang, „caught“ (Bildschirm-Auge über dem Outcast), Abstimmung A/B: ok |
+
+Mittlere Lautheit liegt mit −16,4 dB unter der Regel (−11 bis −13 dB, Referenzwert). Das ist bewusst nicht nachgeregelt, weil TikTok normalisiert. Im nächsten Schritt prüfen, ob der Nutzer es lauter möchte.

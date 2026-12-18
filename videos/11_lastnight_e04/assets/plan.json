@@ -4,12 +4,12 @@
   "monster": "static",
   "item": "flashlight",
   "decisions": {
-   "e4_lure": "A"
+   "e4_lure": "B"
   }
  },
- "ending": "FAILED",
- "reason": "Du bist dem Köder gefolgt: du schaltest es ein.",
- "total": 87.6,
+ "ending": "SUCCESS",
+ "reason": "Schwäche von THE STATIC entdeckt und am Ort genutzt: Du lockst ihn an den geerdeten Stahlmast des Turms; er bleibt hängen.",
+ "total": 95.0,
  "beats": [
   {
    "id": "hook",
@@ -138,41 +138,70 @@
    ]
   },
   {
-   "id": "follow_lure",
+   "id": "see_through_lure",
    "phase": "SURVIVAL",
    "loc": "lake",
-   "consequence": "DU SCHALTEST ES EIN.",
    "t": [
     69.2,
-    73.072
+    70.2
    ]
   },
   {
-   "id": "caught",
-   "phase": "SURVIVAL",
+   "id": "hunt",
+   "phase": "HUNT",
    "loc": "lake",
+   "item_use": "TASCHENLAMPE im Einsatz auf der Flucht (distract)",
    "t": [
-    73.072,
-    79.405
+    70.2,
+    74.0
+   ]
+  },
+  {
+   "id": "travel",
+   "phase": "HUNT",
+   "loc": "tower",
+   "t": [
+    69.2,
+    74.0
+   ]
+  },
+  {
+   "id": "counter",
+   "phase": "FINAL",
+   "loc": "tower",
+   "how": "Du lockst ihn an den geerdeten Stahlmast des Turms; er bleibt hängen.",
+   "item_use": "TASCHENLAMPE hilft beim Plan",
+   "t": [
+    74.0,
+    78.45
    ]
   },
   {
    "id": "ending",
    "phase": "END",
-   "loc": "lake",
-   "ending": "FAILED",
+   "loc": "tower",
+   "ending": "SUCCESS",
    "t": [
-    79.405,
-    83.3
+    78.45,
+    81.8
+   ]
+  },
+  {
+   "id": "another_subject",
+   "phase": "END",
+   "loc": "tower",
+   "t": [
+    81.8,
+    89.0
    ]
   },
   {
    "id": "vote",
    "phase": "END",
-   "loc": "lake",
+   "loc": "tower",
    "t": [
-    83.3,
-    87.6
+    89.0,
+    95.0
    ]
   }
  ],
@@ -234,14 +263,24 @@
     58.4
    ],
    [
-    78.351,
-    88.135,
+    56.796,
+    61.32,
     69.3
    ],
    [
-    88.277,
-    91.394,
-    83.3
+    61.388,
+    65.728,
+    74.0
+   ],
+   [
+    65.833,
+    72.913,
+    81.8
+   ],
+   [
+    73.092,
+    78.061,
+    89.0
    ]
   ]
  },
@@ -343,27 +382,43 @@
    ""
   ],
   [
-   "sfx_sting3.mp3",
+   "sfx_run.mp3",
    0,
-   null,
-   73.672,
-   -6,
-   ""
+   4.4,
+   69.5,
+   -2,
+   ",afade=t=out:st=3.8:d=0.6"
+  ],
+  [
+   "sfx_shatter.mp3",
+   0,
+   1.2,
+   72.264,
+   -8,
+   ",afade=t=out:st=0.8:d=0.4"
   ],
   [
    "sfx_sting4.mp3",
    0,
    null,
-   78.805,
-   3,
+   76.343,
+   0,
    ""
   ],
   [
-   "sfx_sting3.mp3",
+   "sfx_sting1.mp3",
    0,
    null,
-   79.505,
-   -4,
+   78.85,
+   -6,
+   ""
+  ],
+  [
+   "sfx_sting2.mp3",
+   0,
+   null,
+   86.272,
+   -6,
    ""
   ]
  ],
@@ -378,7 +433,7 @@
   "forest": [
    [
     23.4,
-    79.405
+    78.45
    ]
   ]
  },
@@ -457,13 +512,13 @@
   ],
   [
    69.2,
-   79.405,
+   78.45,
    1.2,
    1.4
   ],
   [
-   79.405,
-   87.6,
+   78.45,
+   95.0,
    1.2,
    1.5
   ]
@@ -612,13 +667,13 @@
    "abilities",
    "weakness",
    "first_sighting",
-   "link_0317"
+   "link_0317",
+   "survival"
   ],
   "locked": [
    "SPUREN",
-   "GEHEIMNIS",
-   "ÜBERLEBENSSTRATEGIE"
+   "GEHEIMNIS"
   ],
-  "survival_lost": true
+  "survival_lost": false
  }
 }
