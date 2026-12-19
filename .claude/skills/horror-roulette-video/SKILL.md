@@ -84,8 +84,7 @@ Vorlage: `videos/15_kammerwelt_m07_e02/` (build.py, mix.py, KONZEPT-KAMMERWELT.m
   - **Monster-POV**
   - Monster nur in Teilen bis zum Höhepunkt
 - `[FB]` **Ablauf:**
-  - 0–2 s: sofortiges Ereignis (Monster schlägt gegen das Glas, Risse, roter Alarm), kein Text.
-  - 2–5 s: Titel „19 MONSTER. EIN AUSBRUCH. KEINER IST SICHER.“ groß, Zeile für Zeile.
+  - ~~0–2 s: sofortiges Ereignis (Monster schlägt gegen das Glas)~~ `[FB 19.12.]` **Kein Monster am Anfang.** Bild 1 ist sofort die Titelszene: ganze Wand, „KAMMERWELT · FOLGE N“, dann ab ca. 0,3 s Zeile für Zeile „19 MONSTER. EIN AUSBRUCH. KEINER IST SICHER.“ synchron zur Stimme.
   - 5–9 s: lebendige Wand mit allen Monstern.
   - ca. 10 s: zufälliger Stopp (Pfad aus `draw20.path(reel_seed)`, nie der Reihe nach, schnell → langsam → harter Stopp).
   - Danach: Steckbrief durch Bild (nicht durch Karten), Gegenstand, Vision, Beweis der Regel, Entscheidung mit Countdown, Konsequenz.
@@ -118,6 +117,19 @@ Vorlage: `videos/15_kammerwelt_m07_e02/` (build.py, mix.py, KONZEPT-KAMMERWELT.m
   - kein HUD
 
   Nur die Machart übernehmen, nie Figuren, Namen oder Layout.
+- `[FB]` **Sprachschnitte nur in echten Atempausen (19.12.):**
+  - Die Schnittpunkte werden am Pegel der Aufnahme gemessen: 10-ms-Fenster, Pausen unter −42 dB, Schnitt in der Mitte der Pause.
+  - Nie an den Wortzeiten der Transkription schneiden. Deren Wortenden liegen ca. 0,3 s zu spät, Schnitte daran haben Wortanfänge abgeschnitten („Unter“, „Ein“, „Direkt“).
+  - Zusammenhängende Sätze bleiben EIN Stück mit den natürlichen Sprechpausen.
+- `[FB]` **Pausen (19.12.):**
+  - Zusätzliche Pausen gibt es nur als bewusste Stille direkt vor einem Schreck (0,45–0,85 s).
+  - Der Countdown dauert 0,75 s pro Zahl.
+  - Zwischen zwei Sätzen sonst nie mehr als die natürliche Sprechpause. Einzige Ausnahme: das Abbremsen der Auswahl (ca. 1,5 s mit Ticks).
+- `[FB]` **Stimme = Text im Bild (19.12.):**
+  - Jeder gesprochene Satz steht als Untertitel oder als großer Bildtext da, mit denselben Wörtern in derselben Reihenfolge (z. B. „ABER IN KAMMER 01 / HAT SICH ETWAS BEWEGT.“).
+  - Untertitel sind nur gesperrt, solange genau dieser Satz groß im Bild steht.
+  - Beim Aufploppen eines Worts darf der Wortabstand nicht verschwinden: Skalierung höchstens 1,08 und `.cap b{margin:0 .04em}`.
+- `[FB]` **Animation nicht unter den Untertiteln (19.12.):** Wichtige Bildaktion (Füße, Schuhe, Zapfen, Bodenringe, Ausbruch) liegt über y ≈ 1440. Karten oben dürfen kein Gesicht verdecken. Bei der Schuh-Einstellung nur Beine und Schuhe zeigen.
 - `[FB]` **SVG-Kamera:** Für Zoom auf eine Kammer der Wand die Szenen-Div (`#{sid}c`) mit Pixel-`transformOrigin` bewegen, nicht die SVG-Gruppe mit `svgOrigin` (das war versetzt). `.cam svg{overflow:visible}`, damit beim Zoom kein schwarzer Rand entsteht. Vollflächige Overlays größer als das Bild anlegen.
 
 ### `[FB]` 20 KAMMERN – Datenbank 20/20 (ab 18.12.2026, hat Vorrang vor allen Monster-, Item- und Auswahl-Regeln darunter)
@@ -574,6 +586,25 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-19 – Feedback zum Video: „korrigiere Fehler in der Animation und die Fehler beim reden sowohl die Pausen und passe die Stimme genau an die Untertitel an.“ und „Zeige am Anfang nicht das Monster fange sofort mit der Szene "19 Monster Folge 2 an"“.
+
+  → Regel geändert: Abschnitt 2, KAMMERWELT. Neu bzw. geändert sind diese Regeln:
+  - Kein Monster am Anfang.
+  - Sprachschnitte nur in gemessenen Atempausen.
+  - Pausen-Regel.
+  - Stimme = Text im Bild.
+  - Animation nicht unter den Untertiteln.
+
+  Gefundene Ursachen:
+  - Drei Schnitte lagen mitten im Wortanfang, weil die Transkript-Wortenden ca. 0,3 s zu spät liegen.
+  - Lange Lücken entstanden durch einzeln platzierte Satzstücke (bis 2,9 s vor „Kammer acht“).
+  - „Das Licht sucht sich eins aus.“ hatte keinen Untertitel.
+  - Der Cliffhanger-Text stand in anderer Wortfolge als gesprochen.
+  - Zapfen, Füße, Schuhe und Ringe lagen hinter den Untertiteln.
+  - A/B-Karten verdeckten das Gesicht.
+  - Beim Aufploppen verschwand der Wortabstand („THECRAWLER“).
+
+  Folge 2 neu getaktet: SUCCESS 64,3 s, FAILED 55,5 s. Ohne neue Sprachgenerierung.
 - 2026-12-18 – Feedback zum Video: „Analysiere den prompt und höre auf jedes einzelne Wort und setzte es genau so um.“ mit dem MASTER-PRODUCTION-PROMPT „KAMMERWELT – KOMPLETTE VIDEOOPTIMIERUNG“ (17 Teile) und danach dem Referenzvideo („Das ist das Referenz Video“).
 
   Inhalt des Auftrags:

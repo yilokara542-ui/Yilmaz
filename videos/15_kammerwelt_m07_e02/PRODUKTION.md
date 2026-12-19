@@ -1,4 +1,37 @@
-# KAMMERWELT · Folge 2 „ER SPÜRT JEDEN SCHRITT“ · Produktion v3 (Film-Fassung)
+# KAMMERWELT · Folge 2 „ER SPÜRT JEDEN SCHRITT“ · Produktion v4 (Korrektur Sprache, Pausen, Untertitel, Anfang)
+
+## v4 (19.12.2026): Feedback „korrigiere Fehler in der Animation und die Fehler beim reden sowohl die Pausen und passe die Stimme genau an die Untertitel an“ + „Zeige am Anfang nicht das Monster fange sofort mit der Szene "19 Monster Folge 2 an"“
+
+### Gefundene Ursachen
+
+| Fehler | Ursache | Behebung |
+|---|---|---|
+| Abgehackte Wörter („Unter“, „Ein“, „Direkt“) | Die Sprachschnitte lagen auf den Wortzeiten der Transkription. Deren Wort-**Enden** liegen etwa 0,3 s zu spät, so schnitt der nächste Block in den Wortanfang. | Pausen direkt aus dem Ton gemessen (10-ms-Fenster, unter −42 dB, mindestens 60 ms). Jeder Schnitt liegt jetzt in der Mitte einer echten Atempause. Die Blöcke liegen lückenlos aneinander. |
+| Zu lange Pausen | Einzelsätze waren frei platziert: 2,2–2,9 s Loch nach dem Titel und vor „Kammer acht“, der Countdown dauerte 2,8 s. | Neue Zeitachse: Auswahl-Stopp bei 7,6 s statt 10,4 s. Satzpausen sind die natürlichen Pausen des Takes (0,2–0,7 s), der Countdown dauert 2,35 s. Gewollte Stille gibt es nur noch an 3–4 dramatischen Stellen (0,45–0,95 s). |
+| Stimme ≠ Untertitel | „Das Licht sucht sich eins aus.“ hatte keinen Untertitel, weil er während der Auswahl stumm geschaltet war. Der Cliffhanger-Text hatte eine andere Wortfolge als die Stimme („ABER ETWAS HAT SICH IN KAMMER 01 BEWEGT“ statt „Aber in Kammer eins hat sich etwas bewegt“). Beim Aufploppen klebten Wörter zusammen („THECRAWLER“). | Untertitel ab Beginn der Auswahl. Die Namenskarte der Auswahl ist nach oben gerückt (y 1290). Der Cliffhanger-Text ist wortgleich: „ABER IN KAMMER 01 / HAT SICH ETWAS BEWEGT.“ und ploppt bei „hat“ auf. Pop-Skalierung 1,08 statt 1,16, dazu ein kleiner Wortabstand. |
+| Animation unter den Untertiteln | Lichtkegel, Füße, Schuhe, Erdringe, Rennen und Biss lagen bei y 1500–1680, also hinter den Untertiteln. Die A/B-Karten verdeckten das Gesicht. | Diese Szenen sind auf y 1380–1450 hochgezogen. Die Entscheidungs-Einstellung zeigt jetzt Beine und Schuhe statt des Gesichts. |
+| Monster am Anfang | Der alte 2-s-Hook zeigte das Monster vor dem Titel. | Der Hook ist entfernt. Bild 1 ist die Wand mit „KAMMERWELT · FOLGE 2“ und „19 MONSTER.“, mit Alarm und Sting ab 0,0 s. |
+
+### Neue Zeitachse
+
+| Beat | SUCCESS (s) | FAILED (s) |
+|---|---|---|
+| Titel „19 Monster …“ | 0,00–4,40 | gleich |
+| Auswahl (Stopp 7,60) | 4,40–8,22 | gleich |
+| Steckbrief, Wald, Kiste, Kugel | 8,22–23,23 | gleich |
+| POV, Erstarren, Zapfen, Hütte, Entscheidung | 23,23–40,32 | gleich |
+| Leise (A) / Rennen (B) | 40,32–54,78 | 40,32–46,07 |
+| Ende, Cliffhanger, Abstimmung | 54,78–64,30 | 46,07–55,54 |
+
+Gewollte Stille (Atmo abgesenkt): 22,16–22,61 · 25,76–26,56 · A 42,78–43,53 · A 56,60–57,53 · B 45,07–46,02.
+
+### Ehrlich
+
+- **Keine neue Sprachaufnahme.** Es ist derselbe Viktor-Take (1 Generierung). Nur die Schnitte und die Platzierung sind neu, deshalb klingt die Betonung gleich.
+- FAILED ist jetzt 55,5 s lang. Das liegt in der Serienregel (55–70 s), aber unter einer Minute (Creator Rewards). Länger würde es nur mit mehr Text oder künstlichen Pausen, und die Pausen sollten ja kürzer werden.
+- Die Hände an der Kugel sind weiter schlicht und dunkel gezeichnet (Serienstil).
+
+V4QA
 
 ## Auftrag
 

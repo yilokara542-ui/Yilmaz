@@ -76,34 +76,41 @@ NXK = NXM["kammer"].split("-")[1]          # "01"
 
 # ----------------------------------------------------------------- Sprachplatzierung (Take von, Take bis, Filmstart)
 RAW = json.load(open(HERE / "assets" / "words_kw2.json"))["words"]
-STOP = 10.40                                # das Licht bleibt auf K-08 stehen
-VO = [(0.12, 4.18, 1.90),     # Neunzehn Monster. Ein Ausbruch. Keiner ist sicher.   (0–1,9 s: Hook ohne Stimme)
-      (4.26, 6.40, 6.10),     # Das Licht sucht sich eins aus.
-      (6.45, 8.80, 10.54),    # Kammer acht. The Crawler.
-      (8.85, 12.16, 13.30),   # Er sieht nichts. Aber er spürt jeden Schritt.
-      (12.20, 17.30, 17.00),  # Du bist draußen. … Darin leuchtet etwas.
-      (17.30, 21.40, 22.30),  # Die Kugel zeigt dir, was gleich passiert. Du rennst. Und dann...
-      (21.40, 23.22, 27.80),  # Unter dir: ein Klicken.        (davor 0,5 s Stille: Überraschungsbild)
-      (23.22, 24.28, 29.90),  # Bleib stehen.
-      (24.29, 28.50, 32.00),  # Ein Zapfen fällt. …             (davor 1 s Stille: Erstarren)
-      (28.51, 35.78, 36.60)]  # Bis zur Hütte … gehst leise?
-DEC_END = 43.75
-D1 = 46.55                                  # nach 3-2-1
+# [FB 19.12.] Schnitte NUR in echten Atempausen (gemessen am Pegel der Aufnahme, Mitte jeder Pause < -42 dB) –
+# die Wortzeiten der Transkription enden ~0,3 s zu spät, Schnitte daran schnitten Wortanfänge ab („Unter“, „Ein“, „Direkt“).
+# Zusammenhängende Sätze bleiben EIN Stück (natürliche Sprechpausen); extra Pausen nur dort, wo das Bild sie braucht.
+STOP = 7.60                                 # das Licht bleibt auf K-08 stehen (Titel beginnt bei 0, kein Monster-Hook mehr)
+SEL0 = 4.40                                 # „Das Licht sucht sich eins aus.“ – die Auswahl beginnt
+VO = [(0.05, 6.25, 0.20),                   # Neunzehn Monster. Ein Ausbruch. Keiner ist sicher. Das Licht sucht sich eins aus.
+      (6.25, 21.11, STOP + 0.25 - 0.33)]    # Kammer acht. … Er spürt jeden Schritt. Du bist draußen. … Du rennst. Und dann...
+_DANN = 20.84 - 6.25 + VO[1][2]             # Ende „dann...“ im Film
+SIL = [(round(_DANN + 0.05, 2), round(_DANN + 0.50, 2))]   # Stille vor dem Biss in der Kugel
+ORB_END = round(SIL[0][1] + 0.62, 2)        # Biss + Glasriss, dann Schnitt aufs Gesicht
+VO += [(21.11, 24.03, ORB_END + 0.06 - 0.27)]   # Unter dir: ein Klicken. Bleib stehen.
+_STEHEN = 23.80 - 21.11 + VO[-1][2]
+SIL += [(round(_STEHEN + 0.05, 2), round(_STEHEN + 0.85, 2))]   # Erstarren: Stille
+VO += [(24.03, 35.65, SIL[1][1] + 0.08 - 0.23)]  # Ein Zapfen fällt. … Rennst du los? Oder … gehst leise?
+DEC_END = round(35.34 - 24.03 + VO[-1][2] + 0.25, 2)
+D1 = round(DEC_END + 2.35, 2)               # nach 3-2-1 (0,75 s je Zahl)
 if PATH == "quiet":
-    VO += [(35.85, 38.70, D1 + 0.10), (38.70, 43.66, D1 + 3.50), (43.66, 49.88, D1 + 8.90)]
-    END0 = 62.20
-    VO += [(49.88, 51.72, END0 + 0.05)]      # Kammer acht: überlebt.
-    CLF = 65.00
+    VO += [(35.65, 38.47, D1 - 0.20)]        # Du ziehst die Schuhe aus. Schritt für Schritt.
+    _SCH = 38.26 - 35.65 + D1 - 0.20
+    SIL += [(round(_SCH + 0.05, 2), round(_SCH + 0.80, 2))]  # Stille: gleich bricht der Boden auf
+    VO += [(38.47, 49.64, round(_SCH + 0.88 - 0.21, 2))]   # Direkt neben dir … Du bist drin.
+    END0 = round(49.40 - 38.47 + VO[-1][2] + 0.45, 2)
+    VO += [(49.64, 51.64, END0 - 0.09)]      # Kammer acht: überlebt.
+    CLF = round(END0 + 2.8, 2)
+    SIL += [(round(51.45 - 49.64 + END0 - 0.09 + 0.1, 2), round(CLF - 0.05, 2))]
 else:
-    VO += [(51.78, 55.86, D1 + 0.10)]        # Du rennst. … Genau wie in der Kugel.
-    END0 = 52.30
-    VO += [(55.90, 58.05, END0 + 0.05)]      # Kammer acht: nicht überlebt.
-    CLF = 55.20
-VO += [(58.10, 60.45, CLF)]                  # Aber in Kammer eins hat sich etwas bewegt.
-CTA0 = round(CLF + 2.8, 2)
-VO += [(60.50, 63.75, CTA0)]                 # [flüsternd] Was hättest du getan? Schreib A oder B.
-TOTAL = round(CTA0 + 3.25 + 0.9, 2)
-SIL = [(26.36, 26.90), (30.96, 31.95)] + ([(49.50, 50.05), (64.05, 64.95)] if PATH == "quiet" else [(51.30, 52.25)])
+    VO += [(51.64, 55.80, D1 - 0.04)]        # Du rennst. … Genau wie in der Kugel.
+    END0 = round(D1 + 5.75, 2)
+    SIL += [(round(END0 - 1.0, 2), round(END0 - 0.05, 2))]   # Blackout nach dem Biss
+    VO += [(55.80, 57.96, END0 - 0.04)]      # Kammer acht: nicht überlebt.
+    CLF = round(END0 + 2.75, 2)
+VO += [(57.96, 60.40, CLF - 0.08)]           # Aber in Kammer eins hat sich etwas bewegt.
+CTA0 = round(CLF + 2.55, 2)
+VO += [(60.40, 63.75, CTA0 - 0.08)]          # [flüsternd] Was hättest du getan? Schreib A oder B.
+TOTAL = round(CTA0 - 0.08 + 3.35 + 0.9, 2)
 
 
 def _words(vo):
@@ -121,6 +128,7 @@ def _words(vo):
 
 
 WORDS = _words(VO)
+FOREST0 = None   # gesetzt nach wt()
 
 
 def _key(w):
@@ -141,6 +149,7 @@ def we(text, after=0.0):
     raise KeyError(text)
 
 
+FOREST0 = round(wt("du", wt("schritt", STOP)) - 0.15, 3)   # „Du bist draußen.“
 K.DEFS = K.DEFS.replace("</defs>", Fo.DEFS + "</defs>") if "fsky" not in K.DEFS else K.DEFS
 K.DEFS = K.DEFS.replace("</defs>", (
     f'<radialGradient id="orbg"><stop offset="0" stop-color="{ORB}" stop-opacity=".75"/><stop offset="1" stop-color="{ORB}" stop-opacity="0"/></radialGradient>'
@@ -340,7 +349,6 @@ def b_hook():
 
 
 # ================================================================= 2  TITEL + WEITE AUSWAHL (1,95 – STOP+0,55)
-SEL0 = 6.05
 SEL_END = round(STOP + 0.62, 3)
 HOPS = {}
 
@@ -365,7 +373,7 @@ def b_title_select():
     p = "LW"
     seq, times = hop_plan()
     HOPS.update(seq=seq, times=times)
-    beat("title", 1.95, SEL0)
+    beat("title", 0.0, SEL0)
     beat("selection", SEL0, SEL_END)
     wall = KM.wall(p, lit=True, dark=0.0)
     ex, ey = KM.cell_xy(TE)
@@ -377,8 +385,8 @@ def b_title_select():
     wall = wall[:wall.rindex("</g>")] + broken + "</g>"
     # Laufschrift-Karte: Name der Kammer unter dem Licht (wechselt mit jedem Sprung)
     tick_card = (f'<g id="{p}tc" opacity="0" font-family="Montserrat" font-weight="900" text-anchor="middle">'
-                 f'<rect x="170" y="1560" width="740" height="120" rx="18" fill="#0b0c10" fill-opacity=".94" stroke="#ffd23a" stroke-width="6"/>'
-                 + "".join(f'<text id="{p}tn{i}" x="540" y="1640" font-size="54" fill="#fff" opacity="0">'
+                 f'<rect x="170" y="1290" width="740" height="120" rx="18" fill="#0b0c10" fill-opacity=".94" stroke="#ffd23a" stroke-width="6"/>'
+                 + "".join(f'<text id="{p}tn{i}" x="540" y="1370" font-size="54" fill="#fff" opacity="0">'
                            f'<tspan fill="{RED}">{D.MONSTERS[k]["kammer"]}</tspan> {D.MONSTERS[k]["name"].replace("THE ", "")}</text>'
                            for i, k in enumerate(KM.ORDER)) + '</g>')
     title = (f'<g data-layout-allow-overlap font-family="Montserrat" font-weight="900" text-anchor="middle">'
@@ -388,27 +396,29 @@ def b_title_select():
              f'<text id="{p}t2" x="540" y="1050" font-size="96" fill="{RED}" stroke="#000" stroke-width="10" paint-order="stroke" opacity="0">KEINER IST SICHER.</text></g>')
     inner = (wall + f'<rect id="{p}rl" x="-600" y="-600" width="{W+1200}" height="{H+1200}" fill="{RED}" opacity="0" style="mix-blend-mode:screen"/>'
              + K.beacon(60, 300, 22) + K.beacon(1020, 300, 22) + title + tick_card + VIGN)
-    sid = scene(1.95, SEL_END, inner, cam=None, bg="#05060a")
-    at(1.95, f"#{p}hdr", opacity=0)
+    sid = scene(0.0, SEL_END, inner, cam=None, bg="#05060a")
+    at(0.0, f"#{p}hdr", opacity=0)
     at(SEL0, f"#{p}hdr", opacity=1)
     cam, wd = f"#{sid}c", f"#{p}wd"
-    at(1.95, wd, svgOrigin="0 0", smoothOrigin=False)
+    at(0.0, wd, svgOrigin="0 0", smoothOrigin=False)
     for i, key in enumerate(KM.ORDER):
         if i != TE:
-            BM.life(key, f"{p}m{i}_", 1.95, SEL_END, seed=10 + i)
-    at(1.95, f"#{p}mw{TE}", opacity=0)
-    at(1.95, f"#{p}led{TE}", attr={"fill": RED})
+            BM.life(key, f"{p}m{i}_", 0.0, SEL_END, seed=10 + i)
+    at(0.0, f"#{p}mw{TE}", opacity=0)
+    at(0.0, f"#{p}led{TE}", attr={"fill": RED})
     # --- Titel: Kamera reißt aus der Kammer zurück auf die ganze Wand (Rotalarm), drei Zeilen knallen synchron zur Stimme
     BS, BX, BY = 0.9, 540 - 0.9 * 540, 330 - 0.9 * 200
-    tween(1.95, wd, 0.55, ease="power3.out", frm={"x": BX - 600, "y": BY - 700, "scale": 2.0, "svgOrigin": "0 0"}, x=BX, y=BY, scale=BS)
-    tween(2.5, wd, SEL0 - 2.5, ease="sine.inOut", x=BX + 10, y=BY - 20, scale=BS * 1.02, late=True)
-    loop(1.95, SEL0 + 0.3, f"#{p}rl", 0.5, {"opacity": 0.0}, {"opacity": 0.22})
-    loop(1.95, SEL_END, f"#{sid} .bcn", 0.5, {"opacity": 0.2}, {"opacity": 1})
+    # [FB 19.12.] Kein Monster-Hook mehr: Bild 1 ist sofort die ganze Wand mit „KAMMERWELT · FOLGE 2“, dann „19 MONSTER.“
+    tween(0.0, wd, SEL0, ease="sine.inOut", frm={"x": BX, "y": BY, "scale": BS}, x=BX + 10, y=BY - 20, scale=BS * 1.02)
+    sfx("sfx_alarm.mp3", 0.0, -8, 0, 3.0, ",afade=t=out:st=2.2:d=0.8")
+    sfx("sfx_sting1.mp3", 0.0, -4)
+    loop(0.0, SEL0 + 0.3, f"#{p}rl", 0.5, {"opacity": 0.0}, {"opacity": 0.22})
+    loop(0.0, SEL_END, f"#{sid} .bcn", 0.5, {"opacity": 0.2}, {"opacity": 1})
     for i in range(20):
-        at(1.95, f"#{p}dk{i}", opacity=0.55)
-    tween(1.95, f"#{p}tb", 0.3, opacity=0.55)
+        at(0.0, f"#{p}dk{i}", opacity=0.55)
+    at(0.0, f"#{p}tb", opacity=0.55)
     for k, w_ in enumerate(("neunzehn", "ein", "keiner")):
-        tk = wt(w_, 1.9) - 0.04
+        tk = wt(w_, 0.0) - 0.04
         pop(f"#{p}t{k}", tk, f"540 {720 + 175 * k - 50}", 1.9)
         shake(cam, tk + 0.05, 10, 4)
         tick(tk, "boom" if k == 2 else "stamp")
@@ -465,7 +475,7 @@ def b_title_select():
 # ================================================================= 3  VORSTELLUNG – gezeigt, nicht erklärt: ein Bolzen fällt, er reagiert auf das GERÄUSCH
 def b_intro():
     t0 = SEL_END
-    t1 = 16.95
+    t1 = FOREST0
     beat("intro", t0, t1)
     p = uid("IN")
     u = 760 / KM.CW
@@ -562,7 +572,7 @@ def _head_in(x0, y0, w, h):
 
 # ================================================================= 4  WALD (BLAU) + LABORKISTE (ORANGE) + Gesicht im violetten Licht
 def b_forest_crate():
-    t0 = 16.95
+    t0 = FOREST0
     td = wt("darin", t0) - 0.25
     t1 = wt("die", td) - 0.08
     beat("forest", t0, td)
@@ -617,7 +627,7 @@ def b_forest_crate():
 # ================================================================= 5  DIE KUGEL IN 8 STUFEN (VIOLETT)
 def b_orb():
     t0 = WIN["crate"][1]
-    t1 = round(SIL[0][1] + 0.9, 3)          # nach dem Überraschungsbild
+    t1 = ORB_END                            # nach dem Überraschungsbild
     beat("orb", t0, t1)
     p = uid("OB")
     S = 2.9
@@ -749,7 +759,7 @@ def b_freeze_cone():
     beat("freeze", t0, tw)
     beat("cone", tw, t1)
     p = uid("BS")
-    G = 1500
+    G = 1420
     hp, hh = hero(430, G, 1.85, "fear")
     inner = (forest(p, seed=31, horizon=500, ground=G - 60, path=False, bushes=False, dark=0.45) + motes(p, 10, 8)
              + f'<rect x="0" y="{G}" width="{W}" height="{H - G}" fill="#0f141c"/>'
@@ -777,7 +787,7 @@ def b_freeze_cone():
     tick(s0 + 0.1, "breath")
     # Zapfen fällt: weite Einstellung, er links erstarrt; der Zapfen schlägt rechts auf -> der Crawler schießt dort hoch
     q = uid("ZP")
-    G2 = 1500
+    G2 = 1380
     hp2, hh2 = hero(250, G2, 0.85, "closed")
     cone = (f'<g id="{q}zp"><g transform="translate(830,300)"><ellipse rx="22" ry="34" fill="#5a3a1c" stroke="{INK}" stroke-width="5"/>'
             + "".join(f'<path d="M-20,{y} q20,12 40,0" stroke="#3a2412" stroke-width="5" fill="none"/>' for y in (-18, -4, 10, 24)) + '</g></g>')
@@ -854,7 +864,7 @@ def b_decision():
     sfx("sfx_scratch.mp3", tk, -5, 0.3, 2.6, ",highpass=f=700,afade=t=in:d=0.4,afade=t=out:st=2.0:d=0.6")
     # Gesicht: „Rennst du los?“ – er schaut zur Hütte
     q = uid("DF")
-    hp2, hh2 = face_cu(560, 840, 2.6, "fear")
+    hp2, hh2 = face_cu(560, 1060, 2.6, "fear")
     inner2 = (forest(q, seed=65, horizon=620, ground=1250, path=False, bushes=False, dark=0.5)
               + f'<circle cx="1000" cy="700" r="380" fill="url(#warmg)" opacity=".7"/>' + f'<g id="w{hp2}">{hh2}</g>' + VIGN)
     sid2 = scene(tr_, tsh, inner2, cam=None, bg="#05070c")
@@ -863,12 +873,12 @@ def b_decision():
     K.tremble(hp2, tr_, tsh, 2)
     # Schuhe: „Oder ziehst du die Schuhe aus …?“
     r_ = uid("DS")
-    hp3, hh3 = hero(540, 1830, 2.7, "fear")
-    inner3 = (forest(r_, seed=66, horizon=600, ground=1640, path=False, bushes=False, dark=0.5)
-              + f'<rect x="0" y="1810" width="{W}" height="110" fill="#141a24"/>'
+    hp3, hh3 = hero(540, 1420, 3.4, "fear")      # nur Beine + Schuhe, Kopf außerhalb (Karten oben verdecken nichts)
+    inner3 = (forest(r_, seed=66, horizon=500, ground=1300, path=False, bushes=False, dark=0.5)
+              + f'<rect x="0" y="1400" width="{W}" height="520" fill="#141a24"/>'
               + f'<g id="w{hp3}">{hh3}</g>' + VIGN)
     sid3 = scene(tsh, DEC_END, inner3, cam=None, bg="#05070c")
-    tween(tsh, f"#{sid3}c", DEC_END - tsh, ease="sine.inOut", frm={"scale": 1.0, "transformOrigin": "50% 88%"}, scale=1.18)
+    tween(tsh, f"#{sid3}c", DEC_END - tsh, ease="sine.inOut", frm={"scale": 1.0, "transformOrigin": "50% 74%"}, scale=1.12)
     tick(wt("schuhe", tsh), "rustle_soft")
     # Entscheidung: Held in der Mitte, A links (rot), B rechts (blau), großer Countdown
     d = uid("DC")
@@ -898,10 +908,10 @@ def b_decision():
     tick(tr_, "stamp")
     tick(tsh, "stamp")
     for k in range(3):
-        tc = DEC_END + 0.1 + k * 0.9
+        tc = DEC_END + 0.1 + k * 0.75
         pop(f"#dcn{k}", tc, "540 620", 1.8)
         if k < 2:
-            at(tc + 0.85, f"#dcn{k}", opacity=0)
+            at(tc + 0.7, f"#dcn{k}", opacity=0)
         tick(tc, "beep")
     # die Wahl leuchtet auf
     ch = "#dcb" if PATH == "quiet" else "#dca"
@@ -923,12 +933,12 @@ def b_quiet():
     beat("antennae", tf, tv)
     beat("door", tv, t1)
     p = uid("BF")
-    hp, hh = hero(330, 1600, 0.9, "focused")
+    hp, hh = hero(330, 1440, 0.9, "focused")
     hh = shoe_class(hp, hh)
-    inner = (forest(p, seed=71, horizon=1150, ground=1500, path=True) + motes(p, 16, 15)
-             + shoes(p + "s2", 330, 1640, 0.62, op=0) + hh + VIGN)
+    inner = (forest(p, seed=71, horizon=1050, ground=1380, path=True) + motes(p, 16, 15)
+             + shoes(p + "s2", 330, 1446, 0.62, op=0) + hh + VIGN)
     sid = scene(t0, tn, inner, cam=None, bg="#05070c")
-    tween(t0, f"#{sid}c", tn - t0, ease="sine.inOut", frm={"scale": 1.25, "transformOrigin": "32% 82%"}, scale=1.05)
+    tween(t0, f"#{sid}c", tn - t0, ease="sine.inOut", frm={"scale": 1.25, "transformOrigin": "32% 72%"}, scale=1.05)
     motes_anim(p, t0, tn, 16, 15)
     tz = wt("ziehst", t0)
     K.inspect(hp, tz, tz + 0.9)
@@ -940,7 +950,7 @@ def b_quiet():
     K.expr(hp, ts, "closed")
     # Stille -> neben dir bricht der Boden auf
     q = uid("NB")
-    G = 1620
+    G = 1450
     hp2, hh2 = hero(720, G, 1.2, "closed")
     inner2 = (forest(q, seed=73, horizon=1200, ground=G, path=False, dark=0.5) + crawler_rise(q, 260, G, 0.72, rot=10)
               + f'<g id="w{hp2}">{barefoot(hh2)}</g>' + VIGN)
@@ -975,7 +985,7 @@ def b_quiet():
     sfx("sfx_scratch.mp3", tf, -6, 0.2, 2.2, ",highpass=f=1200,afade=t=out:st=1.6:d=0.5")
     # Tür: das Klicken kommt wieder – er wirft einen Schuh – der Crawler jagt dem Aufprall hinterher – drin
     d = uid("TR")
-    G4 = 1560
+    G4 = 1450
     hp4, hh4 = hero(420, G4, 1.0, "fear")
     hh4 = barefoot(hh4)
     door = (f'<g transform="translate(250,{G4})">'
@@ -1040,10 +1050,10 @@ def b_run():
     beat("run", t0, tg)
     beat("caught", tg, t1)
     p = uid("RN")
-    hx, hy, hs = 220, 1600, 0.88
+    hx, hy, hs = 220, 1430, 0.88
     hp, hh = hero(hx, hy, hs, "fear")
     rings = "".join(ripple(p, k, 0, hy + 10, 70, ORANGE, 7) for k in range(14))
-    inner = (forest(p, seed=81, horizon=1150, ground=1500, path=True) + motes(p, 16, 17)
+    inner = (forest(p, seed=81, horizon=1050, ground=1360, path=True) + motes(p, 16, 17)
              + f'<g id="{p}rg">{rings}</g><g id="w{hp}">{hh}</g>' + VIGN)
     sid = scene(t0, tg, inner, cam=None, bg="#05070c")
     tween(t0, f"#{sid}c", tg - t0, ease="power1.in", frm={"scale": 1.0, "transformOrigin": "30% 80%"}, scale=1.15)
@@ -1062,7 +1072,7 @@ def b_run():
     sfx("sfx_run.mp3", t0, -2, 0, tg - t0 + 0.6, ",afade=t=out:st=%.2f:d=0.4" % (tg - t0 + 0.2))
     # „Genau wie in der Kugel.“ – violetter Erinnerungsblitz, dann dasselbe Bild in echt: Kiefer füllen das Bild
     q = uid("CG")
-    G = 1680
+    G = 1450
     hp2, hh2 = hero(540, G, 1.1, "shock")
     inner2 = (forest(q, seed=83, horizon=1220, ground=G, path=False, dark=0.55)
               + f'<g id="w{hp2}">{hh2}</g>' + crawler_rise(q, 520, G + 40, 1.05)
@@ -1149,8 +1159,8 @@ def b_cliff():
     p = "CW"
     wall = KM.wall(p, lit=True, dark=0.0)
     txt = (f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
-           f'<text id="{p}a" x="540" y="1380" font-size="62" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke" opacity="0">ABER ETWAS HAT SICH IN</text>'
-           f'<text id="{p}b" x="540" y="1500" font-size="86" fill="{RED}" stroke="#000" stroke-width="10" paint-order="stroke" opacity="0">KAMMER {NXK} BEWEGT.</text></g>')
+           f'<text id="{p}a" x="540" y="1380" font-size="62" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke" opacity="0">ABER IN <tspan fill="{RED}">KAMMER {NXK}</tspan></text>'
+           f'<text id="{p}b" x="540" y="1500" font-size="80" fill="{RED}" stroke="#000" stroke-width="10" paint-order="stroke" opacity="0">HAT SICH ETWAS BEWEGT.</text></g>')
     inner = wall + f'<rect id="{p}rl" x="-600" y="-600" width="{W+1200}" height="{H+1200}" fill="{RED}" opacity="0" style="mix-blend-mode:screen"/>' + txt + VIGN
     sid = scene(t0, t1, inner, cam=None, bg="#05060a")
     wd = f"#{p}wd"
@@ -1167,7 +1177,7 @@ def b_cliff():
     BM.life(NX, f"{p}m{NXI}_", t0, t1, seed=93)
     tween(wt("aber", t0) - 0.05, f"#{p}a", 0.3, frm={"opacity": 0, "y": 20}, opacity=1, y=0)
     tm = wt("bewegt", t0)
-    pop(f"#{p}b", wt("kammer", t0) - 0.05, "540 1460", 1.6)
+    pop(f"#{p}b", wt("hat", t0) - 0.05, "540 1460", 1.6)
     # Licht in Kammer 01 flackert an: kurz ist ER zu sehen, der Kopf ruckt schief – dann wieder dunkel
     flicker(f"#{p}dk{NXI}", tm - 0.1, [(0, 0.0), (0.08, 0.7), (0.16, 0.0), (0.9, 0.85), (1.0, 0.0), (1.12, 0.95)])
     at(tm - 0.1, f"#{p}lt{NXI}", opacity=1)
@@ -1229,8 +1239,8 @@ def ep_badge():
          f'<text x="540" y="300" font-size="40" letter-spacing="12" fill="#e8ebf2">KAMMERWELT</text>'
          f'<text x="540" y="440" font-size="150" fill="#fff" stroke="#000" stroke-width="10" paint-order="stroke">FOLGE <tspan fill="{RED}">{n}</tspan></text></g>')
     K.overlay(0, TOTAL, K.svg(g), z=6)
-    tween(1.97, "#epB", 0.25, ease="back.out(2)", frm={"opacity": 0, "scale": 1.6, "svgOrigin": "540 380"}, opacity=1, scale=1)
-    tick(1.97, "stamp")
+    tween(0.0, "#epB", 0.3, ease="back.out(2)", frm={"opacity": 1, "scale": 1.18, "svgOrigin": "540 380"}, opacity=1, scale=1)
+    tick(0.02, "stamp")
     tween(SEL0 - 0.35, "#epB", 0.3, ease="power2.in", opacity=0, late=True)
     tween(WIN["intro"][1], "#epb", 0.3, frm={"opacity": 0}, opacity=1)
     for h0, h1 in ((END0 - 0.1, TOTAL + 1),):
@@ -1239,7 +1249,7 @@ def ep_badge():
             tween(h1, "#epb", 0.3, opacity=1, late=True)
 
 
-ORDER = [b_hook, b_title_select, b_intro, b_forest_crate, b_orb, b_under, b_freeze_cone, b_decision,
+ORDER = [b_title_select, b_intro, b_forest_crate, b_orb, b_under, b_freeze_cone, b_decision,
          b_quiet if PATH == "quiet" else b_run, b_ending, b_cliff, b_vote]
 
 # ================================================================= Untertitel (Sinneinheiten, wortgenau)
@@ -1285,7 +1295,7 @@ def captions(mute, last):
                 cls = f' class="{CAP_COL[key]}"'; red += 1
             txt = w["text"].upper().replace(chr(34), "").replace("...", "…")
             parts.append(f'<b id="{cid}w{wi}"{cls}>{txt}</b>')
-            tween(max(start, w["fs"] - 0.02), f"#{cid}w{wi}", 0.16, ease="back.out(3)", frm={"scale": 1.16}, late=True, scale=1)
+            tween(max(start, w["fs"] - 0.02), f"#{cid}w{wi}", 0.16, ease="back.out(3)", frm={"scale": 1.08}, late=True, scale=1)
         html.append(f'<div id="{cid}" class="clip cap" data-start="{ds}" data-duration="{round(de - ds, 3)}" data-track-index="4"><span>{" ".join(parts)}</span></div>')
         tween(start, f"#{cid} span", 0.14, ease="power2.out", frm={"opacity": 0, "y": 16}, opacity=1, y=0)
     return "".join(html)
@@ -1293,13 +1303,14 @@ def captions(mute, last):
 
 CSS_EXTRA = """
 .cam svg{overflow:visible}
+.cap b{margin:0 .04em}
 .cap .b{color:#c9a6ff}.cap .o{color:#ff8a2a}.cap .c{color:#8fb4ff}
 """
 
 
 # ================================================================= Ton
 def music_plan():
-    m = [(0, 1.95, 1.6, 1.8), (1.95, SEL0, 1.2, 1.4), (SEL0, STOP, 1.2, 2.0), (STOP, WIN["intro"][1], 1.6, 1.0),
+    m = [(0.0, SEL0, 1.3, 1.4), (SEL0, STOP, 1.2, 2.0), (STOP, WIN["intro"][1], 1.6, 1.0),
          (WIN["forest"][0], WIN["orb"][0], 0.5, 0.6), (WIN["orb"][0], SIL[0][0], 0.7, 1.4), (SIL[0][1], WIN["orb"][1], 1.6, 0.8),
          (WIN["react"][0], SIL[1][0], 0.6, 0.9), (SIL[1][1], WIN["hut"][0], 0.6, 0.7), (WIN["hut"][0], DEC_END, 0.6, 1.0),
          (DEC_END, D1, 1.2, 1.6), (D1, END0, 0.4 if PATH == "quiet" else 1.1, 0.9), (END0, CLF, 1.2, 1.0),
@@ -1328,7 +1339,7 @@ def main():
     ep_badge()
     K.finish_blinks()
     # Untertitel stumm, wo der Text schon groß im Bild steht (Titel, Ende, Cliffhanger, Abstimmung) und während der Kammer-Namenskarte
-    mute = [(1.8, STOP + 0.1), (END0, TOTAL)]
+    mute = [(0.0, SEL0 - 0.05), (END0, TOTAL)]   # Titel steht groß im Bild; ab „Das Licht …“ Untertitel
     grain = K.film_grain(HERE, TOTAL)
     extra = grain + captions(mute, END0)
     html = K.page(TOTAL, extra, CSS_EXTRA)

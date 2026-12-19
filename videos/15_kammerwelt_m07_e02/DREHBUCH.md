@@ -17,8 +17,8 @@ Diese Datei ist Schritt 3 und 4: das Skript mit Zeiten und jede Szene mit 11 Fel
 - Rechts ab x 950 nichts Wichtiges.
 
 **Länge:**
-- Ende A (leise, SUCCESS): 71,95 s
-- Ende B (rennen, FAILED): 62,15 s
+- Ende A (leise, SUCCESS): 64,30 s
+- Ende B (rennen, FAILED): 55,54 s
 
 **Farbsystem (Teil 9):**
 
@@ -30,41 +30,38 @@ Diese Datei ist Schritt 3 und 4: das Skript mit Zeiten und jede Szene mit 11 Fel
 | BLAU `#5a8cff` | Nacht und Sicherheit (Wald, Karte B, „SCHUHE AUS“) |
 | GRÜN `#5dff9a` | Erfolg („ÜBERLEBT.“) |
 
-## Skript mit Zeiten (Sprecher Viktor, eine Aufnahme, 1 Generierung)
+## Skript mit Zeiten (v4, 19.12.: kein Monster-Hook, Schnitte in Atempausen, kurze Pausen)
 
-| Film-Zeit | Sprecher | Untertitel (max. 4 Wörter, 1 Schlüsselwort farbig) |
+Sprecher Viktor, eine Aufnahme, 1 Generierung. Jeder gesprochene Satz steht wortgleich als Untertitel oder als großer Bildtext da.
+
+| Film-Zeit (A / B) | Sprecher | Im Bild |
 |---|---|---|
-| 0,0–1,9 | (kein Text, nur Schlag, Alarm) | – |
-| 1,9–4,0 | „Neunzehn Monster. Ein Ausbruch. Keiner ist sicher.“ | groß als Titel im Bild, keine Untertitel |
-| 6,1–8,2 | „Das Licht sucht sich eins aus.“ | – (die Auswahl läuft, keine Untertitel darüber) |
-| 10,5–12,9 | „Kammer acht. The Crawler.“ | KAMMER ACHT. / THE **CRAWLER.** |
-| 13,3–16,6 | „Er sieht nichts. Aber er spürt jeden Schritt.“ | ER SIEHT NICHTS. / ER SPÜRT JEDEN **SCHRITT.** |
-| 17,0–22,1 | „Du bist draußen. Im Wald steht eine Kiste aus dem Labor. Darin leuchtet etwas.“ | DU BIST **DRAUSSEN.** / **KISTE** AUS DEM **LABOR.** / DARIN **LEUCHTET** ETWAS. |
-| 22,3–26,4 | „Die Kugel zeigt dir, was gleich passiert. Du rennst. Und dann …“ | DIE **KUGEL** ZEIGT DIR / WAS **GLEICH PASSIERT.** / DU **RENNST.** / UND DANN … |
-| 26,4–26,9 | **Stille** (bewusst, vor dem Überraschungs-Biss) | – |
-| 27,8–29,6 | „Unter dir: ein Klicken.“ | UNTER DIR: / EIN **KLICKEN.** |
-| 29,9–31,0 | „Bleib stehen.“ | BLEIB **STEHEN.** |
-| 31,0–31,9 | **Stille** (er steht, die Fühler tasten) | – |
-| 32,0–36,2 | „Ein Zapfen fällt. Er hat dich nicht gesehen. Nur den Aufprall gespürt.“ | EIN **ZAPFEN** FÄLLT. / NUR DEN **AUFPRALL** GESPÜRT. |
-| 36,6–43,9 | „Bis zur Hütte sind es fünfzig Meter. Das Klicken kommt zurück. Rennst du los? Oder ziehst du die Schuhe aus und gehst leise?“ | **50 METER.** / DAS **KLICKEN** KOMMT ZURÜCK. / RENNST DU **LOS?** / **SCHUHE** AUS UND GEHST **LEISE?** |
-| 43,75–46,55 | (3 – 2 – 1, Karten A / B) | – |
-| **A** 46,65–49,5 | „Du ziehst die Schuhe aus. Schritt für Schritt.“ | **SCHUHE** AUS. / SCHRITT FÜR SCHRITT. |
-| **A** 49,5–50,05 | **Stille** | – |
-| **A** 50,05–55,0 | „Direkt neben dir bricht der Boden auf. Fühler streifen dein Gesicht. Du atmest nicht.“ | DER **BODEN** AUF. / **FÜHLER** STREIFEN … / DU ATMEST **NICHT.** |
-| **A** 55,45–61,7 | „Vor der Tür: wieder das Klicken. Du wirfst einen Schuh. Er jagt dem Aufprall hinterher. Du bist drin.“ | DU WIRFST EINEN SCHUH. / DU BIST **DRIN.** |
-| **A** 62,25–64,1 | „Kammer acht: überlebt.“ | groß im Bild: KAMMER 08 / **ÜBERLEBT.** (grün) |
-| **A** 64,05–64,95 | **Stille** vor dem Cliffhanger | – |
-| **B** 46,65–50,7 | „Du rennst. Jeder Schritt dröhnt durch den Boden. Genau wie in der Kugel.“ | DU **RENNST.** / JEDER SCHRITT **DRÖHNT** / WIE IN DER **KUGEL.** |
-| **B** 51,3–52,25 | **Stille** (Blackout nach dem Biss) | – |
-| **B** 52,35–54,5 | „Kammer acht: nicht überlebt.“ | groß im Bild: KAMMER 08 / **NICHT ÜBERLEBT.** (rot) + Warum-Zeile |
-| CLF (A 65,0 / B 55,2) | „Aber in Kammer eins hat sich etwas bewegt.“ | groß im Bild: ABER ETWAS HAT SICH IN / **KAMMER 01 BEWEGT.** |
-| CTA (A 67,8 / B 58,0) | „Was hättest du getan? Schreib A oder B.“ (flüsternd) | groß: WAS HÄTTEST DU **GETAN?** · A / B · SCHREIB A ODER B |
+| 0,0 | – | „KAMMERWELT · FOLGE 2“ (ab Bild 1) |
+| 0,3–3,9 | „Neunzehn Monster. Ein Ausbruch. Keiner ist sicher.“ | groß als Titel, Zeile für Zeile synchron |
+| 4,5–6,1 | „Das Licht sucht sich eins aus.“ | Untertitel; die Auswahl läuft (Namenskarte darüber) |
+| 6,1–7,6 | (Auswahl bremst ab, Ticks) | Stopp auf K-08 bei 7,6 |
+| 7,9–13,0 | „Kammer acht. The Crawler. Er sieht nichts. Aber er spürt jeden Schritt.“ | Untertitel |
+| 13,6–22,1 | „Du bist draußen. Im Wald steht eine Kiste aus dem Labor. Darin leuchtet etwas. Die Kugel zeigt dir, was gleich passiert. Du rennst. Und dann …“ | Untertitel |
+| 22,2–22,6 | **Stille**, dann Biss in der Kugel | – |
+| 23,3–25,7 | „Unter dir: ein Klicken. Bleib stehen.“ | Untertitel |
+| 25,8–26,6 | **Stille** (Erstarren) | – |
+| 26,6–37,7 | „Ein Zapfen fällt. Er hat dich nicht gesehen. Nur den Aufprall gespürt. Bis zur Hütte sind es fünfzig Meter. Das Klicken kommt zurück. Rennst du los? Oder ziehst du die Schuhe aus und gehst leise?“ | Untertitel, A/B-Karten |
+| 38,0–40,3 | (3 – 2 – 1, je 0,75 s) | Countdown |
+| **A** 40,4–42,7 | „Du ziehst die Schuhe aus. Schritt für Schritt.“ | Untertitel |
+| **A** 42,8–43,5 | **Stille** | – |
+| **A** 43,6–54,3 | „Direkt neben dir bricht der Boden auf. Fühler streifen dein Gesicht. Du atmest nicht. Vor der Tür: wieder das Klicken. Du wirfst einen Schuh. Er jagt dem Aufprall hinterher. Du bist drin.“ | Untertitel |
+| **A** 54,9–56,5 | „Kammer acht: überlebt.“ | groß: KAMMER 08 / ÜBERLEBT. |
+| **B** 40,5–44,2 | „Du rennst. Jeder Schritt dröhnt durch den Boden. Genau wie in der Kugel.“ | Untertitel |
+| **B** 45,1–46,0 | **Stille** (Blackout nach dem Biss) | – |
+| **B** 46,2–48,0 | „Kammer acht: nicht überlebt.“ | groß: KAMMER 08 / NICHT ÜBERLEBT. |
+| A 57,7–59,7 / B 48,9–51,0 | „Aber in Kammer eins hat sich etwas bewegt.“ | groß: ABER IN KAMMER 01 / HAT SICH ETWAS BEWEGT. |
+| A 60,3–63,3 / B 51,5–54,5 | „Was hättest du getan? Schreib A oder B.“ | groß: WAS HÄTTEST DU GETAN? · A / B · SCHREIB A ODER B |
 
 ## Szenen mit 11 Feldern
 
 Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 Hintergrund-Animation · 7 Licht · 8 Farben · 9 Untertitel · 10 SFX · 11 Übergang.
 
-### S1 Hook „Der Schlag“ (0,00–1,95)
+### ~~S1 Hook „Der Schlag“~~ (entfernt am 19.12.: „Zeige am Anfang nicht das Monster“)
 1. **Zeit:** 0,00–1,95.
 2. **Bild:** Riesige Kammer K-08 bildfüllend; der Crawler steht als dunkle Silhouette darin. Der untere Teil (Namensschild) ist abgedeckt, damit nichts verraten wird.
 3. **Kamera:** Start in Nahaufnahme. Beim Schlag Ruck nach vorn und Wackeln, danach langsamer Push-in.
@@ -77,8 +74,8 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 10. **SFX:** Glas-Schlag, Riss (crack), Alarm, tiefer Boom.
 11. **Übergang:** harter Schnitt auf die Totale der Wand.
 
-### S2 Titel „19 MONSTER. EIN AUSBRUCH. KEINER IST SICHER.“ (1,95–6,05)
-1. **Zeit:** 1,95–6,05.
+### S2 Titel „19 MONSTER. EIN AUSBRUCH. KEINER IST SICHER.“ (0,00–4,40)
+1. **Zeit:** 0,00–4,40. Ab Bild 1 die ganze Wand und „KAMMERWELT · FOLGE 2“, kein Pull-back aus der Kammer.
 2. **Bild:** Die ganze Kammerwand mit 20 Kammern (K-07 zerbrochen, „LEER“). Darüber „KAMMERWELT / FOLGE 2“, dann die drei Titelzeilen nacheinander.
 3. **Kamera:** Pull-back von K-08 auf die ganze Wand.
 4. **Figur:** –
@@ -90,8 +87,8 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 10. **SFX:** Stempel bei „FOLGE 2“, Boom pro Titelzeile.
 11. **Übergang:** Der Titel fällt weg, und die Auswahl startet in derselben Einstellung.
 
-### S3 Auswahl „Das Licht sucht sich eins aus“ (6,05–11,02)
-1. **Zeit:** 6,05–11,02 (Stopp bei 10,40).
+### S3 Auswahl „Das Licht sucht sich eins aus“ (4,40–8,22)
+1. **Zeit:** 4,40–8,22 (Stopp bei 7,60).
 2. **Bild:** Ein gelber Lichtrahmen springt zufällig über die Kammern, mit einem Pfad aus `draw20.path(reel_seed …)`, 19–23 Sprünge, nicht der Reihe nach. Unten zeigt eine Karte den Namen der aktuellen Kammer.
 3. **Kamera:** ganze Wand. Beim Stopp Zoom auf K-08.
 4. **Figur:** –
@@ -103,8 +100,8 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 10. **SFX:** Tick pro Sprung, Landungs-Hit beim Stopp.
 11. **Übergang:** Zoom in die Kammer.
 
-### S4 Steckbrief und Ausbruch (11,02–16,95)
-1. **Zeit:** 11,02–16,95.
+### S4 Steckbrief und Ausbruch (8,22–13,44)
+1. **Zeit:** 8,22–13,44.
 2. **Bild:** K-08 groß mit Namensschild „K-08 CRAWLER“. Ein Blitz fällt, der Kopf ruckt, das Glas zerspringt, und er taucht in den Boden.
 3. **Kamera:** Push-in auf das Gesicht (Mandibeln), Wackeln beim Zerspringen, Abtauchen nach unten.
 4. **Figur:** –
@@ -116,8 +113,8 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 10. **SFX:** Blitz, Glasbruch, Skitter, Boom.
 11. **Übergang:** Abtauchen in den Boden, Schnitt in den Wald.
 
-### S5 Wald und Kiste (16,95–22,24)
-1. **Zeit:** 16,95–22,24.
+### S5 Wald und Kiste (13,44–18,51)
+1. **Zeit:** 13,44–18,51.
 2. **Bild:** Totale des blauen Nachtwalds mit Mond, die Figur klein. Daneben die orange Laborkiste mit Schriftzug „LABOR“; sie öffnet sich und leuchtet violett.
 3. **Kamera:** langsamer Push-in (Referenz: kleine Figur in der Totale). Danach Nahaufnahme des Gesichts im violetten Schein.
 4. **Figur:** sieht sich misstrauisch um, Blick auf die Kiste.
@@ -129,8 +126,8 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 10. **SFX:** Wald-Atmo, Rascheln, Orb-Klang.
 11. **Übergang:** Zoom in die Kugel.
 
-### S6 Kugel-Vision in 8 Schritten (22,24–27,80)
-1. **Zeit:** 22,24–27,80.
+### S6 Kugel-Vision in 8 Schritten (18,51–23,23)
+1. **Zeit:** 18,51–23,23.
 2. **Bild:** Die Hände halten die große Kugel. Die Vision läuft in 8 Schritten:
    1. Glühen
    2. Unschärfe (feGaussianBlur)
@@ -147,11 +144,11 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 7. **Licht:** violett. Beim Schreck weißer Blitz und Risse.
 8. **Farben:** Violett, Orange (Ringe).
 9. **Untertitel:** DIE **KUGEL** ZEIGT DIR / WAS **GLEICH PASSIERT.** / DU **RENNST.** / UND DANN …
-10. **SFX:** Orb-Drone, Schritte, **Stille 26,36–26,90**, dann Biss und Glas.
+10. **SFX:** Orb-Drone, Schritte, **Stille 22,16–22,61**, dann Biss und Glas.
 11. **Übergang:** Schnitt auf das Gesicht.
 
-### S7 Reaktion und Monster-POV (27,80–29,83)
-1. **Zeit:** 27,80–29,83.
+### S7 Reaktion und Monster-POV (23,23–25,06)
+1. **Zeit:** 23,23–25,06.
 2. **Bild:** Gesicht in Nahaufnahme (Schock). Danach der **Monster-POV** aus der Erde: die Erdschicht im Querschnitt, oben die Füße des Helden.
 3. **Kamera:** POV, langsam nach oben gleitend.
 4. **Figur:** Augen weit, Schweißtropfen.
@@ -163,8 +160,8 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 10. **SFX:** Klicken, Skitter (leise).
 11. **Übergang:** Schnitt zu den Füßen.
 
-### S8 Erstarren und Zapfen-Beweis (29,83–36,52)
-1. **Zeit:** 29,83–36,52.
+### S8 Erstarren und Zapfen-Beweis (25,06–30,81)
+1. **Zeit:** 25,06–30,81.
 2. **Bild:** Die Figur steht starr. Neben ihr steigen die Fühler aus dem Boden. Ein Zapfen fällt, der Crawler schnappt nach dem Aufprall und nicht nach ihm.
 3. **Kamera:** halbnah. Zoom auf den Zapfen (Ursprung „58 % 82 %“).
 4. **Figur:** angehalten, zittert, atmet flach.
@@ -173,11 +170,11 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 7. **Licht:** blau, oranger Schein aus dem Erdloch.
 8. **Farben:** Blau, Orange.
 9. **Untertitel:** BLEIB **STEHEN.** / EIN **ZAPFEN** FÄLLT. / NUR DEN **AUFPRALL** GESPÜRT.
-10. **SFX:** **Stille 30,96–31,95**, dann Aufprall (thud), Erdbruch und Skitter.
+10. **SFX:** **Stille 25,76–26,56**, dann Aufprall (thud), Erdbruch und Skitter.
 11. **Übergang:** Schnitt auf die Totale mit der Hütte.
 
-### S9 Entscheidung (36,52–46,55)
-1. **Zeit:** 36,52–46,55.
+### S9 Entscheidung (30,81–40,32)
+1. **Zeit:** 30,81–40,32. Schuh-Einstellung zeigt nur Beine und Schuhe (Gesicht nie unter den Karten).
 2. **Bild:** Hütte in der Ferne („50 M“), das Gesicht, die Schuhe in Nahaufnahme. Dann zwei Karten: **A LOSRENNEN · 50 M ZUR HÜTTE** (rot) und **B SCHUHE AUS · LEISE GEHEN** (blau), Countdown 3 – 2 – 1 über dem Kopf.
 3. **Kamera:** Totale, Gesicht, Füße (niedrige Kamera), halbnah.
 4. **Figur:** Blick zur Hütte, Blick auf die Schuhe, unsicher.
@@ -189,8 +186,8 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 10. **SFX:** Klicken, Countdown-Piepen, Stempel.
 11. **Übergang:** Die gewählte Karte blitzt auf und führt in den Pfad.
 
-### S10A Leise (46,55–62,20, nur SUCCESS)
-1. **Zeit:** 46,55–62,20.
+### S10A Leise (40,32–54,78, nur SUCCESS)
+1. **Zeit:** 40,32–54,78.
 2. **Bild:**
    - Barfuß gehen (Fuß-Nahaufnahme).
    - Der Boden bricht direkt neben ihm auf.
@@ -203,11 +200,11 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 7. **Licht:** blau. Beim Eintreten grünes Licht.
 8. **Farben:** Blau, Orange (Erde), Grün (drin).
 9. **Untertitel:** **SCHUHE** AUS. / DER **BODEN** AUF. / DU ATMEST **NICHT.** / DU WIRFST EINEN SCHUH. / DU BIST **DRIN.**
-10. **SFX:** **Stille 49,50–50,05**, Erdbruch, Skitter, Schuh-Aufprall, Tür.
+10. **SFX:** **Stille 42,78–43,53**, Erdbruch, Skitter, Schuh-Aufprall, Tür.
 11. **Übergang:** Die Tür fällt zu, Schnitt auf die Ergebnis-Karte.
 
-### S10B Rennen (46,55–52,30, nur FAILED)
-1. **Zeit:** 46,55–52,30.
+### S10B Rennen (40,32–46,07, nur FAILED)
+1. **Zeit:** 40,32–46,07.
 2. **Bild:** Er rennt. Bei jedem Schritt läuft ein oranger Ring durch den Boden. Ein kurzer violetter Erinnerungsblitz an die Vision. Der Crawler bricht unter ihm hervor, dann Blackout.
 3. **Kamera:** seitliche Verfolgung, Wackeln, Blackout.
 4. **Figur:** rennt in Panik.
@@ -216,11 +213,11 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 7. **Licht:** blau, Blitz, schwarz.
 8. **Farben:** Orange (Ringe), Violett (Erinnerung), Rot.
 9. **Untertitel:** DU **RENNST.** / JEDER SCHRITT **DRÖHNT** / WIE IN DER **KUGEL.**
-10. **SFX:** Schritte mit Bass, Ausbruch, **Stille 51,30–52,25**.
+10. **SFX:** Schritte mit Bass, Ausbruch, **Stille 45,07–46,02**.
 11. **Übergang:** aus dem Schwarz in die Ergebnis-Karte.
 
-### S11 Ergebnis (A 62,20–65,00 / B 52,30–55,20)
-1. **Zeit:** A 62,20–65,00; B 52,30–55,20.
+### S11 Ergebnis (A 54,78–57,58 / B 46,07–48,82)
+1. **Zeit:** A 54,78–57,58; B 46,07–48,82.
 2. **Bild:**
    - Groß „KAMMER 08“ und „ÜBERLEBT.“ (grün, über der Hütte), bzw. „NICHT ÜBERLEBT.“ (rot, Bodenringe).
    - Dazu eine Warum-Zeile, bei B z. B. „JEDER SCHRITT WAR LAUT“.
@@ -231,12 +228,12 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 7. **Licht:** A warm, B dunkelrot.
 8. **Farben:** Grün bzw. Rot.
 9. **Untertitel:** keine; der große Text ist die Aussage.
-10. **SFX:** Stempel, Bass-Hit, A: **Stille 64,05–64,95**.
+10. **SFX:** Stempel, Bass-Hit, A: **Stille 56,60–57,53**.
 11. **Übergang:** harter Schnitt zurück in die Halle.
 
-### S12 Cliffhanger (A 65,00–67,80 / B 55,20–58,00)
-1. **Zeit:** A 65,00–67,80; B 55,20–58,00.
-2. **Bild:** die Kammerwand im Dunkeln, die Kamera auf K-01. Das Licht flackert an: Kurz ist THE LAUGHING MAN zu sehen, der Kopf ruckt schief, dann wieder dunkel. Text „ABER ETWAS HAT SICH IN / **KAMMER 01 BEWEGT.**“
+### S12 Cliffhanger (A 57,58–60,13 / B 48,82–51,37)
+1. **Zeit:** A 57,58–60,13; B 48,82–51,37.
+2. **Bild:** die Kammerwand im Dunkeln, die Kamera auf K-01. Das Licht flackert an: Kurz ist THE LAUGHING MAN zu sehen, der Kopf ruckt schief, dann wieder dunkel. Text „ABER IN **KAMMER 01** / **HAT SICH ETWAS BEWEGT.**“
 3. **Kamera:** Szenen-Kamera, Push-in von 1,7× auf 2,5×, K-01 mittig.
 4. **Figur:** –
 5. **Monster:** Kopfruck um −28°.
@@ -247,8 +244,8 @@ Die Felder pro Szene: 1 Zeit · 2 Bild · 3 Kamera · 4 Figur · 5 Monster · 6 
 10. **SFX:** Klick, Stinger, Boom.
 11. **Übergang:** Schnitt auf die Abstimmung.
 
-### S13 Abstimmung (A 67,80–71,95 / B 58,00–62,15)
-1. **Zeit:** A 67,80–71,95; B 58,00–62,15.
+### S13 Abstimmung (A 60,13–64,30 / B 51,37–55,54)
+1. **Zeit:** A 60,13–64,30; B 51,37–55,54.
 2. **Bild:** „WAS HÄTTEST DU **GETAN?**“ Darunter die Karten A (rot, Ringe) und B (blau, Fußspuren), „SCHREIB A ODER B“ und „FOLGE 3 · KAMMER 01“.
 3. **Kamera:** ruhig, die Karten fliegen ein.
 4. **Figur:** –

@@ -181,7 +181,7 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
   | GRÜN | Erfolg |
 
 - **Ablauf jeder Folge (55–75 s):**
-  1. Hook-Ereignis (0–2 s, kein Text)
+  1. ~~Hook-Ereignis (0–2 s)~~ `[FB 19.12.]` kein Monster am Anfang: Bild 1 ist der Titel „KAMMERWELT · FOLGE N“
   2. Titel „19 MONSTER. EIN AUSBRUCH. KEINER IST SICHER.“ (Zahl = verbliebene Monster)
   3. lebendige Wand
   4. zufälliger Stopp
