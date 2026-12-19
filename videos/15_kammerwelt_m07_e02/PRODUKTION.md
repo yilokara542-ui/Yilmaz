@@ -31,7 +31,20 @@ Gewollte Stille (Atmo abgesenkt): 22,16–22,61 · 25,76–26,56 · A 42,78–43
 - FAILED ist jetzt 55,5 s lang. Das liegt in der Serienregel (55–70 s), aber unter einer Minute (Creator Rewards). Länger würde es nur mit mehr Text oder künstlichen Pausen, und die Pausen sollten ja kürzer werden.
 - Die Hände an der Kugel sind weiter schlicht und dunkel gezeichnet (Serienstil).
 
-V4QA
+### Abschluss-QA v4 (am fertigen MP4)
+
+| Prüfung | SUCCESS (leise) | FAILED (rennen) |
+|---|---|---|
+| Länge | 64,30 s | 55,57 s |
+| Bild | 1080×1920, 30 fps | 1080×1920, 30 fps |
+| Lautheit (Mittel / Spitze) | −16,0 / −1,3 dB | −15,8 / −1,3 dB |
+| Stille (−45 dB, ≥ 0,5 s) | keine | keine |
+| `hyperframes check` | bestanden | bestanden |
+| Bild 1 | Titel „KAMMERWELT · FOLGE 2“, kein Monster | gleich |
+| Gesichtet | Titel, 19 MONSTER/EIN AUSBRUCH, „DAS LICHT SUCHT“, Stopp K-08, THE CRAWLER, „UNTER DIR:“, „EIN ZAPFEN FÄLLT.“, A/B über den Beinen, „DIREKT NEBEN DIR BRICHT“, Schuhwurf, Cliffhanger | Rennen mit Ringen über dem Untertitel, Blackout, KAMMER 08, Cliffhanger, Abstimmung |
+
+Bei der ersten Kontrolle des fertigen MP4 gefunden: Der Cliffhanger-Text lag in der zoomenden Kamera und war **nie zu sehen**. Er liegt jetzt auf einer festen Ebene, die zweite Zeile ist 60 px groß. Danach wurden beide Enden neu gerendert und noch einmal geprüft.
+Die Sprachschnitte habe ich nicht angehört (das kann ich nicht). Sie liegen nachweislich in gemessenen Pausen des Tons.
 
 ## Auftrag
 
