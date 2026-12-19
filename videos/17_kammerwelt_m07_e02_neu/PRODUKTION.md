@@ -56,6 +56,8 @@ Beide liegen in der neuen Vorgabe von 90–120 s.
 | Lautheit | Mittel −15,9 dB, Spitze −1,3 dB | Mittel −16,1 dB, Spitze −1,2 dB |
 | Stille ≥ 0,5 s unter −45 dB | keine | keine |
 | `hyperframes check` | bestanden, 0 Fehler | bestanden, 0 Fehler |
+| Lautheit (EBU R128) | −13,2 LUFS, LRA 2,7 | −13,4 LUFS, LRA 2,7 |
+| Decodierung (ffmpeg, ganze Datei) | 0 Fehler, Bild und Ton gleich lang | 0 Fehler, Bild und Ton gleich lang |
 
 Angesehen wurden je 21–23 Bilder an allen Text-Momenten:
 - Titel in Bild 1
@@ -71,6 +73,10 @@ Angesehen wurden je 21–23 Bilder an allen Text-Momenten:
 - Cliffhanger, Abstimmung
 
 Alle Texte sind lesbar und von nichts verdeckt.
+
+Zweiter Durchgang SUCCESS 67–92 s, alle 1,25 s ein Bild: Entscheidung, Countdown, Schuhe aus, Summen, Tür, Schuhwurf, „DU BIST DRIN“, Ergebniskarte. Untertitel und Bild passen zusammen.
+
+Kleinigkeit: „ZIEHT ER HINTERHER.“ steht beim Schnitt auf die Tür noch ca. 1 s weiter. Das ist das natürliche Satzende der Stimme und kein Fehler.
 
 **Offen / ehrlich:**
 - Die Monster-Ziehung (K-08 + Seherkugel) ist dieselbe wie in v4. Die Ziehung ist gespeichert und wurde nicht neu gezogen.
