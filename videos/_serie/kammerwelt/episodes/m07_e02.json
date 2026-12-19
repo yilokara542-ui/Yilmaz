@@ -1,0 +1,75 @@
+{
+ "episode": 2,
+ "title": "ER SPÜRT JEDEN SCHRITT",
+ "status": "veröffentlicht",
+ "folder": "videos/15_kammerwelt_m07_e02",
+ "kanon": "Ende SUCCESS (Schuhe aus, leise gehen)",
+ "summary": "Kammer 8 öffnet sich. THE CRAWLER spürt jeden Schritt im Boden. Die Seherkugel zeigt ihm, was beim Rennen passiert. Barfuß erreicht er die Hütte, einen Schuh wirft er als Ablenkung.",
+ "events": [
+  {
+   "op": "escape",
+   "monster": "crawler",
+   "location": "labor",
+   "text": "bricht aus Kammer 8 aus, gräbt sich nach oben"
+  },
+  {
+   "op": "move",
+   "to": "lichtung"
+  },
+  {
+   "op": "item_gain",
+   "item": "seer_orb",
+   "text": "aus einer Laborkiste auf der Lichtung"
+  },
+  {
+   "op": "item_use",
+   "item": "seer_orb",
+   "cost": 1,
+   "text": "Vision: wer rennt, wird gebissen. Seitdem ein feiner Riss im Glas"
+  },
+  {
+   "op": "appear",
+   "monster": "crawler",
+   "location": "lichtung",
+   "text": "bricht beim Aufprall eines Zapfens aus dem Boden"
+  },
+  {
+   "op": "learn",
+   "monster": "crawler",
+   "fact": "blind, spürt jede Erschütterung im Boden"
+  },
+  {
+   "op": "learn",
+   "monster": "crawler",
+   "fact": "jagt dem lautesten Aufprall hinterher"
+  },
+  {
+   "op": "condition",
+   "add": "barfuß"
+  },
+  {
+   "op": "condition",
+   "add": "nur noch ein Schuh (den anderen geworfen)"
+  },
+  {
+   "op": "move",
+   "to": "huette"
+  },
+  {
+   "op": "appear",
+   "monster": "crawler",
+   "location": "huette",
+   "text": "jagt dem geworfenen Schuh nach, bleibt unter dem Boden rund um die Hütte"
+  },
+  {
+   "op": "location",
+   "location": "huette",
+   "state": "intakt",
+   "text": "Tür offen, warmes Licht drinnen, er ist drin"
+  },
+  {
+   "op": "event",
+   "text": "Im Labor bewegt sich etwas in Kammer 1 (Warnung vor Folge 3)."
+  }
+ ]
+}

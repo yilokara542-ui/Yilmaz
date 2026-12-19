@@ -22,7 +22,7 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 | Punkt | Regel |
 |---|---|
 | Seitenverhältnis | 9:16, 1080×1920 rendern, 30 fps, `[FB]` **keine schwarzen Balken**. Sichere Zonen: Wichtiges zwischen y 150 und 1600, rechts ab x 950 ab y 900 frei (TikTok-Buttons), unten ab y 1600 frei |
-| Gesamtlänge | `[FB]` **55–70 s** (neue Vorgabe 17.12., ersetzt 70–90 s). Geschichte ca. 105–110 Wörter (Viktor ≈ 45 s), dazu 14 s Auswahl und 5–6 s CTA. ~~70–90 s~~ Referenzen liefen 2:37–3:08; nie unter 1 min (Creator Rewards). Bei 70–90 s: ca. 160–180 Wörter Sprechertext, 4 s Intro, 1–2 s Halten am Schluss. |
+| Gesamtlänge | `[FB 19.12.]` **KAMMERWELT ab Folge 3: 90–120 s**, etwas länger nur, wenn die Geschichte es braucht; nie künstlich strecken (keine langen Standbilder, kein Durchzählen, keine langsamen Übergänge, wenige Texteinblendungen). ~~`[FB]` **55–70 s** (neue Vorgabe 17.12., ersetzt 70–90 s).~~ Geschichte ca. 105–110 Wörter (Viktor ≈ 45 s), dazu 14 s Auswahl und 5–6 s CTA. ~~70–90 s~~ Referenzen liefen 2:37–3:08; nie unter 1 min (Creator Rewards). Bei 70–90 s: ca. 160–180 Wörter Sprechertext, 4 s Intro, 1–2 s Halten am Schluss. |
 | Aufteilung | `[FB]` **2 s Hook → 2 Auswahlrunden (Monster, dann Waffe) bis ca. 14 s → Geschichte → Cliffhanger → CTA** (Ablauf: `serie-bibel.md`) |
 | Sprache | `[FB]` **Komplett Deutsch**: Stimme, Untertitel und jeder Text im Bild (HUD, Schilder, Handy, Warnung, Zellen-Schilder). Nur Eigennamen bleiben: `[FB]` die festen Serien-Namen **THE HOLLOW / THE WRAITH / THE PUPPET / THE WATCHER** und **THE BLOOD LANTERN / THE BROKEN MIRROR / THE TIMEKEEPER / THE FORGOTTEN MASK** (vom Nutzer so benannt), Beschreibungen darunter deutsch. |
 | Ton | `[FB]` KAMMERWELT: bewusste Stille 0,5–1,0 s nur direkt vor einem Schreck (siehe Abschnitt 2, KAMMERWELT), sonst durchgehend Ton, keine Stille über 0,8 s bis zum Ende (Referenzen: keine einzige Stille vor der Endkarte). Lautheit ca. −11 bis −13 dB Mittelwert. |
@@ -73,6 +73,39 @@ Vorlage: `videos/07_lastnight_e02_v2/` (build.py, KONZEPT-2.0.md mit Analyse, Ko
   9. Keine Präsentationsfolien.
   10. Alles wirkt wie Teil einer gestalteten Horror-Survival-Welt.
 - `[FB]` **Arbeitsweise bei großen Überarbeitungen:** Analyse → Konzept → Drehbuch → Storyboard → Produktionsplan → Qualitätskontrolle. Ehrlich trennen, was gerendert ist und was nur Plan oder Prompt ist.
+
+### `[FB]` KAMMERWELT – FORTLAUFENDE MONSTERWELT (ab 19.12.2026, Folge 3; hat Vorrang vor allem darunter)
+Konzept und Vorlage: `videos/16_kammerwelt_m07_e03/KONZEPT.md`. Weltzustand: `videos/_serie/kammerwelt/` (`world.py`, `episodes/`, `WELTZUSTAND.md`, `map.py`, 15 Tests).
+- `[FB]` **Monster bleiben in der Welt.** Ein ausgebrochenes Monster ist ab dann aktiv. Gefangen, verschwunden oder besiegt gilt nur, wenn die Folge das ausdrücklich und nachvollziehbar zeigt (`world.py` R1 verlangt `gezeigt`).
+- `[FB]` **Pro Folge genau ein neuer Ausbruch** (Ziehung wie bisher, R2). Die Welt wird mit jeder Folge gefährlicher: Die Kammerwand zeigt die offenen Kammern zerbrochen und leer.
+- `[FB]` **Ab Folge 3 Pflicht (R3):**
+  - mindestens ein bekanntes Monster, das wirklich handelt
+  - mindestens eine Szene mit zwei Monstern
+  - Jedes freie Monster wird mindestens als Spur gezeigt oder erwähnt.
+  - Monster interagieren über ihre Fähigkeiten (blockieren einen Weg, reagieren aufeinander, greifen einander an), sind aber keine Verbündeten.
+  - Nicht jede Begegnung ist eine Verfolgung: Manchmal ist ein Monster nur im Hintergrund, und **der Zuschauer sieht es vor dem Helden**.
+- `[FB]` **Feste Weltkarte** (13 Orte, `world.LOCATIONS/PATHS`): Labor, Notausgang, Wald, Lichtung, Hütte, Waldstraße, Dorf, Tankstelle, Schule, Stadt, Krankenhaus, Tunnel, Forschungszentrum. Der Held reist nur entlang der Wege (R4). Besuchte Orte kommen verändert wieder (Zustand intakt/beschädigt/zerstört).
+- `[FB]` **Inventar** (R5): im Besitz / verbraucht / verloren, mit Ladungen. Alte Gegenstände werden wiederverwendet, Leeres bleibt leer, nichts kommt aus dem Nichts. Kurze Inventar-Leiste im Bild, wenn sich etwas ändert.
+- `[FB]` **Kanon = Überlebens-Ende** (R6). Das andere Ende ist ein „Was wäre wenn“ und ändert die Welt nicht. Ergebnis-Karte „NACHT N ÜBERLEBT · X MONSTER FREI“ statt „KAMMER 0X: ÜBERLEBT“ (das klang, als wäre das Monster erledigt).
+- `[FB]` **Episodenaufbau (7 Phasen):**
+  1. Hook direkt aus der letzten Kanon-Szene: gleicher Ort, Zustand und Gegenstände. Bekannte Monster als Spur oder Gefahr. Bild 1 trägt den Titel „KAMMERWELT · FOLGE N“, **kein neues Monster vor dem Titel**.
+  2. 03:17 im Labor: schneller Scroll, Stopp.
+  3. Ausbruch mit Fähigkeit im Bild.
+  4. Die Welt reagiert: Schäden, Spuren, Monster im Hintergrund.
+  5. Mehrere Monster.
+  6. Entscheidung A/B mit nachvollziehbaren Folgen.
+  7. Cliffhanger.
+  
+  Jede Folge braucht die 9 Punkte aus dem Auftrag: Hook, Bezug, neues Ereignis, neue Gefahr, bekanntes Monster, neue Entwicklung, Entscheidung, Abschluss, Cliffhanger. Den Aufbau nicht einfach wiederholen.
+- `[FB]` **Sprechertext:** wie eine echte Horrorgeschichte. Jeder Satz kündigt Gefahr an, bringt Information, treibt die Handlung, erklärt eine Entscheidung oder bereitet eine Überraschung vor. Floskeln verboten: „Du hast keine Chance.“, „Es kommt näher.“, „Du musst überleben.“. Planung mit 2,36 Wörtern/s (Viktor), ca. 240 Wörter für ~115 s.
+- `[FB]` **Vor jeder neuen Folge:**
+  1. `draw20.py` (Ziehung)
+  2. `episodes/m07_eNN.json` als Plan
+  3. `python3 world.py` + `python3 -m unittest test_world` + `python3 map.py`
+  4. erst dann Skript und Szenen
+
+  Nie eine Ausgangslage erfinden, die dem Weltzustand widerspricht.
+- `[FB]` **Ehrlich:** Ein Konzept heißt Konzept. Folge 3 hat (Stand 19.12.) noch keine Stimme, keine neuen Zeichnungen und keinen Render.
 
 ### `[FB]` KAMMERWELT – Film-Standard (ab 18.12.2026, hat Vorrang vor allen Ablauf-, HUD-, Untertitel- und Ton-Regeln darunter)
 Vorlage: `videos/15_kammerwelt_m07_e02/` (build.py, mix.py, KONZEPT-KAMMERWELT.md, DREHBUCH.md mit 11 Feldern pro Szene, PRODUKTION.md).
@@ -586,6 +619,35 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-19 – Auftrag „ULTIMATE HORROR UNIVERSE – DIE ENTWICKLUNG EINER FORTLAUFENDEN MONSTER-SURVIVAL-SERIE“. Kern:
+  - persistente Monsterwelt: Ausgebrochene bleiben, nur gezeigtes Fangen zählt
+  - zusammenhängende Welt mit verbundenen Orten
+  - Monster interagieren
+  - eigene Persönlichkeiten
+  - Story wächst pro Folge (9 Pflichtpunkte, 7 Phasen)
+  - 90–120 s
+  - natürliches Skript ohne Floskeln
+  - Inventar
+  - Kontinuitäts-Übersicht vor jeder Folge
+  - Bogen über 8 Folgen
+  - für die nächste Folge 12 Lieferpunkte
+
+  → Regel geändert: Abschnitt 1 (Länge 90–120 s), Abschnitt 2 (neuer Block „KAMMERWELT – FORTLAUFENDE MONSTERWELT“ mit Vorrang) und `serie-bibel.md` (Abschnitt fortlaufende Welt, Ablauf in 7 Phasen, Bogen F1–F8).
+
+  Gebaut:
+  - `videos/_serie/kammerwelt/world.py` (Weltzustand aus Folgen-Ereignissen, Regeln R1–R6)
+  - `episodes/m07_e01–e03.json`
+  - `test_world.py` (15 Tests)
+  - `WELTZUSTAND.md`
+  - Weltkarten nach F1/F2/F3
+  - `videos/16_kammerwelt_m07_e03/KONZEPT.md` mit allen 12 Lieferpunkten: Analyse, bleibt, besser, Storyplan, Skript ≈ 117,6 s, Szenen S1–S13, Stimmen, Animation, Kamera, Ton, Monsterpositionen, Kontinuität, Bogen F1–F8
+
+  Entscheidungen:
+  - Kanon = Überlebens-Ende.
+  - Die Hook zeigt bekannte Monster nur als Spur, damit das Feedback „kein Monster am Anfang“ weiter gilt.
+  - Das Signal in F5 kommt von einer festen Funkanlage, weil Gegenstände gezogen werden.
+
+  Ehrlich: Folge 3 ist geplant, nicht produziert.
 - 2026-12-19 – Feedback zum Video: „korrigiere Fehler in der Animation und die Fehler beim reden sowohl die Pausen und passe die Stimme genau an die Untertitel an.“ und „Zeige am Anfang nicht das Monster fange sofort mit der Szene "19 Monster Folge 2 an"“.
 
   → Regel geändert: Abschnitt 2, KAMMERWELT. Neu bzw. geändert sind diese Regeln:

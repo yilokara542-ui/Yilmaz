@@ -167,6 +167,57 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
 
 ---
 
+## `[FB]` KAMMERWELT – FORTLAUFENDE MONSTERWELT (ab 19.12.2026, Folge 3; hat Vorrang)
+
+Konzept: `videos/16_kammerwelt_m07_e03/KONZEPT.md` · Zustand: `videos/_serie/kammerwelt/WELTZUSTAND.md` (automatisch erzeugt) · Karten: `videos/_serie/kammerwelt/weltkarte_nach_fNN.png`.
+
+- **Grundsatz:** Jedes ausgebrochene Monster bleibt in der Welt, bis eine Folge sein Ende zeigt. Pro Folge bricht genau eins aus. Die Welt wird mit jeder Folge gefährlicher.
+- **Kanon:** Das Überlebens-Ende jeder Folge. Das andere Ende ist ein „Was wäre wenn“.
+- **Welt (13 Orte):**
+  - Labor – Notausgang – Wald – Lichtung – Hütte – Waldstraße – Dorf
+  - Dorf – Tankstelle – Stadt – Krankenhaus
+  - Dorf – Schule – Tunnel
+  - Tunnel – Labor / Krankenhaus / Forschungszentrum
+- **Stand nach Folge 2 (veröffentlicht):**
+  - Frei: WEEPING GIRL (Wald, beruhigt) und CRAWLER (unter der Hütte).
+  - Held in der Hütte, barfuß, ein Schuh.
+  - Im Inventar: Taschenlampe (1 Balken), Seherkugel (1 Vision, Riss).
+- **Folge 3 „DIE JAGD“ (geplant):**
+  - K-01 LAUGHING MAN + SCANNER (gezogen).
+  - Hook: zwischen Crawler und Weeping Girl.
+  - Der Clown kommt als Wachmann, den der Held kennt.
+  - Das letzte Licht zeigt den Clown-Schatten, der Crawler greift den Clown an.
+  - Cliffhanger: Der Clown trägt das Gesicht des Helden.
+- **Rollen:**
+
+  | Monster | Rolle |
+  |---|---|
+  | Weeping Girl | Verfolgerin (Umdrehen verboten) |
+  | Crawler | der Boden selbst, verändert die Welt (Risse, Einstürze) |
+  | Laughing Man | Verräter, trägt ab F3 das Gesicht des Helden |
+
+  Neue Monster bekommen eine eigene, andere Rolle.
+- **Bogen:**
+  1. DREH DICH NICHT UM
+  2. ER SPÜRT JEDEN SCHRITT
+  3. DIE JAGD
+  4. KEIN SICHERER ORT (Dorf, Hütte eingestürzt)
+  5. DAS SIGNAL (Tankstelle, Funkanlage: „Hier Schule. Wir sind noch fünf.“)
+  6. DIE FALSCHE TÜR (Schule, mehrere Monster)
+  7. DIE ÜBERLEBENDEN (eine Frau summt sein Wiegenlied)
+  8. DIE WAHRHEIT (Forschungszentrum: Das System öffnet jede Nacht eine Kammer, um Subjekt 005 zurückzuholen. Er ist 005.)
+- **Vergangenheits-Hinweise:**
+
+  | Folge | Hinweis |
+  |---|---|
+  | F1 | Wiegenlied |
+  | F3 | Er kennt den Wachmann |
+  | F4 | Vermisstenplakat |
+  | F5 | Foto mit Narbe |
+  | F6 | Bett 005 |
+  | F7 | „Daher die Narbe.“ |
+  | F8 | Chip |
+
 ## `[FB]` KAMMERWELT – Name, Look und Ablauf der Serie (ab 18.12.2026, Folge 2 v3; hat Vorrang vor dem Labor-Ablauf darunter)
 
 - **Serienname:** KAMMERWELT. Die 20 Kammern, die Datenbank 20/20, THE OUTCAST und die Ziehung bleiben (Identität).
@@ -180,7 +231,7 @@ die der Gegenstand versprochen hat. Ideen für die 24 Kombinationen (Folge 03 er
   | BLAU | Nacht / Sicherheit |
   | GRÜN | Erfolg |
 
-- **Ablauf jeder Folge (55–75 s):**
+- ~~**Ablauf jeder Folge (55–75 s):**~~ `[FB 19.12.]` abgelöst ab Folge 3 durch „FORTLAUFENDE MONSTERWELT“ (unten). Alter Ablauf (Folge 1–2):
   1. ~~Hook-Ereignis (0–2 s)~~ `[FB 19.12.]` kein Monster am Anfang: Bild 1 ist der Titel „KAMMERWELT · FOLGE N“
   2. Titel „19 MONSTER. EIN AUSBRUCH. KEINER IST SICHER.“ (Zahl = verbliebene Monster)
   3. lebendige Wand

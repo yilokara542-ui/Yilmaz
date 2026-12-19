@@ -1,0 +1,74 @@
+{
+ "episode": 1,
+ "title": "DREH DICH NICHT UM",
+ "status": "veröffentlicht",
+ "start": "labor",
+ "folder": "videos/13_kammern_m07_e01",
+ "kanon": "Ende SUCCESS (weitergehen und singen)",
+ "summary": "Kammer 7 öffnet sich. THE WEEPING GIRL ist frei. Mit einer Taschenlampe flieht er in den Wald, dreht sich nicht um und summt ein Wiegenlied, das er kennt, ohne zu wissen woher.",
+ "events": [
+  {
+   "op": "escape",
+   "monster": "weeping_girl",
+   "location": "labor",
+   "text": "bricht aus Kammer 7 aus, wird unsichtbar"
+  },
+  {
+   "op": "item_gain",
+   "item": "flashlight",
+   "text": "aus dem Notfallschrank, 3 Balken"
+  },
+  {
+   "op": "move",
+   "to": "notausgang"
+  },
+  {
+   "op": "move",
+   "to": "wald"
+  },
+  {
+   "op": "item_use",
+   "item": "flashlight",
+   "cost": 2,
+   "empty_is_spent": true,
+   "text": "leuchtet die Tränenspur aus, flackert, Akku fällt auf 1 Balken"
+  },
+  {
+   "op": "learn",
+   "monster": "weeping_girl",
+   "fact": "unsichtbar, nur die schwarze Tränenspur ist zu sehen"
+  },
+  {
+   "op": "learn",
+   "monster": "weeping_girl",
+   "fact": "wer sich nach ihrem Weinen umdreht, wird markiert"
+  },
+  {
+   "op": "learn",
+   "monster": "weeping_girl",
+   "fact": "ein Wiegenlied beruhigt sie (eingeritzt am Baum)"
+  },
+  {
+   "op": "clue",
+   "text": "Er kennt das Wiegenlied, weiß aber nicht, woher."
+  },
+  {
+   "op": "appear",
+   "monster": "weeping_girl",
+   "location": "wald",
+   "text": "beruhigt vom Wiegenlied, schwebt mit ihren Tropfen davon. Nicht gefangen."
+  },
+  {
+   "op": "event",
+   "text": "Im Geäst kratzt etwas, ein Schild: KAMMER 8 IST OFFEN (Warnung vor Folge 2)."
+  },
+  {
+   "op": "question",
+   "text": "Woher kennt er das Wiegenlied?"
+  },
+  {
+   "op": "question",
+   "text": "Wer öffnet die Kammern um 03:17?"
+  }
+ ]
+}

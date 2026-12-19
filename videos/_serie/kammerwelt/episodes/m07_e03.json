@@ -1,0 +1,143 @@
+{
+ "episode": 3,
+ "title": "DIE JAGD",
+ "status": "geplant",
+ "folder": "videos/16_kammerwelt_m07_e03",
+ "kanon": "Ende SUCCESS (stehen bleiben, letzter Lampenbalken)",
+ "summary": "Die Hütte ist umzingelt: unter den Dielen der Crawler, auf dem Dach die Tränen. Kammer 1 öffnet sich. THE LAUGHING MAN kommt als Wachmann, den der Held kennt. Der letzte Lampenbalken zeigt seinen Clownsschatten, und der Crawler greift den Clown statt des Helden an. Am Ende trägt der Clown das Gesicht des Helden.",
+ "events": [
+  {
+   "op": "appear",
+   "monster": "crawler",
+   "location": "huette",
+   "text": "klickt unter den Dielen der Hütte, wartet auf einen Schritt"
+  },
+  {
+   "op": "appear",
+   "monster": "weeping_girl",
+   "location": "huette",
+   "text": "auf dem Dach, schwarze Tränen tropfen durch die Ritzen"
+  },
+  {
+   "op": "scene",
+   "monsters": [
+    "crawler",
+    "weeping_girl"
+   ],
+   "location": "huette",
+   "text": "Hook: Er kann nicht gehen (Crawler) und sich nicht umdrehen (Weeping Girl)."
+  },
+  {
+   "op": "escape",
+   "monster": "laughing_man",
+   "location": "labor",
+   "text": "03:17, die Auswahl stoppt auf Kammer 1, er bricht aus"
+  },
+  {
+   "op": "item_gain",
+   "item": "scanner",
+   "text": "Laborregal in der Hütte (Außenstation)"
+  },
+  {
+   "op": "secret",
+   "text": "Die Hütte ist eine Außenstation des Labors."
+  },
+  {
+   "op": "appear",
+   "monster": "weeping_girl",
+   "location": "huette",
+   "text": "er summt das Wiegenlied, das Tropfen entfernt sich"
+  },
+  {
+   "op": "move",
+   "to": "waldstrasse"
+  },
+  {
+   "op": "location",
+   "location": "waldstrasse",
+   "state": "beschädigt",
+   "text": "Asphalt aufgewölbt (Crawler-Gang), Auto mit offener Tür, Warnschild umgeknickt"
+  },
+  {
+   "op": "appear",
+   "monster": "weeping_girl",
+   "location": "waldstrasse",
+   "text": "Tränenspur auf der Windschutzscheibe des Autos: Sie ist ihm gefolgt (nur der Zuschauer sieht sie)"
+  },
+  {
+   "op": "appear",
+   "monster": "laughing_man",
+   "location": "waldstrasse",
+   "text": "als Wachmann mit Taschenlampe, ruft ihn zum Auto. Der Zuschauer sieht die roten Schuhe zuerst"
+  },
+  {
+   "op": "clue",
+   "text": "Er kennt das Gesicht des Wachmanns. Aus dem Labor. Woher, weiß er nicht."
+  },
+  {
+   "op": "item_use",
+   "item": "scanner",
+   "cost": 0,
+   "target": "laughing_man",
+   "text": "Scan nach 2 von 3 Sekunden abgebrochen. Display: SCHATTEN ≠ KÖRPER"
+  },
+  {
+   "op": "item_use",
+   "item": "flashlight",
+   "cost": 1,
+   "text": "letzter Balken auf den Wachmann: sein Schatten ist ein Clown. Lampe leer"
+  },
+  {
+   "op": "learn",
+   "monster": "laughing_man",
+   "fact": "verwandelt sich in vertraute Menschen, die roten Schuhe bleiben"
+  },
+  {
+   "op": "learn",
+   "monster": "laughing_man",
+   "fact": "sein Schatten bleibt im Licht immer ein Clown"
+  },
+  {
+   "op": "scene",
+   "monsters": [
+    "laughing_man",
+    "crawler"
+   ],
+   "location": "waldstrasse",
+   "text": "Der Clown stampft los, der Crawler bricht unter IHM durch den Asphalt. Der Clown springt auf das Autodach. Beide bleiben frei."
+  },
+  {
+   "op": "appear",
+   "monster": "crawler",
+   "location": "waldstrasse",
+   "text": "wühlt unter dem Auto, jagt den Sprüngen des Clowns"
+  },
+  {
+   "op": "learn",
+   "monster": "crawler",
+   "fact": "greift auch andere Monster an, wenn sie laut auftreten"
+  },
+  {
+   "op": "move",
+   "to": "dorf"
+  },
+  {
+   "op": "appear",
+   "monster": "laughing_man",
+   "location": "waldstrasse",
+   "text": "auf dem Autodach, verwandelt sich in den Helden: rote Jacke, Narbe, rote Schuhe"
+  },
+  {
+   "op": "event",
+   "text": "Der Held erreicht den Dorfrand. Alle Fenster dunkel."
+  },
+  {
+   "op": "question",
+   "text": "Warum kennt er den Wachmann aus dem Labor?"
+  },
+  {
+   "op": "question",
+   "text": "Wer im Dorf wird ihn jetzt noch erkennen, wenn der Clown sein Gesicht trägt?"
+  }
+ ]
+}
