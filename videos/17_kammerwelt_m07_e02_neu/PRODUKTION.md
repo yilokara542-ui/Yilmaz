@@ -47,3 +47,32 @@ Zusätzliche Pausen gibt es nur als bewusste Stille vor einem Schreck. Sonst lau
 | FAILED (Was wäre wenn, rennen) | 90,85 s |
 
 Beide liegen in der neuen Vorgabe von 90–120 s.
+
+## Qualitätskontrolle am fertigen MP4
+
+| Prüfung | SUCCESS (Kanon) | FAILED (Was wäre wenn) |
+|---|---|---|
+| Länge, Format | 100,53 s · 1080×1920 · 30 fps | 90,87 s · 1080×1920 · 30 fps |
+| Lautheit | Mittel −15,9 dB, Spitze −1,3 dB | Mittel −16,1 dB, Spitze −1,2 dB |
+| Stille ≥ 0,5 s unter −45 dB | keine | keine |
+| `hyperframes check` | bestanden, 0 Fehler | bestanden, 0 Fehler |
+
+Angesehen wurden je 21–23 Bilder an allen Text-Momenten:
+- Titel in Bild 1
+- Inventar-Leiste LAMPE 1/3
+- Kammerwand, Stopp K-08
+- Boden-Wall, Laborkiste „FÜR 005“
+- Kugel, Vision, „UND DANN…“
+- Tropfen auf den Füßen
+- K-08 unter der Erde, Weeping Girl als Umriss
+- 50 M, Karten A/B, Countdown
+- Schuhe aus, Noten, Tür, Schuhwurf
+- Ergebniskarte „NACHT 2: ÜBERLEBT. · 2 MONSTER SIND JETZT FREI.“ bzw. „NICHT ÜBERLEBT“ mit WAS-WÄRE-WENN-Stempel
+- Cliffhanger, Abstimmung
+
+Alle Texte sind lesbar und von nichts verdeckt.
+
+**Offen / ehrlich:**
+- Die Monster-Ziehung (K-08 + Seherkugel) ist dieselbe wie in v4. Die Ziehung ist gespeichert und wurde nicht neu gezogen.
+- Die Zeichnungen sind 2D-Vektoren, kein 3D.
+- Die Stimme ist ein einziger Take.
