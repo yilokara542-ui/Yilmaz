@@ -1160,9 +1160,11 @@ def b_cliff():
     wall = KM.wall(p, lit=True, dark=0.0)
     txt = (f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
            f'<text id="{p}a" x="540" y="1380" font-size="62" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke" opacity="0">ABER IN <tspan fill="{RED}">KAMMER {NXK}</tspan></text>'
-           f'<text id="{p}b" x="540" y="1500" font-size="80" fill="{RED}" stroke="#000" stroke-width="10" paint-order="stroke" opacity="0">HAT SICH ETWAS BEWEGT.</text></g>')
-    inner = wall + f'<rect id="{p}rl" x="-600" y="-600" width="{W+1200}" height="{H+1200}" fill="{RED}" opacity="0" style="mix-blend-mode:screen"/>' + txt + VIGN
+           f'<text id="{p}b" x="540" y="1470" font-size="60" fill="{RED}" stroke="#000" stroke-width="9" paint-order="stroke" opacity="0">HAT SICH ETWAS BEWEGT.</text></g>')
+    inner = wall + f'<rect id="{p}rl" x="-600" y="-600" width="{W+1200}" height="{H+1200}" fill="{RED}" opacity="0" style="mix-blend-mode:screen"/>' + VIGN
     sid = scene(t0, t1, inner, cam=None, bg="#05060a")
+    # Text NICHT in der Kamera (die zoomt 1,7–2,5x auf Kammer 01 und schob ihn aus dem Bild): feste Ebene
+    overlay(t0, t1, svg(txt), z=5)
     wd = f"#{p}wd"
     at(t0, wd, svgOrigin="0 0", smoothOrigin=False)
     for i in range(20):
@@ -1177,7 +1179,7 @@ def b_cliff():
     BM.life(NX, f"{p}m{NXI}_", t0, t1, seed=93)
     tween(wt("aber", t0) - 0.05, f"#{p}a", 0.3, frm={"opacity": 0, "y": 20}, opacity=1, y=0)
     tm = wt("bewegt", t0)
-    pop(f"#{p}b", wt("hat", t0) - 0.05, "540 1460", 1.6)
+    pop(f"#{p}b", wt("hat", t0) - 0.05, "540 1450", 1.6)
     # Licht in Kammer 01 flackert an: kurz ist ER zu sehen, der Kopf ruckt schief – dann wieder dunkel
     flicker(f"#{p}dk{NXI}", tm - 0.1, [(0, 0.0), (0.08, 0.7), (0.16, 0.0), (0.9, 0.85), (1.0, 0.0), (1.12, 0.95)])
     at(tm - 0.1, f"#{p}lt{NXI}", opacity=1)

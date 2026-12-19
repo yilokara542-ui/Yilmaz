@@ -129,7 +129,7 @@ Vorlage: `videos/15_kammerwelt_m07_e02/` (build.py, mix.py, KONZEPT-KAMMERWELT.m
   - Jeder gesprochene Satz steht als Untertitel oder als großer Bildtext da, mit denselben Wörtern in derselben Reihenfolge (z. B. „ABER IN KAMMER 01 / HAT SICH ETWAS BEWEGT.“).
   - Untertitel sind nur gesperrt, solange genau dieser Satz groß im Bild steht.
   - Beim Aufploppen eines Worts darf der Wortabstand nicht verschwinden: Skalierung höchstens 1,08 und `.cap b{margin:0 .04em}`.
-- `[FB]` **Animation nicht unter den Untertiteln (19.12.):** Wichtige Bildaktion (Füße, Schuhe, Zapfen, Bodenringe, Ausbruch) liegt über y ≈ 1440. Karten oben dürfen kein Gesicht verdecken. Bei der Schuh-Einstellung nur Beine und Schuhe zeigen.
+- `[FB]` **Animation nicht unter den Untertiteln (19.12.):** Wichtige Bildaktion (Füße, Schuhe, Zapfen, Bodenringe, Ausbruch) liegt über y ≈ 1440. Karten oben dürfen kein Gesicht verdecken. Bei der Schuh-Einstellung nur Beine und Schuhe zeigen. **Großer Bildtext nie in eine zoomende Kamera-Gruppe legen** (Szene mit `cam`/Kamerafahrt), sondern in `overlay()`: Beim Cliffhanger schob der Zoom 1,7–2,5× den Text komplett aus dem Bild. Am fertigen MP4 jede Text-Einblendung einmal ansehen.
 - `[FB]` **SVG-Kamera:** Für Zoom auf eine Kammer der Wand die Szenen-Div (`#{sid}c`) mit Pixel-`transformOrigin` bewegen, nicht die SVG-Gruppe mit `svgOrigin` (das war versetzt). `.cam svg{overflow:visible}`, damit beim Zoom kein schwarzer Rand entsteht. Vollflächige Overlays größer als das Bild anlegen.
 
 ### `[FB]` 20 KAMMERN – Datenbank 20/20 (ab 18.12.2026, hat Vorrang vor allen Monster-, Item- und Auswahl-Regeln darunter)
@@ -603,6 +603,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
   - Zapfen, Füße, Schuhe und Ringe lagen hinter den Untertiteln.
   - A/B-Karten verdeckten das Gesicht.
   - Beim Aufploppen verschwand der Wortabstand („THECRAWLER“).
+  - Bei der Kontrolle des fertigen MP4 gefunden: Der Cliffhanger-Text lag in der zoomenden Kamera und war nie zu sehen. Er liegt jetzt auf einer festen Ebene, die zweite Zeile ist 60 px groß. Danach wurde neu gerendert.
 
   Folge 2 neu getaktet: SUCCESS 64,3 s, FAILED 55,5 s. Ohne neue Sprachgenerierung.
 - 2026-12-18 – Feedback zum Video: „Analysiere den prompt und höre auf jedes einzelne Wort und setzte es genau so um.“ mit dem MASTER-PRODUCTION-PROMPT „KAMMERWELT – KOMPLETTE VIDEOOPTIMIERUNG“ (17 Teile) und danach dem Referenzvideo („Das ist das Referenz Video“).
