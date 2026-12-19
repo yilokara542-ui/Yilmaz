@@ -36,13 +36,15 @@ class Canon(unittest.TestCase):
     def test_inventory_after_e2(self):
         inv = W.build("m07", 2)["hero"]["inventory"]
         self.assertEqual(inv["flashlight"]["charges"], 1)
-        self.assertEqual(inv["seer_orb"]["charges"], 1)
+        # [FB 19.12.] letzte Ladung am Ende von Folge 2 (Vision: Kammer 1 bricht auf) -> Kugel leer
+        self.assertEqual(inv["seer_orb"]["charges"], 0)
+        self.assertEqual(inv["seer_orb"]["status"], "verbraucht")
         self.assertEqual(W.build("m07", 2)["hero"]["location"], "huette")
 
     def test_inventory_after_e3(self):
         h = W.build("m07", 3)["hero"]
         self.assertEqual(h["inventory"]["flashlight"]["status"], "verbraucht")
-        self.assertEqual(h["inventory"]["seer_orb"]["charges"], 1)  # aufgespart
+        self.assertEqual(h["inventory"]["seer_orb"]["status"], "verbraucht")  # seit Folge 2 leer
         self.assertIn("laughing_man", h["scanned"])
         self.assertIn("barfuß", h["condition"])
 

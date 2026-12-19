@@ -186,10 +186,11 @@ Konzept: `videos/16_kammerwelt_m07_e03/KONZEPT.md` · Zustand: `videos/_serie/ka
   - Zwei Monster: Der Crawler jagt die Tropfen des Weeping Girl, und die Tropfen folgen dem Helden.
   - Kanon: Schuhe aus, ihr Lied summen; die Tropfen ziehen weg, der Crawler folgt ihnen; Schuhwurf an der Hütte.
   - Neue Frage: Wer oder was ist 005?
-- **Stand nach Folge 2 (neu produziert, Endzustand wie bisher):**
+  - `[FB 19.12.]` **Cliffhanger = letzte Ladung der Seherkugel:** In der Hütte glüht die Kugel ein letztes Mal. Die Vision zeigt das Labor: Das Glas von Kammer 01 (THE LAUGHING MAN) bricht. Danach springt die Kugel und wird schwarz. Kanon nach Folge 2: Kugel **verbraucht**. Folge 3 beginnt also ohne Kugel, und der Held weiß schon, was ausgebrochen ist.
+- **Stand nach Folge 2 (neu produziert):**
   - Frei: WEEPING GIRL (Wald, beruhigt) und CRAWLER (unter der Hütte).
   - Held in der Hütte, barfuß, ein Schuh.
-  - Im Inventar: Taschenlampe (1 Balken), Seherkugel (1 Vision, Riss).
+  - Im Inventar: Taschenlampe (1 Balken), Seherkugel **verbraucht** (schwarz, gesprungen; letzte Vision = Kammer 01 bricht auf).
 - **Folge 3 „DIE JAGD“ (geplant):**
   - K-01 LAUGHING MAN + SCANNER (gezogen).
   - Hook: zwischen Crawler und Weeping Girl.

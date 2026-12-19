@@ -58,8 +58,9 @@ Weltzustand vor und nach dieser Folge: `videos/_serie/kammerwelt/WELTZUSTAND.md`
 ## 4. Storyplan Folge 3 „DIE JAGD“
 
 **Ausgangslage (Kanon nach Folge 2):**
+- `[FB 19.12.]` Folge 2 endet mit der letzten Ladung der Seherkugel: Die Vision zeigt im Labor, wie das Glas von Kammer 1 bricht. Folge 3 knüpft daran an: Er weiß, was ausgebrochen ist, bevor es ihn findet. Der Ausbruch selbst (03:17, Ziehung) passiert in Folge 3.
 - Der Held ist in der Hütte, barfuß, mit einem Schuh in der Hand.
-- Im Inventar: TASCHENLAMPE (1 Balken, aus Folge 1) und SEHERKUGEL (1 Vision übrig, Riss im Glas).
+- Im Inventar: TASCHENLAMPE (1 Balken, aus Folge 1) und SEHERKUGEL **verbraucht** (die letzte Ladung zeigte am Ende von Folge 2, wie das Glas von Kammer 1 bricht; seitdem schwarz und gesprungen, er trägt sie noch).
 - Frei: THE WEEPING GIRL (zuletzt im Wald, vom Wiegenlied beruhigt) und THE CRAWLER (unter dem Boden rund um die Hütte).
 
 | Pflichtpunkt | Umsetzung |
@@ -152,7 +153,7 @@ Für jede Szene: Bild und Animation, Kamera, Held, Monster mit Position und Inte
 - **Übergang:** Schnitt zurück in die Hütte.
 
 ### S5 Inventar und Scanner (33,6–40,0)
-- **Bild/Animation:** In der Hütte schwenkt der Blick auf ein Laborregal (Laborlogo, Kabel). Darauf liegt der SCANNER mit grünem Display. Kleine **Inventar-Leiste** am oberen Rand für 3 s: LAMPE ▮ (1 Balken), KUGEL ◐ (Riss), SCHUH ×1, SCANNER (neu, ploppt grün auf). Dazu oben „3 MONSTER FREI“.
+- **Bild/Animation:** In der Hütte schwenkt der Blick auf ein Laborregal (Laborlogo, Kabel). Darauf liegt der SCANNER mit grünem Display. Kleine **Inventar-Leiste** am oberen Rand für 3 s: LAMPE ▮ (1 Balken), KUGEL ☐ (leer, schwarz), SCHUH ×1, SCANNER (neu, ploppt grün auf). Dazu oben „3 MONSTER FREI“.
 - **Kamera:** POV-Schwenk zum Regal, die Hand (roter Ärmel) greift zu.
 - **Ton:** Scanner piept beim Einschalten.
 - **Übergang:** Hand nimmt den Scanner, Schnitt auf die Tür.
@@ -293,7 +294,7 @@ Für jede Szene: Bild und Animation, Kamera, Held, Monster mit Position und Inte
 |---|---|
 | Frei (3) | WEEPING GIRL (Hütte/Straße, beruhigt, folgt ihm), CRAWLER (unter der Waldstraße), LAUGHING MAN (Autodach, trägt das Gesicht des Helden) |
 | Held | am Dorfrand, barfuß, ein Schuh |
-| Inventar | SEHERKUGEL (1 Vision, Riss) · SCANNER (K-01 gescannt, unvollständig) · TASCHENLAMPE **verbraucht** (er trägt sie noch, sie ist leer) |
+| Inventar | SEHERKUGEL **verbraucht** (seit Folge 2) · SCANNER (K-01 gescannt, unvollständig) · TASCHENLAMPE **verbraucht** (er trägt sie noch, sie ist leer) |
 | Orte | Waldstraße **beschädigt**. Hütte intakt, aber nicht mehr sicher (Crawler). |
 | Offene Fragen | Woher kennt er das Wiegenlied? Wer öffnet die Kammern um 03:17? Warum kennt er den Wachmann? Wem kann er trauen, wenn der Clown sein Gesicht trägt? |
 
@@ -312,7 +313,7 @@ Für jede Szene: Bild und Animation, Kamera, Held, Monster mit Position und Inte
 | 3 | DIE JAGD (The Hunt) | Hütte → Waldstraße → Dorfrand | K-01 Laughing Man (gezogen) | Crawler + Weeping Girl in der Hook, Crawler gegen Clown | Zwischen drei Gefahren, Monster gegen Monster | kennt den Wachmann |
 | 4 | KEIN SICHERER ORT (No Safe Place) | Dorf → Rückblick Hütte | Ziehung | Der Clown mit **seinem** Gesicht ist schon im Dorf. Die Hütte, sein „sicherer Ort“, ist eingestürzt (Crawler). | Selbst sein eigenes Gesicht ist nicht mehr sicher. Das Dorf war evakuiert, warum um 03:17? | Vermisstenplakat: rote Jacke, kein Gesicht |
 | 5 | DAS SIGNAL (The Signal) | Dorf → Tankstelle | Ziehung | Weeping Girl folgt ihm seit F3: Er muss summen, während er funkt. Der Crawler unterbricht die Kabel unter der Straße. | Funkspruch über die Werkstatt-Funkanlage (fester Ort, kein Inventar): „Hier Schule. Wir sind noch fünf. Kommt nicht nach 03:17.“ | Foto an der Kasse: ein Junge mit derselben Narbe |
-| 6 | DIE FALSCHE TÜR (The Wrong Door) | Tankstelle → Dorf → Schule | Ziehung | In der Turnhalle sind **mehrere** bekannte Monster gleichzeitig. Ein „Überlebender“ an der Tür hat rote Schuhe. | Die falsche Tür führt mitten in sie hinein. Die Seherkugel (letzte Vision) zeigt zwei Türen. | Bettenliste der Evakuierung: Bett 005 ist leer |
+| 6 | DIE FALSCHE TÜR (The Wrong Door) | Tankstelle → Dorf → Schule | Ziehung | In der Turnhalle sind **mehrere** bekannte Monster gleichzeitig. Ein „Überlebender“ an der Tür hat rote Schuhe. | Die falsche Tür führt mitten in sie hinein. Ohne Kugel gibt es keine Vorschau mehr: Der Scanner zeigt nur, welche Tür warm ist. | Bettenliste der Evakuierung: Bett 005 ist leer |
 | 7 | DIE ÜBERLEBENDEN (The Survivors) | Schule → Tunnel | Ziehung | Die Überlebenden haben gelernt, mit den Monstern zu leben (Regeln an der Wand). Der Clown hat sich unter sie gemischt. | Er ist nicht allein. Eine Frau summt sein Wiegenlied. | „Daher die Narbe.“ (sie kennt ihn) |
 | 8 | DIE WAHRHEIT (The Truth) | Tunnel → Forschungszentrum | Ziehung | Alle Freien treffen sich im Tunnel. Jedes reagiert auf seine Art (Licht aus, Schritte, Tränen, Gesichter). | Das System öffnet um 03:17 jede Nacht eine Kammer. Das Ziel ist **Subjekt 005**, ihn zurückzuholen. Er ist 005. | Die Narbe ist dort, wo ein Chip saß |
 

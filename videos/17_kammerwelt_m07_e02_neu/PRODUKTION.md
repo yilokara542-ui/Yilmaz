@@ -9,9 +9,9 @@ Die alte Fassung v4 bleibt unverändert in `videos/15_kammerwelt_m07_e02/`.
 | Punkt | Stand |
 |---|---|
 | Ziehung | unverändert: K-08 THE CRAWLER + SEHERKUGEL (`draws20.json`, m07 Folge 2). `build.py` bricht ab, wenn `episode.json` nicht passt. |
-| Endzustand | unverändert, damit Folge 3 passt: in der Hütte, barfuß, ein Schuh, Lampe 1 Balken, Kugel 1 Blick |
+| Endzustand | in der Hütte, barfuß, ein Schuh, Lampe 1 Balken. `[FB 19.12.]` Seherkugel **verbraucht**: Die letzte Ladung zeigt am Ende das Labor, wo das Glas von Kammer 1 bricht. |
 | Geschichte | neu (Wald-Hook nach F1, zwei Monster, Kiste „FÜR 005“, Kanon mit Wiegenlied) |
-| Stimme | neu: ein Viktor-Take (eleven_v4, Stimme UWIS1FSyElVr3TaO2JYD, 1 Generierung), 101,96 s, Datei `assets/vo_kw2n.mp3`, Wortzeiten `assets/words_kw2n.json` (Scribe) |
+| Stimme | neu: ein Viktor-Take für die Geschichte, dazu `[FB 19.12.]` eine kurze zweite Aufnahme für den Cliffhanger (`assets/vo_kw2n_kugel.mp3`, 8,44 s, eleven_v4, gleiche Stimme, 1 Generierung, Wortzeiten aus dem Alignment in `assets/words_kw2n_kugel.json`). Hauptaufnahme: (eleven_v4, Stimme UWIS1FSyElVr3TaO2JYD, 1 Generierung), 101,96 s, Datei `assets/vo_kw2n.mp3`, Wortzeiten `assets/words_kw2n.json` (Scribe) |
 | Bilder | neue Szenen: Wald-Hook mit fallenden Tränen, Labor 03:17, Erdwulst unter dem Helden, Lichtung mit drei Laborkisten, Inventar-Leiste, Tropfen-Detail, Kopfdrehung unter der Erde, Totale mit ihrem Flimmer-Umriss, Summen mit Noten, Ergebniskarte, Was-wäre-wenn-Stempel |
 | Übernommen und neu getaktet | Kammerwand-Auswahl, Ausbruch aus Kammer 8, Kugel-Vision in 8 Stufen, Monster-POV, Zapfen-Beweis, Entscheidung mit Countdown, Tür/Schuhwurf, Rennen, Cliffhanger K-01, Abstimmung |
 
@@ -21,6 +21,8 @@ Die alte Fassung v4 bleibt unverändert in `videos/15_kammerwelt_m07_e02/`.
 - eine Zwei-Monster-Szene (Crawler + Weeping Girl),
 - der Hinweis „FÜR 005“,
 - die neue Frage „Wer oder was ist 005?“.
+
+`[FB 19.12.]` Dazu kommt ein weiteres `item_use` der Seherkugel: die letzte Ladung, danach ist sie `verbraucht`. Das Ereignis „Kammer 1 bewegt sich“ heißt jetzt: Vision, das Glas von Kammer 1 bricht. Der Ausbruch selbst zählt für Folge 3 (R2). Zwei Kanon-Tests in `test_world.py` wurden angepasst (Kugel nach Folge 2 leer statt 1 Ladung).
 
 `python3 world.py` meldet: alle Regeln R1–R6 erfüllt. 15 Tests sind OK. Die Karten wurden mit `map.py` neu erzeugt.
 
@@ -35,7 +37,10 @@ Die alte Fassung v4 bleibt unverändert in `videos/15_kammerwelt_m07_e02/`.
 | B 69,95–80,44 / 80,44–84,21 | Schuhe aus … „Vor der Tür: wieder das Klicken.“ / Schuhwurf … drin | 0,6 s Stille vor dem Hochschnellen |
 | B 84,21–88,03 | Nacht zwei: überlebt … | Cliffhanger |
 | A 88,03–92,25 / 92,25–96,22 | Du rennst … / Nacht zwei: nicht überlebt … | 0,7 s Blackout nach dem Biss |
-| 96,22–98,67 / 98,67–101,95 | Cliffhanger / Abstimmung | Ende |
+| Kugel-Take 0,00–8,30 | „Die Kugel glüht ein letztes Mal … Dann ist sie leer.“ (Pausen 2,07–2,75 · 3,79–4,42 · 5,20–5,73 · 6,68–7,25) | 0,45 s Stille vor „Das Glas bricht.“ |
+| 98,67–101,95 | Abstimmung | Ende |
+
+Das alte Stück 96,22–98,67 („Aber in Kammer eins hat sich etwas bewegt.“) wird nicht mehr verwendet.
 
 Zusätzliche Pausen gibt es nur als bewusste Stille vor einem Schreck. Sonst laufen die natürlichen Sprechpausen weiter.
 
@@ -43,8 +48,8 @@ Zusätzliche Pausen gibt es nur als bewusste Stille vor einem Schreck. Sonst lau
 
 | Ende | Länge |
 |---|---|
-| SUCCESS (Kanon, leise) | 100,51 s |
-| FAILED (Was wäre wenn, rennen) | 90,85 s |
+| SUCCESS (Kanon, leise) | 106,69 s (vorher 100,51 s) |
+| FAILED (Was wäre wenn, rennen) | 97,03 s (vorher 90,85 s) |
 
 Beide liegen in der neuen Vorgabe von 90–120 s.
 
@@ -82,3 +87,27 @@ Kleinigkeit: „ZIEHT ER HINTERHER.“ steht beim Schnitt auf die Tür noch ca. 
 - Die Monster-Ziehung (K-08 + Seherkugel) ist dieselbe wie in v4. Die Ziehung ist gespeichert und wurde nicht neu gezogen.
 - Die Zeichnungen sind 2D-Vektoren, kein 3D.
 - Die Stimme ist ein einziger Take.
+
+
+## Qualitätskontrolle nach dem Feedback „letzte Kugel-Ladung“ (19.12.)
+
+| Prüfung | SUCCESS (Kanon) | FAILED (Was wäre wenn) |
+|---|---|---|
+| Länge, Format | 106,70 s · 1080×1920 · 30 fps | 97,03 s · 1080×1920 · 30 fps |
+| Lautheit (EBU R128) | −13,2 LUFS, Spitze −1,3 dB | −13,5 LUFS, Spitze −1,2 dB |
+| Stille ≥ 0,5 s unter −45 dB | keine | keine |
+| Decodierung | 0 Fehler, Bild und Ton gleich lang | 0 Fehler, Bild und Ton gleich lang |
+| `hyperframes check` | bestanden, 0 Fehler | bestanden, 0 Fehler |
+
+Angesehen am fertigen MP4, Cliffhanger alle 0,6–1 s:
+- Glühen mit Inventar KUGEL 1/2
+- Vision Labor, „THE LAUGHING MAN“, Risse
+- „AUSGEBROCHEN“, Kugel gesprungen und schwarz, Inventar KUGEL 0/2
+- Abstimmung
+
+Die Untertitel decken sich mit der neuen Zeile.
+
+Beim Bauen gefunden und behoben:
+- Ein Untertitel hatte eine negative Dauer, weil die Untertitel bisher an der Ergebniskarte endeten.
+- Der FAILED-Blackout hing an „der letzten Stille“; durch die neue Stille im Cliffhanger war das die falsche. Jetzt gibt es die eigene Variable `BLK0`.
+- Der Kopf des Laughing Man ragte beim Ausbruch bis an den Titel; die Bewegung ist jetzt kleiner.

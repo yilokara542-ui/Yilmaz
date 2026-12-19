@@ -79,11 +79,14 @@ NXK = NXM["kammer"].split("-")[1]          # "01"
 # (10-ms-Fenster, < -42 dB, >= 60 ms; Liste in PRODUKTION.md). Wortanfänge der Transkription sind genau, Wortenden ~0,3 s zu spät.
 RAW = json.load(open(HERE / "assets" / "words_kw2n.json"))["words"]
 VOF = "vo_kw2n.mp3"
+# [FB 19.12.] Cliffhanger = letzte Ladung der Seherkugel: eigene kurze Zeile (Viktor, eleven_v4, 1 Take), Wortzeiten aus dem Alignment
+VOK = "vo_kw2n_kugel.mp3"
+RAWS = {VOF: RAW, VOK: json.load(open(HERE / "assets" / "words_kw2n_kugel.json"))["words"]}
 
 
-def _ws(text, after=0.0):
+def _ws(text, after=0.0, f=VOF):
     """Startzeit eines Worts im TAKE"""
-    for w in RAW:
+    for w in RAWS[f]:
         if w["start"] >= after - 1e-6 and w["text"].lower().strip('".,?!:…„“[]').rstrip(".") == text:
             return w["start"]
     raise KeyError(text)
@@ -92,10 +95,10 @@ def _ws(text, after=0.0):
 VO, SIL = [], []
 
 
-def place(a, b, word, film):
+def place(a, b, word, film, f=VOF):
     """Take-Stück a..b so legen, dass `word` (erstes Wort im Stück) bei `film` beginnt; gibt den Versatz zurück"""
-    off = round(film - _ws(word, a), 3)
-    VO.append((a, b, round(a + off, 3)))
+    off = round(film - _ws(word, a, f), 3)
+    VO.append((a, b, round(a + off, 3), f))
     return off
 
 
@@ -116,6 +119,7 @@ SIL.append((round(_ST + 0.05, 2), round(_ST + 0.85, 2)))          # erstarren: S
 o = place(45.52, 69.95, "ein", SIL[-1][1] + 0.10)
 DEC_END = round(69.69 + o + 0.25, 2)
 D1 = round(DEC_END + 2.35, 2)                   # nach 3-2-1 (0,75 s je Zahl)
+BLK0 = None
 if PATH == "quiet":
     o = place(69.95, 80.44, "du", D1 + 0.05)     # Schuhe aus … summen … Tropfen ziehen weg … „Vor der Tür: wieder das Klicken.“
     _KL = 80.28 + o
@@ -130,25 +134,31 @@ else:
     _KU = 92.05 + o
     END0 = round(_KU + 1.0, 2)
     SIL.append((round(END0 - 0.75, 2), round(END0 - 0.05, 2)))   # Blackout nach dem Biss
+    BLK0 = SIL[-1][0]                                   # Beginn des Blackouts (FAILED)
     o = place(92.25, 96.22, "nacht", END0 + 0.15)   # Nacht zwei: nicht überlebt. Jeder Schritt war ein Signal.
     CLF = round(96.07 + o + 0.9, 2)
-o = place(96.22, 98.67, "aber", CLF + 0.12)      # Aber in Kammer eins hat sich etwas bewegt.
-CTA0 = round(98.48 + o + 0.3, 2)
+# Cliffhanger: „Die Kugel glüht ein letztes Mal. Sie zeigt das Labor. Kammer eins. Das Glas bricht. Dann ist sie leer.“
+# (zweiter Take; gemessene Pausen: 2,07–2,75 · 3,79–4,42 · 5,20–5,73 · 6,68–7,25 · Ende 8,22)
+o = place(0.0, 8.30, "die", CLF + 0.15, VOK)
+SIL.append((round(5.24 + o, 2), round(5.68 + o, 2)))           # Stille zwischen „Kammer eins.“ und „Das Glas bricht.“
+CTA0 = round(8.22 + o + 0.45, 2)
 o = place(98.67, 101.95, "rennen", CTA0 + 0.15)  # [flüsternd] Rennen oder leise? Schreib A oder B.
 TOTAL = round(101.95 + o + 0.9, 2)
 
 
 def _words(vo):
-    out, tag = [], False
-    for w in RAW:
-        if w["text"].startswith("["):
-            tag = True
-        if tag:
-            tag = not w["text"].endswith("]")
-            continue
-        for a, b, f in vo:
-            if a <= w["start"] < b:
-                out.append(dict(w, fs=round(f + w["start"] - a, 3), fe=round(f + min(w["end"], b) - a, 3), fx=""))
+    out = []
+    for src, raw in RAWS.items():
+        tag = False
+        for w in raw:
+            if w["text"].startswith("["):
+                tag = True
+            if tag:
+                tag = not w["text"].endswith("]")
+                continue
+            for a, b, f, ff in vo:
+                if ff == src and a <= w["start"] < b:
+                    out.append(dict(w, fs=round(f + w["start"] - a, 3), fe=round(f + min(w["end"], b) - a, 3), fx=""))
     return sorted(out, key=lambda w: w["fs"])
 
 
@@ -1302,7 +1312,7 @@ def b_run():
     tween(tb + 0.25, cam2, 0.5, ease="power3.in", scale=1.9, transformOrigin="50% 30%", late=True)
     flash(tb + 0.05, "#ffb070", 0.5, 0.2)
     shake(cam2, tb, 30, 9)
-    blackout(SIL[-1][0], t1, fade_in=0.05)
+    blackout(BLK0, t1, fade_in=0.05)
     tick(tb, "thud")
     tick(tb + 0.05, "skitter")
     tick(tb + 0.3, "boom")
@@ -1377,41 +1387,134 @@ def b_ending():
 
 # ================================================================= 11  CLIFFHANGER: „Aber in Kammer eins hat sich etwas bewegt.“ (+ kurzer Blick auf das nächste Monster)
 def b_cliff():
+    """[FB 19.12.] Cliffhanger = LETZTE Ladung der Seherkugel. Die Vision zeigt das Labor: Kammer 01 bricht auf.
+    Kanon (quiet): in der Hütte, in seinen Händen. Was-wäre-wenn (run): die Kugel liegt im Laub und glüht von selbst."""
     t0, t1 = CLF, CTA0
     beat("cliff", t0, t1)
-    p = "CW"
-    wall = KM.wall(p, lit=True, dark=0.0)
-    txt = (f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
-           f'<text id="{p}a" x="540" y="1380" font-size="62" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke" opacity="0">ABER IN <tspan fill="{RED}">KAMMER {NXK}</tspan></text>'
-           f'<text id="{p}b" x="540" y="1470" font-size="60" fill="{RED}" stroke="#000" stroke-width="9" paint-order="stroke" opacity="0">HAT SICH ETWAS BEWEGT.</text></g>')
-    inner = wall + f'<rect id="{p}rl" x="-600" y="-600" width="{W+1200}" height="{H+1200}" fill="{RED}" opacity="0" style="mix-blend-mode:screen"/>' + VIGN
-    sid = scene(t0, t1, inner, cam=None, bg="#05060a")
-    # Text NICHT in der Kamera (die zoomt 1,7–2,5x auf Kammer 01 und schob ihn aus dem Bild): feste Ebene
-    overlay(t0, t1, svg(txt), z=5)
-    wd = f"#{p}wd"
-    at(t0, wd, svgOrigin="0 0", smoothOrigin=False)
-    for i in range(20):
-        at(t0, f"#{p}dk{i}", opacity=0.93)
-        at(t0, f"#{p}lt{i}", opacity=0.3)
-    at(t0, f"#{p}mw{TE}", opacity=0)
-    cx_, cy_ = KM.cell_xy(NXI)
-    cx_, cy_ = cx_ + KM.CW / 2, cy_ + KM.CH / 2
-    # Kamera = Szenen-Div (CSS-Ursprung in Pixeln): Kammer-Mitte landet bei (540, 720)
-    tween(t0, f"#{sid}c", t1 - t0, ease="sine.inOut", frm={"x": 540 - cx_, "y": 720 - cy_, "scale": 1.7, "transformOrigin": f"{cx_:.0f}px {cy_:.0f}px"},
-          x=540 - cx_, y=640 - cy_, scale=2.5)
-    BM.life(NX, f"{p}m{NXI}_", t0, t1, seed=93)
-    tween(wt("aber", t0) - 0.05, f"#{p}a", 0.3, frm={"opacity": 0, "y": 20}, opacity=1, y=0)
-    tm = wt("bewegt", t0)
-    pop(f"#{p}b", wt("hat", t0) - 0.05, "540 1450", 1.6)
-    # Licht in Kammer 01 flackert an: kurz ist ER zu sehen, der Kopf ruckt schief – dann wieder dunkel
-    flicker(f"#{p}dk{NXI}", tm - 0.1, [(0, 0.0), (0.08, 0.7), (0.16, 0.0), (0.9, 0.85), (1.0, 0.0), (1.12, 0.95)])
-    at(tm - 0.1, f"#{p}lt{NXI}", opacity=1)
-    at(tm + 0.25, f"#{p}m{NXI}_hd", rotation=-28, svgOrigin=BM._o(NX, "hd"))
-    at(tm - 0.1, f"#{p}mk{NXI}", opacity=1, attr={"stroke": RED})
-    loop(tm - 0.1, t1, f"#{p}rl", 0.35, {"opacity": 0}, {"opacity": 0.25})
-    tick(tm - 0.1, "click")
-    tick(tm + 0.25, "boom")
-    sfx("sfx_sting1.mp3", tm - 0.1, -3)
+    p = uid("KV")
+    S = 2.9
+    succ = PATH == "quiet"
+    ox, oy = 540, 960 - 30 * S
+    # --- Vision: Kammer 01 im Labor (ORANGE = Labor), groß in der Kugel
+    u = 700 / KM.CH
+    cw, ch = KM.CW * u, KM.CH * u
+    cx0, cy0 = ox - cw / 2, oy - ch / 2 + 40
+    gy_ = cy0 + 30 * u + (ch - 82 * u) * 0.45
+    base = cy0 + ch - 60 * u
+    sh_, _ = K.shards(p, ox, gy_, n=22, seed=11)
+    ck = "".join(f'<path id="{p}ck{k}" d="M{ox + dx},{gy_ + dy} {d}" stroke="#eaf4ff" stroke-width="5" fill="none" stroke-dasharray="600" stroke-dashoffset="600"/>'
+                 for k, (dx, dy, d) in enumerate(((-20, -10, "l-60,-40 l-30,-70 m90,110 l70,-30"), (10, 20, "l50,60 l20,80 m-70,-140 l-80,50"),
+                                                  (0, 0, "l-90,30 l-40,90 m130,-120 l90,-60 l40,-60"))))
+    vis = (f'<rect x="{ox - 420}" y="{oy - 420}" width="840" height="840" fill="#140c08"/>'
+           + "".join(f'<rect x="{x}" y="{oy - 420}" width="22" height="840" fill="#1c1410"/>' for x in range(ox - 400, ox + 420, 120))
+           + f'<circle cx="{ox}" cy="{oy}" r="420" fill="url(#orangeg)" opacity=".4"/>'
+           + KM.defs(p) + KM.chamber(p, NXI, cx0, cy0, cw, ch, lit=True, glass=True) + ck + sh_
+           + f'<g id="{p}ox" opacity="0">{B.fitted(NX, p + "x_", ox, base, 520, 640)[0]}</g>'
+           + f'<rect id="{p}rl" x="{ox - 420}" y="{oy - 420}" width="840" height="840" fill="{RED}" opacity="0" style="mix-blend-mode:screen"/>'
+           + f'<rect x="{ox - 420}" y="{oy - 420}" width="840" height="840" fill="{ORB}" opacity=".18" style="mix-blend-mode:screen"/>')
+    blur = f'<filter id="{p}bl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="{p}bs" stdDeviation="18"/></filter>'
+    orb, (ox, oy, r) = big_orb(p, 540, 960, S, f'<g filter="url(#{p}bl)">{vis}</g>')
+    dead = f'<circle id="{p}dd" cx="{ox:.0f}" cy="{oy:.0f}" r="{r - 6:.0f}" fill="#05050a" opacity="0"/>'
+    if succ:   # Hütte innen: warmes Licht, Bretterwand, Fenster in die Nacht
+        bg = (f'<rect width="{W}" height="{H}" fill="#24160c"/>'
+              + "".join(f'<rect x="{x}" y="0" width="118" height="{H}" fill="{"#2c1b0f" if (x // 120) % 2 else "#281809"}" stroke="#140b05" stroke-width="6"/>' for x in range(0, W, 120))
+              + f'<rect x="700" y="230" width="260" height="300" fill="#0c1430" stroke="#140b05" stroke-width="18"/><path d="M830,230 V530 M700,380 H960" stroke="#140b05" stroke-width="12"/>'
+              + f'<circle cx="300" cy="700" r="700" fill="url(#warmg)" opacity=".35"/>')
+        hands = K.hand_from_bottom(860, 1340, 1.7, -22, hid=p + "hl") + K.hand_from_bottom(230, 1360, 1.7, 22, hid=p + "hr")
+    else:      # Was wäre wenn: die Kugel liegt allein im Laub
+        bg = (forest(p, seed=47, horizon=520, ground=1180, path=False, bushes=False, dark=0.6) + night()
+              + f'<rect x="0" y="1180" width="{W}" height="{H - 1180}" fill="#0c1016"/>'
+              + "".join(f'<ellipse cx="{x}" cy="{y}" rx="26" ry="9" fill="#2a2016" transform="rotate({x % 50 - 25} {x} {y})"/>'
+                        for x, y in ((180, 1250), (330, 1300), (760, 1270), (900, 1330), (470, 1360), (640, 1240), (260, 1400), (820, 1420))))
+        hands = ""
+    inner = (f'<defs>{blur}</defs>' + bg + f'<circle cx="540" cy="900" r="760" fill="url(#orbg)" opacity=".14"/>' + orb + dead + hands
+             + f'<rect id="{p}vl" width="{W}" height="{H}" fill="{VIOLET}" opacity="0" style="mix-blend-mode:screen"/>' + VIGN)
+    sid = scene(t0, t1, inner, cam=None, bg="#06030c")
+    cam = f"#{sid}c"
+    at(t0, cam, scale=1.0, transformOrigin=f"{100 * ox / W:.1f}% {100 * oy / H:.1f}%")
+    if succ:
+        tween(t0, f"#{p}hl", 0.5, ease="power2.out", frm={"y": 400}, y=0)
+        tween(t0, f"#{p}hr", 0.5, ease="power2.out", frm={"y": 400}, y=0)
+    # Name/Stempel NICHT in der Kamera-Gruppe, sondern als feste Ebene
+    nm_ = NXM["name"].replace("THE ", "")
+    nm_ = f'THE <tspan fill="{RED}">{nm_}'
+    ttl = (f'<g font-family="Montserrat" font-weight="900" text-anchor="middle">'
+           f'<g id="{p}nm" opacity="0"><text x="540" y="250" font-size="36" letter-spacing="10" fill="{ORANGE}">LABOR · KAMMER {NXK}</text>'
+           f'<text x="540" y="345" font-size="88" fill="#fff" stroke="#000" stroke-width="8" paint-order="stroke">{nm_}</tspan></text></g>'
+           f'<g id="{p}st" opacity="0"><g transform="rotate(-6 540 1335)"><rect x="250" y="1290" width="580" height="92" rx="10" fill="none" stroke="{RED}" stroke-width="8"/>'
+           f'<text x="540" y="1360" font-size="62" fill="{RED}" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="4">AUSGEBROCHEN</text></g></g></g>')
+    overlay(t0, t1, svg(ttl), z=5)
+    # 1) Glühen – letzte Ladung (Inventar zeigt: KUGEL 1 von 2)
+    tg = wt("glüht", t0) - 0.1
+    at(tg, f"#{p}ofx", opacity=1)
+    tween(tg, f"#{p}ha", 0.6, opacity=0.95, late=True)
+    loop(tg, t1, f"#{p}onb", 2.2, {"rotation": -25, "svgOrigin": "0 -30"}, {"rotation": 25}, ease="sine.inOut")
+    tween(tg, f"#{p}vl", 0.15, opacity=0.35, late=True)
+    tween(tg + 0.15, f"#{p}vl", 0.5, opacity=0, late=True)
+    tick(tg, "orb")
+    inv_bar(t0 + 0.2, wt("sie", tg) - 0.05, [("LAMPE", 1, 3), ("KUGEL", 1, 2)])
+    # 2) Vision: unscharf -> scharf, Kamera fährt in die Kugel
+    tv = wt("sie", tg) - 0.15
+    tween(tv, f"#{p}vs", 0.5, opacity=1, late=True)
+    tween(tv, f"#{p}onb", 0.5, opacity=0.2, late=True)
+    tween(tv + 0.1, f"#{p}bs", 0.9, ease="power2.out", attr={"stdDeviation": 0})
+    tween(tv, cam, 1.4, ease="power2.inOut", scale=1.45, late=True)
+    mp = f"{p}m{NXI}_"
+    BM.life(NX, mp, tv, t1, seed=93)
+    # 3) „Kammer eins.“ – Name, Licht flackert, Kopf ruckt zu uns
+    tk = wt("kammer", tv)
+    pop(f"#{p}nm", tk - 0.08, "540 300", 1.6)
+    tick(tk - 0.08, "stamp")
+    flicker(f"#{p}dk{NXI}", tk, [(0, 0.0), (0.08, 0.7), (0.16, 0.0), (0.4, 0.6), (0.5, 0.0)])
+    at(tk, f"#{p}lt{NXI}", opacity=1)
+    te = wt("eins", tk)
+    tween(te + 0.1, f"#{mp}hd", 0.12, ease="power3.out", rotation=-28, svgOrigin=BM._o(NX, "hd"), late=True)
+    tick(te + 0.1, "click")
+    # 4) Schläge gegen das Glas: Riss 1 nach „eins“, Riss 2 auf „Das“ – dazwischen Stille
+    for k, tt in enumerate((te + 0.32, wt("das", te) + 0.02)):
+        tween(tt - 0.1, f"#{p}mw{NXI}", 0.1, ease="power2.in", scale=1.06, svgOrigin=f"{ox:.0f} {gy_:.0f}", late=True)
+        tween(tt, f"#{p}mw{NXI}", 0.2, ease="power2.out", scale=1.0, late=True)
+        tween(tt, f"#{p}ck{k}", 0.15, ease="power2.out", attr={"stroke-dashoffset": 0})
+        shake(cam, tt, 14, 5)
+        tick(tt, "glass")
+        tick(tt, "thud")
+    loop(te + 0.32, t1, f"#{p}rl", 0.4, {"opacity": 0}, {"opacity": 0.3})
+    # 5) „Das Glas bricht.“ – Kammer zerspringt, er kommt auf die Kugel zu
+    tb = wt("bricht", te)
+    tween(tb - 0.1, f"#{p}ck2", 0.1, attr={"stroke-dashoffset": 0})
+    for el in (f"#{p}gl{NXI}", f"#{p}mw{NXI}"):
+        at(tb, el, opacity=0)
+    for k in range(3):
+        at(tb, f"#{p}ck{k}", opacity=0)
+    at(tb, f"#{p}sh", opacity=1)
+    for k in range(22):
+        rng = random.Random(100 + k)
+        tween(tb, f"#{p}s{k}", 0.8, ease="power2.out", x=rng.uniform(-420, 420), y=rng.uniform(-300, 420), rotation=rng.uniform(-200, 200), opacity=0)
+    at(tb, f"#{p}ox", opacity=1)
+    tween(tb, f"#{p}ox", 0.7, ease="power2.in", scale=1.45, y=210, svgOrigin=f"{ox:.0f} {base:.0f}", late=True)
+    BM.life(NX, p + "x_", tb, t1, seed=95)
+    flash(tb, "#fff3e0", 0.75, 0.2)
+    shake(cam, tb, 26, 8)
+    tick(tb, "shatter")
+    tick(tb + 0.02, "boom")
+    sfx("sfx_shatter.mp3", tb - 0.05, 2)
+    sfx("sfx_sting1.mp3", tb - 0.05, -3)
+    pop(f"#{p}st", tb + 0.15, "540 1335", 1.8)
+    tick(tb + 0.15, "stamp")
+    # 6) „Dann ist sie leer.“ – Vision reißt ab, die Kugel springt und wird schwarz
+    td = wt("dann", tb) - 0.05
+    tween(td, f"#{p}vs", 0.25, opacity=0, late=True)
+    tween(td, f"#{p}nm", 0.25, opacity=0, late=True)
+    tween(td, f"#{p}st", 0.25, opacity=0, late=True)
+    tween(td, cam, 0.6, ease="power2.out", scale=1.1, late=True)
+    for k in range(4):
+        tween(td + 0.05 + k * 0.04, f"#{p}gk{k}", 0.15, ease="power2.out", attr={"stroke-dashoffset": 0})
+    tick(td + 0.05, "glass")
+    tween(td + 0.2, f"#{p}ofx", 0.4, opacity=0, late=True)
+    tween(td + 0.2, f"#{p}ha", 0.4, opacity=0, late=True)
+    tween(td + 0.2, f"#{p}dd", 0.5, opacity=0.6, late=True)
+    inv_bar(td + 0.05, t1 - 0.02, [("LAMPE", 1, 3), ("KUGEL", 1, 2)], change=(1, td + 0.45, 0))
+    tween(t1 - 0.3, f"#{sid}", 0.3, opacity=0, late=True)
 
 
 # ================================================================= 12  ABSTIMMUNG
@@ -1481,8 +1584,8 @@ ORDER = [b_hook_forest, b_lab_select, b_intro, b_ground, b_clearing_crate, b_orb
 # ================================================================= Untertitel (Sinneinheiten, wortgenau)
 CAP_COL = {}
 for cls, words in (("r", "crawler. monster. klicken. tränen tropfen schwarz. aufprall boden. schritt. signal."),
-                   ("b", "seherkugel. kugel zukunft."),
-                   ("o", "labor. siebzehn. kammern kisten"),
+                   ("b", "seherkugel. kugel zukunft. leer."),
+                   ("o", "labor. siebzehn. kammern kisten kammer"),
                    ("c", "lied leise summst. hütte drin. weinen")):
     for w_ in words.split():
         CAP_COL[w_.strip(".:?")] = cls
@@ -1555,7 +1658,7 @@ def music_plan():
 
 def beds():
     lab = [(LAB0, WIN["intro"][1]), (CLF, CTA0)]
-    forest_ = [(0.0, LAB0), (FOREST0, CLF if PATH == "quiet" else SIL[-1][0])]
+    forest_ = [(0.0, LAB0), (FOREST0, CLF if PATH == "quiet" else BLK0)]
     return {"lab": lab, "forest": forest_, "station": []}
 
 
@@ -1565,13 +1668,13 @@ def main():
     ep_badge()
     K.finish_blinks()
     # Untertitel stumm, wo der Text schon groß im Bild steht (Titel, Ende, Cliffhanger, Abstimmung) und während der Kammer-Namenskarte
-    mute = [(END0, TOTAL)]   # Untertitel ab Bild 1; stumm nur, wo genau dieser Satz groß im Bild steht (Ergebnis, Cliffhanger, Abstimmung)
+    mute = [(END0, CLF), (CTA0, TOTAL)]   # Untertitel ab Bild 1; stumm nur, wo genau dieser Satz groß im Bild steht (Ergebnis, Cliffhanger, Abstimmung)
     grain = K.film_grain(HERE, TOTAL)
-    extra = grain + captions(mute, END0)
+    extra = grain + captions(mute, CTA0)
     html = K.page(TOTAL, extra, CSS_EXTRA)
     (HERE / "index.html").write_text(html)
     json.dump(sorted([(round(t, 3), k) for t, k in TICKS] + TICKS_RAW), open(HERE / "assets" / "ticks.json", "w"))
-    vo = [(a, b, f, "", VOF) for a, b, f in VO]
+    vo = [(a, b, f, "", ff) for a, b, f, ff in VO]
     plan = dict(state=STATE, draw=DRAW, total=TOTAL, beats=sorted([dict(id=k, t=list(v)) for k, v in WIN.items()], key=lambda b: b["t"][0]),
                 vo=vo, sfx=SFX, beds=beds(), music=music_plan(), silence=SIL,
                 selection=dict(seq=[KM.ORDER[i] for i in HOPS["seq"]], times=HOPS["times"],

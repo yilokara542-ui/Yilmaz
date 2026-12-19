@@ -129,8 +129,14 @@
    "text": "Tür offen, warmes Licht drinnen, er ist drin"
   },
   {
+   "op": "item_use",
+   "item": "seer_orb",
+   "cost": 1,
+   "text": "letzte Ladung in der Hütte: die Vision zeigt das Labor, Kammer 1 bricht auf. Danach springt die Kugel und wird schwarz (leer)"
+  },
+  {
    "op": "event",
-   "text": "Im Labor bewegt sich etwas in Kammer 1 (Warnung vor Folge 3)."
+   "text": "Vision der letzten Kugel-Ladung: Im Labor bricht das Glas von Kammer 1 (THE LAUGHING MAN). Der Ausbruch selbst gehört zu Folge 3 (R2: eine Ziehung pro Folge)."
   },
   {
    "op": "question",

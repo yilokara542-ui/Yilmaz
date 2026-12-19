@@ -59,7 +59,7 @@ Was-wäre-wenn A (FAILED, ändert die Welt nicht):
 
 Schluss (beide):
 
-25. Aber in Kammer eins hat sich etwas bewegt.
+25. `[FB 19.12.]` Die Kugel glüht ein letztes Mal. Sie zeigt das Labor. Kammer eins. Das Glas bricht. Dann ist sie leer. *(eigene kurze Aufnahme, Viktor, 1 Take; ersetzt „Aber in Kammer eins hat sich etwas bewegt.“)*
 26. Rennen oder leise? Schreib A oder B.
 
 Umfang: ca. 255 Wörter. Bei 2,36 Wörtern/s plus Auswahl, Countdown und Stillen ergibt das ca. 110 s (B) bzw. ca. 100 s (A), also innerhalb von 90–120 s.
@@ -77,7 +77,7 @@ Verbotene Floskeln („Du hast keine Chance.“, „Es kommt näher.“, „Du m
 | Neue Entwicklung | S9: Die zwei Monster hängen zusammen (Tropfen = Aufprall). S5: Kiste „FÜR 005“ |
 | Entscheidung | S10: rennen oder leise, beide mit Kosten |
 | Abschluss | S11/S12: Hütte, Ergebniskarte „NACHT 2 ÜBERLEBT · 2 MONSTER FREI“ |
-| Cliffhanger | S13: Kammer 1 bewegt sich (gezogenes Monster der Folge 3) |
+| Cliffhanger | S13: letzte Ladung der Seherkugel, die Vision zeigt im Labor, wie das Glas von Kammer 1 bricht (gezogenes Monster der Folge 3). Danach ist die Kugel leer. |
 
 ## 5. Szenen
 
@@ -98,7 +98,7 @@ Felder: Zeit (Plan) · Bild · Animation · Kamera · Monster · Text im Bild ·
 | S11B | KANON: SUMMEN (72–92 s) | Schuhe aus (Detail), barfuß. Notenzeichen steigen blass auf. Ihr Umriss wird ruhiger, die Tropfen wandern nach links in den Wald, der Erdwulst folgt ihnen. Vor der Tür: Klicken, er wirft einen Schuh, der Crawler schießt beim Aufprall hoch, Tür auf, drin, Tür zu, grüner Schein. |
 | S11A | WAS WÄRE WENN: RENNEN | Er rennt, orange Ringe unter jedem Schritt, violetter Erinnerungsblitz, Kiefer, Blackout. Stempel „WAS WÄRE WENN“. |
 | S12 | ERGEBNIS | B: „NACHT 2 / ÜBERLEBT“ (grün) + „2 MONSTER FREI“ + Kammerwand-Symbole K-07 und K-08 als zerbrochen. A: „NACHT 2 / NICHT ÜBERLEBT“ (rot) + „JEDER SCHRITT WAR EIN SIGNAL“. |
-| S13 | CLIFFHANGER | Kammerwand, Zoom auf K-01 (THE LAUGHING MAN, echt gezogen), Licht flackert, Kopf ruckt. Text „ABER IN KAMMER 01 / HAT SICH ETWAS BEWEGT.“ in fester Ebene. |
+| S13 | CLIFFHANGER: LETZTE KUGEL-LADUNG `[FB 19.12.]` | Kanon: in der Hütte (warmes Licht, Bretterwand), die Kugel in seinen Händen. Was wäre wenn: die Kugel liegt allein im Laub. Ablauf: „glüht“: violettes Glühen, Inventar KUGEL 1/2 → „Sie zeigt das Labor“: Vision unscharf → scharf, Kamera fährt in die Kugel: Kammer 01 im orangen Labor → „Kammer eins“: Name „LABOR · KAMMER 01 / THE LAUGHING MAN“, Licht flackert, Kopf ruckt zu uns, erster Schlag mit Riss → Stille → „Das“: zweiter Riss → „bricht“: Glas zerspringt, er kommt auf uns zu, roter Stempel „AUSGEBROCHEN“ → „Dann ist sie leer“: Vision reißt ab, die Kugel springt und wird schwarz, Inventar KUGEL 0/2. Untertitel laufen mit (gesprochen = Bildtext). |
 | S14 | ABSTIMMUNG | „RENNEN ODER LEISE?“ A/B-Karten, „SCHREIB A ODER B“, „FOLGE 3 · KAMMER 01 · LAUGHING MAN“. |
 
 ## 6. Entscheidung (fair, beide mit Kosten)

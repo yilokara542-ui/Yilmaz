@@ -55,7 +55,7 @@ Erzeugt mit `python3 videos/_serie/kammerwelt/world.py`. Kanon = Überlebens-End
 | Gegenstand | Status | Ladungen | seit | Verlauf |
 |---|---|---|---|---|
 | TASCHENLAMPE | im_besitz | 1 | F1 | F1: aus dem Notfallschrank, 3 Balken / F1: leuchtet die Tränenspur aus, flackert, Akku fällt auf 1 Balken |
-| SEHERKUGEL | im_besitz | 1 | F2 | F2: aus einer aufgerissenen Laborkiste auf der Lichtung, 2 Blicke / F2: Vision: wer rennt, wird gebissen. Seitdem ein feiner Riss im Glas |
+| SEHERKUGEL | verbraucht | 0 | F2 | F2: aus einer aufgerissenen Laborkiste auf der Lichtung, 2 Blicke / F2: Vision: wer rennt, wird gebissen. Seitdem ein feiner Riss im Glas / F2: letzte Ladung in der Hütte: die Vision zeigt das Labor, Kammer 1 bricht auf. Danach springt die Kugel und wird schwarz (leer) |
 
 **Orte:**
 
@@ -102,7 +102,7 @@ Erzeugt mit `python3 videos/_serie/kammerwelt/world.py`. Kanon = Überlebens-End
 | Gegenstand | Status | Ladungen | seit | Verlauf |
 |---|---|---|---|---|
 | TASCHENLAMPE | verbraucht | 0 | F1 | F1: aus dem Notfallschrank, 3 Balken / F1: leuchtet die Tränenspur aus, flackert, Akku fällt auf 1 Balken / F3: letzter Balken auf den Wachmann: sein Schatten ist ein Clown. Lampe leer |
-| SEHERKUGEL | im_besitz | 1 | F2 | F2: aus einer aufgerissenen Laborkiste auf der Lichtung, 2 Blicke / F2: Vision: wer rennt, wird gebissen. Seitdem ein feiner Riss im Glas |
+| SEHERKUGEL | verbraucht | 0 | F2 | F2: aus einer aufgerissenen Laborkiste auf der Lichtung, 2 Blicke / F2: Vision: wer rennt, wird gebissen. Seitdem ein feiner Riss im Glas / F2: letzte Ladung in der Hütte: die Vision zeigt das Labor, Kammer 1 bricht auf. Danach springt die Kugel und wird schwarz (leer) |
 | SCANNER | im_besitz | 0 | F3 | F3: Laborregal in der Hütte (Außenstation) / F3: Scan nach 2 von 3 Sekunden abgebrochen. Display: SCHATTEN ≠ KÖRPER |
 
 Gescannt (Scanner nur einmal pro Kreatur): THE LAUGHING MAN

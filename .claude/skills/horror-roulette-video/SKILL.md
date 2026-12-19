@@ -87,6 +87,15 @@ Konzept und Vorlage: `videos/16_kammerwelt_m07_e03/KONZEPT.md`. `[FB 19.12.]` **
 - `[FB]` **Feste Weltkarte** (13 Orte, `world.LOCATIONS/PATHS`): Labor, Notausgang, Wald, Lichtung, Hütte, Waldstraße, Dorf, Tankstelle, Schule, Stadt, Krankenhaus, Tunnel, Forschungszentrum. Der Held reist nur entlang der Wege (R4). Besuchte Orte kommen verändert wieder (Zustand intakt/beschädigt/zerstört).
 - `[FB]` **Inventar** (R5): im Besitz / verbraucht / verloren, mit Ladungen. Alte Gegenstände werden wiederverwendet, Leeres bleibt leer, nichts kommt aus dem Nichts. Kurze Inventar-Leiste im Bild, wenn sich etwas ändert.
 - `[FB]` **Kanon = Überlebens-Ende** (R6). Das andere Ende ist ein „Was wäre wenn“ und ändert die Welt nicht. Ergebnis-Karte „NACHT N ÜBERLEBT · X MONSTER FREI“ statt „KAMMER 0X: ÜBERLEBT“ (das klang, als wäre das Monster erledigt).
+- `[FB 19.12.]` **Cliffhanger über den Gegenstand, nicht über einen Erzähler-Satz:** Hat der Held am Ende noch die letzte Ladung eines Sicht-Gegenstands (Seherkugel), wird sie im Cliffhanger verbraucht. Ablauf:
+  1. Glühen, Inventar zeigt die letzte Ladung.
+  2. Vision unscharf → scharf, die Kamera fährt in den Gegenstand.
+  3. Darin das Labor: die Kammer des echt gezogenen nächsten Monsters, Name groß, Licht flackert, Kopf ruckt.
+  4. Zwei Schläge mit Rissen, dazwischen Stille.
+  5. Das Glas bricht, Stempel „AUSGEBROCHEN“.
+  6. Die Vision reißt ab, der Gegenstand springt und wird schwarz, Inventar zählt auf 0.
+
+  Der Sprechertext beschreibt genau das („Die Kugel glüht ein letztes Mal. Sie zeigt das Labor. Kammer eins. Das Glas bricht. Dann ist sie leer.“), mit Untertiteln. Im Was-wäre-wenn-Ende liegt der Gegenstand allein am Boden und glüht von selbst. Im Weltzustand ist es ein `item_use` (danach `verbraucht`) und ein `event`; der eigentliche Ausbruch zählt für die nächste Folge (R2). Vorlage: `b_cliff()` in `videos/17_kammerwelt_m07_e02_neu/build.py`.
 - `[FB]` **Episodenaufbau (7 Phasen):**
   1. Hook direkt aus der letzten Kanon-Szene: gleicher Ort, Zustand und Gegenstände. Bekannte Monster als Spur oder Gefahr. Bild 1 trägt den Titel „KAMMERWELT · FOLGE N“, **kein neues Monster vor dem Titel**.
   2. 03:17 im Labor: schneller Scroll, Stopp.
@@ -125,7 +134,7 @@ Vorlage: `videos/15_kammerwelt_m07_e02/` (build.py, mix.py, KONZEPT-KAMMERWELT.m
   - ca. 10 s: zufälliger Stopp (Pfad aus `draw20.path(reel_seed)`, nie der Reihe nach, schnell → langsam → harter Stopp).
   - Danach: Steckbrief durch Bild (nicht durch Karten), Gegenstand, Vision, Beweis der Regel, Entscheidung mit Countdown, Konsequenz.
   - Ende: „KAMMER 08 / ÜBERLEBT.“ bzw. „NICHT ÜBERLEBT.“ + Warum-Zeile.
-  - Cliffhanger: Pause, „ABER ETWAS HAT SICH IN KAMMER 0X BEWEGT.“ plus kurzer Blick auf das nächste (echt gezogene) Monster.
+  - Cliffhanger: Pause, „ABER ETWAS HAT SICH IN KAMMER 0X BEWEGT.“ plus kurzer Blick auf das nächste (echt gezogene) Monster. `[FB 19.12.]` Ist noch ein Sicht-Gegenstand mit Ladung da, zeigt stattdessen seine letzte Ladung den Ausbruch (siehe FORTLAUFENDE MONSTERWELT).
   - Abstimmung A/B.
 - `[FB]` **Farbsystem, fest:**
 
@@ -621,6 +630,11 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 - [ ] Alle `[FB]`-Regeln aus dem Feedback-Log erfüllt
 
 ## 10. Feedback-Log
+
+- **2026-12-19 · „benutze am Ende das letzte von der Sehkugel, die dann zeigt, dass im Labor ein Monster ausbricht“** (Folge 2 neu). Neue Regel „Cliffhanger über den Gegenstand“ (FORTLAUFENDE MONSTERWELT):
+  - Die letzte Kugel-Ladung zeigt in der Vision, wie das Glas von Kammer 01 bricht. Danach ist die Kugel leer.
+  - Dafür gibt es eine kurze neue Viktor-Zeile (1 Take). Sie ersetzt „Aber in Kammer eins hat sich etwas bewegt.“
+  - Weltzustand: Kugel `verbraucht`. Folge-3-Konzept angepasst (keine Kugel mehr, Folge 6 ohne „letzte Vision“).
 
 - 2026-12-19 – „Mache mir folge 2 komplett neu und benutze meinen skill“. Folge 2 nach dem Block FORTLAUFENDE MONSTERWELT neu produziert (`videos/17_kammerwelt_m07_e02_neu/`, v4 bleibt in `15_…`). Ablauf: Drehbuch → Weltzustand (`episodes/m07_e02.json`, R1–R6 grün, 15 Tests OK) → ein Viktor-Take (102 s, 1 Generierung) → Schnitte an gemessenen Atempausen → Bau → Check → Probebilder → Render beider Enden. Inhalt:
   - Hook im Wald direkt nach Folge 1 mit ihren Tränen; Titel auf Bild 1; kein neues Monster davor.
