@@ -75,7 +75,7 @@ Vorlage: `videos/07_lastnight_e02_v2/` (build.py, KONZEPT-2.0.md mit Analyse, Ko
 - `[FB]` **Arbeitsweise bei großen Überarbeitungen:** Analyse → Konzept → Drehbuch → Storyboard → Produktionsplan → Qualitätskontrolle. Ehrlich trennen, was gerendert ist und was nur Plan oder Prompt ist.
 
 ### `[FB]` KAMMERWELT – FORTLAUFENDE MONSTERWELT (ab 19.12.2026, Folge 3; hat Vorrang vor allem darunter)
-Konzept und Vorlage: `videos/16_kammerwelt_m07_e03/KONZEPT.md`. Weltzustand: `videos/_serie/kammerwelt/` (`world.py`, `episodes/`, `WELTZUSTAND.md`, `map.py`, 15 Tests).
+Konzept und Vorlage: `videos/16_kammerwelt_m07_e03/KONZEPT.md`. `[FB 19.12.]` **Erste fertig produzierte Folge nach diesem Block: Folge 2 neu, `videos/17_kammerwelt_m07_e02_neu/`** (DREHBUCH.md, build.py, PRODUKTION.md; Bausteine `inv_bar`, `fall_drop/drop_anim`, `girl`, `ridge`, `tears_wide`). Weltzustand: `videos/_serie/kammerwelt/` (`world.py`, `episodes/`, `WELTZUSTAND.md`, `map.py`, 15 Tests).
 - `[FB]` **Monster bleiben in der Welt.** Ein ausgebrochenes Monster ist ab dann aktiv. Gefangen, verschwunden oder besiegt gilt nur, wenn die Folge das ausdrücklich und nachvollziehbar zeigt (`world.py` R1 verlangt `gezeigt`).
 - `[FB]` **Pro Folge genau ein neuer Ausbruch** (Ziehung wie bisher, R2). Die Welt wird mit jeder Folge gefährlicher: Die Kammerwand zeigt die offenen Kammern zerbrochen und leer.
 - `[FB]` **Ab Folge 3 Pflicht (R3):**
@@ -105,6 +105,9 @@ Konzept und Vorlage: `videos/16_kammerwelt_m07_e03/KONZEPT.md`. Weltzustand: `vi
   4. erst dann Skript und Szenen
 
   Nie eine Ausgangslage erfinden, die dem Weltzustand widerspricht.
+- `[FB 19.12.]` **Neuproduktion einer alten Folge („Mache mir Folge N komplett neu“):** Die Ziehung (Monster + Gegenstand) bleibt gespeichert und unverändert. Neu sind Geschichte, Stimme und Bilder. Der Weltzustand der Folge (`episodes/m07_eNN.json`) wird neu geschrieben, aber der **Endzustand bleibt kompatibel** zur nächsten Folge (Ort, Zustand, Inventar). Danach `world.py` + Tests + `map.py`. Neuer Ordner, der alte bleibt als Archiv.
+- `[FB 19.12.]` **Zwei Monster über ihre Fähigkeiten verbinden** (Vorlage Folge 2 neu): Die Tränen des Weeping Girl sind Aufpralle, also jagt der blinde Crawler ihre Tränen, und die Tränen folgen dem Helden. Die Lösung nutzt die bekannte Regel des alten Monsters (Wiegenlied aus Folge 1). Ein unsichtbares Monster bleibt unsichtbar: nur als Flimmer-Umriss (Deckkraft 0,12–0,28), den der Zuschauer sieht, der Held nicht.
+- `[FB 19.12.]` **Was-wäre-wenn-Ende kennzeichnen:** violetter Stempel „WAS WÄRE WENN …“ während der Handlung und auf der Ergebniskarte „ZÄHLT NICHT ZUR GESCHICHTE“. Die Ergebniskarte ist wortgleich zur Stimme („NACHT 2: ÜBERLEBT. / 2 MONSTER SIND JETZT FREI.“).
 - `[FB]` **Ehrlich:** Ein Konzept heißt Konzept. Folge 3 hat (Stand 19.12.) noch keine Stimme, keine neuen Zeichnungen und keinen Render.
 
 ### `[FB]` KAMMERWELT – Film-Standard (ab 18.12.2026, hat Vorrang vor allen Ablauf-, HUD-, Untertitel- und Ton-Regeln darunter)
@@ -619,6 +622,18 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- 2026-12-19 – „Mache mir folge 2 komplett neu und benutze meinen skill“. Folge 2 nach dem Block FORTLAUFENDE MONSTERWELT neu produziert (`videos/17_kammerwelt_m07_e02_neu/`, v4 bleibt in `15_…`). Ablauf: Drehbuch → Weltzustand (`episodes/m07_e02.json`, R1–R6 grün, 15 Tests OK) → ein Viktor-Take (102 s, 1 Generierung) → Schnitte an gemessenen Atempausen → Bau → Check → Probebilder → Render beider Enden. Inhalt:
+  - Hook im Wald direkt nach Folge 1 mit ihren Tränen; Titel auf Bild 1; kein neues Monster davor.
+  - 03:17-Labor, Ausbruch Kammer 8.
+  - Der Waldboden wölbt sich unter dem Helden.
+  - Laborkisten mit „FÜR 005“ (Hinweis auf die Vergangenheit).
+  - Inventar-Leiste (Lampe 1, Kugel 2 → 1).
+  - Zwei-Monster-Szene: Er jagt ihre Tränen.
+  - Kanon: barfuß + Wiegenlied.
+  - Ergebniskarte „NACHT 2: ÜBERLEBT. 2 MONSTER SIND JETZT FREI.“
+  - Länge SUCCESS 100,5 s, FAILED 90,9 s.
+
+  Neue Regeln oben im Block FORTLAUFENDE MONSTERWELT: Neuproduktion, zwei Monster verbinden, Was-wäre-wenn kennzeichnen.
 - 2026-12-19 – Auftrag „ULTIMATE HORROR UNIVERSE – DIE ENTWICKLUNG EINER FORTLAUFENDEN MONSTER-SURVIVAL-SERIE“. Kern:
   - persistente Monsterwelt: Ausgebrochene bleiben, nur gezeigtes Fangen zählt
   - zusammenhängende Welt mit verbundenen Orten

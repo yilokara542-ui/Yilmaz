@@ -178,7 +178,15 @@ Konzept: `videos/16_kammerwelt_m07_e03/KONZEPT.md` · Zustand: `videos/_serie/ka
   - Dorf – Tankstelle – Stadt – Krankenhaus
   - Dorf – Schule – Tunnel
   - Tunnel – Labor / Krankenhaus / Forschungszentrum
-- **Stand nach Folge 2 (veröffentlicht):**
+- **Folge 2 neu produziert (19.12., `videos/17_kammerwelt_m07_e02_neu/`, „ER JAGT IHRE TRÄNEN“):**
+  - Start im Wald direkt nach Folge 1; ihre Tränen fallen hinter ihm.
+  - 03:17 → Kammer 8 THE CRAWLER bricht aus.
+  - Laborkisten auf der Lichtung, eine trägt „FÜR 005“ (Hinweis F2).
+  - Seherkugel: Vision beim Rennen, 1 Blick verbraucht.
+  - Zwei Monster: Der Crawler jagt die Tropfen des Weeping Girl, und die Tropfen folgen dem Helden.
+  - Kanon: Schuhe aus, ihr Lied summen; die Tropfen ziehen weg, der Crawler folgt ihnen; Schuhwurf an der Hütte.
+  - Neue Frage: Wer oder was ist 005?
+- **Stand nach Folge 2 (neu produziert, Endzustand wie bisher):**
   - Frei: WEEPING GIRL (Wald, beruhigt) und CRAWLER (unter der Hütte).
   - Held in der Hütte, barfuß, ein Schuh.
   - Im Inventar: Taschenlampe (1 Balken), Seherkugel (1 Vision, Riss).
@@ -211,6 +219,7 @@ Konzept: `videos/16_kammerwelt_m07_e03/KONZEPT.md` · Zustand: `videos/_serie/ka
   | Folge | Hinweis |
   |---|---|
   | F1 | Wiegenlied |
+  | F2 | Laborkiste „FÜR 005“ (nur im Bild) |
   | F3 | Er kennt den Wachmann |
   | F4 | Vermisstenplakat |
   | F5 | Foto mit Narbe |

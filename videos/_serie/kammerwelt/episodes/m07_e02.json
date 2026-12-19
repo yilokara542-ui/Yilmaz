@@ -1,25 +1,55 @@
 {
  "episode": 2,
- "title": "ER SPÜRT JEDEN SCHRITT",
- "status": "veröffentlicht",
- "folder": "videos/15_kammerwelt_m07_e02",
- "kanon": "Ende SUCCESS (Schuhe aus, leise gehen)",
- "summary": "Kammer 8 öffnet sich. THE CRAWLER spürt jeden Schritt im Boden. Die Seherkugel zeigt ihm, was beim Rennen passiert. Barfuß erreicht er die Hütte, einen Schuh wirft er als Ablenkung.",
+ "title": "ER JAGT IHRE TRÄNEN",
+ "status": "produziert (v5, Neuproduktion nach Skill FORTLAUFENDE MONSTERWELT)",
+ "start": "wald",
+ "folder": "videos/17_kammerwelt_m07_e02_neu",
+ "ersetzt": "videos/15_kammerwelt_m07_e02 (v4, alter Aufbau ohne Weltzusammenhang)",
+ "kanon": "Ende SUCCESS (Schuhe aus, ihr Lied summen, leise gehen)",
+ "summary": "Direkt nach Folge 1: Im Wald fallen noch immer ihre schwarzen Tränen hinter ihm. Um 03:17 öffnet das System Kammer 8. THE CRAWLER ist blind und spürt jeden Aufprall. Auf der Lichtung liegt in einer Laborkiste mit der Aufschrift FÜR 005 eine Seherkugel. Ihre Vision zeigt, was beim Rennen passiert. Dann begreift er: Der Crawler jagt nicht ihn, er jagt ihre Tränen, und ihre Tränen folgen ihm. Barfuß und summend lenkt er beide von sich weg; vor der Hütte wirft er einen Schuh.",
  "events": [
+  {
+   "op": "location",
+   "location": "wald",
+   "state": "intakt",
+   "text": "Nebelwald nach Folge 1, schwarze Tropfen im Laub"
+  },
+  {
+   "op": "appear",
+   "monster": "weeping_girl",
+   "location": "wald",
+   "text": "Hook: unsichtbar hinter ihm, nur ihre schwarzen Tränen fallen ins Laub. Er dreht sich nicht um."
+  },
   {
    "op": "escape",
    "monster": "crawler",
    "location": "labor",
-   "text": "bricht aus Kammer 8 aus, gräbt sich nach oben"
+   "text": "03:17, die Auswahl stoppt auf Kammer 8, er bricht aus und gräbt sich nach oben"
+  },
+  {
+   "op": "appear",
+   "monster": "crawler",
+   "location": "wald",
+   "text": "der Waldboden hebt sich, etwas gräbt sich unter ihm durch"
   },
   {
    "op": "move",
    "to": "lichtung"
   },
   {
+   "op": "location",
+   "location": "lichtung",
+   "state": "beschädigt",
+   "text": "aufgerissene Laborkisten liegen verstreut"
+  },
+  {
+   "op": "clue",
+   "text": "Auf der Laborkiste steht FÜR 005 (nur im Bild)."
+  },
+  {
    "op": "item_gain",
    "item": "seer_orb",
-   "text": "aus einer Laborkiste auf der Lichtung"
+   "text": "aus einer aufgerissenen Laborkiste auf der Lichtung, 2 Blicke"
   },
   {
    "op": "item_use",
@@ -31,7 +61,7 @@
    "op": "appear",
    "monster": "crawler",
    "location": "lichtung",
-   "text": "bricht beim Aufprall eines Zapfens aus dem Boden"
+   "text": "schnappt nach dem Aufprall eines Zapfens, nicht nach ihm"
   },
   {
    "op": "learn",
@@ -44,16 +74,47 @@
    "fact": "jagt dem lautesten Aufprall hinterher"
   },
   {
+   "op": "appear",
+   "monster": "weeping_girl",
+   "location": "lichtung",
+   "text": "fast unsichtbar zwischen den Bäumen, der Zuschauer sieht ihre Umrisse vor dem Helden"
+  },
+  {
+   "op": "scene",
+   "monsters": [
+    "crawler",
+    "weeping_girl"
+   ],
+   "location": "lichtung",
+   "text": "Jeder ihrer Tropfen schlägt im Laub auf, der Crawler dreht sich unter der Erde danach um. Er jagt ihre Tränen, und ihre Tränen folgen dem Helden."
+  },
+  {
+   "op": "learn",
+   "monster": "crawler",
+   "fact": "folgt den Tränen des Weeping Girl (jeder Tropfen ist ein Aufprall)"
+  },
+  {
+   "op": "learn",
+   "monster": "weeping_girl",
+   "fact": "ihr Lied lässt ihre Tropfen von ihm wegziehen"
+  },
+  {
    "op": "condition",
    "add": "barfuß"
   },
   {
-   "op": "condition",
-   "add": "nur noch ein Schuh (den anderen geworfen)"
+   "op": "appear",
+   "monster": "weeping_girl",
+   "location": "lichtung",
+   "text": "beruhigt vom Summen, zieht mit ihren Tropfen davon. Nicht gefangen."
   },
   {
    "op": "move",
    "to": "huette"
+  },
+  {
+   "op": "condition",
+   "add": "nur noch ein Schuh (den anderen geworfen)"
   },
   {
    "op": "appear",
@@ -70,6 +131,10 @@
   {
    "op": "event",
    "text": "Im Labor bewegt sich etwas in Kammer 1 (Warnung vor Folge 3)."
+  },
+  {
+   "op": "question",
+   "text": "Wer oder was ist 005, und warum steht es auf einer Laborkiste im Wald?"
   }
  ]
 }
