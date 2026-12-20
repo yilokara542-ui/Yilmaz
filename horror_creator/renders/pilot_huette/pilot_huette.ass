@@ -1,0 +1,26 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display Black,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,3,2,90,90,380,1
+Style: Name,Inter Display Black,112,&H002A2AFF&,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,8,4,5,60,60,0,1
+Style: Sub,Inter Display Black,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,6,0,1,5,2,5,60,60,0,1
+Style: Title,Inter Display Black,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,4,0,1,8,4,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.38,0:00:01.08,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIE HÜTTE IST
+Dialogue: 1,0:00:01.10,0:00:02.76,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIE EINZIGE MIT {\c&H002A8AFF&}LICHT.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:02.78,0:00:04.36,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}NOCH ZWANZIG SCHRITTE.
+Dialogue: 1,0:00:04.38,0:00:05.56,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DANN HÖRST DU ES.
+Dialogue: 1,0:00:05.58,0:00:06.76,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}EIN {\c&H002A2AFF&}KICHERN.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:06.78,0:00:08.46,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIREKT {\c&H002A2AFF&}HINTER{\c&H00FFFFFF&} {\c&H002A2AFF&}DIR.{\c&H00FFFFFF&}
+Dialogue: 2,0:00:09.66,0:00:11.56,Name,,0,0,0,,{\pos(540,1370)}{\fad(120,120)\fscx120\fscy120\t(0,160,\fscx100\fscy100)}THE LAUGHING MAN
+Dialogue: 2,0:00:09.74,0:00:11.56,Sub,,0,0,0,,{\pos(540,1480)}{\fad(200,120)}K-01 · AUSGEBROCHEN
+Dialogue: 2,0:00:14.35,0:00:15.30,Title,,0,0,0,,{\pos(540,900)}{\fad(120,120)\fscx120\fscy120\t(0,160,\fscx100\fscy100)}KAMMERWELT
+Dialogue: 2,0:00:14.43,0:00:15.30,Sub,,0,0,0,,{\pos(540,1010)}{\fad(200,120)}FORTSETZUNG FOLGT
