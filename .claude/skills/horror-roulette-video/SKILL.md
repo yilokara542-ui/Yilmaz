@@ -30,6 +30,28 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
 
+### `[FB]` 3D-PRODUKTION – horror_creator (ab 20.12.2026, Auftrag „MASTER PROMPT – AUTOMATISIERTE 3D-HORROR-TIKTOK-PRODUKTION“; hat für neue 3D-Videos Vorrang)
+System: `horror_creator/` (Analyse, Architektur, Kosten, Plan: `horror_creator/ANALYSE.md`). Vorlage: `stories/pilot_huette.json`.
+- `[FB]` **Echtes 3D statt Folien.** Stilisiertes Spiel-Look-3D, gebaut prozedural in Blender-Python (`hc/`), gerendert mit EEVEE.
+  - Figuren, Monster und Orte existieren nur als Code-Module. Dasselbe Modul gilt für jede Szene, so gibt es keine Charakterwechsel.
+  - Held im 3D = THE OUTCAST, Preset `outcast` (blasser runder Kopf, dunkelrote Kapuze).
+- `[FB]` **Figuren:** 8 Ausdrücke (neutral, verängstigt, überrascht, verwirrt, nervös, traurig, panisch, misstrauisch), Augen gehen vor dem Kopf. Gehen, Rennen, Idle, Hinhören, Erschrecken. Monster haben ihr Bewegungsprofil aus `db20/monsters.json` im eigenen Modul.
+- `[FB]` **Ablauf pro Video:**
+  1. Story-JSON: Aktionen und Schnitte hängen an Wörtern der Sprecherspur.
+  2. `produce.py --preview-only`: Kontrollbilder **ansehen**.
+  3. Rendern.
+  4. `assemble.py`
+  5. `qa.py`. Ohne bestandene QA ist der Export nicht fertig.
+- `[FB]` **Bildausschnitt 9:16:** Der horizontale Bildwinkel ist schmal (50 mm ≈ 15°).
+  - Nahaufnahme Gesicht: ca. 1,7–2,1 m Abstand bei 40 mm.
+  - Detail: ca. 1,5 m bei 50 mm.
+  - Über die Schulter: Kopf ca. 0,6 m seitlich und 1,8 m zurück, sonst verdeckt die Kapuze das Ziel.
+  - Kameras nie in Tannen oder Köpfen. Das prüfen die Kontrollbilder.
+- `[FB]` **Ehrlich:**
+  - Renderzeit ohne GPU ca. 9–11 s pro Bild (1 s Video ≈ 5 min).
+  - Testmodus-Stimme (kein API-Schlüssel) fällt in der QA durch.
+  - Eine Szene heißt Szene, keine Folge. Was nur geplant ist, steht als „offen“ in ANALYSE.md.
+
 ### `[FB]` KONZEPT 2.0 – Signatur-Anfang, Eindämmungs-Scan, Qualitätsregeln (ab 17.12.2026, Vorrang vor allem darunter)
 Vorlage: `videos/07_lastnight_e02_v2/` (build.py, KONZEPT-2.0.md mit Analyse, Konzept, Skript v3, Storyboard, Prompts, Qualitätskontrolle). Bausteine: `_serie/opening.py`, `_serie/containment.py`.
 - `[FB]` **Anfang = `OP.hook()`** (ersetzt die Monster-Nahaufnahme mit roten Augen und Zähnen):
@@ -631,6 +653,10 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- **2026-12-20 · MASTER PROMPT „AUTOMATISIERTE 3D-HORROR-TIKTOK-PRODUKTION“ + 3 Referenzvideos.** Neuer Block „3D-PRODUKTION – horror_creator“ (Abschnitt 2):
+  - Analyse, Architektur, Abhängigkeiten, Kosten und Plan stehen in `horror_creator/ANALYSE.md`.
+  - Gebaut und getestet: Figuren-, Animations-, Umgebungs-, Monster- und Kamera-Modul, Story-Pipeline mit Schnitt, Untertiteln und QA.
+  - Erste echte 3D-Szene: „Die Hütte“, 15,3 s, kein ganzes Video.
 - **2026-12-19 · „benutze am Ende das letzte von der Sehkugel, die dann zeigt, dass im Labor ein Monster ausbricht“** (Folge 2 neu). Neue Regel „Cliffhanger über den Gegenstand“ (FORTLAUFENDE MONSTERWELT):
   - Die letzte Kugel-Ladung zeigt in der Vision, wie das Glas von Kammer 01 bricht. Danach ist die Kugel leer.
   - Dafür gibt es eine kurze neue Viktor-Zeile (1 Take). Sie ersetzt „Aber in Kammer eins hat sich etwas bewegt.“

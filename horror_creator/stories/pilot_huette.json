@@ -1,0 +1,84 @@
+{
+  "id": "pilot_huette",
+  "title": "KAMMERWELT – Pilotszene „Die Hütte“ (3D)",
+  "note": "Erste echte 3D-Szene des horror_creator. Kein komplettes Video: Hook + Eskalation + Reveal (ca. 15 s), dient als Funktionsnachweis der Pipeline.",
+  "fps": 30,
+  "duration": 15.3,
+  "render": {"res": [1080, 1920], "samples": 8, "volumetrics": true, "preview_res": [360, 640], "preview_samples": 6},
+  "structure": {"hook": [0, 2.6], "problem": [2.6, 6.6], "escalation": [6.6, 8.3], "twist": [8.3, 11.6], "climax": [11.6, 14.3], "cliffhanger": [14.3, 15.3]},
+
+  "vo": {"file": "assets/pilot/vo.mp3", "words": "assets/pilot/words.json", "offset": 0.35, "gain_db": 0},
+
+  "environment": {"type": "winter_cabin", "args": {
+    "extra_pines": [[-1.2, -11.2, 7.0], [4.6, -10.8, 8.0], [-4.0, -9.5, 8.5], [6.8, -8.0, 8.8], [1.4, -14.8, 9.0], [-3.0, -14.0, 8.0]],
+    "extra_lights": [
+      {"kind": "SPOT", "loc": [4.0, -5.5, 4.5], "target": [1.6, -8.5, 1.6], "energy": 450, "color": [0.55, 0.7, 1.0], "size": 0.6, "spot": [0.7, 0.6]},
+      {"kind": "AREA", "loc": [-0.5, -3.0, 2.2], "target": [-0.8, -1.5, 1.4], "energy": 60, "color": [1.0, 0.7, 0.45], "size": 1.0}
+    ]}},
+
+  "cast": [
+    {"id": "hero", "kind": "character", "preset": "outcast", "loc": [-0.8, -4.8], "rot": 180, "expr": "neutral"},
+    {"id": "lm", "kind": "monster", "type": "laughing_man", "loc": [40.0, -40.0], "rot": 180}
+  ],
+
+  "actions": [
+    {"who": "hero", "at": 0.0, "do": "walk", "to": [-0.8, -1.5], "until": {"shot": "s3", "d": 0.05}},
+    {"who": "hero", "at": 0.6, "do": "expr", "name": "nervös", "blend": 10},
+    {"who": "hero", "at": {"shot": "s3", "d": 0.1}, "do": "idle", "until": {"shot": "s5"}},
+    {"who": "hero", "at": {"w": "hörst", "d": 0.05}, "do": "hear", "yaw": 28, "expr": "misstrauisch"},
+    {"who": "hero", "at": {"w": "Kichern", "d": 0.2}, "do": "expr", "name": "nervös", "blend": 6},
+    {"who": "hero", "at": {"w": "Direkt"}, "do": "expr", "name": "verängstigt", "blend": 4},
+    {"who": "hero", "at": {"w": "hinter"}, "do": "look", "yaw": 12, "pitch": -2},
+    {"who": "hero", "at": {"shot": "s5", "d": 0.15}, "do": "turn", "rot": 0, "dur": 14},
+    {"who": "hero", "at": {"shot": "s5", "d": 0.15}, "do": "pose", "bones": {"head": [0, 0, 0], "spine": [-4, 0, 0]}},
+    {"who": "hero", "at": {"shot": "s5", "d": 0.7}, "do": "look", "yaw": 0, "pitch": 2},
+    {"who": "hero", "at": {"shot": "s5", "d": 0.8}, "do": "expr", "name": "überrascht", "blend": 4},
+    {"who": "hero", "at": {"shot": "s7", "d": 0.03}, "do": "startle", "expr": "panisch"},
+
+    {"who": "lm", "at": {"shot": "s2"}, "do": "place", "loc": [1.6, -11.6], "rot": 180},
+    {"who": "lm", "at": {"shot": "s2"}, "do": "idle", "until": {"shot": "s3"}},
+    {"who": "lm", "at": {"shot": "s3"}, "do": "place", "loc": [1.6, -8.5], "rot": 195},
+    {"who": "lm", "at": {"shot": "s3"}, "do": "idle", "until": {"shot": "s5", "d": 0.6}},
+    {"who": "lm", "at": {"shot": "s5", "d": 0.7}, "do": "tilt_head", "deg": 38, "steps": 3, "gap": 8},
+    {"who": "lm", "at": {"shot": "s5", "d": 2.0}, "do": "drum", "until": {"shot": "s6"}},
+    {"who": "lm", "at": {"shot": "s5", "d": 2.2}, "do": "grin", "k": 1.7, "dur": 10},
+    {"who": "lm", "at": {"shot": "s5", "d": 2.3}, "do": "giggle", "until": {"shot": "s6", "d": 0.3}, "amp": 4},
+    {"who": "lm", "at": {"shot": "s6", "d": 0.5}, "do": "snap_head", "tilt": 0, "yaw": 0, "pitch": 12},
+    {"who": "lm", "at": {"shot": "s6", "d": 0.5}, "do": "side_jump", "dx": 0.9, "dur": 5}
+  ],
+
+  "shots": [
+    {"id": "s1", "kind": "wide", "start": 0.0, "from": [-0.2, -8.4, 2.5], "to": [-0.45, -7.4, 2.1], "look_from": [-0.5, 3.0, 2.0], "look_to": [-0.7, 3.0, 1.6], "lens": 26, "shake": 0.15,
+     "purpose": "Hook/Establishing: einsame Figur, Hütte mit einzigem Licht"},
+    {"id": "s2", "kind": "track", "start": {"w": "Noch", "d": -0.15}, "subject": "hero", "offset": [-0.9, 2.3, 1.35], "offset_end": [-0.8, 2.0, 1.3], "look_up": 1.15, "lens": 35, "shake": 0.25,
+     "purpose": "Mitfahrt von vorn; im Hintergrund steht schon der Clown (Zuschauer sieht ihn vor dem Helden)"},
+    {"id": "s3", "kind": "close", "start": {"w": "Dann", "d": -0.2}, "subject": "hero", "offset": [0.45, 2.1, 0.08], "offset_end": [0.35, 1.7, 0.05], "lens": 40, "lock_heading": true,
+     "purpose": "Nahaufnahme: er hört etwas, Augen zuerst, Kopf folgt"},
+    {"id": "s4", "kind": "ecu", "start": {"w": "Direkt", "d": -0.15}, "subject": "hero", "offset": [0.0, 1.75, 0.08], "offset_end": [0.0, 1.45, 0.08], "lens": 50, "lock_heading": true,
+     "purpose": "Detail Augen, Angst"},
+    {"id": "s5", "kind": "ots", "start": {"we": "dir.", "d": 0.15}, "subject": "hero", "look": {"head": "lm"}, "offset": [-0.62, 1.85, 0.25], "offset_end": [-0.56, 1.65, 0.22], "lens": 28, "lens_end": 34,
+     "purpose": "Reveal über die Schulter: er dreht sich um, der Clown steht zwischen den Tannen, Kopf ruckt schief"},
+    {"id": "s6", "kind": "wide", "start": {"shot": "s5", "d": 3.3}, "from": [1.85, -6.7, 0.42], "to": [1.75, -7.05, 0.4], "look": {"head": "lm", "add": [0, 0, -0.1]}, "lens": 24, "shake": 0.5,
+     "purpose": "Untersicht Monster: Grinsen reißt auf, ruckartiger Sprung zur Seite"},
+    {"id": "s7", "kind": "close", "start": {"shot": "s6", "d": 1.4}, "end": 15.3, "subject": "hero", "offset": [-0.3, 1.9, 0.05], "offset_end": [-0.2, 1.5, 0.03], "lens": 40, "shake": 1.0, "lock_heading": true,
+     "purpose": "Reaktion: Panik, Schnitt ins Schwarze"}
+  ],
+
+  "subtitles": {"max_words": 4, "keywords": {"licht": "o", "kichern": "r", "hinter": "r", "dir": "r"}},
+  "cards": [
+    {"at": {"shot": "s5", "d": 1.4}, "until": {"shot": "s6"}, "lines": [["THE LAUGHING MAN", "name"], ["K-01 · AUSGEBROCHEN", "sub"]]},
+    {"at": 14.35, "until": 15.3, "lines": [["KAMMERWELT", "title"], ["FORTSETZUNG FOLGT", "sub"]], "black": true}
+  ],
+  "audio": {
+    "bed": [{"file": "assets/pilot/amb_wind.mp3", "gain_db": -15, "loop": true}, {"file": "assets/pilot/music_drone.mp3", "gain_db": -24, "loop": true}],
+    "sfx": [
+      {"file": "assets/pilot/sfx_snowsteps.mp3", "at": 0.0, "until": {"shot": "s3"}, "gain_db": -9},
+      {"file": "assets/pilot/sfx_giggle.mp3", "at": {"w": "Kichern", "d": 0.1}, "gain_db": -20},
+      {"file": "assets/pilot/sfx_giggle.mp3", "at": {"shot": "s5", "d": 2.25}, "gain_db": -6},
+      {"file": "assets/pilot/sfx_squeak_hit.mp3", "at": {"shot": "s6", "d": 0.5}, "gain_db": -3},
+      {"file": "assets/pilot/sfx_sting1.mp3", "at": {"shot": "s7"}, "gain_db": -5}
+    ],
+    "silence": [[{"we": "dir.", "d": 0.05}, {"shot": "s5", "d": 0.7}]],
+    "target_lufs": -14
+  }
+}
