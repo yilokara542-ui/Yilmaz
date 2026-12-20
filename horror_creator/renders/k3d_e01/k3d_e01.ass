@@ -1,0 +1,72 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Display Black,84,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,1,0,1,7,3,2,90,90,380,1
+Style: Name,Inter Display Black,112,&H002A2AFF&,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,2,0,1,8,4,5,60,60,0,1
+Style: Sub,Inter Display Black,50,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,6,0,1,5,2,5,60,60,0,1
+Style: Title,Inter Display Black,128,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,4,0,1,8,4,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:03.69,0:00:04.83,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}HEUTE NACHT ÖFFNET SICH
+Dialogue: 1,0:00:04.85,0:00:06.42,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}EINE DAVON.
+Dialogue: 1,0:00:11.05,0:00:12.23,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}EINE {\c&H002A2AFF&}MASKE.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:12.25,0:00:12.92,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}UND SIE HAT
+Dialogue: 1,0:00:12.94,0:00:14.15,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DICH SCHON GESEHEN.
+Dialogue: 1,0:00:14.17,0:00:14.99,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DAS GLAS HÄLT
+Dialogue: 1,0:00:15.01,0:00:17.02,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}GENAU {\c&H00FF7CB0&}DREI{\c&H00FFFFFF&} {\c&H002A2AFF&}SCHLÄGE.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:19.77,0:00:21.15,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}IM {\c&H002A8AFF&}NOTFALLSPIND{\c&H00FFFFFF&} LIEGT NUR
+Dialogue: 1,0:00:21.17,0:00:22.39,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}EINE {\c&H00FF7CB0&}SANDUHR.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:22.41,0:00:23.23,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DREH SIE UM,
+Dialogue: 1,0:00:23.25,0:00:23.51,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}UND DIE
+Dialogue: 1,0:00:23.53,0:00:24.87,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}ZEIT STEHT {\c&H00FF7CB0&}STILL.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:24.89,0:00:26.07,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H00FF7CB0&}DREI{\c&H00FFFFFF&} {\c&H00FF7CB0&}SEKUNDEN.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:26.09,0:00:28.02,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}EIN EINZIGES {\c&H002A8AFF&}MAL.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:28.48,0:00:29.19,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DU {\c&H002A2AFF&}RENNST.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:29.21,0:00:29.75,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIE HÜTTE AM
+Dialogue: 1,0:00:29.77,0:00:31.30,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}WALDRAND HAT NOCH {\c&H00FF8C5A&}LICHT.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:31.32,0:00:32.55,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DANN SIEHST DU SIE.
+Dialogue: 1,0:00:32.57,0:00:33.35,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H002A2AFF&}FÄDEN.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:33.37,0:00:34.87,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}ZWISCHEN ALLEN BÄUMEN.
+Dialogue: 1,0:00:34.89,0:00:35.99,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}SCHNEE FÄLLT VON EINEM
+Dialogue: 1,0:00:36.01,0:00:37.51,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}AST AUF EINEN {\c&H002A2AFF&}FADEN.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:37.53,0:00:38.47,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}ER {\c&H002A2AFF&}ZITTERT.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:38.49,0:00:39.39,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}UND ETWAS RAST DURCH
+Dialogue: 1,0:00:39.41,0:00:40.27,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIE {\c&H002A2AFF&}DUNKELHEIT,{\c&H00FFFFFF&}
+Dialogue: 1,0:00:40.29,0:00:41.39,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}GENAU DORTHIN.
+Dialogue: 1,0:00:41.41,0:00:43.15,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}JEDE BERÜHRUNG {\c&H002A2AFF&}VERRÄT{\c&H00FFFFFF&} DICH.
+Dialogue: 1,0:00:43.17,0:00:44.15,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DU DUCKST DICH.
+Dialogue: 1,0:00:44.17,0:00:44.99,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}EIN {\c&H002A2AFF&}FADEN.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:45.01,0:00:45.79,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}NOCH EINER.
+Dialogue: 1,0:00:45.81,0:00:46.95,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DEINE {\c&H002A8AFF&}KAPUZE{\c&H00FFFFFF&} STREIFT
+Dialogue: 1,0:00:46.97,0:00:48.32,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DEN LETZTEN.
+Dialogue: 1,0:00:48.82,0:00:50.57,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}ÜBER {\c&H002A2AFF&}DIR{\c&H00FFFFFF&} {\c&H002A2AFF&}TICKERN{\c&H00FFFFFF&} BEINE.
+Dialogue: 1,0:00:50.59,0:00:51.57,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}SIE HÄNGT DIREKT
+Dialogue: 1,0:00:51.59,0:00:52.88,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}ÜBER {\c&H002A2AFF&}DIR.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:53.83,0:00:54.69,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}RENNEN HEISST,
+Dialogue: 1,0:00:54.71,0:00:56.29,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}ALLE {\c&H002A2AFF&}FÄDEN{\c&H00FFFFFF&} ZU {\c&H002A2AFF&}ZERREISSEN.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:56.31,0:00:56.97,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}ALSO DREHST DU
+Dialogue: 1,0:00:56.99,0:00:58.43,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIE {\c&H00FF7CB0&}SANDUHR.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:58.69,0:00:59.51,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H00FF7CB0&}EINS.{\c&H00FFFFFF&}
+Dialogue: 1,0:00:59.53,0:01:00.39,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H00FF7CB0&}ZWEI.{\c&H00FFFFFF&}
+Dialogue: 1,0:01:00.41,0:01:01.54,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}{\c&H00FF7CB0&}DREI.{\c&H00FFFFFF&}
+Dialogue: 1,0:01:01.76,0:01:03.03,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIE ZEIT LÄUFT {\c&H00FF8C5A&}WEITER.{\c&H00FFFFFF&}
+Dialogue: 1,0:01:03.05,0:01:04.35,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIE {\c&H009AFF5D&}TÜR{\c&H00FFFFFF&} FÄLLT ZU.
+Dialogue: 1,0:01:04.37,0:01:06.22,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DIE {\c&H00FF7CB0&}SANDUHR{\c&H00FFFFFF&} IST {\c&H002A8AFF&}LEER.{\c&H00FFFFFF&}
+Dialogue: 1,0:01:06.44,0:01:07.55,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}DRAUSSEN {\c&H002A2AFF&}ZUPFT{\c&H00FFFFFF&} ETWAS
+Dialogue: 1,0:01:07.57,0:01:08.71,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}AN EINEM {\c&H002A2AFF&}FADEN.{\c&H00FFFFFF&}
+Dialogue: 1,0:01:08.73,0:01:09.84,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}UND IM {\c&H002A8AFF&}LABOR{\c&H00FFFFFF&} ÖFFNET
+Dialogue: 1,0:01:09.86,0:01:11.49,Cap,,0,0,0,,{\fad(50,60)\fscx88\fscy88\t(0,110,\fscx100\fscy100)}SICH DIE NÄCHSTE {\c&H002A2AFF&}KAMMER.{\c&H00FFFFFF&}
+Dialogue: 2,0:00:00.00,0:00:03.57,Title,,0,0,0,,{\pos(540,1370)}{\fad(120,120)\fscx120\fscy120\t(0,160,\fscx100\fscy100)}KAMMERWELT
+Dialogue: 2,0:00:00.08,0:00:03.57,Name,,0,0,0,,{\pos(540,1490)}{\fad(120,120)\fscx120\fscy120\t(0,160,\fscx100\fscy100)}FOLGE 1
+Dialogue: 2,0:00:08.59,0:00:09.92,Name,,0,0,0,,{\pos(540,1370)}{\fad(120,120)\fscx120\fscy120\t(0,160,\fscx100\fscy100)}K-13
+Dialogue: 2,0:00:08.67,0:00:09.92,Title,,0,0,0,,{\pos(540,1490)}{\fad(120,120)\fscx120\fscy120\t(0,160,\fscx100\fscy100)}THE WIDOW
+Dialogue: 2,0:01:12.53,0:01:14.90,Title,,0,0,0,,{\pos(540,840)}{\fad(120,120)\fscx120\fscy120\t(0,160,\fscx100\fscy100)}KAMMERWELT
+Dialogue: 2,0:01:12.61,0:01:14.90,Name,,0,0,0,,{\pos(540,960)}{\fad(120,120)\fscx120\fscy120\t(0,160,\fscx100\fscy100)}FOLGE 2 FOLGT
+Dialogue: 2,0:01:12.69,0:01:14.90,Sub,,0,0,0,,{\pos(540,1060)}{\fad(200,120)}K-03 · THE HOLLOW SISTER
