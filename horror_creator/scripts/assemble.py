@@ -165,7 +165,7 @@ def audio_graph(story, inputs):
         labels.append(f"[sfx{k}]")
     lufs = au.get("target_lufs", -14)
     parts.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:dropout_transition=0,"
-                 f"atrim=0:{dur:.3f},apad=whole_dur={dur:.3f},loudnorm=I={lufs}:TP=-1.5:LRA=11,aresample=48000[aout]")
+                 f"atrim=0:{dur:.3f},apad=whole_dur={dur:.3f},loudnorm=I={lufs}:TP=-2.0:LRA=11,aresample=48000,alimiter=limit=0.79:level=disabled[aout]")
     return ";".join(parts), "[aout]"
 
 
