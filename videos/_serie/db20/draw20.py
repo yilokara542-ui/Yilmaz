@@ -45,7 +45,7 @@ def draw(ep):
     return rec, True
 
 
-def draw_series(series, ep, monster=None, monster_quelle="Nutzer-Vorgabe"):
+def draw_series(series, ep, monster=None, monster_quelle="Nutzer-Vorgabe", exclude=()):
     """Eigene Serie (z. B. "m07": Start mit Monster Nr. 7). Monster kann vom Nutzer festgelegt sein,
     der Gegenstand wird immer echt gezogen. Gespeichert unter data["series"][series]["episodes"][ep]."""
     data = load()
@@ -55,7 +55,7 @@ def draw_series(series, ep, monster=None, monster_quelle="Nutzer-Vorgabe"):
         return ser["episodes"][key], False
     used_m = {e["monster"] for e in ser["episodes"].values()}
     used_i = {e["item"] for e in ser["episodes"].values()}
-    pm = [m for m in D.M_ORDER if m not in used_m] or list(D.M_ORDER)
+    pm = [m for m in D.M_ORDER if m not in used_m and m not in exclude] or list(D.M_ORDER)
     pi = [i for i in D.I_ORDER if i not in used_i] or list(D.I_ORDER)
     rng = secrets.SystemRandom()
     if monster:
@@ -69,7 +69,8 @@ def draw_series(series, ep, monster=None, monster_quelle="Nutzer-Vorgabe"):
             k = D.M_ORDER.index(prev["monster"])
             nb = {D.M_ORDER[j] for j in (k - 1, k + 1) if 0 <= j < len(D.M_ORDER)}
             pm = [m for m in pm if m not in nb] or pm
-        monster, mq = rng.choice(pm), "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge)"
+        monster, mq = rng.choice(pm), "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge" + (
+            f", ohne bereits gezeigte: {', '.join(exclude)}" if exclude else "") + ")"
     rec = {"monster": monster, "monster_quelle": mq, "item": rng.choice(pi), "reel_seed": rng.randrange(1, 2**31),
            "pool_monster": len(pm), "pool_item": len(pi),
            "zeit": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
@@ -102,9 +103,10 @@ if __name__ == "__main__":
     ap.add_argument("--episode", type=int, required=True)
     ap.add_argument("--series", help="eigene Serie, z. B. m07")
     ap.add_argument("--monster", help="festgelegtes Monster (nur mit --series)")
+    ap.add_argument("--exclude", default="", help="Monster-Keys, die nicht gezogen werden dürfen (Komma), z. B. schon gezeigte")
     ap.add_argument("--monster-quelle", default="Nutzer-Vorgabe", help="warum das Monster feststeht, z. B. Cliffhanger der Vorfolge")
     a = ap.parse_args()
-    rec, new = draw_series(a.series, a.episode, a.monster, a.monster_quelle) if a.series else draw(a.episode)
+    rec, new = draw_series(a.series, a.episode, a.monster, a.monster_quelle, tuple(x for x in a.exclude.split(',') if x)) if a.series else draw(a.episode)
     m, i = D.MONSTERS[rec["monster"]], D.ITEMS[rec["item"]]
     print(("NEU GEZOGEN" if new else "GESPEICHERT"), f"Folge {a.episode}: {m['name']} ({m['kammer']}) + {i['name']}")
     c = D.combo(rec["monster"], rec["item"])

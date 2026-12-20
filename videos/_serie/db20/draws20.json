@@ -44,6 +44,30 @@
      "quelle": "secrets.SystemRandom (Gegenstand)"
     }
    }
+  },
+  "k3d": {
+   "episodes": {
+    "1": {
+     "monster": "widow",
+     "monster_quelle": "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge, ohne bereits gezeigte: laughing_man, weeping_girl, crawler, hollow_deer)",
+     "item": "hourglass",
+     "reel_seed": 648054115,
+     "pool_monster": 16,
+     "pool_item": 20,
+     "zeit": "2026-12-20T16:10:13+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
+    },
+    "2": {
+     "monster": "hollow_sister",
+     "monster_quelle": "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge, ohne bereits gezeigte: laughing_man, weeping_girl, crawler, hollow_deer, widow)",
+     "item": "scanner",
+     "reel_seed": 1580478893,
+     "pool_monster": 13,
+     "pool_item": 19,
+     "zeit": "2026-12-20T16:11:05+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
+    }
+   }
   }
  }
 }
