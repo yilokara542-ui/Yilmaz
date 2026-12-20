@@ -183,7 +183,7 @@ act(w(82), "hero", "head", yaw=0, pitch=0, dur=10)
 act(w(82, 0.2), "hero", "expr", name="nervös")
 act(w(86), "hero", "crouch_walk", **{"from": [-0.55, -4.4]}, to=[HANG[0], HANG[1] - 0.15], until=w(97, 0.6), cycle=18, lean=30, crouch=1.0)
 act(w(94, 0.3), "hero", "expr", name="verängstigt")
-act(w(98, 0.3), "hero", "expr", name="panisch")
+act(w(98, 0.3), "hero", "expr", name="verängstigt")   # "panisch" (offener Mund) wirkt in der Nahaufnahme wie Lachen
 act(w(103), "hero", "pose", bones={"head": [-30, 0, 0]})
 act(w(102), "hero", "pose", bones={"head": [0, 0, 0]})
 act(w(113), "hero", "hold_up", k=1.0)
