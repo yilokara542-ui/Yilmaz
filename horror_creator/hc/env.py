@@ -101,8 +101,16 @@ def cabin(name, loc, rot_z=0.0, coll=None, window_light=True):
         md.thickness = 0.3
         parts.append(g)
     # Vorderseite (-Y): Tür und Fenster
-    parts.append(C.box(f"{name}_door", (0.95, 0.12, 1.85), (-0.9, -D / 2 - 0.12, 0.95), m_door, bevel=0.03, coll=coll))
-    parts.append(C.sphere(f"{name}_knob", (-0.55, -D / 2 - 0.2, 0.95), (0.04, 0.04, 0.04), material=C.mat("brass", (0.8, 0.6, 0.3), 0.3, 0.8), coll=coll))
+    # Tür an einem Scharnier (drehbar: hinge.rotation_euler.z > 0 öffnet nach innen)
+    hinge = bpy.data.objects.new(f"{name}_hinge", None)
+    C.link(hinge, coll)
+    hinge.location = (-0.9 - 0.475, -D / 2 - 0.12, 0)
+    door = C.box(f"{name}_door", (0.95, 0.12, 1.85), (0.475, 0, 0.95), m_door, bevel=0.03, coll=coll)
+    knob = C.sphere(f"{name}_knob", (0.82, -0.08, 0.95), (0.04, 0.04, 0.04), material=C.mat("brass", (0.8, 0.6, 0.3), 0.3, 0.8), coll=coll)
+    door.parent = knob.parent = hinge
+    parts.append(hinge)
+    # Holzboden innen
+    parts.append(C.box(f"{name}_floor", (W - 0.1, D - 0.1, 0.06), (0, 0, 0.03), C.mat("floorboards", (0.3, 0.19, 0.11), 0.8), coll=coll))
     parts.append(C.box(f"{name}_winframe", (1.15, 0.14, 0.95), (1.0, -D / 2 - 0.1, 1.35), m_frame, coll=coll))
     win = C.box(f"{name}_win", (0.95, 0.15, 0.78), (1.0, -D / 2 - 0.11, 1.35), m_win, coll=coll)
     parts.append(win)
@@ -121,7 +129,7 @@ def cabin(name, loc, rot_z=0.0, coll=None, window_light=True):
         spill.parent = root
     root.location = loc
     root.rotation_euler = (0, 0, rot_z)
-    return root, dict(door=Vector((-0.9, -D / 2 - 0.9, 0)), window=Vector((1.0, -D / 2 - 0.2, 1.35)), lamp=lamp)
+    return root, dict(door=Vector((-0.9, -D / 2 - 0.9, 0)), window=Vector((1.0, -D / 2 - 0.2, 1.35)), lamp=lamp, hinge=hinge)
 
 
 def snowfall(name, center=(0, 0, 0), size=(24, 24), height=9.0, count=2500, frames=(1, 300), coll=None, seed=3):
@@ -238,7 +246,6 @@ def winter_cabin(frames=(1, 240), seed=7, snow=True, fog=0.006, coll=None, extra
     if hm["lamp"]:
         flicker(hm["lamp"], frames[0], frames[1], 260, seed=12, depth=0.15)
     wind_sway(trees, frames[0], frames[1])
-    if snow:
-        snowfall("snow", (0, 2, 0), (30, 30), 10, 3000, frames, coll)
-    return dict(trees=trees, cabin=hut, door=hm["door"] + Vector((0, 6, 0)), window=hm["window"] + Vector((0, 6, 0)),
+    snow_em = snowfall("snow", (0, 2, 0), (30, 30), 10, 3000, frames, coll) if snow else None
+    return dict(trees=trees, cabin=hut, hinge=hm["hinge"], snow=snow_em, lantern_light=lan, door=hm["door"] + Vector((0, 6, 0)), window=hm["window"] + Vector((0, 6, 0)),
                 lantern=Vector((2.0, 2.2, 2.0)), moon=mo, tree_line_y=11.0)

@@ -32,7 +32,24 @@ class Story:
         if vo.get("words"):
             with open(self.asset(vo["words"]), encoding="utf-8") as fh:
                 self.words = [tuple(w) for w in json.load(fh)["words"]]
+        # Sprecherspur in Abschnitten: [[quelle_von, quelle_bis, film_start], ...] – Schnitte nur in gemessenen
+        # Atempausen; die Lücken dazwischen geben Platz für Handlung ohne Sprache.  Wortzeiten werden in Filmzeit
+        # umgerechnet (vo_offset ist dann 0).
+        self.segments = [tuple(x) for x in vo.get("segments", [])]
+        if self.segments:
+            mapped = []
+            for w, a, b in self.words:
+                seg = next(sg for sg in self.segments if sg[0] <= a < sg[1])
+                mapped.append((w, seg[2] + a - seg[0], seg[2] + min(b, seg[1]) - seg[0]))   # Wortende nie über den Schnitt
+            self.words = mapped
+            self.vo_offset = 0.0
         self._shots = {s["id"]: s for s in self.d["shots"]}
+
+    def src_to_film(self, t, end=False):
+        for a, b, f0 in self.segments:
+            if a <= t < b or (end and a < t <= b):
+                return f0 + (t - a)
+        raise ValueError(f"Zeit {t} liegt in keinem Sprecher-Abschnitt")
 
     def asset(self, rel):
         for base in (self.dir, ROOT):
@@ -57,6 +74,10 @@ class Story:
         if isinstance(spec, (int, float)):
             return float(spec)
         d = spec.get("d", 0.0)
+        if "i" in spec:                         # Wort über seinen Index in der Wortliste (eindeutig)
+            return self.vo_offset + self.words[spec["i"]][1] + d
+        if "ie" in spec:
+            return self.vo_offset + self.words[spec["ie"]][2] + d
         if "w" in spec:
             return self.vo_offset + self._word(spec["w"], spec.get("n", 1))[1] + d
         if "we" in spec:

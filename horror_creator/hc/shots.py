@@ -82,8 +82,10 @@ def build_shot(sh, f0, f1, coll=None):
         frames.append(f1)
     subj = sh.get("subject")
     prev_rot = None
+    static = kind == "wide" and ("look" not in sh or isinstance(sh["look"], (list, tuple)))
     for f in frames:
-        sc.frame_set(f)
+        if not static:
+            sc.frame_set(f)
         t = ease((f - f0) / max(1, f1 - f0))
         if kind == "ots":
             # über die Schulter: Kamera hinter dem Kopf des Motivs auf der Linie zum Ziel, seitlich versetzt
@@ -144,6 +146,8 @@ def build_shot(sh, f0, f1, coll=None):
             fo = sh["dof"]["focus"]
             if "head" in fo:
                 cam.data.dof.focus_object = bpy.data.objects[fo["head"] + "_head"]
+            elif "obj" in fo:
+                cam.data.dof.focus_object = bpy.data.objects[fo["obj"]]
     m = sc.timeline_markers.new("shot_" + sh["id"], frame=f0)
     m.camera = cam
     if f0 == sc.frame_start:

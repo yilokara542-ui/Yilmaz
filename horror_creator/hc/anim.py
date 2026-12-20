@@ -43,7 +43,7 @@ def stand(ch, f):
     ch.pose(f, {"arm_L": (0, 0, 4), "arm_R": (0, 0, -4), "fore_L": (-6, 0, 0), "fore_R": (-6, 0, 0)})
 
 
-def locomote(ch, f0, f1, p0, p1, run=False, cycle=None, lean=None):
+def locomote(ch, f0, f1, p0, p1, run=False, cycle=None, lean=None, crouch=0.0):
     """Gehen/Rennen von p0 nach p1 zwischen f0 und f1 (Positionen in Metern, z wird ignoriert)."""
     p0, p1 = Vector((p0[0], p0[1], 0)), Vector((p1[0], p1[1], 0))
     cyc = cycle or (14 if run else 22)          # Bilder pro Doppelschritt
@@ -60,13 +60,14 @@ def locomote(ch, f0, f1, p0, p1, run=False, cycle=None, lean=None):
         ph = i % 4                              # 0 L vorn, 1 Mitte, 2 R vorn, 3 Mitte
         t = i / n
         pos = p0.lerp(p1, t)
-        z = bob if ph in (1, 3) else 0.0
+        z = (bob if ph in (1, 3) else 0.0) - 0.22 * crouch
         ch.rig.location = (pos.x, pos.y, z)
         ch.rig.keyframe_insert("location", frame=f)
         s = {0: 1, 1: 0, 2: -1, 3: 0}[ph]
-        ch.pose(f, {"thigh_L": (-sw * s, 0, 0), "thigh_R": (sw * s, 0, 0),
-                    "shin_L": (knee * (1 if s < 0 else 0.15), 0, 0) if ph != 1 else (knee * 0.6, 0, 0),
-                    "shin_R": (knee * (1 if s > 0 else 0.15), 0, 0) if ph != 3 else (knee * 0.6, 0, 0),
+        cq = crouch
+        ch.pose(f, {"thigh_L": (-sw * s - 42 * cq, 0, 0), "thigh_R": (sw * s - 42 * cq, 0, 0),
+                    "shin_L": ((knee * (1 if s < 0 else 0.15)) + 62 * cq, 0, 0) if ph != 1 else (knee * 0.6 + 62 * cq, 0, 0),
+                    "shin_R": ((knee * (1 if s > 0 else 0.15)) + 62 * cq, 0, 0) if ph != 3 else (knee * 0.6 + 62 * cq, 0, 0),
                     "arm_L": (arm * s, 0, 5), "arm_R": (-arm * s, 0, -5),
                     "fore_L": (-(25 if run else 12), 0, 0), "fore_R": (-(25 if run else 12), 0, 0),
                     "spine": (lean, 0, 3 * s), "hips": (0, 0, -3 * s)})

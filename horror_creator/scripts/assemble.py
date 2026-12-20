@@ -132,10 +132,19 @@ def audio_graph(story, inputs):
 
     vo = story.d.get("vo", {})
     if vo.get("file"):
-        i = add(vo["file"])
-        ms = int(round(story.vo_offset * 1000))
-        parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay={ms}|{ms},volume={vo.get('gain_db', 0)}dB[vo]")
-        labels.append("[vo]")
+        if story.segments:
+            for k, (a, b, f0) in enumerate(story.segments):
+                i = add(vo["file"])
+                ms = int(round(f0 * 1000))
+                parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim={a:.3f}:{b:.3f},asetpts=N/SR/TB,"
+                             f"afade=t=in:d=0.03,afade=t=out:st={max(0, b - a - 0.04):.3f}:d=0.04,"
+                             f"adelay={ms}|{ms},volume={vo.get('gain_db', 0)}dB[vo{k}]")
+                labels.append(f"[vo{k}]")
+        else:
+            i = add(vo["file"])
+            ms = int(round(story.vo_offset * 1000))
+            parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,adelay={ms}|{ms},volume={vo.get('gain_db', 0)}dB[vo]")
+            labels.append("[vo]")
     for k, b in enumerate(au.get("bed", [])):
         i = add(b["file"], loop=b.get("loop", True))
         parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{dur:.3f},asetpts=N/SR/TB,"
@@ -146,9 +155,12 @@ def audio_graph(story, inputs):
         at = story.t(s["at"])
         ms = int(round(at * 1000))
         trim = ""
+        src = s.get("src", 0.0)                  # ab dieser Stelle der Datei abspielen
         if "until" in s:
             ln = story.t(s["until"]) - at
-            trim = f",atrim=0:{ln:.3f},afade=t=out:st={max(0, ln - 0.3):.3f}:d=0.3"
+            trim = f",atrim={src:.3f}:{src + ln:.3f},asetpts=N/SR/TB,afade=t=out:st={max(0, ln - 0.3):.3f}:d=0.3"
+        elif src:
+            trim = f",atrim=start={src:.3f},asetpts=N/SR/TB"
         parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo{trim},volume={s.get('gain_db', -6)}dB,adelay={ms}|{ms}[sfx{k}]")
         labels.append(f"[sfx{k}]")
     lufs = au.get("target_lufs", -14)
@@ -181,6 +193,12 @@ def main():
     blacks = [c for c in story.d.get("cards", []) if c.get("black")]
     for c in blacks:
         vf.append(f"fade=t=out:st={story.t(c['at']) - 0.12:.3f}:d=0.12")
+    # Farbstimmung für Zeitabschnitte (z. B. Zeitstopp: blaugrau, entsättigt)
+    for g in story.d.get("grade", []):
+        a, b = story.t(g["from"]), story.t(g["to"])
+        en = f"enable='between(t,{a:.3f},{b:.3f})'"
+        vf.append(f"eq=saturation={g.get('saturation', 0.35)}:contrast={g.get('contrast', 1.05)}:brightness={g.get('brightness', -0.02)}:{en}")
+        vf.append(f"colorbalance=bs={g.get('blue', 0.12)}:bm={g.get('blue', 0.12) * 0.6}:rs={-g.get('blue', 0.12) * 0.5}:{en}")
     vf.append("scale=1080:1920:flags=lanczos")
     vf.append(f"subtitles=filename='{ass}'")
     vf.append("format=yuv420p")
