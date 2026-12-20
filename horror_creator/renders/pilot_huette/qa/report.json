@@ -1,0 +1,97 @@
+{
+ "file": "exports/pilot_huette.mp4",
+ "checks": [
+  {
+   "check": "Auflösung 1080x1920",
+   "ok": true,
+   "info": "1080x1920",
+   "level": "OK"
+  },
+  {
+   "check": "30 fps",
+   "ok": true,
+   "info": "30/1",
+   "level": "OK"
+  },
+  {
+   "check": "H.264",
+   "ok": true,
+   "info": "h264",
+   "level": "OK"
+  },
+  {
+   "check": "AAC-Ton",
+   "ok": true,
+   "info": "aac",
+   "level": "OK"
+  },
+  {
+   "check": "Länge = Story",
+   "ok": true,
+   "info": "15.30s (Story 15.3s)",
+   "level": "OK"
+  },
+  {
+   "check": "Videolänge 60–120 s",
+   "ok": false,
+   "info": "15.3s – Pilotszene, kein ganzes Video",
+   "level": "HINWEIS"
+  },
+  {
+   "check": "Dekodierfehler",
+   "ok": true,
+   "info": "keine",
+   "level": "OK"
+  },
+  {
+   "check": "Lautheit -16..-12 LUFS",
+   "ok": true,
+   "info": "-14.7 LUFS",
+   "level": "OK"
+  },
+  {
+   "check": "True Peak < -1 dBTP",
+   "ok": true,
+   "info": "-1.1 dBTP",
+   "level": "OK"
+  },
+  {
+   "check": "keine ungeplanten Schwarzbilder",
+   "ok": true,
+   "info": "[]",
+   "level": "OK"
+  },
+  {
+   "check": "keine Standbilder > 1 s",
+   "ok": true,
+   "info": "keine",
+   "level": "OK"
+  },
+  {
+   "check": "keine Tonlöcher > 0.8 s",
+   "ok": true,
+   "info": "keine",
+   "level": "OK"
+  },
+  {
+   "check": "echte Sprecherstimme (kein Testmodus)",
+   "ok": true,
+   "info": "ok",
+   "level": "OK"
+  },
+  {
+   "check": "Untertitel max. 4 Wörter",
+   "ok": true,
+   "info": "6 Einblendungen",
+   "level": "OK"
+  },
+  {
+   "check": "Untertitel lesbar (>= 0.3 s gesprochen)",
+   "ok": true,
+   "info": "ok",
+   "level": "OK"
+  }
+ ],
+ "contact_sheet": "renders/pilot_huette/qa/contact.jpg",
+ "passed": true
+}

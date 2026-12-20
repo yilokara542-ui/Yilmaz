@@ -183,3 +183,22 @@ In der Pilotszene hat genau diese Sichtprüfung drei Fehler gefunden, bevor gere
   - Die Figuren haben starre Teile am Skelett, keine verformbare Haut. Das passt zum Referenz-Look, schließt aber weiche Kleidung und Finger-Animation (außer beim Monster) aus.
   - Lippensynchronität gibt es nicht. Die Erzählung ist Off-Stimme, die Figuren sprechen nicht.
 - **Pilotszene:** 15,3 s, kein komplettes Video. Sie zeigt alle Bausteine im Zusammenspiel: Totale, Mitfahrt, Nahaufnahme, Detail, Reveal über die Schulter, Untersicht, Reaktion, Stille vor dem Schreck, Namenskarte, Schwarzblende.
+
+---
+
+## 8. Ergebnis Pilotszene (20.12.2026)
+
+- **Export:** `exports/pilot_huette.mp4`, 15,3 s, 1080×1920, 30 fps, H.264/AAC, −14,7 LUFS. QA bestanden (`renders/pilot_huette/qa/report.json`).
+- **Render:** 459 Bilder mit 2 Blender-Prozessen in ca. 75 min. Nach dem Render wurde nur der Schnitt wiederholt, die Bilder blieben gleich.
+- **Bei der eigenen Durchsicht gefunden und behoben:**
+  - Die gelieferte Atmo-Datei ist sehr leise (−40 dB). Mit −15 dB Dämpfung war sie unhörbar, und der Reveal lag bei −36 dB, gefühlt ein Tonloch.
+  - Das Kichern hat knapp 1 s Stille am Dateianfang und kam deshalb zu spät.
+
+  Jetzt liegen alle Abschnitte bei −16 bis −19 dB, nur die geplante Stille vor dem Schreck ist leiser. Daraus folgt: **Pegel jeder SFX-Datei vor dem Einbau messen.**
+- **Offene Schwächen, im Video sichtbar:**
+  - Die Lider wirken in Nahaufnahmen wulstig (Kugelsegmente).
+  - Die Arme des Monsters hängen beim Sprung zu starr.
+  - Das Monster ist beim Reveal über die Schulter eher klein im Bild.
+  - Der Untertitel liegt in den Nahaufnahmen über der Brust der Figur.
+
+  Das sind die nächsten Verbesserungen an `character.py`, `monster.py` und den Einstellungen.

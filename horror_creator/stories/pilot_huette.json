@@ -70,12 +70,12 @@
     {"at": 14.35, "until": 15.3, "lines": [["KAMMERWELT", "title"], ["FORTSETZUNG FOLGT", "sub"]], "black": true}
   ],
   "audio": {
-    "bed": [{"file": "assets/pilot/amb_wind.mp3", "gain_db": -15, "loop": true}, {"file": "assets/pilot/music_drone.mp3", "gain_db": -24, "loop": true}],
+    "bed": [{"file": "assets/pilot/amb_wind.mp3", "gain_db": 5, "loop": true}, {"file": "assets/pilot/music_drone.mp3", "gain_db": -17, "loop": true}],
     "sfx": [
       {"file": "assets/pilot/sfx_snowsteps.mp3", "at": 0.0, "until": {"shot": "s3"}, "gain_db": -9},
-      {"file": "assets/pilot/sfx_giggle.mp3", "at": {"w": "Kichern", "d": 0.1}, "gain_db": -20},
-      {"file": "assets/pilot/sfx_giggle.mp3", "at": {"shot": "s5", "d": 2.25}, "gain_db": -6},
-      {"file": "assets/pilot/sfx_squeak_hit.mp3", "at": {"shot": "s6", "d": 0.5}, "gain_db": -3},
+      {"file": "assets/pilot/sfx_giggle.mp3", "at": {"w": "Kichern", "d": -0.85}, "gain_db": -12},
+      {"file": "assets/pilot/sfx_giggle.mp3", "at": {"shot": "s5", "d": 1.33}, "gain_db": 4},
+      {"file": "assets/pilot/sfx_squeak_hit.mp3", "at": {"shot": "s6", "d": 0.45}, "gain_db": 2},
       {"file": "assets/pilot/sfx_sting1.mp3", "at": {"shot": "s7"}, "gain_db": -5}
     ],
     "silence": [[{"we": "dir.", "d": 0.05}, {"shot": "s5", "d": 0.7}]],
