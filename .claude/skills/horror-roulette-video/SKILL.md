@@ -47,8 +47,11 @@ System: `horror_creator/` (Analyse, Architektur, Kosten, Plan: `horror_creator/A
   - Detail: ca. 1,5 m bei 50 mm.
   - Über die Schulter: Kopf ca. 0,6 m seitlich und 1,8 m zurück, sonst verdeckt die Kapuze das Ziel.
   - Kameras nie in Tannen oder Köpfen. Das prüfen die Kontrollbilder.
+  - Vor dem Vollrender zusätzlich Strahltest Kamera → Motiv je Einstellung (scratch `cand.py`-Muster): Folge 1 hatte 4 schwarze Einstellungen (Kamera im Stamm / in der Kapuze), die nur so gefunden wurden.
+- **Teleports** (Labor → Wald) immer als harter Sprung (`place` hält den Wert bei f−1, CONSTANT), sonst gleitet die Figur durch die Welt und steht in Zwischen-Einstellungen falsch.
+- **Laufwege von Monstern** gegen Baumstämme prüfen (Beine laufen sonst durch Stämme).
 - `[FB]` **Ehrlich:**
-  - Renderzeit ohne GPU ca. 9–11 s pro Bild (1 s Video ≈ 5 min).
+  - Renderzeit ohne GPU: Wald ca. 9–11 s pro Bild; Labor mit 20 Kammern ca. 40 s in 1080×1920/8 Samples (≈ 5 s pro Sample, Nebel und Schatten fast egal). Folge 1 deshalb 810×1440 mit 6 Samples, hochskaliert auf 1080×1920 – im Bericht so nennen.
   - Testmodus-Stimme (kein API-Schlüssel) fällt in der QA durch.
   - Eine Szene heißt Szene, keine Folge. Was nur geplant ist, steht als „offen“ in ANALYSE.md.
 
@@ -653,6 +656,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- **2026-12-20 · „Mache mir ein komplettes neues Video mit Folge eins und einem neuen Monster“.** 3D-Serie `k3d`, Folge 1 = K-13 THE WIDOW + SANDUHR (echte Ziehung), Cliffhanger K-03 THE HOLLOW SISTER (echt gezogen für Folge 2). Neue Module `widow.py`, `props.py`, `lab.py`. Regeln ergänzt im 3D-Block: Strahltest vor dem Vollrender, harte Teleports, Laufwege gegen Stämme, ehrliche Renderauflösung.
 - **2026-12-20 · MASTER PROMPT „AUTOMATISIERTE 3D-HORROR-TIKTOK-PRODUKTION“ + 3 Referenzvideos.** Neuer Block „3D-PRODUKTION – horror_creator“ (Abschnitt 2):
   - Analyse, Architektur, Abhängigkeiten, Kosten und Plan stehen in `horror_creator/ANALYSE.md`.
   - Gebaut und getestet: Figuren-, Animations-, Umgebungs-, Monster- und Kamera-Modul, Story-Pipeline mit Schnitt, Untertiteln und QA.

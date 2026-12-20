@@ -24,8 +24,18 @@ Einzelschritte: `blender -b -P scripts/render_story.py -- stories/<id>.json [--p
 | `anim.py` | Idle, Gehen, Rennen, Kopf/Augen, Hinhören, Erschrecken |
 | `env.py` | Ort `winter_cabin` mit Schnee, Nebel, Wind, Flackern |
 | `monster.py` | K-01 THE LAUGHING MAN mit eigenem Bewegungsprofil |
+| `widow.py` | K-13 THE WIDOW: Spinnenkörper mit 8 IK-Beinen (Schrittfolge, Falten in der Kammer, Hängen am Faden), Frauenmaske mit Schleier, Gesichtslicht |
+| `props.py` | Sanduhr (Sand, Glühen, Umdrehen), Fäden mit Zittern/Glitzern, Zeit-Ring, Risse/Splitter, 3D-Text |
+| `lab.py` | Labor mit 20 Kammern, Scanner-Lauf (`draw20.path`), Alarm, Notfallspind, K-03 THE HOLLOW SISTER |
 | `shots.py` | Einstellungen wide/track/close/ecu/ots/low |
 | `story.py`, `director.py` | Story-Datei → Szene, Zeitachse an Wörtern der Sprecherspur |
 
 ## Tests (mit Bildausgabe)
-`blender -b -P tests/t_expressions.py -- <out>` · `t_turnaround.py` · `t_walk.py` · `t_env.py` · `t_monster.py`
+`blender -b -P tests/t_expressions.py -- <out>` · `t_turnaround.py` · `t_walk.py` · `t_env.py` · `t_monster.py` · `t_widow.py` · `t_lab.py`
+
+## Folge 1 (k3d_e01): THE WIDOW + SANDUHR
+- Story: `python3 stories/k3d_e01_gen.py` → `stories/k3d_e01.json` (74,9 s, 32 Einstellungen, Zeiten an Wörtern der Sprecherspur).
+- Ziehung echt und gespeichert (`videos/_serie/db20/draws20.json`, Serie `k3d`): Folge 1 = K-13 + Sanduhr, Folge 2 = K-03 + Scanner.
+- Render-Zeit (4 Kerne, Software-GL): ca. 5 s pro EEVEE-Sample und Laborbild in 1080×1920. Deshalb rendert Folge 1 in
+  810×1440 mit 6 Samples; der Schnitt skaliert mit Lanczos auf 1080×1920. Nebel- und Schatten-Einstellungen änderten die Zeit kaum.
+- Vor dem Vollrender: Kontrollbilder je Einstellung (`--preview --stills`) und Strahltest Kamera → Motiv (verdeckt ein Baum/Wand?).
