@@ -30,6 +30,31 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
 
+### `[FB]` KAMMERWELT 3D – ULTIMATE MASTER PRODUCTION PROMPT (21.12.2026, Vorrang vor allem darunter, auch vor dem 3D-Block)
+Vorlage: `horror_creator/stories/k3d_e01_gen.py` (v2) + `horror_creator/ui/k3d_e01/build_ui.py`. Vergleich alt/neu: `horror_creator/VERGLEICH_F1.md`.
+- `[FB]` **Auswahl = 2D-Game-UI, Story = 3D-Welt. Nie vermischen.**
+  - Monsterauswahl, Ausbruch-Moment und Cliffhanger-Auswahl laufen auf der flachen Kammerwand (`videos/_serie/kammern.py`, 4 x 5, frontal, HyperFrames).
+  - **Verboten:** 3D-Laborflur, 3D-Kammern, Kamerafahrt zwischen Kammern während der Auswahl.
+  - Ablauf: Wand ab Bild 1 → Auswahl beginnt sofort (`draw20.path`, echte gespeicherte Ziehung) → schneller, dann langsamer → harter Stopp → rote Markierung → Zoom frontal auf die Kammer (Nachbarn ausgeblendet) → Monster reagiert → drei Schläge mit Rissen → Glas springt → weißer Übergang → 3D.
+  - Das 2D-Monster muss dieselben Merkmale haben wie das 3D-Modell (Widow: schwarz, rote Sanduhr, blasse Maske, Schleier).
+- `[FB]` **Kamera mit Abstand** (`hc/shots.py` Einstellungsart `frame`):
+  - Der Abstand wird aus dem Bildanteil berechnet (`fill`).
+  - Figuren ganz im Bild, x ±0,86, y zwischen −0,52 und 0,92, also über der Untertitelzone.
+  - Hindernistest für jedes Pflichtmotiv (`must_see`, auch Punkte) bei Anfang, Mitte und Ende einer Fahrt.
+  - Bildanteile: Totale 0,15–0,3, Halbnah 0,55–0,7, Monster ganz 0,4–0,6.
+  - Höchstens 1–2 Nahaufnahmen pro Folge.
+  - Pro Einstellung eine Rolle angeben (`role`: establishing / medium / full-body monster / over-the-shoulder / tracking / close-up).
+  - Der Prüfbericht `renders/<id>/qa/framing.json` muss sauber sein (`--report`).
+  - Kamera-Sensor: 24 mm Höhe (VERTICAL), sonst stimmen die Abstände nicht.
+- `[FB]` **Licht:** Mond 1,9, Himmel-Fill 1300, Welt 1,8, kaltes Flutlicht an Orten, warmes Licht nur als Akzent. QA-Helligkeit: Bildmittel ≥ 7 % oder 90-%-Wert ≥ 20 %. Keine schwarzen Bilder, keine Bäume vor der Kamera.
+- `[FB]` **Orte räumlich erkennbar:** Bunker-Notausgang (Tor, Warnstreifen, Schild, Spind, Warnleuchte), Wald mit Wegen, Hütte mit Einrichtung. Jeder neue Ort beginnt mit einer Totale.
+- `[FB]` **Native 1080×1920.** Hochskalieren gilt nicht als Qualität. Die Renderzeit wird gesenkt, indem 2D-Teile nicht in 3D gerendert werden und unnötige Lichter wegfallen, nicht durch eine kleinere Auflösung.
+- `[FB]` **Monster-Gedächtnis:** `horror_creator/hc/world.py` + `world/k3d/episodes/eNN.json`.
+  - Inhalt: Status, Ort, Taten, aktiv, Beziehungen, feste Referenz für das Aussehen.
+  - Regeln: Ausbruch nur gezeigt, kein Verschwinden ohne Erklärung, Cliffhanger = gezogenes Monster, verbraucht bleibt verbraucht.
+  - Vor jeder neuen Folge `python3 hc/world.py` und `python3 -m unittest tests.test_world_k3d` ausführen.
+- `[FB]` **Nie fertig ohne Sichtprüfung:** Kontaktbogen (`qa/contact.jpg` mit Rollen), Bilder aus Auswahl, Übergang, erster 3D-Szene, Mitte, Höhepunkt und Ende selbst ansehen.
+
 ### `[FB]` 3D-PRODUKTION – horror_creator (ab 20.12.2026, Auftrag „MASTER PROMPT – AUTOMATISIERTE 3D-HORROR-TIKTOK-PRODUKTION“; hat für neue 3D-Videos Vorrang)
 System: `horror_creator/` (Analyse, Architektur, Kosten, Plan: `horror_creator/ANALYSE.md`). Vorlage: `stories/pilot_huette.json`.
 - `[FB]` **Echtes 3D statt Folien.** Stilisiertes Spiel-Look-3D, gebaut prozedural in Blender-Python (`hc/`), gerendert mit EEVEE.
@@ -656,6 +681,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- **2026-12-21 · „KAMMERWELT – ULTIMATE MASTER PRODUCTION PROMPT“ (Feedback zu Folge 1, 3D).** Neuer Block ganz oben in Abschnitt 2. Kern: Auswahl nur als flache 2D-Spieloberfläche, keine 3D-Laborflure; Kamera mit Abstand (automatische Bildgestaltung + Hindernistest); heller; Orte erkennbar; native 1080×1920; Monster-Gedächtnis; QA mit Helligkeit, Bildausschnitt und Kontaktbogen. Folge 1 neu produziert (v2).
 - **2026-12-20 · „Mache mir ein komplettes neues Video mit Folge eins und einem neuen Monster“.** 3D-Serie `k3d`, Folge 1 = K-13 THE WIDOW + SANDUHR (echte Ziehung), Cliffhanger K-03 THE HOLLOW SISTER (echt gezogen für Folge 2). Neue Module `widow.py`, `props.py`, `lab.py`. Regeln ergänzt im 3D-Block: Strahltest vor dem Vollrender, harte Teleports, Laufwege gegen Stämme, ehrliche Renderauflösung.
 - **2026-12-20 · MASTER PROMPT „AUTOMATISIERTE 3D-HORROR-TIKTOK-PRODUKTION“ + 3 Referenzvideos.** Neuer Block „3D-PRODUKTION – horror_creator“ (Abschnitt 2):
   - Analyse, Architektur, Abhängigkeiten, Kosten und Plan stehen in `horror_creator/ANALYSE.md`.
