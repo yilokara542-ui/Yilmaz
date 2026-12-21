@@ -18,6 +18,15 @@ COLORS = {"r": "&H002A2AFF&", "o": "&H002A8AFF&", "b": "&H00FF7CB0&", "c": "&H00
 FONT = "Inter Display Black"
 
 
+
+def _windows(story, b):
+    """Atmo nur in bestimmten Zeitfenstern hörbar (z. B. Labor-Atmo nur in der Spieloberfläche)."""
+    if "windows" not in b:
+        return ""
+    ws = [(story.t(x), story.t(y)) for x, y in b["windows"]]
+    inside = "+".join(f"between(t,{x:.3f},{y:.3f})" for x, y in ws)
+    return f",volume=0:enable='not({inside})'"
+
 def ass_time(t):
     t = max(0.0, t)
     h = int(t // 3600)
@@ -148,7 +157,7 @@ def audio_graph(story, inputs):
     for k, b in enumerate(au.get("bed", [])):
         i = add(b["file"], loop=b.get("loop", True))
         parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,atrim=0:{dur:.3f},asetpts=N/SR/TB,"
-                     f"volume={b.get('gain_db', -18)}dB,afade=t=in:d=0.4{duck}[bed{k}]")
+                     f"volume={b.get('gain_db', -18)}dB,afade=t=in:d=0.4{duck}{_windows(story, b)}[bed{k}]")
         labels.append(f"[bed{k}]")
     for k, s in enumerate(au.get("sfx", [])):
         i = add(s["file"])
@@ -175,10 +184,14 @@ def main():
     dummy = "--dummy" in sys.argv            # Testmodus: Ton + Untertitel ohne Render (graues Bild)
     sid = story.d["id"]
     fdir = os.path.join(ROOT, "renders", sid, "preview" if preview else "frames")
+    ui = story.d.get("ui")
+    f0, f1 = story.d.get("render_frames", [1, story.frames])
     if not dummy:
-        have = sorted(f for f in os.listdir(fdir) if f.endswith(".png"))
-        if len(have) != story.frames:
-            sys.exit(f"[assemble] Es fehlen Bilder: {len(have)}/{story.frames} in {fdir}")
+        have = set(f for f in os.listdir(fdir) if f.endswith(".png"))
+        need = [f"{i:05d}.png" for i in range(f0, f1 + 1)]
+        miss = [n for n in need if n not in have]
+        if miss:
+            sys.exit(f"[assemble] Es fehlen Bilder: {len(miss)} von {len(need)} in {fdir} (z. B. {miss[:3]})")
     os.makedirs(os.path.join(ROOT, "exports"), exist_ok=True)
     work = os.path.join(ROOT, "renders", sid)
     ass = os.path.join(work, f"{sid}.ass")
@@ -187,7 +200,21 @@ def main():
     if dummy:
         inputs = ["-f", "lavfi", "-i", f"color=c=0x303845:s=1080x1920:r={story.fps}:d={story.duration:.3f}"]
     else:
-        inputs = ["-framerate", str(story.fps), "-start_number", "1", "-i", os.path.join(fdir, "%05d.png")]
+        inputs = ["-framerate", str(story.fps), "-start_number", str(f0), "-i", os.path.join(fdir, "%05d.png")]
+    vpre = ""
+    if ui and not dummy:
+        # 2D-Spieloberfläche (HyperFrames) + 3D-Bilder + 2D-Spieloberfläche, Schnitt bildgenau
+        inputs += ["-i", os.path.join(ROOT, ui["clip"])]
+        fps = story.fps
+        a_end = (f0 - 1) / fps                       # Filmzeit des ersten 3D-Bildes
+        b_start = (f1 - 1) / fps                     # Filmzeit, ab der wieder die Spieloberfläche läuft
+        ui_a_len = ui["a"][1]                        # Länge von Teil A im UI-Film
+        cl0 = ui["b"][0]
+        n3d = f1 - f0
+        vpre = (f"[1:v]trim=0:{a_end:.4f},setpts=PTS-STARTPTS,fps={fps},scale=1080:1920,setsar=1[uia];"
+                f"[0:v]trim=start_frame=0:end_frame={n3d},setpts=PTS-STARTPTS,fps={fps},scale=1080:1920:flags=lanczos,setsar=1[v3d];"
+                f"[1:v]trim={ui_a_len + (b_start - cl0):.4f}:{ui_a_len + (story.duration - cl0):.4f},setpts=PTS-STARTPTS,fps={fps},"
+                f"scale=1080:1920,setsar=1[uib];[uia][v3d][uib]concat=n=3:v=1:a=0[vcat];")
     agraph, alab = audio_graph(story, inputs)
     vf = []
     blacks = [c for c in story.d.get("cards", []) if c.get("black")]
@@ -202,7 +229,7 @@ def main():
     vf.append("scale=1080:1920:flags=lanczos")
     vf.append(f"subtitles=filename='{ass}'")
     vf.append("format=yuv420p")
-    fc = f"[0:v]{','.join(vf)}[vout];{agraph}"
+    fc = f"{vpre}[{'vcat' if vpre else '0:v'}]{','.join(vf)}[vout];{agraph}"
     cmd = ["ffmpeg", "-y", "-loglevel", "error"] + inputs + [
         "-filter_complex", fc, "-map", "[vout]", "-map", alab,
         "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-r", str(story.fps), "-g", str(story.fps * 2),

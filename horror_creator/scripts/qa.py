@@ -76,6 +76,32 @@ def main():
     check(f"Untertitel max. {mx} Wörter", not long_g, f"{len(groups)} Einblendungen" + (f", zu lang: {long_g}" if long_g else ""))
     short = [" ".join(w[0] for w in g) for g in groups if (g[-1][2] - g[0][1]) < 0.3]
     check("Untertitel lesbar (>= 0.3 s gesprochen)", not short, f"{short}" if short else "ok", "HINWEIS")
+    # Helligkeit: jede Sekunde ein Bild – nichts darf so dunkel sein, dass man nichts erkennt (Feedback 21.12.)
+    lum = []
+    for t in range(1, int(dur)):
+        o = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", str(t), "-i", mp4, "-frames:v", "1", "-vf",
+                            "scale=108:192,format=gray", "-f", "rawvideo", "-"], capture_output=True).stdout
+        if o:
+            px = sorted(o)
+            lum.append((t, round(sum(px) / len(px) / 255, 3), round(px[int(len(px) * 0.9)] / 255, 3)))
+    dark = [t for t, m, p90 in lum if m < 0.07 and p90 < 0.2 and not any(story.t(c["at"]) <= t <= story.t(c["until"])
+                                                                              for c in story.d.get("cards", []) if c.get("black"))]
+    res["luma"] = lum
+    check("keine zu dunklen Bilder (Mittel < 7 % und 90 %-Wert < 20 %)", not dark, f"zu dunkel bei {dark} s" if dark else
+          f"Mittel {min(m for _, m, _ in lum):.2f}–{max(m for _, m, _ in lum):.2f}")
+    # Bildausschnitt aus dem 3D-Aufbau (hc/shots.py framing_report): abgeschnitten, zu groß, verdeckt
+    fj = os.path.join(qdir, "framing.json")
+    if os.path.exists(fj):
+        fr = json.load(open(fj))
+        bad = [(r["shot"], i) for r in fr for i in r["issues"] if "außerhalb" in i and int(i.split("%")[0].split()[-1]) > 15
+               or "füllt" in i or "verdeckt" in i and "bunker_hill" not in i and "hg_" not in i]
+        check("Bildausschnitt: Motive im Bild, nicht verdeckt (framing.json)", not bad, f"{bad[:6]}" if bad else f"{len(fr)} Einstellungen ok",
+              "HINWEIS")
+        close = [r["shot"] for r in fr if r.get("fill") and max(r["fill"]) > 0.8]
+        check("Nahaufnahmen sparsam (Motiv > 80 % Bildhöhe)", len(close) <= 2, f"{close}" if close else "keine")
+    if story.d.get("ui"):
+        check("Auswahl = 2D-Spieloberfläche (kein 3D-Labor)", not any(e["type"] == "lab_chambers" for e in story.d.get("environments", [])),
+              "HyperFrames-Kammerwand " + story.d["ui"]["clip"])
     # Kontaktbogen: Mitte jeder Einstellung
     shots = story.shot_ranges()
     tiles = []
@@ -85,9 +111,15 @@ def main():
         run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t:.2f}", "-i", mp4, "-frames:v", "1", "-vf", "scale=270:480", p])
         tiles.append(p)
     sheet = os.path.join(qdir, "contact.jpg")
-    cols = min(len(tiles), 7)
-    args = sum((["-i", t] for t in tiles), [])
-    run(["ffmpeg", "-y", "-loglevel", "error"] + args + ["-filter_complex", f"hstack=inputs={cols}" if cols > 1 else "null", sheet])
+    from PIL import Image, ImageDraw
+    cols = 8
+    rows = (len(tiles) + cols - 1) // cols
+    im = Image.new("RGB", (270 * cols, 500 * rows), "black")
+    for k, (t_, (sh, f0, f1)) in enumerate(zip(tiles, shots)):
+        x, y = (k % cols) * 270, (k // cols) * 500
+        im.paste(Image.open(t_).convert("RGB"), (x, y + 20))
+        ImageDraw.Draw(im).text((x + 4, y + 3), f"{sh['id']} {sh.get('role', 'UI' if sh.get('ui') else sh['kind'])}"[:40], fill="white")
+    im.save(sheet, quality=88)
     res["contact_sheet"] = os.path.relpath(sheet, ROOT)
     res["passed"] = all(c["ok"] or c["level"] == "HINWEIS" for c in res["checks"])
     with open(os.path.join(qdir, "report.json"), "w", encoding="utf-8") as fh:

@@ -67,7 +67,53 @@ def pine(name, loc, h=6.0, seed=0, snow=True, coll=None):
     return root
 
 
-def cabin(name, loc, rot_z=0.0, coll=None, window_light=True):
+
+def _cabin_furniture(name, W, D, coll):
+    """Einrichtung der Hütte (sichtbar durch Tür und Fenster und für Innen-Einstellungen):
+    Tisch mit Lampe, Stuhl, Bett, Regal, Ofen am Kamin, Teppich."""
+    wood = C.mat("furn_wood", (0.42, 0.27, 0.15), 0.7)
+    dark = C.mat("furn_dark", (0.2, 0.12, 0.07), 0.8)
+    cloth = C.mat("furn_cloth", (0.45, 0.12, 0.1), 0.9)
+    wool = C.mat("furn_wool", (0.55, 0.5, 0.42), 0.95)
+    iron = C.mat("furn_iron", (0.07, 0.07, 0.08), 0.5, metal=0.6)
+    out = []
+    # Tisch (Mitte rechts) + Lampe
+    tx, ty = 0.75, 0.15
+    out.append(C.box(f"{name}_table", (1.1, 0.7, 0.06), (tx, ty, 0.78), wood, bevel=0.015, coll=coll))
+    for dx in (-0.48, 0.48):
+        for dy in (-0.28, 0.28):
+            out.append(C.box(f"{name}_tleg{dx}{dy}", (0.06, 0.06, 0.75), (tx + dx, ty + dy, 0.4), dark, coll=coll))
+    out.append(C.cone(f"{name}_lampbase", 0.07, 0.05, 0.05, (tx + 0.3, ty + 0.1, 0.835), iron, seg=16, coll=coll))
+    out.append(C.sphere(f"{name}_lampglass", (tx + 0.3, ty + 0.1, 0.95), (0.07, 0.07, 0.1), material=C.emission_mat("cabin_lamp", (1.0, 0.7, 0.35), 8), coll=coll))
+    out.append(C.box(f"{name}_book", (0.22, 0.16, 0.04), (tx - 0.2, ty - 0.05, 0.83), cloth, coll=coll))
+    # Stuhl
+    cx, cy = tx - 0.15, ty - 0.62
+    out.append(C.box(f"{name}_seat", (0.45, 0.42, 0.05), (cx, cy, 0.46), wood, bevel=0.01, coll=coll))
+    out.append(C.box(f"{name}_back", (0.45, 0.05, 0.5), (cx, cy - 0.2, 0.72), wood, bevel=0.01, coll=coll))
+    for dx in (-0.19, 0.19):
+        for dy in (-0.18, 0.18):
+            out.append(C.box(f"{name}_cleg{dx}{dy}", (0.04, 0.04, 0.45), (cx + dx, cy + dy, 0.22), dark, coll=coll))
+    # Bett an der Rückwand links
+    bx, by = -1.25, D / 2 - 0.62
+    out.append(C.box(f"{name}_bedframe", (1.2, 0.95, 0.32), (bx, by, 0.2), dark, bevel=0.02, coll=coll))
+    out.append(C.box(f"{name}_mattress", (1.12, 0.88, 0.14), (bx, by, 0.42), wool, bevel=0.04, coll=coll, smooth=True))
+    out.append(C.box(f"{name}_blanket", (0.8, 0.9, 0.06), (bx + 0.18, by, 0.51), cloth, bevel=0.03, coll=coll, smooth=True))
+    out.append(C.sphere(f"{name}_pillow", (bx - 0.4, by, 0.55), (0.18, 0.3, 0.07), material=wool, coll=coll))
+    # Regal an der linken Wand
+    sx = -W / 2 + 0.3
+    for k, z in enumerate((0.9, 1.35, 1.8)):
+        out.append(C.box(f"{name}_shelf{k}", (0.3, 1.1, 0.04), (sx, -0.3, z), wood, coll=coll))
+        for j in range(3):
+            out.append(C.box(f"{name}_jar{k}{j}", (0.12, 0.12, 0.18), (sx, -0.65 + 0.3 * j + 0.05 * k, z + 0.11),
+                             C.mat(f"jar{(k + j) % 3}", [(0.3, 0.45, 0.35), (0.55, 0.4, 0.2), (0.35, 0.3, 0.45)][(k + j) % 3], 0.4), coll=coll))
+    # Ofen unter dem Kamin + Glut
+    out.append(C.box(f"{name}_stove", (0.6, 0.55, 0.75), (1.2, 0.6 + 0.6, 0.38), iron, bevel=0.03, coll=coll))
+    out.append(C.box(f"{name}_ember", (0.32, 0.04, 0.16), (1.2, 0.6 + 0.6 - 0.28, 0.36), C.emission_mat("ember", (1.0, 0.35, 0.08), 6), coll=coll))
+    # Teppich
+    out.append(C.box(f"{name}_rug", (1.6, 1.1, 0.012), (0.1, -0.2, 0.066), C.mat("rug", (0.35, 0.1, 0.09), 0.95), coll=coll))
+    return out
+
+def cabin(name, loc, rot_z=0.0, coll=None, window_light=True, interior=False):
     """Blockhütte: Balkenwände, Schneedach, Tür, Fenster mit warmem Licht (innen eine Lampe)."""
     m_log = C.mat("log", (0.36, 0.22, 0.13), 0.85)
     m_log2 = C.mat("log2", (0.29, 0.17, 0.1), 0.9)
@@ -119,6 +165,8 @@ def cabin(name, loc, rot_z=0.0, coll=None, window_light=True):
     parts.append(C.box(f"{name}_sill", (1.3, 0.3, 0.1), (1.0, -D / 2 - 0.2, 0.88), m_snow, bevel=0.04, coll=coll))
     parts.append(C.box(f"{name}_step", (1.4, 0.7, 0.18), (-0.9, -D / 2 - 0.45, 0.09), m_log2, bevel=0.03, coll=coll))
     parts.append(C.box(f"{name}_chim", (0.55, 0.55, 1.6), (1.2, 0.6, H + 1.3), C.mat("stone", (0.32, 0.31, 0.3), 0.95), bevel=0.04, coll=coll))
+    if interior:
+        parts += _cabin_furniture(name, W, D, coll)
     for p in parts:
         p.parent = root
     lamp = None
@@ -204,16 +252,109 @@ def flicker(light, f0, f1, base, seed=5, depth=0.25):
         f += rng.randint(2, 6)
 
 
-def winter_cabin(frames=(1, 240), seed=7, snow=True, fog=0.006, coll=None, extra_pines=(), extra_lights=()):
+
+def bunker_exit(loc, frames=(1, 240), coll=None):
+    """Notausgang des Labors im Waldhang: Betonfront mit offenem Tor (3,0 x 2,7 m, innen Rotlicht),
+    Warnstreifen, Schild NOTAUSGANG, drehende Warnleuchte, Flutlicht und Notfallspind mit Sanduhr.
+    Front zeigt nach +Y (zur Hütte). loc = Mitte der Torschwelle."""
+    from . import props as P
+    x0, y0, _ = loc
+    con = C.mat("concrete", (0.36, 0.36, 0.37), 0.9)
+    con2 = C.mat("concrete_dark", (0.2, 0.2, 0.22), 0.9)
+    steel = C.mat("bunker_steel", (0.3, 0.32, 0.35), 0.4, metal=0.8)
+    yel = C.mat("hazard_yellow", (0.95, 0.72, 0.08), 0.5)
+    blk = C.mat("hazard_black", (0.03, 0.03, 0.03), 0.6)
+    red = C.mat("locker_red", (0.75, 0.06, 0.05), 0.45)
+    snowm = C.mat("snow", (0.86, 0.9, 0.98), 0.55, sss=0.2)
+    V = lambda x, y, z: (x0 + x, y0 + y, z)  # noqa: E731
+    parts = []
+    GW, GH, T = 3.0, 2.7, 0.6
+    # Erdhügel über dem Bunker (verschneit)
+    parts.append(C.sphere("bunker_hill", V(0, -4.2, -0.6), (7.5, 5.0, 3.4), material=snowm, seg=40, rings=20, coll=coll))
+    # Front: links, rechts, Sturz
+    parts.append(C.box("bunker_wallL", (2.6, T, 3.7), V(-GW / 2 - 1.3, -T / 2, 1.85), con, bevel=0.04, coll=coll))
+    parts.append(C.box("bunker_wallR", (2.6, T, 3.7), V(GW / 2 + 1.3, -T / 2, 1.85), con, bevel=0.04, coll=coll))
+    parts.append(C.box("bunker_lintel", (GW, T, 3.7 - GH), V(0, -T / 2, GH + (3.7 - GH) / 2), con, bevel=0.04, coll=coll))
+    parts.append(C.box("bunker_roofslab", (8.4, 1.4, 0.3), V(0, -0.45, 3.85), con2, bevel=0.04, coll=coll))
+    parts.append(C.box("bunker_roofsnow", (8.5, 1.5, 0.16), V(0, -0.45, 4.05), snowm, bevel=0.06, coll=coll, smooth=True))
+    # Tunnel dahinter (dunkel, Rotlicht)
+    parts.append(C.box("bunker_tfloor", (GW + 0.4, 6.0, 0.1), V(0, -3.6, 0.0), con2, coll=coll))
+    for sx in (1, -1):
+        parts.append(C.box(f"bunker_twall{sx}", (0.3, 6.0, GH + 0.2), V(sx * (GW / 2 + 0.15), -3.6, GH / 2), con2, coll=coll))
+    parts.append(C.box("bunker_tceil", (GW + 0.4, 6.0, 0.3), V(0, -3.6, GH + 0.15), con2, coll=coll))
+    parts.append(C.box("bunker_tend", (GW + 0.4, 0.3, GH + 0.2), V(0, -6.6, GH / 2), con2, coll=coll))
+    # halb hochgezogenes Rolltor
+    parts.append(C.box("bunker_gate", (GW, 0.12, 0.7), V(0, -0.05, GH - 0.35), steel, bevel=0.01, coll=coll))
+    for k in range(6):
+        parts.append(C.box(f"bunker_gaterib{k}", (GW, 0.14, 0.025), V(0, -0.05, GH - 0.05 - 0.12 * k), con2, coll=coll))
+    # Warnstreifen an den Torpfosten
+    for sx in (1, -1):
+        for k in range(9):
+            parts.append(C.box(f"bunker_haz{sx}_{k}", (0.16, 0.05, 0.3), V(sx * (GW / 2 + 0.1), 0.03, 0.15 + 0.3 * k), yel if k % 2 == 0 else blk, coll=coll))
+    # Schild
+    parts.append(C.box("bunker_sign", (2.2, 0.06, 0.42), V(0, 0.04, 3.2), C.mat("sign_green", (0.05, 0.35, 0.15), 0.5), coll=coll))
+    sign = P.text3d("bunker_signtxt", "NOTAUSGANG B3", V(0, 0.08, 3.13), (90, 0, 180), 0.22, C.emission_mat("sign_txt", (0.9, 1.0, 0.9), 2.5))
+    # Warnleuchte (dreht sich) + Rotlicht im Tunnel
+    parts.append(C.sphere("bunker_beacon", V(GW / 2 + 0.6, 0.15, 3.85), (0.12, 0.12, 0.14), material=C.emission_mat("beacon_red", (1.0, 0.1, 0.05), 12), coll=coll))
+    piv = bpy.data.objects.new("bunker_beacon_piv", None)
+    C.link(piv, coll)
+    piv.location = V(GW / 2 + 0.6, 0.15, 3.85)
+    bl = R.light("bunker_beacon_light", "SPOT", (0, 0, 0), (1, 0, -0.25), 1800, (1.0, 0.08, 0.04), 0.05, spot=(math.radians(40), 0.5), coll=coll)
+    bl.parent = piv
+    bl.location = (0, 0, 0)
+    bl.data.use_shadow = False
+    for f in range(frames[0], frames[1] + 1, 24):
+        piv.rotation_euler = (0, 0, math.radians((f - frames[0]) * 15))
+        piv.keyframe_insert("rotation_euler", frame=f)
+    for fc in piv.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+    inner = R.light("bunker_inner", "POINT", V(0, -3.0, 2.2), V(0, 0, 0), 420, (1.0, 0.12, 0.06), 0.6, coll=coll)
+    flicker(inner, frames[0], frames[1], 420, seed=21, depth=0.35)
+    # Flutlicht über dem Tor (kalt, Schlüssellicht für Held und Monster)
+    parts.append(C.box("bunker_flood", (0.45, 0.25, 0.18), V(-GW / 2 - 0.6, 0.2, 3.5), steel, coll=coll))
+    R.light("bunker_floodlight", "SPOT", V(-GW / 2 - 0.6, 0.6, 3.6), V(0.6, 3.2, 0.0), 2600, (0.78, 0.88, 1.0), 0.4,
+            spot=(math.radians(70), 0.6), coll=coll)
+    # Notfallspind rechts neben dem Tor (an der Wand), Tür an einem Scharnier (links)
+    lx, ly = GW / 2 + 1.25, 0.0
+    parts.append(C.box("locker_body", (0.9, 0.38, 1.5), V(lx, ly + 0.19, 1.05), C.mat("locker_body", (0.55, 0.05, 0.05), 0.5), bevel=0.02, coll=coll))
+    parts.append(C.box("locker_inner", (0.82, 0.02, 1.42), V(lx, ly + 0.03, 1.05), C.mat("locker_in", (0.08, 0.06, 0.05), 0.8), coll=coll))
+    hinge = bpy.data.objects.new("locker_hinge", None)
+    C.link(hinge, coll)
+    hinge.location = V(lx - 0.45, ly + 0.39, 1.05)
+    door = C.box("locker_door", (0.9, 0.04, 1.48), (0.45, 0, 0), red, bevel=0.01, coll=coll)
+    door.location = (x0 + lx - 0.45 + 0.45, y0 + ly + 0.39, 1.05)
+    C.parent_keep(door, hinge)
+    sgn = P.text3d("locker_sign", "NOTFALL", (x0 + lx, y0 + ly + 0.42, 1.55), (90, 0, 180), 0.13, C.emission_mat("locker_signm", (1.0, 1.0, 1.0), 1.5))
+    C.parent_keep(sgn, hinge)
+    hg = P.hourglass("bunker_hourglass", V(lx, ly + 0.2, 1.1), coll, s=1.0)
+    gold = R.light("locker_gold", "POINT", V(lx, ly + 0.25, 1.5), (0, 0, 0), 0, (1.0, 0.72, 0.3), 0.1, coll=coll)
+    return dict(hinge=hinge, hourglass=hg, gold=gold, gate=Vector(V(0, 0, 0)), locker=Vector(V(lx, ly + 0.39, 0)), inner=inner, parts=parts)
+
+
+def open_bunker_locker(bk, f, dur=12):
+    h = bk["hinge"]
+    h.rotation_euler = (0, 0, 0)
+    h.keyframe_insert("rotation_euler", frame=f)
+    h.rotation_euler = (0, 0, math.radians(-110))
+    h.keyframe_insert("rotation_euler", frame=f + dur)
+    g = bk["gold"]
+    g.data.energy = 0
+    g.data.keyframe_insert("energy", frame=f)
+    g.data.energy = 60
+    g.data.keyframe_insert("energy", frame=f + dur)
+
+def winter_cabin(frames=(1, 240), seed=7, snow=True, fog=0.006, coll=None, extra_pines=(), extra_lights=(), moon_light=0.9, sky_fill=500,
+                 interior=False, bunker=None, world_strength=1.0):
     """Verschneiter Waldrand bei Nacht, Blockhütte mit warmem Fenster, Mond, Gegenlicht, fallender Schnee.
 
     Koordinaten: Hütte bei (0, 6), Tür zeigt zur Kamera (-Y). Freie Spielfläche um den Ursprung.
     """
     coll = coll or C.collection("env")
-    R.world((0.012, 0.018, 0.045), 1.0, fog_density=fog, fog_color=(0.55, 0.65, 0.9))
+    R.world((0.012, 0.018, 0.045), world_strength, fog_density=fog, fog_color=(0.55, 0.65, 0.9))
     m_snow = C.mat("snow_ground", (0.8, 0.85, 0.95), 0.6, sss=0.15)
     ground = _terrain("ground", seed=seed, mat=m_snow, coll=coll)
-    hut, hm = cabin("cabin", (0.0, 6.0, 0.0), 0.0, coll=coll)
+    hut, hm = cabin("cabin", (0.0, 6.0, 0.0), 0.0, coll=coll, interior=interior)
     rng = random.Random(seed)
     trees = []
     for i in range(70):
@@ -223,6 +364,8 @@ def winter_cabin(frames=(1, 240), seed=7, snow=True, fog=0.006, coll=None, extra
                 continue                     # Lichtung + Weg zur Hütte frei
             if math.hypot(x, y - 6) < 5.5:
                 continue
+            if bunker and abs(x - bunker[0]) < 7.0 and abs(y - bunker[1]) < 6.0:
+                continue                     # Platz vor dem Bunker-Ausgang
             break
         h = rng.uniform(5.0, 9.5) * (1.0 if y > 0 else 0.85)
         trees.append(pine(f"pine{i}", (x, y, -0.05), h, seed=i, coll=coll))
@@ -233,9 +376,9 @@ def winter_cabin(frames=(1, 240), seed=7, snow=True, fog=0.006, coll=None, extra
                 L.get("size", 0.5), spot=L.get("spot"), coll=coll)
     mountains(coll)
     mo = moon(coll=coll)
-    sun = R.light("moonlight", "SUN", (-10, 30, 30), (0, 0, 0), 0.9, (0.62, 0.74, 1.0), 0.02, coll=coll)
+    sun = R.light("moonlight", "SUN", (-10, 30, 30), (0, 0, 0), moon_light, (0.62, 0.74, 1.0), 0.02, coll=coll)
     rim = R.light("rimlight", "AREA", (4, 16, 7), (0, 2, 1.2), 900, (0.55, 0.7, 1.0), 6, coll=coll)
-    fill = R.light("skyfill", "AREA", (0, -14, 9), (0, 2, 1), 500, (0.35, 0.45, 0.8), 14, coll=coll)
+    fill = R.light("skyfill", "AREA", (0, -14, 9), (0, 2, 1), sky_fill, (0.35, 0.45, 0.8), 14, coll=coll)
     # Weg aus Fußspuren / festgetretenem Schnee zur Hütte
     path = _footsteps("steps", (-0.75, -4.0), (-0.9, 3.0), coll)
     # Laterne am Weg (warmes Gegenlicht für die Figur)
@@ -247,5 +390,6 @@ def winter_cabin(frames=(1, 240), seed=7, snow=True, fog=0.006, coll=None, extra
         flicker(hm["lamp"], frames[0], frames[1], 260, seed=12, depth=0.15)
     wind_sway(trees, frames[0], frames[1])
     snow_em = snowfall("snow", (0, 2, 0), (30, 30), 10, 3000, frames, coll) if snow else None
-    return dict(trees=trees, cabin=hut, hinge=hm["hinge"], snow=snow_em, lantern_light=lan, door=hm["door"] + Vector((0, 6, 0)), window=hm["window"] + Vector((0, 6, 0)),
+    bk = bunker_exit(tuple(bunker), frames, coll) if bunker else None
+    return dict(bunker=bk, trees=trees, cabin=hut, hinge=hm["hinge"], snow=snow_em, lantern_light=lan, door=hm["door"] + Vector((0, 6, 0)), window=hm["window"] + Vector((0, 6, 0)),
                 lantern=Vector((2.0, 2.2, 2.0)), moon=mo, tree_line_y=11.0)

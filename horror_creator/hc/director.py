@@ -1,5 +1,7 @@
 """Regie: baut aus einer Story-Datei die komplette 3D-Szene (Ort, Figuren, Monster, Aktionen, Kameras)."""
+import json
 import math
+import os
 
 import bpy
 from mathutils import Vector
@@ -14,6 +16,7 @@ from . import props as P
 from . import render as R
 from . import shots as S
 from . import widow as WD
+from .story import ROOT
 
 ENVS = {"winter_cabin": E.winter_cabin, "lab_chambers": LB.lab_chambers}
 MONSTERS = {"laughing_man": M.LaughingMan, "widow": WD.Widow}
@@ -32,9 +35,10 @@ def _hold_before(ob, f):
             k.interpolation = "CONSTANT"
 
 class Director:
-    def __init__(self, story, preview=False):
+    def __init__(self, story, preview=False, report=False):
         self.s = story
         self.preview = preview
+        self.report = report
         self.cast = {}
         self.marks = {}
 
@@ -63,6 +67,8 @@ class Director:
                 ch.move(1, loc=tuple(c["loc"]) + (0,), rot_z=c.get("rot", 0))
             self.cast[c["id"]] = ch
         self.props = {}
+        if self.marks.get("bunker"):
+            self.props["bunker_hourglass"] = self.marks["bunker"]["hourglass"]
         if "lab_chambers" in self.marks:
             self.props["lab_hourglass"] = self.marks["lab_chambers"]["locker"]["hourglass"]
         for pr in s.d.get("props", []):
@@ -76,8 +82,17 @@ class Director:
                 A.finish(ch)
         for fz in s.d.get("freeze", []):
             self.freeze(s.f(fz["from"]), s.f(fz["to"]), tuple(fz.get("keep", ())))
+        reports = []
         for sh, f0, f1 in s.shot_ranges():
-            S.build_shot(sh, f0, f1)
+            if sh.get("ui"):                       # 2D-Spieloberfläche (HyperFrames) – keine 3D-Kamera
+                continue
+            cam = S.build_shot(sh, f0, f1)
+            if self.report:
+                reports.append(S.framing_report(sh, cam, f0, f1))
+        if self.report:
+            out = os.path.join(ROOT, "renders", s.d["id"], "qa")
+            os.makedirs(out, exist_ok=True)
+            json.dump(reports, open(os.path.join(out, "framing.json"), "w"), ensure_ascii=False, indent=1)
         return self
 
     # --------------------------------------------------------------- Aktionen
@@ -200,6 +215,10 @@ class Director:
             LB.scan_run(self.marks["lab_chambers"], path, f, f1)
         elif do == "alarm":
             LB.alarm(self.marks["lab_chambers"], f, f1)
+        elif do == "bunker_locker":
+            E.open_bunker_locker(self.marks["bunker"], f, a.get("dur", 12))
+        elif do == "show_obj":
+            P.show(bpy.data.objects[a["id"]], f, a.get("on", True), a.get("scale", 1.0))
         elif do == "locker_open":
             LB.open_locker(self.marks["lab_chambers"], f, a.get("dur", 14))
         elif do == "crack":

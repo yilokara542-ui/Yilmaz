@@ -1,12 +1,12 @@
 {
  "id": "k3d_e01",
- "title": "KAMMERWELT 3D · Folge 1 · THE WIDOW + SANDUHR",
+ "title": "KAMMERWELT 3D · Folge 1 · THE WIDOW + SANDUHR (v2)",
  "fps": 30,
- "duration": 74.9,
+ "duration": 73.4,
  "render": {
   "res": [
-   810,
-   1440
+   1080,
+   1920
   ],
   "samples": 6,
   "preview_res": [
@@ -15,6 +15,22 @@
   ],
   "preview_samples": 4,
   "volumetrics": true
+ },
+ "render_frames": [
+  537,
+  2015
+ ],
+ "ui": {
+  "clip": "ui/k3d_e01/renders/ui.mp4",
+  "a": [
+   0,
+   17.87
+  ],
+  "b": [
+   67.13,
+   73.4
+  ],
+  "plan": "ui/k3d_e01/ui_plan.json"
  },
  "draw": {
   "series": "k3d",
@@ -82,42 +98,42 @@
    [
     5.55,
     13.75,
-    8.25
+    7.65
    ],
    [
     13.75,
     21.55,
-    19.65
+    18.15
    ],
    [
     21.55,
     41.02,
-    28.25
+    26.75
    ],
    [
     41.02,
     44.68,
-    48.62
+    47.12
    ],
    [
     44.68,
     48.83,
-    53.68
+    52.18
    ],
    [
     48.83,
     51.26,
-    58.53
+    57.03
    ],
    [
     51.26,
     55.35,
-    61.56
+    60.06
    ],
    [
     55.35,
     60.4,
-    66.25
+    64.75
    ]
   ],
   "gain_db": 0
@@ -178,13 +194,13 @@
       8.0
      ],
      [
-      -3.2,
-      -6.6,
+      -3.6,
+      -7.2,
       6.5
      ],
      [
-      3.0,
-      -6.9,
+      3.6,
+      -7.4,
       7.0
      ],
      [
@@ -196,15 +212,53 @@
       4.4,
       -4.6,
       8.5
+     ],
+     [
+      -7.5,
+      -10.0,
+      8.5
+     ],
+     [
+      7.2,
+      -9.5,
+      9.0
      ]
+    ],
+    "bunker": [
+     0.0,
+     -12.6,
+     0.0
+    ],
+    "interior": true,
+    "moon_light": 1.9,
+    "sky_fill": 1300,
+    "world_strength": 1.8,
+    "extra_lights": [
+     {
+      "kind": "SPOT",
+      "loc": [
+       -5.2,
+       -1.2,
+       7.5
+      ],
+      "target": [
+       -6.0,
+       1.8,
+       1.6
+      ],
+      "energy": 1400,
+      "color": [
+       0.7,
+       0.8,
+       1.0
+      ],
+      "size": 0.6,
+      "spot": [
+       0.9,
+       0.5
+      ]
+     }
     ]
-   }
-  },
-  {
-   "type": "lab_chambers",
-   "args": {
-    "widow_slot": 12,
-    "sister_slot": 2
    }
   }
  ],
@@ -214,22 +268,22 @@
    "kind": "character",
    "preset": "outcast",
    "loc": [
-    300.3,
-    -1.6
+    2.75,
+    -11.360000000000001
    ],
-   "rot": 180,
-   "expr": "neutral"
+   "rot": 0,
+   "expr": "verängstigt"
   },
   {
    "id": "wd",
    "kind": "monster",
    "type": "widow",
    "loc": [
-    302.35,
-    7.6,
-    0.35
+    0.0,
+    -16.5,
+    0.0
    ],
-   "rot": -90,
+   "rot": 180,
    "scale": 0.85
   }
  ],
@@ -312,14 +366,14 @@
    "id": "TW",
    "type": "thread",
    "p0": [
-    2.05,
-    2.28,
-    1.45
+    -0.2,
+    3.62,
+    1.5
    ],
    "p1": [
     2.4,
-    4.05,
-    1.2
+    3.55,
+    1.25
    ],
    "sag": 0.03
   },
@@ -477,8 +531,8 @@
    "id": "D10",
    "type": "thread",
    "p0": [
-    -3.1,
-    -6.6,
+    -3.4,
+    -7.2,
     1.7
    ],
    "p1": [
@@ -492,8 +546,8 @@
    "id": "D11",
    "type": "thread",
    "p0": [
-    2.9,
-    -6.9,
+    3.5,
+    -7.4,
     2.3
    ],
    "p1": [
@@ -546,561 +600,26 @@
  "actions": [
   {
    "at": 0,
-   "who": "wd",
-   "do": "w_mode",
-   "mode": "fold"
-  },
-  {
-   "at": 0,
-   "who": "wd",
-   "do": "w_mask",
-   "yaw": 180
-  },
-  {
-   "at": 0,
-   "who": "wd",
-   "do": "w_veil",
-   "until": 74.9
-  },
-  {
-   "at": {
-    "i": 12
-   },
-   "who": "wd",
-   "do": "w_tap",
-   "leg": "L1",
-   "h": 0.1
-  },
-  {
-   "at": {
-    "i": 12,
-    "d": 0.12
-   },
-   "who": "wd",
-   "do": "w_tap",
-   "leg": "R2",
-   "h": 0.1
-  },
-  {
-   "at": {
-    "i": 12,
-    "d": 0.24
-   },
-   "who": "wd",
-   "do": "w_tap",
-   "leg": "L2",
-   "h": 0.1
-  },
-  {
-   "at": {
-    "i": 12,
-    "d": 0.36
-   },
-   "who": "wd",
-   "do": "w_tap",
-   "leg": "R1",
-   "h": 0.1
-  },
-  {
-   "at": {
-    "i": 12,
-    "d": 0.48
-   },
-   "who": "wd",
-   "do": "w_tap",
-   "leg": "L3",
-   "h": 0.1
-  },
-  {
-   "at": {
-    "i": 14,
-    "d": -0.1
-   },
-   "who": "wd",
-   "do": "w_mask",
-   "yaw": 180,
-   "from": {
-    "i": 14,
-    "d": -0.1
-   }
-  },
-  {
-   "at": {
-    "ie": 15,
-    "d": 0.4
-   },
-   "who": "wd",
-   "do": "w_mask",
-   "yaw": 0
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 1.1166666666666667
-   },
-   "who": "wd",
-   "do": "w_strike",
-   "leg": "L0",
-   "target": [
-    301.7,
-    7.6,
-    1.3
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 1.45
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    302.15,
-    7.6,
-    0.35
-   ],
-   "rot": [
-    0,
-    0,
-    -90
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 1.7
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    302.35,
-    7.6,
-    0.35
-   ],
-   "rot": [
-    0,
-    0,
-    -90
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 2.3966666666666665
-   },
-   "who": "wd",
-   "do": "w_strike",
-   "leg": "R0",
-   "target": [
-    301.7,
-    7.6,
-    1.3
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 2.73
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    302.15,
-    7.6,
-    0.35
-   ],
-   "rot": [
-    0,
-    0,
-    -90
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 2.98
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    302.35,
-    7.6,
-    0.35
-   ],
-   "rot": [
-    0,
-    0,
-    -90
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 3.4166666666666665
-   },
-   "who": "wd",
-   "do": "w_strike",
-   "leg": "L0",
-   "target": [
-    301.7,
-    7.6,
-    1.3
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 3.4466666666666663
-   },
-   "who": "wd",
-   "do": "w_strike",
-   "leg": "R0",
-   "target": [
-    301.7,
-    7.85,
-    1.2
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 3.75
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    302.15,
-    7.6,
-    0.35
-   ],
-   "rot": [
-    0,
-    0,
-    -90
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 4.0
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    302.35,
-    7.6,
-    0.35
-   ],
-   "rot": [
-    0,
-    0,
-    -90
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 1.45
-   },
-   "who": null,
-   "do": "crack",
-   "pod": 12,
-   "dy": 0.12,
-   "z": 1.4,
-   "size": 0.32,
-   "name": "crackA"
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 2.73
-   },
-   "who": null,
-   "do": "crack",
-   "pod": 12,
-   "dy": -0.18,
-   "z": 1.15,
-   "size": 0.5,
-   "name": "crackB"
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 3.75
-   },
-   "who": null,
-   "do": "shatter",
-   "pod": 12
-  },
-  {
-   "at": {
-    "i": 22
-   },
-   "who": null,
-   "do": "alarm",
-   "until": {
-    "i": 46
-   }
-  },
-  {
-   "at": {
-    "i": 22
-   },
-   "who": null,
-   "do": "pod_color",
-   "pod": 12,
-   "color": [
-    1.0,
-    0.12,
-    0.08
-   ],
-   "energy": 260
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 3.85
-   },
-   "who": "wd",
-   "do": "w_mode",
-   "mode": "stand"
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 3.85
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    302.2,
-    7.6,
-    0.0
-   ],
-   "rot": [
-    0,
-    0,
-    -90
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 4.2
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    301.0,
-    7.4,
-    0.0
-   ],
-   "rot": [
-    0,
-    0,
-    -120
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 4.55
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    300.6,
-    8.6,
-    0.0
-   ],
-   "rot": [
-    0,
-    0,
-    180
-   ]
-  },
-  {
-   "at": {
-    "i": 22,
-    "d": 6.35
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    300.4,
-    22.0,
-    0.0
-   ],
-   "rot": [
-    0,
-    0,
-    180
-   ]
-  },
-  {
-   "at": {
-    "i": 29
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    300.3,
-    25.5,
-    0.0
-   ],
-   "rot": [
-    0,
-    0,
-    180
-   ]
-  },
-  {
-   "at": {
-    "i": 34
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    300.3,
-    25.5,
-    0.0
-   ],
-   "rot": [
-    0,
-    0,
-    0
-   ]
-  },
-  {
-   "at": {
-    "i": 42
-   },
-   "who": "wd",
-   "do": "w_tap",
-   "leg": "L0",
-   "h": 0.15
-  },
-  {
-   "at": {
-    "i": 44
-   },
-   "who": "wd",
-   "do": "w_tap",
-   "leg": "R0",
-   "h": 0.15
-  },
-  {
-   "at": {
-    "i": 47,
-    "d": -0.4
-   },
-   "who": "wd",
-   "do": "w_key",
-   "loc": [
-    300.3,
-    25.5,
-    0.0
-   ],
-   "rot": [
-    0,
-    0,
-    0
-   ],
-   "interp": "CONSTANT"
-  },
-  {
-   "at": {
-    "i": 6
-   },
-   "who": null,
-   "do": "scan",
-   "path": [
-    4,
-    5,
-    1,
-    6,
-    14,
-    2,
-    11,
-    18,
-    8,
-    12,
-    0,
-    13,
-    7,
-    10,
-    3,
-    9,
-    11,
-    12
-   ],
-   "until": {
-    "i": 11,
-    "d": 0.25
-   }
-  },
-  {
-   "at": {
-    "i": 28,
-    "d": 0.1
-   },
-   "who": null,
-   "do": "locker_open",
-   "dur": 12
-  },
-  {
-   "at": 0,
    "who": "hero",
    "do": "idle",
    "until": {
-    "i": 16
+    "i": 29
    },
    "energy": 0.7
   },
   {
    "at": {
-    "i": 16,
-    "d": 0.3
+    "i": 28,
+    "d": 0.05
    },
-   "who": "hero",
-   "do": "expr",
-   "name": "verängstigt"
+   "who": null,
+   "do": "bunker_locker",
+   "dur": 12
   },
   {
    "at": {
-    "i": 22,
+    "i": 29,
     "d": 0.1
-   },
-   "who": "hero",
-   "do": "startle",
-   "expr": "panisch"
-  },
-  {
-   "at": {
-    "i": 28
-   },
-   "who": "hero",
-   "do": "walk",
-   "to": [
-    301.15,
-    -2.45
-   ],
-   "until": {
-    "i": 32
-   }
-  },
-  {
-   "at": {
-    "i": 32
-   },
-   "who": "hero",
-   "do": "turn",
-   "rot": 31.0,
-   "dur": 6
-  },
-  {
-   "at": {
-    "i": 32
    },
    "who": "hero",
    "do": "pose",
@@ -1118,9 +637,44 @@
    }
   },
   {
+   "at": 0,
+   "who": null,
+   "do": "hg_show",
+   "id": "hg",
+   "on": false
+  },
+  {
    "at": {
     "i": 33,
-    "d": 0.2
+    "d": -0.1
+   },
+   "who": null,
+   "do": "hg_show",
+   "id": "bunker_hourglass",
+   "on": false
+  },
+  {
+   "at": {
+    "i": 33,
+    "d": -0.1
+   },
+   "who": null,
+   "do": "hg_show",
+   "id": "hg",
+   "on": true
+  },
+  {
+   "at": 0,
+   "who": null,
+   "do": "hg_sand",
+   "id": "hg",
+   "top": 0.9,
+   "bot": 0.25
+  },
+  {
+   "at": {
+    "i": 33,
+    "d": -0.1
    },
    "who": "hero",
    "do": "pose",
@@ -1140,42 +694,7 @@
   {
    "at": {
     "i": 33,
-    "d": 0.2
-   },
-   "who": null,
-   "do": "hg_show",
-   "id": "lab_hourglass",
-   "on": false
-  },
-  {
-   "at": 0,
-   "who": null,
-   "do": "hg_show",
-   "id": "hg",
-   "on": false
-  },
-  {
-   "at": {
-    "i": 33,
-    "d": 0.2
-   },
-   "who": null,
-   "do": "hg_show",
-   "id": "hg",
-   "on": true
-  },
-  {
-   "at": 0,
-   "who": null,
-   "do": "hg_sand",
-   "id": "hg",
-   "top": 0.9,
-   "bot": 0.25
-  },
-  {
-   "at": {
-    "i": 33,
-    "d": 0.2
+    "d": 0.1
    },
    "who": "hero",
    "do": "expr",
@@ -1183,16 +702,16 @@
   },
   {
    "at": {
-    "i": 36
+    "i": 34
    },
    "who": "hero",
    "do": "turn",
-   "rot": 180,
-   "dur": 14
+   "rot": -158.2,
+   "dur": 10
   },
   {
    "at": {
-    "i": 36
+    "i": 34
    },
    "who": "hero",
    "do": "hold_up",
@@ -1200,35 +719,33 @@
   },
   {
    "at": {
-    "i": 47,
-    "d": -0.3
+    "i": 42,
+    "d": -0.2
    },
    "who": "hero",
-   "do": "place",
-   "loc": [
-    -0.3,
-    -9.0
-   ],
-   "rot": 180
+   "do": "turn",
+   "rot": -77.7,
+   "dur": 8
+  },
+  {
+   "at": {
+    "i": 44,
+    "d": 0.2
+   },
+   "who": "hero",
+   "do": "startle",
+   "expr": "verängstigt"
   },
   {
    "at": {
     "i": 47,
-    "d": -0.3
-   },
-   "who": "hero",
-   "do": "expr",
-   "name": "panisch"
-  },
-  {
-   "at": {
-    "i": 47
+    "d": -0.05
    },
    "who": "hero",
    "do": "walk",
    "from": [
-    -0.3,
-    -9.0
+    2.75,
+    -11.360000000000001
    ],
    "to": [
     -0.55,
@@ -1238,6 +755,15 @@
     "i": 56
    },
    "run": true
+  },
+  {
+   "at": {
+    "i": 47,
+    "d": -0.05
+   },
+   "who": "hero",
+   "do": "expr",
+   "name": "panisch"
   },
   {
    "at": {
@@ -1554,11 +1080,21 @@
   },
   {
    "at": {
+    "i": 125,
+    "d": 0.3
+   },
+   "who": "hero",
+   "do": "turn",
+   "rot": 180,
+   "dur": 6
+  },
+  {
+   "at": {
     "i": 126
    },
    "who": "hero",
    "do": "startle",
-   "expr": "panisch"
+   "expr": "verängstigt"
   },
   {
    "at": {
@@ -1579,12 +1115,193 @@
   },
   {
    "at": {
-    "i": 133
+    "i": 133,
+    "d": -0.3
+   },
+   "who": "hero",
+   "do": "walk",
+   "from": [
+    -0.85,
+    5.0
+   ],
+   "to": [
+    -0.25,
+    5.2
+   ],
+   "until": {
+    "i": 134,
+    "d": 0.2
+   }
+  },
+  {
+   "at": {
+    "i": 134,
+    "d": 0.2
+   },
+   "who": "hero",
+   "do": "turn",
+   "rot": 51.3,
+   "dur": 8
+  },
+  {
+   "at": {
+    "i": 134,
+    "d": 0.4
    },
    "who": "hero",
    "do": "idle",
-   "until": 74.80000000000001,
+   "until": 73.30000000000001,
    "energy": 0.6
+  },
+  {
+   "at": 0,
+   "who": "wd",
+   "do": "w_mode",
+   "mode": "stand"
+  },
+  {
+   "at": 0,
+   "who": "wd",
+   "do": "w_mask",
+   "yaw": 0
+  },
+  {
+   "at": 0,
+   "who": "wd",
+   "do": "w_veil",
+   "until": 73.4
+  },
+  {
+   "at": {
+    "i": 42,
+    "d": -0.4
+   },
+   "who": "wd",
+   "do": "w_key",
+   "loc": [
+    0.0,
+    -16.5,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "at": {
+    "ie": 46,
+    "d": -0.1
+   },
+   "who": "wd",
+   "do": "w_key",
+   "loc": [
+    0.0,
+    -11.9,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    180
+   ]
+  },
+  {
+   "at": {
+    "i": 47,
+    "d": 0.2
+   },
+   "who": "wd",
+   "do": "w_key",
+   "loc": [
+    0.0,
+    -11.9,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    103.0
+   ]
+  },
+  {
+   "at": {
+    "i": 47,
+    "d": 0.2
+   },
+   "who": "wd",
+   "do": "w_mask",
+   "yaw": 0,
+   "roll": 0,
+   "from": {
+    "i": 47,
+    "d": 0.2
+   }
+  },
+  {
+   "at": {
+    "i": 48,
+    "d": 0.2
+   },
+   "who": "wd",
+   "do": "w_mask",
+   "yaw": 0,
+   "roll": 16
+  },
+  {
+   "at": {
+    "i": 49,
+    "d": 0.4
+   },
+   "who": "wd",
+   "do": "w_key",
+   "loc": [
+    -3.6,
+    -10.8,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    -107.0
+   ]
+  },
+  {
+   "at": {
+    "i": 56
+   },
+   "who": "wd",
+   "do": "w_key",
+   "loc": [
+    -9.5,
+    -8.5,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    -111.3
+   ]
+  },
+  {
+   "at": {
+    "i": 74,
+    "d": -0.25
+   },
+   "who": "wd",
+   "do": "w_key",
+   "loc": [
+    -9.5,
+    -8.5,
+    0.0
+   ],
+   "rot": [
+    0,
+    0,
+    -111.3
+   ],
+   "interp": "CONSTANT"
   },
   {
    "at": {
@@ -1875,13 +1592,14 @@
   },
   {
    "at": {
-    "i": 131
+    "i": 132,
+    "d": 0.3
    },
    "who": "wd",
    "do": "w_key",
    "loc": [
-    2.3,
-    1.35,
+    1.05,
+    2.45,
     0.0
    ],
    "rot": [
@@ -1899,9 +1617,9 @@
    "do": "w_strike",
    "leg": "R0",
    "target": [
-    2.18,
-    2.85,
-    1.33
+    1.05,
+    3.6,
+    1.38
    ]
   },
   {
@@ -1942,7 +1660,7 @@
    },
    "who": null,
    "do": "glint",
-   "strength": 0.55
+   "strength": 0.7
   },
   {
    "at": {
@@ -1950,7 +1668,7 @@
    },
    "who": null,
    "do": "glint",
-   "strength": 0.55
+   "strength": 0.7
   },
   {
    "at": {
@@ -1966,7 +1684,7 @@
    },
    "who": null,
    "do": "glint",
-   "strength": 0.7
+   "strength": 0.8
   },
   {
    "at": 0,
@@ -2088,54 +1806,6 @@
    "id": "T2",
    "amp": 0.015,
    "dur": 20
-  },
-  {
-   "at": {
-    "i": 140
-   },
-   "who": null,
-   "do": "scan",
-   "path": [
-    10,
-    1,
-    15,
-    12,
-    18,
-    2,
-    3,
-    6,
-    12,
-    3,
-    11,
-    1,
-    3,
-    0,
-    2,
-    14,
-    11,
-    14,
-    17,
-    2
-   ],
-   "until": {
-    "i": 146,
-    "d": 0.45
-   }
-  },
-  {
-   "at": {
-    "i": 146,
-    "d": 0.5
-   },
-   "who": null,
-   "do": "pod_color",
-   "pod": 2,
-   "color": [
-    1.0,
-    0.12,
-    0.08
-   ],
-   "energy": 25
   }
  ],
  "freeze": [
@@ -2175,305 +1845,195 @@
  ],
  "shots": [
   {
-   "id": "l01",
+   "id": "ui_a",
    "start": 0,
    "kind": "wide",
+   "ui": true
+  },
+  {
+   "id": "b01",
+   "start": 17.87,
+   "kind": "wide",
    "from": [
-    300.0,
-    -2.9,
-    3.7
+    -1.0,
+    -5.6,
+    2.8
    ],
    "to": [
-    300.0,
-    -1.2,
-    3.1
+    -0.95,
+    -6.0,
+    2.7
    ],
    "look": [
-    300.0,
-    14.0,
-    1.0
+    1.8,
+    -12.3,
+    1.2
    ],
    "lens": 20,
-   "lens_end": 22
+   "must_see": [
+    "hero"
+   ],
+   "role": "establishing"
   },
   {
-   "id": "l02",
+   "id": "b02",
    "start": {
-    "i": 6
-   },
-   "kind": "wide",
-   "from": [
-    299.8,
-    -2.2,
-    2.5
-   ],
-   "to": [
-    300.2,
-    1.8,
-    2.1
-   ],
-   "look_from": [
-    300.0,
-    10.0,
-    1.2
-   ],
-   "look_to": [
-    300.6,
-    8.5,
-    1.3
-   ],
-   "lens": 22
-  },
-  {
-   "id": "l03",
-   "start": {
-    "i": 10,
-    "d": -0.05
-   },
-   "kind": "wide",
-   "from": [
-    298.8,
-    4.6,
-    1.5
-   ],
-   "to": [
-    299.2,
-    5.4,
-    1.45
-   ],
-   "look": [
-    302.6,
-    7.6,
-    1.0
-   ],
-   "lens": 30,
-   "shake": 0.25
-  },
-  {
-   "id": "l04",
-   "start": {
-    "i": 12,
-    "d": -0.1
-   },
-   "kind": "wide",
-   "from": [
-    300.4,
-    6.6,
-    0.9
-   ],
-   "to": [
-    300.6,
-    6.9,
-    0.95
-   ],
-   "look": [
-    302.4,
-    7.6,
-    0.7
-   ],
-   "lens": 34
-  },
-  {
-   "id": "l05",
-   "start": {
-    "i": 14,
+    "i": 30,
     "d": -0.15
    },
-   "kind": "wide",
-   "from": [
-    301.25,
-    7.1,
-    1.2
+   "kind": "frame",
+   "subjects": [
+    "hero",
+    {
+     "obj": "locker_body"
+    }
    ],
-   "to": [
-    301.38,
-    7.4,
-    1.2
+   "az": 235,
+   "el": 10,
+   "fill": 0.62,
+   "lens": 35,
+   "must_see": [
+    "hero"
    ],
-   "look": {
-    "obj": "wd_mask"
-   },
-   "lens": 45
+   "role": "medium"
   },
   {
-   "id": "l06",
+   "id": "b03",
    "start": {
-    "i": 16,
-    "d": -0.1
+    "i": 34,
+    "d": 0.3
    },
-   "kind": "close",
-   "subject": "hero",
-   "offset": [
-    0.05,
-    1.7,
-    0.0
+   "kind": "frame",
+   "subjects": [
+    "hero"
    ],
-   "offset_end": [
-    0.05,
-    1.45,
-    0.0
+   "az": 200,
+   "el": 10,
+   "fill": 0.75,
+   "lens": 35,
+   "must_see": [
+    "hero"
    ],
-   "lens": 42,
-   "look_up": 0.02
-  },
-  {
-   "id": "l07",
-   "start": {
-    "i": 22,
-    "d": -0.1
-   },
-   "kind": "wide",
-   "from": [
-    300.0,
-    4.6,
-    1.45
-   ],
-   "to": [
-    300.25,
-    5.4,
-    1.45
-   ],
-   "look": [
-    302.6,
-    7.6,
-    1.55
-   ],
-   "lens": 26,
-   "shake": 0.45
-  },
-  {
-   "id": "l08",
-   "start": {
-    "i": 22,
-    "d": 3.4
-   },
-   "kind": "wide",
-   "from": [
-    298.4,
-    3.4,
-    1.0
-   ],
-   "to": [
-    298.3,
-    4.0,
-    1.05
-   ],
-   "look_from": [
-    302.2,
-    7.6,
-    1.1
-   ],
-   "look_to": [
-    300.6,
-    16.0,
-    0.6
-   ],
-   "lens": 22,
-   "shake": 0.7
-  },
-  {
-   "id": "l09",
-   "start": {
-    "i": 28,
-    "d": -0.2
-   },
-   "kind": "wide",
-   "from": [
-    302.5,
-    -2.0,
-    1.7
-   ],
-   "to": [
-    302.4,
-    -2.3,
-    1.6
-   ],
-   "look": [
-    300.9,
-    -2.3,
-    1.2
-   ],
-   "lens": 24
-  },
-  {
-   "id": "l10",
-   "start": {
-    "i": 33,
-    "d": 0.25
-   },
-   "kind": "wide",
-   "from": [
-    301.9,
-    -2.2,
-    1.45
-   ],
-   "to": [
-    301.95,
-    -2.05,
-    1.45
-   ],
-   "look": {
-    "obj": "hg"
-   },
-   "lens": 34,
+   "role": "medium: Sanduhr",
    "dof": {
-    "fstop": 2.0,
+    "fstop": 4.0,
     "focus": {
      "obj": "hg"
     }
    }
   },
   {
-   "id": "l11",
+   "id": "b04",
    "start": {
     "i": 42,
     "d": -0.15
    },
-   "kind": "ots",
-   "subject": "hero",
+   "kind": "wide",
+   "from": [
+    5.2,
+    -9.6,
+    1.9
+   ],
+   "to": [
+    5.0,
+    -9.8,
+    1.85
+   ],
    "look": [
-    300.3,
-    25.0,
-    0.9
+    0.6,
+    -12.4,
+    1.2
    ],
-   "offset": [
-    0.45,
-    0.65,
-    0.2
+   "lens": 26,
+   "must_see": [
+    "hero"
    ],
-   "offset_end": [
-    0.4,
-    0.55,
-    0.18
+   "role": "over-the-shoulder"
+  },
+  {
+   "id": "b05",
+   "start": {
+    "i": 45,
+    "d": -0.1
+   },
+   "kind": "frame",
+   "subjects": [
+    "wd",
+    [
+     0,
+     -11.9,
+     0
+    ],
+    [
+     0,
+     -11.9,
+     1.6
+    ]
    ],
-   "lens": 28
+   "az": 165,
+   "el": 7,
+   "fill": 0.55,
+   "lens": 30,
+   "must_see": [
+    "wd"
+   ],
+   "role": "full-body monster"
+  },
+  {
+   "id": "b06",
+   "start": {
+    "i": 47,
+    "d": -0.15
+   },
+   "kind": "frame",
+   "subjects": [
+    "hero"
+   ],
+   "behind": {
+    "of": "hero",
+    "toward": [
+     -0.6,
+     -3.0,
+     1.0
+    ],
+    "side": 28
+   },
+   "el": 12,
+   "fill": 0.42,
+   "lens": 32,
+   "track": true,
+   "must_see": [
+    "hero"
+   ],
+   "role": "tracking"
   },
   {
    "id": "f01",
    "start": {
-    "i": 47,
-    "d": -0.25
+    "i": 49,
+    "d": -0.1
    },
-   "kind": "track",
-   "subject": "hero",
-   "offset": [
-    0.55,
-    -2.3,
-    1.25
+   "kind": "frame",
+   "subjects": [
+    "hero"
    ],
-   "offset_end": [
-    0.5,
-    -1.9,
-    1.2
+   "behind": {
+    "of": "hero",
+    "toward": [
+     0.0,
+     4.5,
+     1.5
+    ],
+    "side": 20
+   },
+   "el": 14,
+   "fill": 0.55,
+   "lens": 24,
+   "track": true,
+   "must_see": [
+    "hero"
    ],
-   "look": [
-    0.9,
-    4.1,
-    1.5
-   ],
-   "lens": 26,
-   "shake": 0.6,
-   "lock_heading": true
+   "role": "establishing: Hütte vor ihm"
   },
   {
    "id": "f02",
@@ -2481,38 +2041,52 @@
     "i": 56,
     "d": -0.1
    },
-   "kind": "close",
-   "subject": "hero",
-   "offset": [
-    0.12,
-    1.7,
-    0.05
+   "kind": "frame",
+   "subjects": [
+    "hero"
    ],
-   "lens": 42
+   "az": 175,
+   "el": 6,
+   "fill": 0.6,
+   "lens": 35,
+   "must_see": [
+    "hero"
+   ],
+   "role": "medium"
   },
   {
    "id": "f03",
    "start": {
-    "i": 60,
+    "i": 61,
     "d": -0.1
    },
-   "kind": "wide",
-   "from": [
-    1.2,
-    -7.2,
-    1.55
+   "kind": "frame",
+   "subjects": [
+    "hero",
+    [
+     -2.4,
+     -3.3,
+     1.4
+    ],
+    [
+     2.3,
+     -0.4,
+     1.4
+    ],
+    [
+     0,
+     -0.5,
+     3.4
+    ]
    ],
-   "to": [
-    1.0,
-    -6.6,
-    1.6
+   "az": 20,
+   "el": 26,
+   "fill": 0.55,
+   "lens": 30,
+   "must_see": [
+    "hero"
    ],
-   "look": [
-    -0.3,
-    -2.6,
-    1.4
-   ],
-   "lens": 24
+   "role": "wide: Fäden"
   },
   {
    "id": "f04",
@@ -2528,20 +2102,21 @@
    ],
    "to": [
     -6.7,
-    -0.3,
+    -0.35,
     1.45
    ],
    "look_from": [
     -6.0,
     1.82,
-    2.9
+    2.6
    ],
    "look_to": [
     -6.0,
     1.82,
-    1.8
+    1.7
    ],
-   "lens": 34
+   "lens": 28,
+   "role": "medium: Schnee auf dem Faden"
   },
   {
    "id": "f05",
@@ -2551,27 +2126,24 @@
    },
    "kind": "wide",
    "from": [
-    -6.0,
-    0.3,
-    0.5
+    -7.6,
+    -3.2,
+    1.3
    ],
    "to": [
-    -6.05,
-    0.35,
-    0.5
+    -7.5,
+    -2.9,
+    1.3
    ],
-   "look_from": [
-    -11.0,
-    0.2,
-    0.7
+   "look": {
+    "obj": "wd_mask"
+   },
+   "lens": 22,
+   "shake": 0.3,
+   "must_see": [
+    "wd"
    ],
-   "look_to": [
-    -6.6,
-    1.9,
-    0.9
-   ],
-   "lens": 26,
-   "shake": 0.35
+   "role": "full-body monster: Ansturm"
   },
   {
    "id": "f06",
@@ -2579,19 +2151,18 @@
     "i": 82,
     "d": -0.1
    },
-   "kind": "close",
-   "subject": "hero",
-   "offset": [
-    -0.1,
-    1.8,
-    0.0
+   "kind": "frame",
+   "subjects": [
+    "hero"
    ],
-   "offset_end": [
-    -0.1,
-    1.55,
-    0.0
+   "az": 150,
+   "el": 5,
+   "fill": 0.62,
+   "lens": 35,
+   "must_see": [
+    "hero"
    ],
-   "lens": 42
+   "role": "medium"
   },
   {
    "id": "f07",
@@ -2599,343 +2170,228 @@
     "i": 86,
     "d": -0.1
    },
-   "kind": "track",
-   "subject": "hero",
-   "offset": [
-    2.0,
-    0.6,
-    0.85
+   "kind": "frame",
+   "subjects": [
+    "hero"
    ],
-   "look_up": 0.85,
-   "lens": 28
+   "az": 175,
+   "el": 8,
+   "fill": 0.6,
+   "lens": 30,
+   "track": true,
+   "must_see": [
+    "hero"
+   ],
+   "role": "tracking (seitlich)"
   },
   {
    "id": "f08",
    "start": {
-    "i": 94,
+    "i": 93,
     "d": -0.1
    },
-   "kind": "close",
-   "subject": "hero",
-   "offset": [
-    1.1,
-    1.45,
-    0.25
+   "kind": "frame",
+   "subjects": [
+    "hero"
    ],
-   "lens": 36,
-   "look_up": 0.1
+   "az": 40,
+   "el": 10,
+   "fill": 0.7,
+   "lens": 35,
+   "track": true,
+   "must_see": [
+    "hero"
+   ],
+   "role": "medium"
   },
   {
    "id": "f09",
    "start": {
-    "ie": 97,
-    "d": 0.05
+    "i": 98,
+    "d": -0.1
    },
-   "kind": "wide",
-   "from": [
-    -0.15,
-    -3.2,
-    0.45
+   "kind": "frame",
+   "subjects": [
+    "hero",
+    "wd"
    ],
-   "to": [
-    -0.2,
-    -2.8,
-    0.5
+   "az": 120,
+   "el": -4,
+   "fill": 0.85,
+   "lens": 28,
+   "track": true,
+   "must_see": [
+    "hero",
+    "wd"
    ],
-   "look": [
-    -0.7,
-    0.5,
-    2.4
-   ],
-   "lens": 22
+   "role": "low angle, beide"
   },
   {
    "id": "f10",
    "start": {
-    "i": 102,
+    "i": 107,
     "d": -0.1
    },
-   "kind": "close",
-   "subject": "hero",
-   "offset": [
-    0.0,
-    1.55,
-    -0.3
+   "kind": "frame",
+   "subjects": [
+    "hero",
+    "wd",
+    [
+     -2.4,
+     -0.55,
+     1.4
+    ],
+    [
+     2.2,
+     -0.4,
+     1.38
+    ]
    ],
-   "lens": 38,
-   "look_up": 0.15
+   "az": 200,
+   "el": 34,
+   "fill": 0.62,
+   "lens": 30,
+   "must_see": [
+    "hero",
+    "wd"
+   ],
+   "role": "wide (erhöht)"
   },
   {
    "id": "f11",
    "start": {
-    "i": 105,
-    "d": -0.05
-   },
-   "kind": "wide",
-   "from": [
-    -0.05,
-    0.1,
-    0.9
-   ],
-   "to": [
-    -0.1,
-    0.15,
-    0.95
-   ],
-   "look": {
-    "obj": "wd_mask"
-   },
-   "lens": 24
-  },
-  {
-   "id": "f12",
-   "start": {
-    "ie": 106,
-    "d": 0.05
-   },
-   "kind": "wide",
-   "from": [
-    -0.35,
-    -0.55,
-    2.05
-   ],
-   "to": [
-    -0.42,
-    -0.35,
-    2.1
-   ],
-   "look": {
-    "obj": "wd_mask"
-   },
-   "lens": 50,
-   "dof": {
-    "fstop": 2.2,
-    "focus": {
-     "obj": "wd_mask"
-    }
-   }
-  },
-  {
-   "id": "f13",
-   "start": {
-    "i": 107,
-    "d": -0.1
-   },
-   "kind": "wide",
-   "from": [
-    -0.6,
-    -1.9,
-    1.6
-   ],
-   "to": [
-    -0.4,
-    -6.8,
-    4.6
-   ],
-   "look_from": [
-    -0.7,
-    0.3,
-    1.5
-   ],
-   "look_to": [
-    -0.6,
-    -0.5,
-    1.8
-   ],
-   "lens": 24
-  },
-  {
-   "id": "f14",
-   "start": {
     "i": 113,
     "d": -0.1
    },
-   "kind": "close",
-   "subject": "hero",
-   "offset": [
-    0.25,
-    0.65,
-    -0.35
+   "kind": "frame",
+   "subjects": [
+    "hero"
    ],
-   "look": {
-    "obj": "hg"
-   },
-   "lens": 36
+   "az": 160,
+   "el": 10,
+   "fill": 0.68,
+   "lens": 35,
+   "must_see": [
+    "hero"
+   ],
+   "role": "medium: Sanduhr drehen"
   },
   {
-   "id": "f15",
+   "id": "f12",
    "start": {
     "ie": 117,
     "d": 0.3
    },
    "kind": "wide",
    "from": [
-    0.6,
-    -1.8,
-    1.3
+    -0.1,
+    -4.0,
+    2.0
    ],
    "to": [
-    0.7,
-    -1.2,
-    1.35
+    -0.2,
+    -3.3,
+    1.95
    ],
    "look_from": [
     -0.7,
-    0.4,
-    1.9
+    1.0,
+    2.5
    ],
    "look_to": [
     -0.9,
     3.4,
-    1.5
+    1.6
    ],
-   "lens": 24
+   "lens": 20,
+   "must_see": [
+    "hero",
+    "wd"
+   ],
+   "role": "wide: Zeit steht"
   },
   {
-   "id": "f16",
+   "id": "f13",
    "start": {
     "i": 121,
     "d": -0.15
    },
-   "kind": "wide",
-   "from": [
-    1.9,
-    -2.4,
-    0.65
+   "kind": "frame",
+   "subjects": [
+    "wd",
+    [
+     -0.9,
+     4.1,
+     0.0
+    ],
+    [
+     -0.9,
+     4.1,
+     2.0
+    ]
    ],
-   "to": [
-    1.8,
-    -2.1,
-    0.7
+   "az": 340,
+   "el": 10,
+   "fill": 0.62,
+   "lens": 30,
+   "must_see": [
+    "wd"
    ],
-   "look": [
-    -0.65,
-    1.2,
-    1.0
-   ],
-   "lens": 22,
-   "shake": 0.5
+   "role": "full-body monster"
   },
   {
-   "id": "f17",
-   "start": {
-    "i": 125,
-    "d": -0.1
-   },
-   "kind": "wide",
-   "from": [
-    0.9,
-    -0.2,
-    1.25
-   ],
-   "to": [
-    0.8,
-    0.2,
-    1.25
-   ],
-   "look": [
-    -0.9,
-    4.1,
-    1.1
-   ],
-   "lens": 28
-  },
-  {
-   "id": "f18",
+   "id": "f14",
    "start": {
     "i": 129,
     "d": -0.1
    },
-   "kind": "close",
-   "subject": "hero",
-   "offset": [
-    -0.25,
-    0.65,
-    -0.38
+   "kind": "frame",
+   "subjects": [
+    "hero"
    ],
-   "look": {
-    "obj": "hg"
-   },
-   "lens": 38,
-   "dof": {
-    "fstop": 2.2,
-    "focus": {
-     "obj": "hg"
-    }
-   }
+   "az": 180,
+   "el": 8,
+   "fill": 0.62,
+   "lens": 24,
+   "must_see": [
+    "hero"
+   ],
+   "role": "medium (Hütte innen)"
   },
   {
-   "id": "f19",
+   "id": "f15",
    "start": {
     "i": 133,
     "d": -0.1
    },
-   "kind": "wide",
-   "from": [
-    4.6,
-    -1.3,
-    1.5
+   "kind": "frame",
+   "subjects": [
+    "wd",
+    [
+     1.0,
+     4.1,
+     0.9
+    ],
+    [
+     1.0,
+     4.1,
+     1.8
+    ]
    ],
-   "to": [
-    4.3,
-    -0.8,
-    1.45
-   ],
-   "look": [
-    2.2,
-    2.9,
-    1.2
-   ],
-   "lens": 30
-  },
-  {
-   "id": "l12",
-   "start": {
-    "i": 139,
-    "d": -0.1
-   },
-   "kind": "wide",
-   "from": [
-    300.0,
-    -0.8,
-    2.6
-   ],
-   "to": [
-    300.0,
-    2.0,
-    2.2
-   ],
-   "look": [
-    300.0,
-    11.0,
-    1.2
-   ],
-   "lens": 22
-  },
-  {
-   "id": "l13",
-   "start": {
-    "i": 146,
-    "d": 0.45
-   },
-   "kind": "wide",
-   "from": [
-    300.6,
-    4.4,
-    1.5
-   ],
-   "to": [
-    300.0,
-    5.2,
-    1.7
-   ],
-   "look": [
-    297.4,
-    7.6,
-    1.9
-   ],
+   "az": 15,
+   "el": 8,
+   "fill": 0.6,
    "lens": 30,
-   "shake": 0.2
+   "must_see": [
+    "wd"
+   ],
+   "role": "full-body monster am Fenster"
+  },
+  {
+   "id": "ui_b",
+   "start": 67.13,
+   "kind": "wide",
+   "ui": true
   }
  ],
  "cards": [
@@ -2981,7 +2437,7 @@
     "i": 146,
     "d": 1.95
    },
-   "until": 74.9,
+   "until": 73.4,
    "black": true,
    "lines": [
     [
@@ -3045,15 +2501,35 @@
    {
     "file": "assets/k3d_e01/amb_lab.mp3",
     "gain_db": 2,
-    "loop": true
+    "loop": true,
+    "windows": [
+     [
+      0,
+      17.87
+     ],
+     [
+      67.13,
+      73.4
+     ]
+    ]
    },
    {
     "file": "assets/pilot/amb_wind.mp3",
     "gain_db": 4,
-    "loop": true
+    "loop": true,
+    "windows": [
+     [
+      17.87,
+      67.13
+     ]
+    ]
    }
   ],
   "silence": [
+   [
+    6.99,
+    7.54
+   ],
    [
     {
      "ie": 97,
@@ -3077,20 +2553,195 @@
   ],
   "sfx": [
    {
-    "file": "assets/k3d_e01/sfx_scanner.mp3",
-    "at": {
-     "i": 6,
-     "d": -0.2
-    },
-    "gain_db": 12
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 1.9,
+    "gain_db": -6.0
    },
    {
-    "file": "assets/k3d_e01/sfx_scanner.mp3",
-    "at": {
-     "i": 140,
-     "d": -0.2
-    },
-    "gain_db": 10
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 1.988,
+    "gain_db": -5.666666666666667
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 2.088,
+    "gain_db": -5.333333333333333
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 2.202,
+    "gain_db": -5.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 2.332,
+    "gain_db": -4.666666666666667
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 2.48,
+    "gain_db": -4.333333333333333
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 2.649,
+    "gain_db": -4.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 2.842,
+    "gain_db": -3.6666666666666665
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 3.062,
+    "gain_db": -3.3333333333333335
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 3.312,
+    "gain_db": -3.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 3.598,
+    "gain_db": -2.6666666666666665
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 3.923,
+    "gain_db": -2.333333333333333
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 4.294,
+    "gain_db": -2.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 4.717,
+    "gain_db": -1.666666666666667
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 5.199,
+    "gain_db": -1.333333333333333
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 5.749,
+    "gain_db": -1.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 6.376,
+    "gain_db": -0.666666666666667
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.68,
+    "gain_db": -8.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.694,
+    "gain_db": -7.8
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.71,
+    "gain_db": -7.6
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.728,
+    "gain_db": -7.4
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.748,
+    "gain_db": -7.2
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.77,
+    "gain_db": -7.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.796,
+    "gain_db": -6.8
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.824,
+    "gain_db": -6.6
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.855,
+    "gain_db": -6.4
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.89,
+    "gain_db": -6.2
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.93,
+    "gain_db": -6.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 67.974,
+    "gain_db": -5.8
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 68.024,
+    "gain_db": -5.6
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 68.079,
+    "gain_db": -5.4
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 68.141,
+    "gain_db": -5.2
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 68.211,
+    "gain_db": -5.0
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 68.289,
+    "gain_db": -4.8
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 68.376,
+    "gain_db": -4.6
+   },
+   {
+    "file": "assets/k3d_e01/tick.wav",
+    "at": 68.474,
+    "gain_db": -4.4
+   },
+   {
+    "file": "assets/pilot/sfx_sting1.mp3",
+    "at": 7.59,
+    "gain_db": -4
+   },
+   {
+    "file": "assets/k3d_e01/sfx_alarm.mp3",
+    "at": 7.69,
+    "until": 17.87,
+    "gain_db": 2
    },
    {
     "file": "assets/k3d_e01/sfx_legs.mp3",
@@ -3098,7 +2749,7 @@
      "i": 12,
      "d": -0.5
     },
-    "gain_db": 14
+    "gain_db": 12
    },
    {
     "file": "assets/k3d_e01/sfx_sigh.mp3",
@@ -3108,60 +2759,41 @@
     "gain_db": 14
    },
    {
-    "file": "assets/k3d_e01/sfx_breakout.mp3",
-    "at": {
-     "i": 22,
-     "d": -0.5
-    },
-    "gain_db": 2
-   },
-   {
-    "file": "assets/k3d_e01/sfx_alarm.mp3",
-    "at": {
-     "i": 22,
-     "d": 0.2
-    },
-    "until": {
-     "i": 33
-    },
+    "file": "assets/k3d_e01/sfx_crack.mp3",
+    "at": 15.07,
     "gain_db": 6
    },
    {
     "file": "assets/k3d_e01/sfx_crack.mp3",
-    "at": {
-     "i": 22,
-     "d": 1.45
-    },
-    "gain_db": 6
+    "at": 16.35,
+    "gain_db": 8
    },
    {
     "file": "assets/k3d_e01/sfx_shatter.mp3",
-    "at": {
-     "i": 22,
-     "d": 3.75
-    },
+    "at": 17.37,
     "gain_db": -2
-   },
-   {
-    "file": "assets/k3d_e01/sfx_legs.mp3",
-    "at": {
-     "i": 22,
-     "d": 3.55
-    },
-    "gain_db": 16
    },
    {
     "file": "assets/k3d_e01/sfx_door.mp3",
     "at": {
-     "i": 28
+     "i": 28,
+     "d": 0.05
     },
-    "gain_db": -4
+    "gain_db": -6
+   },
+   {
+    "file": "assets/k3d_e01/sfx_legs.mp3",
+    "at": {
+     "i": 42,
+     "d": -0.5
+    },
+    "gain_db": 16
    },
    {
     "file": "assets/pilot/sfx_sting1.mp3",
     "at": {
-     "i": 42,
-     "d": -0.1
+     "ie": 46,
+     "d": -0.2
     },
     "gain_db": -10
    },
@@ -3268,10 +2900,7 @@
    },
    {
     "file": "assets/pilot/sfx_sting1.mp3",
-    "at": {
-     "i": 146,
-     "d": 0.45
-    },
+    "at": 69.083,
     "gain_db": -6
    }
   ]

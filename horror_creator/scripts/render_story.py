@@ -29,7 +29,7 @@ def opt(name, default=None):
 
 
 t0 = time.time()
-Director(story, preview=preview).build()
+Director(story, preview=preview, report="--report" in argv).build()
 print(f"[render_story] Szene gebaut in {time.time() - t0:.1f}s, {story.frames} Bilder, {len(story.d['shots'])} Einstellungen")
 sc = bpy.context.scene
 sub = "preview" if preview else "frames"
@@ -40,7 +40,8 @@ if "--save" in argv:
 if opt("--stills"):
     frames = [int(x) for x in opt("--stills").split(",")]
 else:
-    a, b = (opt("--frames") or f"1:{story.frames}").split(":")
+    rr = story.d.get("render_frames", [1, story.frames])      # 3D-Teil (2D-Spieloberfläche kommt aus HyperFrames)
+    a, b = (opt("--frames") or f"{rr[0]}:{rr[1]}").split(":")
     frames = list(range(int(a), int(b) + 1, int(opt("--step", 1))))
 done = 0
 for f in frames:

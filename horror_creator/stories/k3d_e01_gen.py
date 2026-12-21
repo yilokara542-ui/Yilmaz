@@ -1,10 +1,18 @@
-"""Erzeugt stories/k3d_e01.json – KAMMERWELT 3D, Folge 1: THE WIDOW (K-13) + SANDUHR.
+"""Erzeugt stories/k3d_e01.json – KAMMERWELT 3D, Folge 1 (v2): THE WIDOW (K-13) + SANDUHR.
+
+v2 nach dem Feedback „ULTIMATE MASTER PRODUCTION PROMPT“ (21.12.2026):
+  * Auswahl, Ausbruch und Cliffhanger = flache 2D-Spieloberfläche (Kammerwand 4 x 5, HyperFrames, ui/k3d_e01/).
+    Kein 3D-Laborflur mehr. Die 3D-Welt beginnt erst nach dem Ausbruch (Bunker-Notausgang im Wald).
+  * Kamera: fast nur Einstellungsart "frame" (hc/shots.py) – Abstand wird aus dem Bildanteil berechnet,
+    Figuren ganz im Bild und oberhalb der Untertitel, Hindernis-Test. Nur 1 Nahaufnahme (Sanduhr in der Hand).
+  * Heller: Mond/Himmel stärker, Flutlicht am Bunker, Hütte innen eingerichtet und beleuchtet.
+  * Render nativ 1080 x 1920 (keine Hochskalierung).
 
 Die Ziehung ist echt und gespeichert (videos/_serie/db20/draws20.json, Serie "k3d"): Folge 1 = widow + hourglass,
-Folge 2 = hollow_sister + scanner.  Der Scanner-Weg kommt aus draw20.path(reel_seed, Ergebnis).
-Alle Zeiten hängen an Wörtern der Sprecherspur ({"i": Index} = Wortbeginn, {"ie": Index} = Wortende).
+Folge 2 = hollow_sister + scanner. Der Weg des Auswahl-Lichts kommt aus draw20.path(reel_seed, Ergebnis).
+Zeiten hängen an Wörtern der Sprecherspur ({"i": Index} = Wortbeginn, {"ie": Index} = Wortende).
 
-  python3 stories/k3d_e01_gen.py
+  python3 stories/k3d_e01_gen.py      # schreibt stories/k3d_e01.json und ui/k3d_e01/ui_plan.json
 """
 import json
 import math
@@ -12,7 +20,8 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+REPO = os.path.abspath(os.path.join(ROOT, ".."))
 sys.path.insert(0, os.path.join(REPO, "videos", "_serie", "db20"))
 import draw20  # noqa: E402
 
@@ -23,16 +32,7 @@ K13, K03 = 12, 2
 PATH1 = draw20.path(E1["reel_seed"], K13)
 PATH2 = draw20.path(E2["reel_seed"], K03)
 assert PATH1[-1] == K13 and PATH2[-1] == K03
-
-LO = (300.0, 0.0, 0.0)
-
-
-def L(x, y, z=0.0):
-    return [round(LO[0] + x, 3), round(LO[1] + y, 3), round(z, 3)]
-
-
-def pod(i):
-    return (-2.6, 2.0 + 2.8 * i) if i < 10 else (2.6, 2.0 + 2.8 * (i - 10))
+WORDS = json.load(open(os.path.join(ROOT, "assets", "k3d_e01", "words.json"), encoding="utf-8"))["words"]
 
 
 def heading(dx, dy):
@@ -48,16 +48,11 @@ def we(i, d=0.0):
     return {"ie": i, "d": d} if d else {"ie": i}
 
 
-def at_(t):
-    return round(t, 3)
-
-
-# --------------------------------------------------------------------------- Sprecherspur-Abschnitte
-# Schnitte nur in gemessenen Atempausen (silencedetect -42 dB); Lücken = Handlung ohne Sprache.
-SEG = [  # (quelle_von, quelle_bis, lücke_danach)
-    (0.00, 5.55, 2.40),    # Hook -> Scanner läuft
-    (5.55, 13.75, 3.20),   # K-13 ... drei Schläge -> Ausbruch
-    (13.75, 21.55, 0.80),  # Spind, Sanduhr, Regel -> Wald
+# --------------------------------------------------------------------------- Sprecherspur (1 Take, unverändert)
+SEG = [  # (quelle_von, quelle_bis, lücke_danach) – Schnitte nur in gemessenen Atempausen
+    (0.00, 5.55, 1.80),    # Hook -> Auswahl läuft aus (Ticks)
+    (5.55, 13.75, 2.30),   # K-13 ... drei Schläge -> Ausbruch (3 Schläge, Glas springt, Übergang in 3D)
+    (13.75, 21.55, 0.80),  # Spind, Sanduhr, Regel -> Monster tritt heraus
     (21.55, 41.02, 0.90),  # Lauf, Fäden, Beweis, Ducken -> Stille vor dem Schreck
     (41.02, 44.68, 1.40),  # über dir -> Seufzen, Maske
     (44.68, 48.83, 0.70),  # Rennen heißt ... Sanduhr -> Umdrehen, Ring
@@ -71,23 +66,66 @@ for a, b, gap in SEG:
     t += (b - a) + gap
 DUR = round(t + 3.6, 2)
 
-# --------------------------------------------------------------------------- Wald: Bäume + Fäden
+
+def ft(i, d=0.0, end=False):
+    """Filmzeit eines Worts (wie hc/story.py: Wortende auf das Abschnittsende begrenzt)."""
+    _, s0, s1 = WORDS[i]
+    src = s1 if end else s0
+    for a, b, st in segments:
+        if a - 1e-6 <= s0 < b:
+            return round(st + (min(src, b) - a) + d, 3)
+    raise ValueError(i)
+
+
+# --------------------------------------------------------------------------- 2D-Spieloberfläche: Zeiten
+T_HOP0 = 1.9                                   # Auswahl beginnt sofort mit „Zwanzig Monster.“
+T_STOP = round(ft(10) - 0.35, 3)               # harter Stopp kurz vor „Kammer dreizehn.“
+HITS = [round(ft(22) + x, 3) for x in (1.45, 2.73, 3.75)]   # „Das Glas hält genau drei Schläge.“
+T3D = round(ft(28) - 0.45, 3)                  # erstes 3D-Bild (Bunker-Notausgang), kurz vor „Im Notfallspind“
+CL0 = round(ft(139) - 0.15, 3)                 # „Und im Labor öffnet sich …“ -> zurück in die Spieloberfläche
+T_STOP2 = round(ft(145) + 0.35, 3)             # nächste Kammer: K-03
+
+
+def hop_times(seq, t0, t1, r=1.14):
+    n = len(seq)
+    span = (t1 - 0.5) - t0
+    base = span * (r - 1) / (r ** (n - 1) - 1)
+    t, out = t0, []
+    for j in range(n - 1):
+        out.append(round(t, 3))
+        t += base * r ** j
+    out.append(t1)
+    return out
+
+
+HOPS1 = hop_times(PATH1, T_HOP0, T_STOP)
+HOPS2 = hop_times(PATH2, CL0 + 0.55, T_STOP2, r=1.12)
+ui_plan = dict(fps=30, duration=DUR, t3d=T3D, cl0=CL0, stop=T_STOP, stop2=T_STOP2, hits=HITS, path1=PATH1, hops1=HOPS1,
+               path2=PATH2, hops2=HOPS2, target=K13, next=K03, reel_seed=E1["reel_seed"], reel_seed2=E2["reel_seed"],
+               words={k: ft(i) for k, i in (("kammer13", 10), ("acht", 12), ("maske", 14), ("gesehen", 21), ("glas", 23),
+                                              ("labor", 141), ("kammer_next", 146))})
+os.makedirs(os.path.join(ROOT, "ui", "k3d_e01"), exist_ok=True)
+json.dump(ui_plan, open(os.path.join(ROOT, "ui", "k3d_e01", "ui_plan.json"), "w"), indent=1)
+
+# --------------------------------------------------------------------------- Welt: Bunker, Wald, Fäden, Hütte
+BUNKER = (0.0, -12.6, 0.0)                     # Mitte der Torschwelle, Front nach +Y (zur Hütte)
+LOCKER = (2.75, -12.21)
 EXTRA_PINES = [(-2.45, -3.3, 7.5), (2.35, -3.1, 8.0), (-2.4, -1.95, 7.0), (2.45, -1.75, 8.5), (-2.55, -0.55, 6.5), (2.35, -0.4, 6.8),
-               (-3.4, 0.9, 7.0), (2.95, 0.7, 7.5), (-4.85, 1.2, 7.0), (-7.55, 2.5, 8.0), (-3.2, -6.6, 6.5), (3.0, -6.9, 7.0),
-               (-4.6, -4.2, 8.0), (4.4, -4.6, 8.5)]
+               (-3.4, 0.9, 7.0), (2.95, 0.7, 7.5), (-4.85, 1.2, 7.0), (-7.55, 2.5, 8.0), (-3.6, -7.2, 6.5), (3.6, -7.4, 7.0),
+               (-4.6, -4.2, 8.0), (4.4, -4.6, 8.5), (-7.5, -10.0, 8.5), (7.2, -9.5, 9.0)]
 THREADS = {
     "T1": ((-2.3, -3.3, 1.42), (2.2, -3.1, 1.38)),
     "T2": ((-2.25, -1.95, 1.33), (2.3, -1.75, 1.36)),
     "T3": ((-2.4, -0.55, 1.4), (2.2, -0.4, 1.38)),
     "TP": ((-4.7, 1.2, 1.68), (-7.4, 2.5, 1.58)),
-    "TW": ((2.05, 2.28, 1.45), (2.4, 4.05, 1.2)),
+    "TW": ((-0.2, 3.62, 1.5), (2.4, 3.55, 1.25)),          # quer vor dem Fenster der Hütte
     "TA": ((-3.25, 0.9, 5.3), (2.8, 0.7, 5.4)),
     "D1": ((-2.3, -3.3, 2.6), (2.3, -1.75, 0.7)), "D2": ((2.2, -3.1, 2.9), (-2.25, -1.95, 3.4)),
     "D3": ((-2.25, -1.95, 0.6), (-2.4, -0.55, 2.5)), "D4": ((2.3, -1.75, 2.2), (2.2, -0.4, 0.8)),
     "D5": ((-2.4, -0.55, 3.1), (2.2, -0.4, 3.3)), "D6": ((-2.3, -3.3, 0.9), (-4.5, -4.2, 2.2)),
     "D7": ((2.2, -3.1, 1.0), (4.3, -4.6, 2.6)), "D8": ((-3.25, 0.9, 1.1), (-4.7, 1.2, 2.9)),
-    "D9": ((2.8, 0.7, 2.4), (2.2, -0.4, 1.9)), "D10": ((-3.1, -6.6, 1.7), (-2.3, -3.3, 2.1)),
-    "D11": ((2.9, -6.9, 2.3), (2.2, -3.1, 1.9)), "D12": ((-3.25, 0.9, 3.6), (-2.4, -0.55, 1.2)),
+    "D9": ((2.8, 0.7, 2.4), (2.2, -0.4, 1.9)), "D10": ((-3.4, -7.2, 1.7), (-2.3, -3.3, 2.1)),
+    "D11": ((3.5, -7.4, 2.3), (2.2, -3.1, 1.9)), "D12": ((-3.25, 0.9, 3.6), (-2.4, -0.55, 1.2)),
 }
 props = [{"id": "hg", "type": "hourglass", "attach": {"who": "hero", "bone": "fore_R", "side": "R", "offset": [0.0, -0.05, -0.08]}}]
 props += [{"id": k, "type": "thread", "p0": list(p0), "p1": list(p1), "sag": 0.03 if k.startswith("T") else 0.08} for k, (p0, p1) in THREADS.items()]
@@ -95,10 +133,9 @@ HANG = (-0.7, 0.62)
 props += [{"id": "silk", "type": "anchored_thread", "anchor": [HANG[0], HANG[1] + 0.95 * 0.85, 5.35], "to": "wd", "local": [0, 1.17, 0.87]},
           {"id": "clump", "type": "snowclump", "loc": [-6.0, 1.82, -30.0]}]
 
-# --------------------------------------------------------------------------- Besetzung
-P13 = pod(K13)
-cast = [{"id": "hero", "kind": "character", "preset": "outcast", "loc": L(0.3, -1.6)[:2], "rot": 180, "expr": "neutral"},
-        {"id": "wd", "kind": "monster", "type": "widow", "loc": L(P13[0] - 0.25, P13[1], 0.35), "rot": -90, "scale": 0.85}]
+HERO0 = (LOCKER[0], LOCKER[1] + 0.85)
+cast = [{"id": "hero", "kind": "character", "preset": "outcast", "loc": list(HERO0), "rot": 0, "expr": "verängstigt"},
+        {"id": "wd", "kind": "monster", "type": "widow", "loc": [0.0, -16.5, 0.0], "rot": 180, "scale": 0.85}]
 
 A = []
 
@@ -109,71 +146,22 @@ def act(at, who, do, **kw):
     A.append(d)
 
 
-# ---- Spinne im Labor
-act(0, "wd", "w_mode", mode="fold")
-act(0, "wd", "w_mask", yaw=180)                                     # Maske schaut zur Rückwand
-act(0, "wd", "w_veil", until=DUR)
-for k, leg in enumerate(("L1", "R2", "L2", "R1", "L3")):
-    act(w(12, 0.12 * k), "wd", "w_tap", leg=leg, h=0.1)
-act(w(14, -0.1), "wd", "w_mask", yaw=180, **{"from": w(14, -0.1)})
-act(we(15, 0.4), "wd", "w_mask", yaw=0)                            # Eulen-Drehung zur Kamera
-HIT0 = w(22, -0.5)                                                  # Ausbruch-Ton startet hier
-HITS = [w(22, 1.45), w(22, 2.73), w(22, 3.75)]
-GLASS = L(P13[0] - 0.9, P13[1], 1.3)
-for k, (h, leg) in enumerate(zip(HITS, ("L0", "R0", "L0"))):
-    hh = dict(h)
-    hh["d"] = hh.get("d", 0) - 10 / 30
-    act(hh, "wd", "w_strike", leg=leg, target=GLASS)
-    if k == 2:
-        h2 = dict(hh)
-        h2["d"] += 0.03
-        act(h2, "wd", "w_strike", leg="R0", target=L(P13[0] - 0.9, P13[1] + 0.25, 1.2))
-    act(h, "wd", "w_key", loc=L(P13[0] - 0.45, P13[1], 0.35), rot=[0, 0, -90])
-    hb = dict(h)
-    hb["d"] += 0.25
-    act(hb, "wd", "w_key", loc=L(P13[0] - 0.25, P13[1], 0.35), rot=[0, 0, -90])
-act(HITS[0], None, "crack", pod=K13, dy=0.12, z=1.4, size=0.32, name="crackA")
-act(HITS[1], None, "crack", pod=K13, dy=-0.18, z=1.15, size=0.5, name="crackB")
-act(HITS[2], None, "shatter", pod=K13)
-act(w(22), None, "alarm", until=w(46))
-act(w(22), None, "pod_color", pod=K13, color=[1.0, 0.12, 0.08], energy=260)
-out0 = dict(HITS[2]); out0["d"] += 0.1
-out1 = dict(HITS[2]); out1["d"] += 0.45
-out2 = dict(HITS[2]); out2["d"] += 0.8
-out3 = dict(HITS[2]); out3["d"] += 2.6
-act(out0, "wd", "w_mode", mode="stand")
-act(out0, "wd", "w_key", loc=L(P13[0] - 0.4, P13[1], 0.0), rot=[0, 0, -90])
-act(out1, "wd", "w_key", loc=L(1.0, P13[1] - 0.2, 0.0), rot=[0, 0, -120])
-act(out2, "wd", "w_key", loc=L(0.6, P13[1] + 1.0, 0.0), rot=[0, 0, 180])
-act(out3, "wd", "w_key", loc=L(0.4, 22.0, 0.0), rot=[0, 0, 180])
-act(w(29), "wd", "w_key", loc=L(0.3, 25.5, 0.0), rot=[0, 0, 180])
-act(w(34), "wd", "w_key", loc=L(0.3, 25.5, 0.0), rot=[0, 0, 0])      # dreht sich am Gangende zu dir um
-act(w(42), "wd", "w_tap", leg="L0", h=0.15)
-act(w(44), "wd", "w_tap", leg="R0", h=0.15)
-act(w(47, -0.4), "wd", "w_key", loc=L(0.3, 25.5, 0.0), rot=[0, 0, 0], interp="CONSTANT")
-
-# ---- Labor: Scanner, Spind, Held
-act(w(6), None, "scan", path=PATH1, until=w(11, 0.25))
-act(w(28, 0.1), None, "locker_open", dur=12)
-act(0, "hero", "idle", until=w(16), energy=0.7)
-act(w(16, 0.3), "hero", "expr", name="verängstigt")
-act(w(22, 0.1), "hero", "startle", expr="panisch")
-act(w(28), "hero", "walk", to=L(1.15, -2.45)[:2], until=w(32))
-act(w(32), "hero", "turn", rot=heading(0.45, -0.75), dur=6)
-act(w(32), "hero", "pose", bones={"arm_R": [-70, 0, 8], "fore_R": [-30, 0, 0]})
-act(w(33, 0.2), "hero", "pose", bones={"arm_R": [-62, 0, 12], "fore_R": [-58, 0, 0]})
-act(w(33, 0.2), None, "hg_show", id="lab_hourglass", on=False)
+# ---- Held am Bunker: Spind, Sanduhr, Geräusch im Tor, Flucht
+act(0, "hero", "idle", until=w(29), energy=0.7)
+act(w(28, 0.05), None, "bunker_locker", dur=12)
+act(w(29, 0.1), "hero", "pose", bones={"arm_R": [-70, 0, 8], "fore_R": [-30, 0, 0]})
 act(0, None, "hg_show", id="hg", on=False)
-act(w(33, 0.2), None, "hg_show", id="hg", on=True)
+act(w(33, -0.1), None, "hg_show", id="bunker_hourglass", on=False)
+act(w(33, -0.1), None, "hg_show", id="hg", on=True)
 act(0, None, "hg_sand", id="hg", top=0.9, bot=0.25)
-act(w(33, 0.2), "hero", "expr", name="nervös")
-act(w(36), "hero", "turn", rot=180, dur=14)
-act(w(36), "hero", "hold_up", k=1.0)
-
-# ---- Wald
-act(w(47, -0.3), "hero", "place", loc=[-0.3, -9.0], rot=180)
-act(w(47, -0.3), "hero", "expr", name="panisch")
-act(w(47), "hero", "walk", **{"from": [-0.3, -9.0]}, to=[-0.55, -4.4], until=w(56), run=True)
+act(w(33, -0.1), "hero", "pose", bones={"arm_R": [-62, 0, 12], "fore_R": [-58, 0, 0]})
+act(w(33, 0.1), "hero", "expr", name="nervös")
+act(w(34), "hero", "turn", rot=heading(-0.4, 1.0), dur=10)
+act(w(34), "hero", "hold_up", k=1.0)
+act(w(42, -0.2), "hero", "turn", rot=heading(-2.75, -0.6), dur=8)          # Geräusch im Tor: er dreht sich um
+act(w(44, 0.2), "hero", "startle", expr="verängstigt")
+act(w(47, -0.05), "hero", "walk", **{"from": list(HERO0)}, to=[-0.55, -4.4], until=w(56), run=True)
+act(w(47, -0.05), "hero", "expr", name="panisch")
 act(w(56), "hero", "stand")
 act(w(56, 0.05), "hero", "expr", name="verängstigt")
 act(w(57), "hero", "head", yaw=-20, pitch=8, dur=14)
@@ -183,7 +171,7 @@ act(w(82), "hero", "head", yaw=0, pitch=0, dur=10)
 act(w(82, 0.2), "hero", "expr", name="nervös")
 act(w(86), "hero", "crouch_walk", **{"from": [-0.55, -4.4]}, to=[HANG[0], HANG[1] - 0.15], until=w(97, 0.6), cycle=18, lean=30, crouch=1.0)
 act(w(94, 0.3), "hero", "expr", name="verängstigt")
-act(w(98, 0.3), "hero", "expr", name="verängstigt")   # "panisch" (offener Mund) wirkt in der Nahaufnahme wie Lachen
+act(w(98, 0.3), "hero", "expr", name="verängstigt")
 act(w(103), "hero", "pose", bones={"head": [-30, 0, 0]})
 act(w(102), "hero", "pose", bones={"head": [0, 0, 0]})
 act(w(113), "hero", "hold_up", k=1.0)
@@ -203,12 +191,26 @@ act(w(121, 0.1), None, "hg_sand", id="hg", top=0.02, bot=0.02)
 act(w(121, 0.1), None, "hg_glow", id="hg", sand=9.0, light=30.0)
 act(w(121, 0.5), None, "hg_glow", id="hg", sand=0.0, light=0.0)
 act(w(125, 0.25), None, "door", **{"from": 95}, angle=0, dur=4)
-act(w(126), "hero", "startle", expr="panisch")
+act(w(125, 0.3), "hero", "turn", rot=180, dur=6)                           # Rücken an der Tür
+act(w(126), "hero", "startle", expr="verängstigt")
 act(w(129), "hero", "hold_up", k=0.9)
 act(w(129, 0.2), "hero", "expr", name="traurig")
-act(w(133), "hero", "idle", until=DUR - 0.1, energy=0.6)
+act(w(133, -0.3), "hero", "walk", **{"from": [-0.85, 5.0]}, to=[-0.25, 5.2], until=w(134, 0.2))
+act(w(134, 0.2), "hero", "turn", rot=heading(1.25, -1.0), dur=8)          # zum Fenster
+act(w(134, 0.4), "hero", "idle", until=DUR - 0.1, energy=0.6)
 
-# ---- Spinne im Wald
+# ---- Spinne: tritt aus dem Bunkertor, verschwindet links im Wald
+act(0, "wd", "w_mode", mode="stand")
+act(0, "wd", "w_mask", yaw=0)
+act(0, "wd", "w_veil", until=DUR)
+act(w(42, -0.4), "wd", "w_key", loc=[0.0, -16.5, 0.0], rot=[0, 0, 180])
+act(we(46, -0.1), "wd", "w_key", loc=[0.0, -11.9, 0.0], rot=[0, 0, 180])      # ganz aus dem Tor
+act(w(47, 0.2), "wd", "w_key", loc=[0.0, -11.9, 0.0], rot=[0, 0, heading(2.6, 0.6)])   # schaut zu dir
+act(w(47, 0.2), "wd", "w_mask", yaw=0, roll=0, **{"from": w(47, 0.2)})
+act(w(48, 0.2), "wd", "w_mask", yaw=0, roll=16)
+act(w(49, 0.4), "wd", "w_key", loc=[-3.6, -10.8, 0.0], rot=[0, 0, heading(-3.6, 1.1)])
+act(w(56, 0.0), "wd", "w_key", loc=[-9.5, -8.5, 0.0], rot=[0, 0, heading(-5.9, 2.3)])
+act(w(74, -0.25), "wd", "w_key", loc=[-9.5, -8.5, 0.0], rot=[0, 0, heading(-5.9, 2.3)], interp="CONSTANT")
 RUSH0, RUSH1 = (-13.0, -0.5), (-6.15, 2.0)
 act(w(74, -0.2), "wd", "w_key", loc=[RUSH0[0], RUSH0[1], 0.0], rot=[0, 0, heading(RUSH1[0] - RUSH0[0], RUSH1[1] - RUSH0[1])])
 act(w(76, 0.4), "wd", "w_key", loc=[RUSH1[0], RUSH1[1], 0.0], rot=[0, 0, heading(RUSH1[0] - RUSH0[0], RUSH1[1] - RUSH0[1])])
@@ -230,18 +232,18 @@ act(w(121, 0.05), "wd", "w_mode", mode="stand")
 act(w(123), "wd", "w_mask", yaw=0, roll=0)
 act(w(127), "wd", "w_key", loc=[HANG[0], HANG[1] + 0.9, 0.0], rot=[0, 0, 180])
 act(w(130), "wd", "w_key", loc=[HANG[0], HANG[1] + 0.9, 0.0], rot=[0, 0, 180])
-act(w(131), "wd", "w_key", loc=[2.3, 1.35, 0.0], rot=[0, 0, 180])
-act(w(136, -0.35), "wd", "w_strike", leg="R0", target=[2.18, 2.85, 1.33])
+act(w(132, 0.3), "wd", "w_key", loc=[1.05, 2.45, 0.0], rot=[0, 0, 180])      # vor dem Fenster
+act(w(136, -0.35), "wd", "w_strike", leg="R0", target=[1.05, 3.6, 1.38])
 act(w(136, 0.0), None, "vibrate", id="TW", amp=0.05, dur=36)
 
 # ---- Fäden: unsichtbar bis zur Entdeckung, dann Glitzern
 act(0, None, "glint", strength=0.0)
 act(w(59), None, "glint", strength=0.0)
 act(w(60), None, "glint", strength=1.6)
-act(w(61), None, "glint", strength=0.55)
-act(w(107), None, "glint", strength=0.55)
+act(w(61), None, "glint", strength=0.7)
+act(w(107), None, "glint", strength=0.7)
 act(w(109), None, "glint", strength=2.0)
-act(w(112), None, "glint", strength=0.7)
+act(w(112), None, "glint", strength=0.8)
 act(0, None, "bevel", id="silk", value=0.0)
 act(w(97, 0.6), None, "bevel", id="silk", value=0.006)
 act(w(121, 0.05), None, "bevel", id="silk", value=0.006)
@@ -254,81 +256,108 @@ act(w(95, 0.1), None, "vibrate", id="T3", amp=0.07, dur=45)
 act(w(89), None, "vibrate", id="T1", amp=0.015, dur=20)
 act(w(91), None, "vibrate", id="T2", amp=0.015, dur=20)
 
-# ---- Labor am Schluss: nächste Kammer
-act(w(140), None, "scan", path=PATH2, until=w(146, 0.45))
-act(w(146, 0.5), None, "pod_color", pod=K03, color=[1.0, 0.12, 0.08], energy=25)
-
 # --------------------------------------------------------------------------- Einstellungen
+# frame = automatische Bildgestaltung (hc/shots.py). az: 0 = Kamera im Süden (Blick nach Norden zur Hütte),
+# 180 = Kamera im Norden (Blick nach Süden zum Bunker). fill = Anteil der Bildhöhe für alle Motive zusammen.
 S = []
 
 
-def shot(sid, start, kind, **kw):
+def shot(sid, start, kind="frame", **kw):
     d = {"id": sid, "start": start, "kind": kind}
     d.update(kw)
     S.append(d)
 
 
-p13c = L(P13[0], P13[1], 1.55)
-shot("l01", 0, "wide", **{"from": L(0, -2.9, 3.7), "to": L(0, -1.2, 3.1), "look": L(0, 14, 1.0), "lens": 20, "lens_end": 22})
-shot("l02", w(6), "wide", **{"from": L(-0.2, -2.2, 2.5), "to": L(0.2, 1.8, 2.1), "look_from": L(0, 10, 1.2), "look_to": L(0.6, 8.5, 1.3), "lens": 22})
-shot("l03", w(10, -0.05), "wide", **{"from": L(-1.2, 4.6, 1.5), "to": L(-0.8, 5.4, 1.45), "look": L(P13[0], P13[1], 1.0), "lens": 30, "shake": 0.25})
-shot("l04", w(12, -0.1), "wide", **{"from": L(0.4, 6.6, 0.9), "to": L(0.6, 6.9, 0.95), "look": L(2.4, 7.6, 0.7), "lens": 34})
-shot("l05", w(14, -0.15), "wide", **{"from": L(1.25, 7.1, 1.2), "to": L(1.38, 7.4, 1.2), "look": {"obj": "wd_mask"}, "lens": 45})
-shot("l06", w(16, -0.1), "close", subject="hero", offset=[0.05, 1.7, 0.0], offset_end=[0.05, 1.45, 0.0], lens=42, look_up=0.02)
-shot("l07", w(22, -0.1), "wide", **{"from": L(0.0, 4.6, 1.45), "to": L(0.25, 5.4, 1.45), "look": p13c, "lens": 26, "shake": 0.45})
-o = dict(HITS[2]); o["d"] -= 0.35
-shot("l08", o, "wide", **{"from": L(-1.6, 3.4, 1.0), "to": L(-1.7, 4.0, 1.05), "look_from": L(2.2, 7.6, 1.1), "look_to": L(0.6, 16, 0.6), "lens": 22,
-                          "shake": 0.7})
-shot("l09", w(28, -0.2), "wide", **{"from": L(2.5, -2.0, 1.7), "to": L(2.4, -2.3, 1.6), "look": L(0.9, -2.3, 1.2), "lens": 24})
-shot("l10", w(33, 0.25), "wide", **{"from": L(1.9, -2.2, 1.45), "to": L(1.95, -2.05, 1.45)}, look={"obj": "hg"}, lens=34,
-     dof={"fstop": 2.0, "focus": {"obj": "hg"}})
-shot("l11", w(42, -0.15), "ots", subject="hero", look=L(0.3, 25.0, 0.9), offset=[0.45, 0.65, 0.2], offset_end=[0.4, 0.55, 0.18], lens=28)
-shot("f01", w(47, -0.25), "track", subject="hero", offset=[0.55, -2.3, 1.25], offset_end=[0.5, -1.9, 1.2], look=[0.9, 4.1, 1.5], lens=26,
-     shake=0.6, lock_heading=True)
-shot("f02", w(56, -0.1), "close", subject="hero", offset=[0.12, 1.7, 0.05], lens=42)
-shot("f03", w(60, -0.1), "wide", **{"from": [1.2, -7.2, 1.55], "to": [1.0, -6.6, 1.6], "look": [-0.3, -2.6, 1.4], "lens": 24})
-shot("f04", w(64, -0.1), "wide", **{"from": [-6.8, -0.6, 1.4], "to": [-6.7, -0.3, 1.45], "look_from": [-6.0, 1.82, 2.9], "look_to": [-6.0, 1.82, 1.8], "lens": 34})
-shot("f05", w(74, -0.1), "wide", **{"from": [-6.0, 0.3, 0.5], "to": [-6.05, 0.35, 0.5], "look_from": [-11.0, 0.2, 0.7], "look_to": [-6.6, 1.9, 0.9],
-                                   "lens": 26, "shake": 0.35})
-shot("f06", w(82, -0.1), "close", subject="hero", offset=[-0.1, 1.8, 0.0], offset_end=[-0.1, 1.55, 0.0], lens=42)
-shot("f07", w(86, -0.1), "track", subject="hero", offset=[2.0, 0.6, 0.85], look_up=0.85, lens=28)
-shot("f08", w(94, -0.1), "close", subject="hero", offset=[1.1, 1.45, 0.25], lens=36, look_up=0.1)
-shot("f09", we(97, 0.05), "wide", **{"from": [-0.15, -3.2, 0.45], "to": [-0.2, -2.8, 0.5], "look": [-0.7, 0.5, 2.4], "lens": 22})
-shot("f10", w(102, -0.1), "close", subject="hero", offset=[0.0, 1.55, -0.3], lens=38, look_up=0.15)
-shot("f11", w(105, -0.05), "wide", **{"from": [-0.05, 0.1, 0.9], "to": [-0.1, 0.15, 0.95], "look": {"obj": "wd_mask"}, "lens": 24})
-shot("f12", we(106, 0.05), "wide", **{"from": [-0.35, -0.55, 2.05], "to": [-0.42, -0.35, 2.1], "look": {"obj": "wd_mask"}, "lens": 50,
-                                     "dof": {"fstop": 2.2, "focus": {"obj": "wd_mask"}}})
-shot("f13", w(107, -0.1), "wide", **{"from": [-0.6, -1.9, 1.6], "to": [-0.4, -6.8, 4.6], "look_from": [-0.7, 0.3, 1.5], "look_to": [-0.6, -0.5, 1.8],
-                                    "lens": 24})
-shot("f14", w(113, -0.1), "close", subject="hero", offset=[0.25, 0.65, -0.35], look={"obj": "hg"}, lens=36)
-shot("f15", we(117, 0.3), "wide", **{"from": [0.6, -1.8, 1.3], "to": [0.7, -1.2, 1.35], "look_from": [-0.7, 0.4, 1.9], "look_to": [-0.9, 3.4, 1.5],
-                                    "lens": 24})
-shot("f16", w(121, -0.15), "wide", **{"from": [1.9, -2.4, 0.65], "to": [1.8, -2.1, 0.7], "look": [-0.65, 1.2, 1.0], "lens": 22, "shake": 0.5})
-shot("f17", w(125, -0.1), "wide", **{"from": [0.9, -0.2, 1.25], "to": [0.8, 0.2, 1.25], "look": [-0.9, 4.1, 1.1], "lens": 28})
-shot("f18", w(129, -0.1), "close", subject="hero", offset=[-0.25, 0.65, -0.38], look={"obj": "hg"}, lens=38,
-     dof={"fstop": 2.2, "focus": {"obj": "hg"}})
-shot("f19", w(133, -0.1), "wide", **{"from": [4.6, -1.3, 1.5], "to": [4.3, -0.8, 1.45], "look": [2.2, 2.9, 1.2], "lens": 30})
-shot("l12", w(139, -0.1), "wide", **{"from": L(0, -0.8, 2.6), "to": L(0, 2.0, 2.2), "look": L(0, 11, 1.2), "lens": 22})
-p03 = pod(K03)
-shot("l13", w(146, 0.45), "wide", **{"from": L(0.6, p03[1] - 3.2, 1.5), "to": L(0.0, p03[1] - 2.4, 1.7), "look": L(p03[0], p03[1], 1.9),
-                                    "lens": 30, "shake": 0.2})
+GATE = [[-1.6, -12.6, 0.0], [1.6, -12.6, 2.8]]
+CABIN = [[-2.4, 4.0, 0.0], [2.4, 4.4, 3.9]]
+DOOR = [[-0.9, 4.1, 0.0], [-0.9, 4.1, 2.0]]
+shot("ui_a", 0, "wide", ui=True)
+# Bunker-Notausgang: Ort zeigen (Totale), Held am Spind, Sanduhr, Geräusch, das Monster tritt ganz heraus
+shot("b01", T3D, "wide", **{"from": [-1.0, -5.6, 2.8], "to": [-0.95, -6.0, 2.7], "look": [1.8, -12.3, 1.2], "lens": 20},
+     must_see=["hero"], role="establishing")
+shot("b02", w(30, -0.15), subjects=["hero", {"obj": "locker_body"}], az=235, el=10, fill=0.62, lens=35, must_see=["hero"], role="medium")
+shot("b03", w(34, 0.3), subjects=["hero"], az=200, el=10, fill=0.75, lens=35, must_see=["hero"], role="medium: Sanduhr",
+     dof={"fstop": 4.0, "focus": {"obj": "hg"}})
+shot("b04", w(42, -0.15), "wide", **{"from": [5.2, -9.6, 1.9], "to": [5.0, -9.8, 1.85], "look": [0.6, -12.4, 1.2], "lens": 26},
+     must_see=["hero"], role="over-the-shoulder")
+shot("b05", w(45, -0.1), subjects=["wd", [0, -11.9, 0], [0, -11.9, 1.6]], az=165, el=7, fill=0.55, lens=30, must_see=["wd"],
+     role="full-body monster")
+shot("b06", w(47, -0.15), subjects=["hero"], behind={"of": "hero", "toward": [-0.6, -3.0, 1.0], "side": 28}, el=12, fill=0.42, lens=32,
+     track=True, must_see=["hero"], role="tracking")
+# Waldrand: Hütte, Fäden, Beweis der Regel
+shot("f01", w(49, -0.1), subjects=["hero"], behind={"of": "hero", "toward": [0.0, 4.5, 1.5], "side": 20}, el=14, fill=0.55, lens=24, track=True,
+     must_see=["hero"], role="establishing: Hütte vor ihm")
+shot("f02", w(56, -0.1), subjects=["hero"], az=175, el=6, fill=0.6, lens=35, must_see=["hero"], role="medium")
+shot("f03", w(61, -0.1), subjects=["hero", [-2.4, -3.3, 1.4], [2.3, -0.4, 1.4], [0, -0.5, 3.4]], az=20, el=26, fill=0.55, lens=30,
+     must_see=["hero"], role="wide: Fäden")
+shot("f04", w(64, -0.1), "wide", **{"from": [-6.8, -0.6, 1.4], "to": [-6.7, -0.35, 1.45], "look_from": [-6.0, 1.82, 2.6],
+                                   "look_to": [-6.0, 1.82, 1.7], "lens": 28}, role="medium: Schnee auf dem Faden")
+shot("f05", w(74, -0.1), "wide", **{"from": [-7.6, -3.2, 1.3], "to": [-7.5, -2.9, 1.3], "look": {"obj": "wd_mask"}, "lens": 22, "shake": 0.3}, must_see=["wd"], role="full-body monster: Ansturm")
+shot("f06", w(82, -0.1), subjects=["hero"], az=150, el=5, fill=0.62, lens=35, must_see=["hero"], role="medium")
+shot("f07", w(86, -0.1), subjects=["hero"], az=175, el=8, fill=0.6, lens=30, track=True, must_see=["hero"], role="tracking (seitlich)")
+shot("f08", w(93, -0.1), subjects=["hero"], az=40, el=10, fill=0.7, lens=35, track=True, must_see=["hero"], role="medium")
+shot("f09", w(98, -0.1), subjects=["hero", "wd"], az=120, el=-4, fill=0.85, lens=28, track=True, must_see=["hero", "wd"], role="low angle, beide")
+shot("f10", w(107, -0.1), subjects=["hero", "wd", [-2.4, -0.55, 1.4], [2.2, -0.4, 1.38]], az=200, el=34, fill=0.62, lens=30,
+     must_see=["hero", "wd"], role="wide (erhöht)")
+shot("f11", w(113, -0.1), subjects=["hero"], az=160, el=10, fill=0.68, lens=35, must_see=["hero"], role="medium: Sanduhr drehen")
+shot("f12", we(117, 0.3), "wide", **{"from": [-0.1, -4.0, 2.0], "to": [-0.2, -3.3, 1.95], "look_from": [-0.7, 1.0, 2.5],
+                                    "look_to": [-0.9, 3.4, 1.6], "lens": 20}, must_see=["hero", "wd"], role="wide: Zeit steht")
+shot("f13", w(121, -0.15), subjects=["wd"] + DOOR, az=340, el=10, fill=0.62, lens=30, must_see=["wd"], role="full-body monster")
+shot("f14", w(129, -0.1), subjects=["hero"], az=180, el=8, fill=0.62, lens=24, must_see=["hero"], role="medium (Hütte innen)")
+shot("f15", w(133, -0.1), subjects=["wd", [1.0, 4.1, 0.9], [1.0, 4.1, 1.8]], az=15, el=8, fill=0.6, lens=30, must_see=["wd"],
+     role="full-body monster am Fenster")
+shot("ui_b", CL0, "wide", ui=True)
+
 cards = [
     {"at": 0.0, "until": we(3, 0.15), "lines": [["KAMMERWELT", "title"], ["FOLGE 1", "name"]]},
     {"at": w(10, 0.05), "until": we(11, 0.1), "lines": [["K-13", "name"], ["THE WIDOW", "title"]]},
     {"at": w(146, 1.95), "until": DUR, "black": True,
      "lines": [["KAMMERWELT", "title"], ["FOLGE 2 FOLGT", "name"], ["K-03 · THE HOLLOW SISTER", "sub"]]},
 ]
+TICK = "assets/k3d_e01/tick.wav"
+sfx = [{"file": TICK, "at": h, "gain_db": -6 + 6 * (j / len(HOPS1))} for j, h in enumerate(HOPS1[:-1])]
+sfx += [{"file": TICK, "at": h, "gain_db": -8 + 4 * (j / len(HOPS2))} for j, h in enumerate(HOPS2[:-1])]
+sfx += [
+    {"file": "assets/pilot/sfx_sting1.mp3", "at": T_STOP, "gain_db": -4},
+    {"file": "assets/k3d_e01/sfx_alarm.mp3", "at": round(T_STOP + 0.1, 3), "until": T3D, "gain_db": 2},
+    {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(12, -0.5), "gain_db": 12},
+    {"file": "assets/k3d_e01/sfx_sigh.mp3", "at": w(16, 0.0), "gain_db": 14},
+    {"file": "assets/k3d_e01/sfx_crack.mp3", "at": HITS[0], "gain_db": 6},
+    {"file": "assets/k3d_e01/sfx_crack.mp3", "at": HITS[1], "gain_db": 8},
+    {"file": "assets/k3d_e01/sfx_shatter.mp3", "at": HITS[2], "gain_db": -2},
+    {"file": "assets/k3d_e01/sfx_door.mp3", "at": w(28, 0.05), "gain_db": -6},
+    {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(42, -0.5), "gain_db": 16},
+    {"file": "assets/pilot/sfx_sting1.mp3", "at": we(46, -0.2), "gain_db": -10},
+    {"file": "assets/k3d_e01/sfx_run.mp3", "at": w(47, -0.55), "until": w(56, 0.2), "gain_db": -6},
+    {"file": "assets/k3d_e01/sfx_pluck.mp3", "at": w(71, 0.0), "gain_db": 4},
+    {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(76, -0.7), "gain_db": 12},
+    {"file": "assets/pilot/sfx_snowsteps.mp3", "at": w(86, 0.0), "until": we(97), "gain_db": -6},
+    {"file": "assets/k3d_e01/sfx_pluck.mp3", "at": w(95, 0.05), "gain_db": 0},
+    {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(98, -0.55), "gain_db": 16},
+    {"file": "assets/k3d_e01/sfx_sigh.mp3", "at": we(106, 0.25), "gain_db": 22},
+    {"file": "assets/k3d_e01/sfx_freeze.mp3", "at": we(117, -0.1), "gain_db": 2},
+    {"file": "assets/k3d_e01/sfx_breakout.mp3", "at": w(121, 0.08), "src": 1.9, "gain_db": 0},
+    {"file": "assets/k3d_e01/sfx_door.mp3", "at": w(125, 0.1), "gain_db": 0},
+    {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(130, -0.4), "gain_db": 10},
+    {"file": "assets/k3d_e01/sfx_pluck.mp3", "at": w(136, 0.0), "gain_db": 6},
+    {"file": "assets/pilot/sfx_sting1.mp3", "at": T_STOP2, "gain_db": -6},
+]
 story = {
     "id": "k3d_e01",
-    "title": "KAMMERWELT 3D · Folge 1 · THE WIDOW + SANDUHR",
+    "title": "KAMMERWELT 3D · Folge 1 · THE WIDOW + SANDUHR (v2)",
     "fps": 30,
     "duration": DUR,
-    "render": {"res": [810, 1440], "samples": 6, "preview_res": [270, 480], "preview_samples": 4, "volumetrics": True},
+    "render": {"res": [1080, 1920], "samples": 6, "preview_res": [270, 480], "preview_samples": 4, "volumetrics": True},
+    "render_frames": [int(round(T3D * 30)) + 1, int(round(CL0 * 30)) + 1],
+    "ui": {"clip": "ui/k3d_e01/renders/ui.mp4", "a": [0, T3D], "b": [CL0, DUR], "plan": "ui/k3d_e01/ui_plan.json"},
     "draw": {"series": "k3d", "episode": 1, "monster": "widow", "item": "hourglass", "reel_seed": E1["reel_seed"], "path": PATH1,
              "next": {"episode": 2, "monster": "hollow_sister", "reel_seed": E2["reel_seed"], "path": PATH2}},
     "vo": {"file": "assets/k3d_e01/vo.mp3", "words": "assets/k3d_e01/words.json", "segments": segments, "gain_db": 0},
-    "environments": [{"type": "winter_cabin", "args": {"extra_pines": [list(p) for p in EXTRA_PINES]}},
-                     {"type": "lab_chambers", "args": {"widow_slot": K13, "sister_slot": K03}}],
+    "environments": [{"type": "winter_cabin", "args": {"extra_pines": [list(p) for p in EXTRA_PINES], "bunker": list(BUNKER), "interior": True,
+                                                       "moon_light": 1.9, "sky_fill": 1300, "world_strength": 1.8,
+                                                       "extra_lights": [{"kind": "SPOT", "loc": [-5.2, -1.2, 7.5], "target": [-6.0, 1.8, 1.6],
+                                                                         "energy": 1400, "color": [0.7, 0.8, 1.0], "size": 0.6,
+                                                                         "spot": [0.9, 0.5]}]}}],
     "cast": cast,
     "props": props,
     "actions": A,
@@ -344,37 +373,13 @@ story = {
     "audio": {
         "target_lufs": -14,
         "bed": [{"file": "assets/pilot/music_drone.mp3", "gain_db": -19, "loop": True},
-                {"file": "assets/k3d_e01/amb_lab.mp3", "gain_db": 2, "loop": True},
-                {"file": "assets/pilot/amb_wind.mp3", "gain_db": 4, "loop": True}],
-        "silence": [[we(97, 0.05), w(98, -0.05)], [we(117, 0.6), w(121, -0.2)]],
-        "sfx": [
-            {"file": "assets/k3d_e01/sfx_scanner.mp3", "at": w(6, -0.2), "gain_db": 12},
-            {"file": "assets/k3d_e01/sfx_scanner.mp3", "at": w(140, -0.2), "gain_db": 10},
-            {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(12, -0.5), "gain_db": 14},
-            {"file": "assets/k3d_e01/sfx_sigh.mp3", "at": w(16, 0.0), "gain_db": 14},
-            {"file": "assets/k3d_e01/sfx_breakout.mp3", "at": HIT0, "gain_db": 2},
-            {"file": "assets/k3d_e01/sfx_alarm.mp3", "at": w(22, 0.2), "until": w(33), "gain_db": 6},
-            {"file": "assets/k3d_e01/sfx_crack.mp3", "at": HITS[0], "gain_db": 6},
-            {"file": "assets/k3d_e01/sfx_shatter.mp3", "at": HITS[2], "gain_db": -2},
-            {"file": "assets/k3d_e01/sfx_legs.mp3", "at": dict(HITS[2], d=HITS[2]["d"] - 0.2), "gain_db": 16},
-            {"file": "assets/k3d_e01/sfx_door.mp3", "at": w(28, 0.0), "gain_db": -4},
-            {"file": "assets/pilot/sfx_sting1.mp3", "at": w(42, -0.1), "gain_db": -10},
-            {"file": "assets/k3d_e01/sfx_run.mp3", "at": w(47, -0.55), "until": w(56, 0.2), "gain_db": -6},
-            {"file": "assets/k3d_e01/sfx_pluck.mp3", "at": w(71, 0.0), "gain_db": 4},
-            {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(76, -0.7), "gain_db": 12},
-            {"file": "assets/pilot/sfx_snowsteps.mp3", "at": w(86, 0.0), "until": we(97), "gain_db": -6},
-            {"file": "assets/k3d_e01/sfx_pluck.mp3", "at": w(95, 0.05), "gain_db": 0},
-            {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(98, -0.55), "gain_db": 16},
-            {"file": "assets/k3d_e01/sfx_sigh.mp3", "at": we(106, 0.25), "gain_db": 22},
-            {"file": "assets/k3d_e01/sfx_freeze.mp3", "at": we(117, -0.1), "gain_db": 2},
-            {"file": "assets/k3d_e01/sfx_breakout.mp3", "at": w(121, 0.08), "src": 1.9, "gain_db": 0},
-            {"file": "assets/k3d_e01/sfx_door.mp3", "at": w(125, 0.1), "gain_db": 0},
-            {"file": "assets/k3d_e01/sfx_legs.mp3", "at": w(130, -0.4), "gain_db": 10},
-            {"file": "assets/k3d_e01/sfx_pluck.mp3", "at": w(136, 0.0), "gain_db": 6},
-            {"file": "assets/pilot/sfx_sting1.mp3", "at": w(146, 0.45), "gain_db": -6},
-        ],
+                {"file": "assets/k3d_e01/amb_lab.mp3", "gain_db": 2, "loop": True, "windows": [[0, T3D], [CL0, DUR]]},
+                {"file": "assets/pilot/amb_wind.mp3", "gain_db": 4, "loop": True, "windows": [[T3D, CL0]]}],
+        "silence": [[round(T_STOP - 0.6, 3), round(T_STOP - 0.05, 3)], [we(97, 0.05), w(98, -0.05)], [we(117, 0.6), w(121, -0.2)]],
+        "sfx": sfx,
     },
 }
 with open(os.path.join(HERE, "k3d_e01.json"), "w", encoding="utf-8") as fh:
     json.dump(story, fh, ensure_ascii=False, indent=1)
-print("k3d_e01.json:", DUR, "s,", len(S), "Einstellungen,", len(A), "Aktionen; Scanner F1", PATH1, "F2", PATH2)
+print(f"k3d_e01.json: {DUR} s, {len(S)} Einstellungen ({len(S) - 2} in 3D), {len(A)} Aktionen; 3D {T3D:.2f}–{CL0:.2f} s; "
+      f"Auswahl {PATH1} Stopp {T_STOP} s; Cliffhanger {PATH2}")

@@ -1,0 +1,315 @@
+[
+ {
+  "shot": "b01",
+  "kind": "wide",
+  "frames": [
+   537,
+   573
+  ],
+  "issues": [],
+  "fill": [
+   0.21,
+   0.21,
+   0.22
+  ]
+ },
+ {
+  "shot": "b02",
+  "kind": "frame",
+  "frames": [
+   574,
+   638
+  ],
+  "issues": [
+   "f636 hero: verdeckt von hg_bulb-0.05"
+  ],
+  "fill": [
+   0.43,
+   0.43,
+   0.47
+  ]
+ },
+ {
+  "shot": "b03",
+  "kind": "frame",
+  "frames": [
+   639,
+   699
+  ],
+  "issues": [],
+  "fill": [
+   0.6,
+   0.6,
+   0.6
+  ]
+ },
+ {
+  "shot": "b04",
+  "kind": "wide",
+  "frames": [
+   700,
+   746
+  ],
+  "issues": [],
+  "fill": [
+   0.62,
+   0.7,
+   0.73
+  ]
+ },
+ {
+  "shot": "b05",
+  "kind": "frame",
+  "frames": [
+   747,
+   806
+  ],
+  "issues": [
+   "f749 wd: verdeckt von bunker_hill"
+  ],
+  "fill": [
+   0.23,
+   0.27,
+   0.27
+  ]
+ },
+ {
+  "shot": "b06",
+  "kind": "frame",
+  "frames": [
+   807,
+   830
+  ],
+  "issues": [],
+  "fill": [
+   0.41,
+   0.4,
+   0.43
+  ]
+ },
+ {
+  "shot": "f01",
+  "kind": "frame",
+  "frames": [
+   831,
+   893
+  ],
+  "issues": [],
+  "fill": [
+   0.6,
+   0.55,
+   0.54
+  ]
+ },
+ {
+  "shot": "f02",
+  "kind": "frame",
+  "frames": [
+   894,
+   955
+  ],
+  "issues": [],
+  "fill": [
+   0.59,
+   0.6,
+   0.61
+  ]
+ },
+ {
+  "shot": "f03",
+  "kind": "frame",
+  "frames": [
+   956,
+   1000
+  ],
+  "issues": [],
+  "fill": [
+   0.17,
+   0.17,
+   0.17
+  ]
+ },
+ {
+  "shot": "f04",
+  "kind": "wide",
+  "frames": [
+   1001,
+   1108
+  ],
+  "issues": [],
+  "fill": []
+ },
+ {
+  "shot": "f05",
+  "kind": "wide",
+  "frames": [
+   1109,
+   1196
+  ],
+  "issues": [
+   "f1111 wd: 4% außerhalb des Bildes",
+   "f1152 wd: 4% außerhalb des Bildes",
+   "f1194 wd: 2% außerhalb des Bildes"
+  ],
+  "fill": [
+   0.17,
+   0.28,
+   0.25
+  ]
+ },
+ {
+  "shot": "f06",
+  "kind": "frame",
+  "frames": [
+   1197,
+   1249
+  ],
+  "issues": [],
+  "fill": [
+   0.63,
+   0.62,
+   0.63
+  ]
+ },
+ {
+  "shot": "f07",
+  "kind": "frame",
+  "frames": [
+   1250,
+   1328
+  ],
+  "issues": [],
+  "fill": [
+   0.59,
+   0.59,
+   0.6
+  ]
+ },
+ {
+  "shot": "f08",
+  "kind": "frame",
+  "frames": [
+   1329,
+   1418
+  ],
+  "issues": [],
+  "fill": [
+   0.62,
+   0.62,
+   0.61
+  ]
+ },
+ {
+  "shot": "f09",
+  "kind": "frame",
+  "frames": [
+   1419,
+   1568
+  ],
+  "issues": [],
+  "fill": [
+   0.19,
+   0.23,
+   0.24,
+   0.28,
+   0.28,
+   0.32
+  ]
+ },
+ {
+  "shot": "f10",
+  "kind": "frame",
+  "frames": [
+   1569,
+   1643
+  ],
+  "issues": [],
+  "fill": [
+   0.18,
+   0.26,
+   0.19,
+   0.26,
+   0.19,
+   0.26
+  ]
+ },
+ {
+  "shot": "f11",
+  "kind": "frame",
+  "frames": [
+   1644,
+   1699
+  ],
+  "issues": [],
+  "fill": [
+   0.67,
+   0.68,
+   0.68
+  ]
+ },
+ {
+  "shot": "f12",
+  "kind": "wide",
+  "frames": [
+   1700,
+   1805
+  ],
+  "issues": [
+   "f1803 hero: verdeckt von cabin_log4_0_-1.8",
+   "f1803 wd: 12% außerhalb des Bildes"
+  ],
+  "fill": [
+   0.39,
+   0.49,
+   0.23,
+   0.57,
+   0.2,
+   0.67
+  ]
+ },
+ {
+  "shot": "f13",
+  "kind": "frame",
+  "frames": [
+   1806,
+   1885
+  ],
+  "issues": [
+   "f1808 wd: 10% außerhalb des Bildes",
+   "f1808 wd: verdeckt von xpine0_t0"
+  ],
+  "fill": [
+   0.49,
+   0.24,
+   0.21
+  ]
+ },
+ {
+  "shot": "f14",
+  "kind": "frame",
+  "frames": [
+   1886,
+   1947
+  ],
+  "issues": [],
+  "fill": [
+   0.62,
+   0.62,
+   0.63
+  ]
+ },
+ {
+  "shot": "f15",
+  "kind": "frame",
+  "frames": [
+   1948,
+   2014
+  ],
+  "issues": [],
+  "fill": [
+   0.28,
+   0.33,
+   0.28
+  ]
+ }
+]
