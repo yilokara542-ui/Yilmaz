@@ -310,7 +310,6 @@ shot("ui_b", CL0, "wide", ui=True)
 
 cards = [
     {"at": 0.0, "until": we(3, 0.15), "lines": [["KAMMERWELT", "title"], ["FOLGE 1", "name"]]},
-    {"at": w(10, 0.05), "until": we(11, 0.1), "lines": [["K-13", "name"], ["THE WIDOW", "title"]]},
     {"at": w(146, 1.95), "until": DUR, "black": True,
      "lines": [["KAMMERWELT", "title"], ["FOLGE 2 FOLGT", "name"], ["K-03 · THE HOLLOW SISTER", "sub"]]},
 ]

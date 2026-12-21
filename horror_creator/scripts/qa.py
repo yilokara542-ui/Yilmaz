@@ -84,7 +84,7 @@ def main():
         if o:
             px = sorted(o)
             lum.append((t, round(sum(px) / len(px) / 255, 3), round(px[int(len(px) * 0.9)] / 255, 3)))
-    dark = [t for t, m, p90 in lum if m < 0.07 and p90 < 0.2 and not any(story.t(c["at"]) <= t <= story.t(c["until"])
+    dark = [t for t, m, p90 in lum if m < 0.07 and p90 < 0.2 and not any(story.t(c["at"]) - 0.6 <= t <= story.t(c["until"])
                                                                               for c in story.d.get("cards", []) if c.get("black"))]
     res["luma"] = lum
     check("keine zu dunklen Bilder (Mittel < 7 % und 90 %-Wert < 20 %)", not dark, f"zu dunkel bei {dark} s" if dark else

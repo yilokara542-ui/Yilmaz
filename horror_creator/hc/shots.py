@@ -264,6 +264,18 @@ def fit(pts, az, el, lens, fill, fy=0.1, aspect=1080 / 1920):
     return place(hi)
 
 
+def inside(cam):
+    """Steckt die Kamera in einem Objekt (Baumkrone, Stamm, Wand)?  Kurze Strahlen in 6 Richtungen."""
+    sc = bpy.context.scene
+    dg = bpy.context.evaluated_depsgraph_get()
+    n = 0
+    for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)):
+        hit, loc, nrm, i, ob, _ = sc.ray_cast(dg, cam, Vector(d), distance=0.6)
+        if hit and nrm.dot(Vector(d)) > 0 and not ob.name.startswith(("snow", "thread")):   # Rückseite getroffen = innen
+            n += 1
+    return n >= 2
+
+
 def blocked(cam, pts, ignore=()):
     """Liegt etwas (außer den Motiven) zwischen Kamera und Motivpunkten?  -> Name des Hindernisses oder None"""
     sc = bpy.context.scene
@@ -312,11 +324,11 @@ def plan_frame_shot(sh, f0, f1):
     for dz in (0, 10, -10, 20, -20, 30, -30, 45, -45, 60, -60, 90, -90, 120, -120, 180):
         for de in (0, 10, 20, 32, -6):
             ok_ = True
-            for fc in ((f0 + 4, (f0 + f1) // 2, f1 - 4) if sh.get("track") else ((f0 + f1) // 2,)):
+            for fc in (range(f0 + 2, f1, 6) if sh.get("track") else ((f0 + f1) // 2,)):   # Fahrt: alle 6 Bilder prüfen
                 sc.frame_set(fc)
                 pf = [p for s_ in subs for p in subject_points(s_)]
                 cam, _ = fit(pf, (_frame_az(sh, fc) if sh.get("behind") else az0) + dz, el + de, lens, sh.get("fill", 0.5), sh.get("fy", 0.1))
-                if not all(blocked(cam, subject_points(m), ign) is None for m in must if subject_points(m)):
+                if inside(cam) or not all(blocked(cam, subject_points(m), ign) is None for m in must if subject_points(m)):
                     ok_ = False
                     break
             sc.frame_set(mid)

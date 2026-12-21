@@ -143,7 +143,7 @@ def part_a():
     loop(P["stop"], t1, f"#{p}rl", 0.55, {"opacity": 0.0}, {"opacity": 0.18})
     tween(P["stop"] + 0.3, f"#{p}tc", 0.2, opacity=0, late=True)
     # Zoom auf die gewählte Kammer (frontal, bleibt Spieloberfläche)
-    zx, zy, zs = KM.cam_cell(TI, 3.75, fy=900)
+    zx, zy, zs = KM.cam_cell(TI, 3.6, fy=760)       # Kammer über der Untertitelzone
     tween(P["stop"] + 0.3, wd, 0.75, ease="power3.inOut", x=zx, y=zy, scale=zs, late=True)
     for i in range(20):                                   # Nachbarkammern treten zurück (nur K-13 zählt jetzt)
         if i != TI:
@@ -219,7 +219,7 @@ def part_b():
     tween(hops[0] - 0.15, f"#{p}tc", 0.25, ease="back.out(2)", frm={"opacity": 0, "y": 40}, opacity=1, y=0)
     selection(p, hops[0], hops, P["path2"], sh(P["stop2"]), NX, broken=(TI,))
     shake(cam, sh(P["stop2"]), 16, 6)
-    zx, zy, zs = KM.cam_cell(NX, 2.6, fy=880)
+    zx, zy, zs = KM.cam_cell(NX, 2.6, fy=760)
     tween(sh(P["stop2"]) + 0.35, wd, 1.4, ease="power2.inOut", x=zx, y=zy, scale=zs, late=True)
     for i in range(20):
         if i != NX:
