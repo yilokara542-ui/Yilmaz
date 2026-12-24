@@ -17,7 +17,7 @@ Nur die Technik übernehmen, nie Figuren, Farben oder Stimmung des Referenzvideo
 ## Feste Werte
 - **Held (`horror3d.Held`):** gleiche Form wie `hero_plain`, dunkle schlichte Kleidung (`KLEID`), sieben Ausdrücke (`MIMIK`). Augen gehen zuerst, dann Brauen, dann Kopf, dann Schultern.
 - **Licht (`nacht`):** ein hartes kaltes Mondlicht mit echten Schatten, dunkelblauer Himmel, warme Fenster und Laternen, höchstens ein roter Akzent. Eine Gesichtshälfte darf im warmen Licht oder im Schatten liegen. Nie flächig grau.
-- **Welt:** nasser Weg (`naesse`), Radnetze, eingesponnene Dorfbewohner (`kokon`): verstörende Details, kein Blut.
+- **Welt:** nasser Weg (`naesse`; bei langer Fahrt über den Weg nur matt, Rauheit ca. 0,62, sonst wirkt die Laternenspiegelung wie ein verwischter Fleck), feine Fäden bei bewegter Kamera immer Bild für Bild rendern (`alle`, Zwischenbilder reißen sie auf), Radnetze, eingesponnene Dorfbewohner (`kokon`): verstörende Details, kein Blut.
 - **Monster:** bekanntes Design plus eigenes Gesicht. THE WIDOW (`Widow3D`): Maske reißt an einer feinen Linie auf (`kiefer`), Augen werden eng oder weit (`augen`), Kopf kippt ruckweise und hält dann (`kopf`).
 - **Bewegung der Monster:** lange still, dann plötzlich, dann wieder still. Der Zuschauer sieht das Monster vor dem Helden.
 - **Ton:** jede Kopfdrehung knackt, jeder Schritt schlägt ein, vor dem Schreck 0,3 s Stille. Zeiten hängen an den Bildnummern der Bewegung.
