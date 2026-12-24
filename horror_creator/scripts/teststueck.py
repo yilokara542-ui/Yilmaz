@@ -38,7 +38,7 @@ fc += "".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v];[{n}:a]at
 for i, (f, at, db) in enumerate(SFX):
     cut = f"atrim=0:{END[at] - at:.3f},afade=t=out:st={END[at] - at - .2:.3f}:d=0.2," if at in END else ""
     fc += f"[{n + 1 + i}:a]{cut}volume={db}dB,adelay={int(at * 1000)}:all=1[s{i}];"
-fc += "[a0]" + "".join(f"[s{i}]" for i in range(len(SFX))) + f"amix=inputs={len(SFX) + 1}:normalize=0,aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=14,atrim=0:{ende}[a]"
+fc += "[a0]" + "".join(f"[s{i}]" for i in range(len(SFX))) + f"amix=inputs={len(SFX) + 1}:normalize=0,aresample=48000,loudnorm=I=-16:TP=-1.5:LRA=14,aresample=48000,alimiter=limit=0.72:level=0,atrim=0:{ende}[a]"
 cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "17", "-preset", "medium", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
         "-movflags", "+faststart", str(D / "teststueck.mp4")]
 subprocess.run(cmd, check=True)
