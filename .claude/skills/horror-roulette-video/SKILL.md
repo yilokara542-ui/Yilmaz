@@ -40,6 +40,9 @@ Aufträge: „MONSTER ROULETTE – VIRAL HORROR INTRO“, „CHARACTER REDESIGN 
 - `[FB]` **03:17 in jeder Folge**, Uhrstand exakt nach Staffelplan (Folge 1: Sekunde 0 → 3). Kleinste Details wie Sekundenzeiger gegen den Plan prüfen.
 - `[FB]` **Skript:** jede Szene bringt etwas Neues; Wendung aus der eigenen Regel des Monsters. Verboten: „Er geht durch den Wald.“, „Plötzlich erscheint ein Monster.“, „Er rennt weg.“ Drehbuch mit 11 Feldern je Szene (Dauer, Umgebung, Monster, Aktion, Perspektive, Bewegung, Licht, Ton, Sprecher, Text, Übergang).
 - `[FB]` **Länge 90–120 s**, Schluss führt direkt in die nächste Folge.
+- `[FB]` **Stimme:** pro Folge eine einzige durchgehende Aufnahme mit EINER Regieangabe am Anfang (ruhig, dunkel, klar, gleichmäßig). Kein Flüstern, keine wechselnden Tags, keine zweite Aufnahme dazwischenschneiden. Muss Text dazu, alles neu aufnehmen. Danach jeden Satz auf gleiche Lautstärke bringen.
+- `[FB]` **Pausen:** normal 0,3–0,75 s. Über 0,75 s nur, wenn im Bild gerade etwas passiert (Abbremsen, Einschlag, Klopfen), nie über 1,1 s. Die Stimme führt den Schnitt: Szenen kürzen statt Löcher lassen. Vor dem Senden messen.
+- `[FB]` **Gegenstand dreimal nennen:** was er kann, der Moment des Benutzens („Du drehst die Sanduhr um.“) und sein Preis („Dann ist die Sanduhr leer.“). Der Moment des Benutzens bekommt eine eigene nahe Einstellung.
 - **Gelernt:** erst Standbilder jeder Einstellung im Entwurf ansehen (Kamera in einer Hauswand, Baum vor dem Turm, Monster durch die Kamera – alles nur im Bild erkennbar), dann Endrender. Höchstens zwei Ausschnittgruppen pro Bild (`sammeln()` in `stories/k3d_f1.py`), sonst rechnet jedes Trümmerstück einzeln.
 
 ### `[FB]` KAMMERWELT 3D – HANDCRAFTED (24.12.2026, oberster Vorrang)
@@ -718,6 +721,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 - 2026-12-24 – Auftrag „PROJEKT: MONSTER WORLD – HORROR STORY“ + „Fange mit Folge 1 an“ + „Wähle alles zufällig“ + „Und benutze meinen skill und was du gelernt hast“ → Abschnitt 2, neuer Block MONSTER WORLD (Zeitplan, Story-Memory, Staffel 1, Gegenstands-Roulette, 03:17-Regel, Skriptverbote, 11 Felder).
 - 2026-12-24 – Eigene Endkontrolle Folge 1 (kein Nutzer-Feedback): Untertitel lagen im Roulette auf dem großen Bildtext, und die Automatik trennte Sätze falsch („Nur die Uhr am / Turm nicht“). Regel: Steht großer Bildtext unten, sitzt der Untertitel darüber (y 1095). Vor jedem Schnitt `f1_schnitt.py --plan` lesen; Artikel, Präposition und Nomen bleiben zusammen, kein Untertitel endet auf „am“, „im“, „vor“, „von“.
+- 2026-12-24 – „Korrigiere die Stimme und die Pausen. Erwähne das die Sanduhr benutz wird.“ (Folge 1) → Regeln Stimme, Pausen und Gegenstand im Block MONSTER WORLD.
 - 2026-12-24 – Auftrag „CHARACTER REDESIGN – SIMPLE HORROR PROTAGONIST“ mit Referenzbild → neue Hauptfigur `hc/hero_plain.py`, ersetzt alle früheren Figuren; Kameraregeln: er klein, Monster dominiert.
 - 2026-12-24 – Auftrag „MONSTER ROULETTE – VIRAL HORROR INTRO“ → 3D-Kamerafahrt durch 20 Kammern ersetzt 2D-Einstieg und Kammerwand.
 - 2026-12-19 – „Mache mir folge 2 komplett neu und benutze meinen skill“. Folge 2 nach dem Block FORTLAUFENDE MONSTERWELT neu produziert (`videos/17_kammerwelt_m07_e02_neu/`, v4 bleibt in `15_…`). Ablauf: Drehbuch → Weltzustand (`episodes/m07_e02.json`, R1–R6 grün, 15 Tests OK) → ein Viktor-Take (102 s, 1 Generierung) → Schnitte an gemessenen Atempausen → Bau → Check → Probebilder → Render beider Enden. Inhalt:

@@ -19,36 +19,41 @@ FPS, SR = 30, 48000
 OUT = os.path.join(ROOT, "renders", "k3d_f1")
 spec = importlib.util.spec_from_file_location("s", os.path.join(ROOT, "stories/k3d_f1.py")); ST = importlib.util.module_from_spec(spec); spec.loader.exec_module(ST)
 N = {s["id"]: s["frames"] for s in ST.SHOTS}
-ROU, BLENDE, KARTE = 248, 11, 84
+ROU, BLENDE, KARTE = 248, 11, 104
 ORDER = ["roulette", "a_uhr", "b_dorf"] + [s["id"] for s in ST.SHOTS][1:] + ["karte"]
 N.update(roulette=ROU - BLENDE, b_dorf=105, karte=KARTE)
+N.update(c_fenster=180, i_laden=90, j_weben=128, k_sprung=40, l_frei=98, n_zurueck=142, q_tor=134)   # Schnitt folgt der Stimme: Leerlauf am Ende fällt weg
+AB = dict(o_jagd=14)                                         # übersprungene Bilder am Anfang
+N["o_jagd"] -= AB["o_jagd"]
 START, t = {}, 0
 for q in ORDER:
     START[q] = t; t += N[q]
 GES = t
 at = lambda s, x=0.0: START[s] / FPS + x  # noqa: E731
-fr = lambda s, f: (START[s] + f - 1) / FPS  # noqa: E731
+fr = lambda s, f: (START[s] + f - 1 - AB.get(s, 0)) / FPS  # noqa: E731
 K1, K2, K_3 = ST.KLOPF
-# (Aufnahme, von, bis, Filmzeit) – Grenzen = Mitte echter Pausen
-STUECKE = [(1, 0.0, 3.68, .30), (1, 3.90, 5.08, at("a_uhr", .45)), (1, 5.20, 9.00, at("b_dorf", .02)), (2, 0.0, 6.95, at("c_fenster", .42)), (1, 9.25, 16.55, at("d_kiste", .10)),
-           (1, 16.55, 21.37, at("f_faden", .20)), (1, 21.37, 26.51, at("h_fuehlt", .10)), (1, 26.51, 31.06, at("j_weben", .10)), (1, 31.06, 31.90, at("k_sprung", .02)),
-           (1, 31.90, 32.60, at("l_frei", .45)), (1, 32.60, 33.39, at("l_frei", 1.45)), (1, 33.39, 34.23, at("l_frei", 2.45)), (1, 34.23, 38.94, at("m_uhr", .15)),
-           (2, 6.95, 11.91, at("n_zurueck", .0)), (2, 11.91, 14.0, at("o_jagd", .05)), (1, 38.94, 43.92, at("p_glocke", .0)), (1, 43.92, 48.26, at("q_tor", .20)), (1, 48.26, 54.22, at("r_riss", .10)),
-           (1, 54.22, 58.45, at("t_null", .30)), (1, 58.45, 59.82, fr("t_null", K1) + .38), (1, 59.82, 60.72, fr("t_null", K2) + .42)]
+CD = (.22, 1.20, 2.18)                                     # 3 – 2 – 1 in der angehaltenen Zeit
+# (Satzanfang, nächster Satzanfang in der Aufnahme, Filmzeit).  Eine durchgehende Aufnahme; geschnitten wird nur in echten Atempausen
+SAETZE = [(.16, 1.656, .25), (1.656, 3.673, 2.0), (3.673, 4.937, 4.55), (4.937, 6.087, 6.0), (6.087, 8.853, at("a_uhr", -.25)), (8.853, 12.752, at("b_dorf", .02)), (12.752, 18.917, at("c_fenster", .25)),
+          (18.917, 26.776, at("d_kiste", .20)), (26.776, 30.992, at("f_faden", .22)), (30.992, 32.041, at("g_maske", -.36)), (32.041, 33.394, at("g_maske", .75)), (33.394, 35.246, at("h_fuehlt", .72)), (35.246, 37.141, at("i_laden", -.10)),
+          (37.141, 38.836, at("j_weben", -.45)), (38.836, 40.711, at("j_weben", 1.2)), (40.711, 41.972, at("j_weben", 3.1)), (41.972, 42.983, at("k_sprung", -.05)), (42.983, 44.486, at("k_dreht", .0)),
+          (44.486, 45.149, at("l_frei", CD[0])), (45.149, 45.991, at("l_frei", CD[1])), (45.991, 46.822, at("l_frei", CD[2])), (46.822, 51.560, at("m_uhr", .0)), (51.560, 56.049, at("n_zurueck", .0)), (56.049, 58.071, at("o_jagd", .0)),
+          (58.071, 63.162, at("p_glocke", .0)), (63.162, 67.271, at("q_tor", .25)), (67.271, 73.587, at("r_riss", .08)), (73.587, 78.375, at("t_null", .05)), (78.375, 79.641, fr("t_null", K1) + .32), (79.641, 80.40, fr("t_null", K2) + .32)]
+STUECKE = [(a - .07, min(b - .07, 80.32), z - .07) for a, b, z in SAETZE]
 ROT, ORA, VIO, BLA, GRU = "#ff2a2a", "#ff8a2a", "#b07cff", "#5a8cff", "#5dff9a"
 FARBE = {ROT: "monster widow springt schlag schreit zittern zittert klopft innen null fangen jagt greift genau".split(), ORA: "siebzehn faden fäden berührung notfallkiste glockenseil glockenschlag zerrissen tür tor fensterladen".split(),
          VIO: "niemand labor kammern weiter uhr".split(), GRU: "sanduhr stillsteht still sekunden".split()}
 
 
 # Sinneinheiten, die die Automatik falsch trennen würde
-FEST = [x.split() for x in ("und auch diese|uhr steht auf|drei uhr siebzehn|sie gibt dir|genau eine sache|dann streifst du|einen faden|das zittern läuft|von haus zu haus|sie muss dich|nicht sehen|nur spannt sie|gerade neue|"
-        "nur die uhr|am turm nicht|sie geht zum|ersten mal weiter|und jeder faden|an dem du|im dorf schreit|zum turm|aber sie greift|dich nicht an|sie stellt sich|vor das tor|die fäden sollten|nie dich fangen|"
-        "und dein glockenschlag|hat sie zerrissen|jetzt weiß sie|genau wo du bist|das labor hat|zwanzig kammern").split("|")]
+FEST = [x.split() for x in ("sie gibt dir|genau eine sache|drehst du sie um|steht drei sekunden lang|alles still|auch hier ist es|drei uhr siebzehn|dann streifst du|einen faden|das zittern läuft|von haus zu haus|sie muss dich|nicht sehen|"
+        "aber sie spannt|schon neue fäden|du drehst|die sanduhr um|nur die turmuhr nicht|sie läuft zum|ersten mal weiter|dann ist|die sanduhr leer|und jeder faden|hinter dir|zittert auf einmal|im dorf führt sie|zum turm|aber sie greift|nicht an|"
+        "die fäden sollten|dich nie fangen|sie sollten|diese tür zuhalten|und dein glockenschlag|hat sie zerrissen|jetzt weiß sie|genau wo du bist|das labor hat|zwanzig kammern|eins kommt|heute nacht frei").split("|")]
 nackt = lambda w: re.sub(r"[^a-zäöüß]", "", w.lower())  # noqa: E731
 
 
-def worte(k):
-    d = json.load(open(os.path.join(F1, "words.json" if k == 1 else "words2.json"), encoding="utf-8"))["words"]; o, tag = [], False
+def worte():
+    d = json.load(open(os.path.join(F1, "words3.json"), encoding="utf-8"))["words"]; o, tag = [], False
     for w in d:
         if w["text"].startswith("["):
             tag = True
@@ -61,11 +66,11 @@ def worte(k):
 
 def untertitel():
     """höchstens vier Wörter, Trennung an Satzzeichen, kein einzelnes Restwort"""
-    W, U = {1: worte(1), 2: worte(2)}, []
-    for i, (k, a, b, z) in enumerate(STUECKE):
-        if 9 <= i <= 11:                                    # 3 – 2 – 1 steht groß im Bild
+    W, U = worte(), []
+    for a, b, z in STUECKE:
+        ws = [(t, s - a + z, e - a + z) for t, s, e in W if a <= s < b]; g = []
+        if " ".join(w[0] for w in ws) in ("The Widow.", "Drei.", "Zwei.", "Eins."):    # steht groß im Bild
             continue
-        ws = [(t, s - a + z, e - a + z) for t, s, e in W[k] if a <= s < b]; g = []
         fest = 0
         for j, w in enumerate(ws):
             if fest:
@@ -143,8 +148,8 @@ BILDTEXT = [  # (Teile, Größe, y, von, bis, Art)
     ([("WELCHER", "#ffffff"), ("GEGENSTAND?", GRU)], 96, 250, at("d_kiste", .08), fr("d_kiste", ST.REEL_STOP), "pop"),
     ([("SANDUHR", GRU)], 150, 250, fr("d_kiste", ST.REEL_STOP) + .05, at("e_sanduhr", 1.0), "schlag"),
     ([("3 SEKUNDEN. NUR EINMAL.", "#ffffff")], 60, 385, fr("d_kiste", ST.REEL_STOP) + .45, at("e_sanduhr", 1.0), "pop"),
-    ([("3", "#ffd27a")], 330, 400, at("l_frei", .45), at("l_frei", 1.38), "schlag"), ([("2", "#ffd27a")], 330, 400, at("l_frei", 1.45), at("l_frei", 2.38), "schlag"), ([("1", ROT)], 330, 400, at("l_frei", 2.45), at("l_frei", 3.5), "schlag"),
-    ([("WER KLOPFT?", ROT)], 170, 800, at("karte", .35), at("karte", 2.8), "schlag"), ([("FOLGE 2: THE MISSING ROOM", "#ffffff")], 74, 985, at("karte", .95), at("karte", 2.8), "pop")]
+    ([("3", "#ffd27a")], 330, 400, at("l_frei", CD[0]), at("l_frei", CD[1] - .06), "schlag"), ([("2", "#ffd27a")], 330, 400, at("l_frei", CD[1]), at("l_frei", CD[2] - .06), "schlag"), ([("1", ROT)], 330, 400, at("l_frei", CD[2]), at("l_frei", 3.2), "schlag"),
+    ([("WER KLOPFT?", ROT)], 170, 800, at("karte", .35), at("karte", 3.3), "schlag"), ([("FOLGE 2: THE MISSING ROOM", "#ffffff")], 74, 985, at("karte", .95), at("karte", 3.3), "pop")]
 
 
 # ------------------------------------------------------------------ Ton
@@ -204,12 +209,12 @@ def ton(wav):
         add(S("sfx_snowsteps.mp3", a, d), z, g, aus=.1)
     # Roulette: eigener fertiger Ton
     ro = os.path.join(ROOT, "renders/roulette/k3d_e1", "roulette_fertig.mp4"); ro = ro if os.path.exists(ro) and not draft else ro.replace(".mp4", "_entwurf.mp4")
-    q = datei(ro, False).reshape(-1, 2) * .92; duck = np.ones(len(q)); duck[int(.3 * SR):int(3.95 * SR)] = .42; duck = np.convolve(duck, np.ones(4800) / 4800, "same"); q = q * duck[:, None]; k = min(len(q), n); q[-9000:] *= np.linspace(1, 0, 9000)[:, None]; fx[:k] += q[:k]
+    q = datei(ro, False).reshape(-1, 2) * .92; duck = np.ones(len(q)); duck[int(.2 * SR):int(3.65 * SR)] = .42; duck[int(4.6 * SR):int(6.75 * SR)] = .5; duck = np.convolve(duck, np.ones(4800) / 4800, "same"); q = q * duck[:, None]; k = min(len(q), n); q[-9000:] *= np.linspace(1, 0, 9000)[:, None]; fx[:k] += q[:k]
     # Grund: Wind und tiefes Brummen, beides reißt in der angehaltenen Zeit ab
     a0, a1 = at("a_uhr", -.4), at("karte"); L = int((a1 - a0) * SR); w = np.resize(norm(datei(f"{PI}/amb_wind.mp3")), L); add(w, a0, .20, 0, bg, .6, .3)
     c = np.arange(L) / SR; dr = np.resize(norm(datei(f"{PI}/music_drone.mp3")), L); u = c / c[-1]; add(dr * (.6 + .5 * u), a0, .30, 0, bg, 1.2, .3); add(norm(filt(r.standard_normal(L), 30, 85)) * (.4 + .6 * u), a0, .20, 0, bg, 1, .3)
     env = np.ones(n)
-    for x0, x1, g in ((at("l_frei", .0), at("n_zurueck", .24), .04), (at("i_laden", ST.LADEN[1] / 30 - .55), at("i_laden", ST.LADEN[1] / 30), .15), (at("g_maske", 0), at("g_maske", .33), .12), (fr("t_null", K1) - .7, fr("t_null", K1), .05), (fr("t_null", K_3) - .75, at("karte"), .03), (at("k_sprung", 0), at("k_sprung", .4), .3)):
+    for x0, x1, g in ((fr("k_dreht", ST.DREH[1]), at("n_zurueck", .24), .04), (at("i_laden", ST.LADEN[1] / 30 - .55), at("i_laden", ST.LADEN[1] / 30), .15), (at("g_maske", 0), at("g_maske", .33), .12), (fr("t_null", K1) - .7, fr("t_null", K1), .05), (fr("t_null", K_3) - .75, at("karte"), .03), (at("k_sprung", 0), at("k_sprung", .4), .3)):
         env[int(x0 * SR):int(x1 * SR)] = g
     env = np.convolve(env, np.ones(1920) / 1920, "same"); bg *= env[:, None]
     # Szenen
@@ -237,12 +242,13 @@ def ton(wav):
     z = fr("i_laden", B_); bass(z, 1.15); add(S("sfx_breakout.mp3", 0, 2.2), z, .8); add(S("sfx_crack.mp3", 0, 1.0), z, .8); beine(fr("i_laden", A_ + 3), .9, .5)
     for i, f in enumerate(ST.WEBT):
         saite(fr("j_weben", f + 5), 150 * 2 ** (i / 12), .24 + .03 * i, .9, .6 * (-1) ** i); wusch(fr("j_weben", f - 1), .22, .12 + .02 * i, 900, 6000, .5 * (-1) ** i)
-    herz(at("j_weben", 3.4), .5); herz(at("j_weben", 4.05), .7)
+    herz(at("j_weben", 2.4), .5); herz(at("j_weben", 3.3), .7)
     z = fr("k_sprung", 14); bass(z, .8, 110, 40, .8); wusch(z, 1.0, .85, 150, 2600); add(S("sfx_breakout.mp3", .1, 1.0), z, .5, aus=.05)
-    z = at("l_frei", -.02); fx[int(z * SR):int((z + 4.5) * SR)] *= 0; add(S("sfx_freeze.mp3", 0, 2.0), z, .55); c = c_(2.2); add(norm(sum(np.sin(2 * np.pi * q * c) * np.exp(-c * 2.4) for q in (1244, 1865, 2489))), z, .12)
+    z = fr("k_dreht", ST.DREH[0]); wusch(z - .05, .45, .5, 300, 4000); tick(z, .7); add(norm(filt(r.standard_normal(int(.5 * SR)), 3500, 9000)), z, .10)
+    z = fr("k_dreht", ST.DREH[1]); fx[int(z * SR):int((z + 4.5) * SR)] *= 0; bass(z, .5, 90, 34, .8); tick(z, 1.0); add(S("sfx_freeze.mp3", 0, 2.0), z, .55); c = c_(2.2); add(norm(sum(np.sin(2 * np.pi * q * c) * np.exp(-c * 2.4) for q in (1244, 1865, 2489))), z, .12)
     for i in range(4):
-        herz(at("l_frei", .55 + i * .95), .75)
-    schritte(at("l_frei", .3), 3.3, .10, 2.0)
+        herz(at("l_frei", .30 + i * .98), .75)
+    schritte(at("l_frei", .1), 3.0, .10, 2.0)
     for i, f in enumerate(ST.TICKS):
         z = fr("m_uhr", f)
         tick(z, 1.1); c = c_(.16); add(np.sin(2 * np.pi * 310 * c) * np.exp(-c * 38), z, .5); bass(z, .10 + .05 * i, 60, 40, .35)
@@ -250,8 +256,8 @@ def ton(wav):
     for i in range(16):
         saite(fr("n_zurueck", 56 + i * 5), 180 + 23 * ((i * 7) % 11), .16 + .012 * i, .8, .8 * math.sin(i * 2.1))
     c = c_(2.9); u = c / c[-1]; add(norm(filt(r.standard_normal(len(c)), 700, 5000)) * u ** 2 * (.6 + .4 * np.sin(2 * np.pi * 24 * c)), fr("n_zurueck", 56), .22); beine(fr("n_zurueck", 74), 1.6, .5); add(S("sfx_sting1.mp3"), fr("n_zurueck", 92), .35)
-    add(S("sfx_run.mp3", 0, 2.8), at("o_jagd"), .5, aus=.1); beine(at("o_jagd"), 2.8, .8)
-    for f in range(4, 84, 9):
+    add(S("sfx_run.mp3", 0, 2.05), at("o_jagd"), .5, aus=.1); beine(at("o_jagd"), 2.05, .8)
+    for f in range(18, 84, 9):
         bass(fr("o_jagd", f), .32, 80, 42, .28)
     z = fr("p_glocke", ST.ZUG + 2); glocke(z, 1.05); glocke(z + .62, .28, 4); bass(z, .5); add(norm(filt(r.standard_normal(int(.3 * SR)), 200, 900)), z - .25, .12)
     for i in range(14):
@@ -267,8 +273,9 @@ def ton(wav):
     add(norm(sum(np.sin(2 * np.pi * q * c_(6.2)) for q in (55, 82.5, 58.3))) * np.linspace(0, 1, len(c_(6.2))) ** 1.6, at("t_null", 1.0), .20)
     klopf(fr("t_null", K1), 1.0); klopf(fr("t_null", K2), 1.05); klopf(fr("t_null", K_3), 1.35); add(S("sfx_crack.mp3", 0, .7), fr("t_null", K_3), .5); bass(at("karte", .35), .55, 60, 26, 2.2)
     # Stimme
-    for k, a, b, z in STUECKE:
-        x = datei(f"{F1}/vo{'' if k == 1 else '2'}.mp3")[int(a * SR):int(b * SR)].copy(); e = 480; x[:e] *= np.linspace(0, 1, e); x[-e:] *= np.linspace(1, 0, e); i = int(z * SR); x = x[:n - i]; vo[i:i + len(x)] += x
+    quelle = datei(f"{F1}/vo3.mp3"); laut = lambda x: np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)); ziel = laut(quelle)  # noqa: E731
+    for a, b, z in STUECKE:
+        x = quelle[int(max(0, a) * SR):int(b * SR)].copy(); x *= np.clip((ziel / laut(x)) ** .8, .6, 1.8); e = 480; x[:e] *= np.linspace(0, 1, e); x[-e:] *= np.linspace(1, 0, e); i = int(z * SR); x = x[:n - i]; vo[i:i + len(x)] += x
     vo = vo / np.sqrt(np.mean(vo[np.abs(vo) > .01] ** 2)) * .15; vo = np.tanh(vo * 1.25) / 1.1
     h = np.convolve(np.abs(vo), np.ones(7200) / 7200, "same"); du = 1 - .42 * np.clip(h / .05, 0, 1); du[:int(at("a_uhr") * SR)] = 1
     m = bg * du[:, None] + np.tanh(fx * .62) * (.55 + .45 * du)[:, None] + vo[:, None] * 1.25; m[-7200:] *= np.linspace(1, 0, 7200)[:, None]
@@ -307,12 +314,14 @@ def film():
             alt = alt[ROU - BLENDE:]; continue
         k = 0
         for x in g:
+            if k < AB.get(q, 0):
+                k += 1; continue
             if q == "a_uhr" and k < BLENDE:
                 a = (k + 1) / (BLENDE + 1); x = (alt[k] * (1 - a) + x * a).astype(np.uint8)
-            if k < N[q]:
+            if k - AB.get(q, 0) < N[q]:
                 yield x
             k += 1
-        if k < N[q]:
+        if k - AB.get(q, 0) < N[q]:
             raise SystemExit(f"{q}: nur {k} von {N[q]} Bildern")
 
 
@@ -333,7 +342,7 @@ if __name__ == "__main__":
         x = x.copy(); z = f / FPS
         for s, a, b in UT:
             if a <= z < b:
-                male(x, text(s), 540, 1510 if z >= at("a_uhr") else 1095, 1 + .08 * max(0, 1 - (z - a) / .1))
+                male(x, text(s), 540, 1510 if z >= at("a_uhr", -.3) else 1095, 1 + .08 * max(0, 1 - (z - a) / .1))
         for teile, px, y, a, b, art in BILDTEXT:
             if a <= z < b:
                 u = z - a; al = min(1, u / .25, (b - z) / .25) if art == "blende" else min(1, u / .06, (b - z) / .08); sk = 1 + (.5 * math.exp(-u * 16) if art == "schlag" else .1 * math.exp(-u * 20) if art == "pop" else 0)

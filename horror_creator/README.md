@@ -39,7 +39,7 @@ Neue Module: `craft.py` (Filz, Holz, Papier, Nähte), `hero_craft.py` (Held), `w
 `blender -b -P tests/t_expressions.py -- <out>` · `t_turnaround.py` · `t_walk.py` · `t_env.py` · `t_monster.py` · `t_widow.py` · `t_lab.py`
 
 ## MONSTER WORLD Folge 1 „THE ESCAPE“ (aktuelle Fassung)
-- Video: `renders/k3d_f1/folge1.mp4` (1080×1920, 30 fps, 90,8 s). Drehbuch `stories/DREHBUCH-F1.md`, Szenen `stories/k3d_f1.py`, Staffelplan `world/k3d/STAFFEL1.md` (enthält die Auflösung).
+- Video: `renders/k3d_f1/folge1.mp4` (1080×1920, 30 fps, 90,0 s). Drehbuch `stories/DREHBUCH-F1.md`, Szenen `stories/k3d_f1.py`, Staffelplan `world/k3d/STAFFEL1.md` (enthält die Auflösung).
 - Eine Einstellung rendern: `python scripts/render_shots.py stories/k3d_f1.py <id>`; nur neu zusammensetzen: `--post`; Probebilder: `--still 1,40`.
 - Schnitt, Untertitel, Ton: `python scripts/f1_schnitt.py` (`--plan` zeigt nur die Untertitel). Sinneinheiten, die falsch getrennt würden, stehen in `FEST`.
 

@@ -297,16 +297,44 @@ def k_sprung(N):
     return fertig(V, cam)
 
 
+DREH = 12, 23                                              # die Sanduhr kippt; danach steht die Zeit
+
+
+def k_dreht(N):
+    """nah über die Schulter: er dreht die Sanduhr um, sie ist schon in der Luft und bleibt dort hängen"""
+    from hc import f1_props as P, render as R
+    V, mk = base(); hx, hy = V.street_x(-1.8) + .35, -1.8; A, B = DREH
+    cam = camera((hx - .62, hy - 1.85, 1.42), (hx - .36, 3.0, 1.98), 24)
+    moon_to((-.10, 1, .60)); licht(cam, -118, 34, 5.6, 90)
+    h = held(hx, hy, 186, V)
+    hoch = {"arm_L": (-50, 10, 0), "fore_L": (-70, 0, 0), "head": (8, 0, 12), "neck": (4, 0, 6)}
+    h.stehpose(1, **{**hoch, "arm_L": (-40, 8, 0), "fore_L": (-58, 0, 0)}); h.stehpose(8, **hoch); h.stehpose(A + 5, **{**hoch, "arm_L": (-58, 12, 0)}); h.stehpose(B + 3, **hoch); h.stehpose(N, **{**hoch, "head": (-6, 0, 10)})
+    o = P.gegenstand("hourglass", D()); o.scale = (1.35,) * 3; in_hand(h, o, "L", (0, -.02, .12))
+    for f, w_ in ((1, 0), (A, 0), (B, math.pi), (N, math.pi)):
+        o.rotation_euler = (.10, w_, 0); o.keyframe_insert("rotation_euler", frame=f)
+    l = R.light("sandlicht", "POINT", (0, 0, 0), (0, 0, 0), 7, (1, .68, .28), .06, coll=D()); in_hand(h, l, "L", (-.05, .08, .16))
+    w = widow(V); x = V.street_x(6) - .75; w.mode(0, "sprung")
+    w.key(1, (x + .15, 6.6, 1.75), (-14, 0, 0)); w.key(B, (x + .15, 4.1, 1.85), (0, 0, 0)); w.key(N, (x + .15, 4.1, 1.85), (0, 0, 0))
+    w.mask(1, 0, -14, 0); w.mask(N, 0, -16, 0); w.finish(1, N); h.fertig()
+    return fertig(V, cam)
+
+
+def _anhalten():
+    """Farbe weicht genau in dem Moment, in dem die Sanduhr steht"""
+    fr = _frost()
+    return lambda im, f, t: im if f < DREH[1] else fr(im, f - DREH[1] + 1, t)
+
+
 FX, FY, FZ = .45, -.35, 1.72                               # hier hängt sie in der angehaltenen Zeit
 
 
-def _frost(warm=1.0):
+def _frost(warm=1.0, ein=True):
     """angehaltene Zeit: Farbe weicht, nur der goldene Sand bleibt"""
     import cv2
     import numpy as np
 
     def fn(im, f, t):
-        k = min(1, f / 5) if warm else 1
+        k = min(1, f / 5) if warm and ein else 1
         l = im @ np.array((.3, .59, .11), np.float32); c = np.stack([l * .80, l * .95, l * 1.12], -1)
         gold = np.clip((im[..., 0] - im[..., 2]) * 4.2 - 1.25, 0, 1)[..., None]
         o = im * (1 - k) + k * (c * (1 - gold) + im * gold)
@@ -534,7 +562,8 @@ SHOTS = [
     shot("i_laden", 98, i_laden, push(567, 1008, 1110, 567, 1008, 1090), WEB, stoss=(LADEN[1],), amp=16, look=KLAR),
     shot("j_weben", 138, j_weben, push(567, 1008, 1134, 567, 960, 1010)),
     shot("k_sprung", 46, k_sprung, push(567, 1008, 1134, 567, 960, 1060), look=KLAR),
-    shot("l_frei", 115, l_frei, push(*Z, 545, 985, 1040), nachher=_frost()),
+    shot("k_dreht", 42, k_dreht, push(*Z, 540, 1000, 1070), look=KLAR, nachher=_anhalten()),
+    shot("l_frei", 115, l_frei, push(*Z, 545, 985, 1040), nachher=_frost(ein=False)),
     shot("m_uhr", 145, m_uhr, lambda t: tuple(a * 1.6 for a in push(567, 1008, 1134, 567, 850, 720)(t)), WEB, flach=True, size=(1814, 3226), look=dict(fog=.010, wisp=.35), nachher=_frost(0)),
     shot("n_zurueck", 146, n_zurueck, push(545, 985, 1040, *Z), stoss=(14,), amp=14),
     shot("o_jagd", 84, o_jagd, push(567, 985, 1070, *Z)),
