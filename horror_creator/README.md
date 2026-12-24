@@ -38,7 +38,12 @@ Neue Module: `craft.py` (Filz, Holz, Papier, Nähte), `hero_craft.py` (Held), `w
 ## Tests (mit Bildausgabe)
 `blender -b -P tests/t_expressions.py -- <out>` · `t_turnaround.py` · `t_walk.py` · `t_env.py` · `t_monster.py` · `t_widow.py` · `t_lab.py`
 
-## Folge 1 (k3d_e01): THE WIDOW + SANDUHR
+## MONSTER WORLD Folge 1 „THE ESCAPE“ (aktuelle Fassung)
+- Video: `renders/k3d_f1/folge1.mp4` (1080×1920, 30 fps, 90,8 s). Drehbuch `stories/DREHBUCH-F1.md`, Szenen `stories/k3d_f1.py`, Staffelplan `world/k3d/STAFFEL1.md` (enthält die Auflösung).
+- Eine Einstellung rendern: `python scripts/render_shots.py stories/k3d_f1.py <id>`; nur neu zusammensetzen: `--post`; Probebilder: `--still 1,40`.
+- Schnitt, Untertitel, Ton: `python scripts/f1_schnitt.py` (`--plan` zeigt nur die Untertitel). Sinneinheiten, die falsch getrennt würden, stehen in `FEST`.
+
+## Ältere Fassung Folge 1 (k3d_e01): THE WIDOW + SANDUHR
 - Story: `python3 stories/k3d_e01_gen.py` → `stories/k3d_e01.json` (74,9 s, 32 Einstellungen, Zeiten an Wörtern der Sprecherspur).
 - Ziehung echt und gespeichert (`videos/_serie/db20/draws20.json`, Serie `k3d`): Folge 1 = K-13 + Sanduhr, Folge 2 = K-03 + Scanner.
 - Render-Zeit (4 Kerne, Software-GL): ca. 5 s pro EEVEE-Sample und Laborbild in 1080×1920. Deshalb rendert Folge 1 in

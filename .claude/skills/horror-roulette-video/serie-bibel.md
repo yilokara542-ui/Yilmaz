@@ -604,3 +604,9 @@ Details stehen in `videos/04_lastnight_e01/PRODUKTION.md`. Auflösung der Staffe
 - **Zelle 005 ist auf jeder Zellenwand gesperrt.** Sie gehört zum Geheimnis des Outcast (Etikett 005). Nie auflösen vor Staffel 2.
 - Outcast 2.0 ist vorgeschlagen (Charakter-Bibel in `videos/07_lastnight_e02_v2/KONZEPT-2.0.md`). Die Zeichnung bleibt, bis der Nutzer entscheidet.
 - Skript v3 für Folge 2: Die Entscheidung hat Kosten (Birne geht aus, Kind bittet um Hilfe), die Sanduhr ist eine Ressource, der Hausschuh ist gesät. Noch nicht aufgenommen.
+
+## `[FB]` MONSTER WORLD – Staffel 1 (ab 24.12.2026, aktuelle Serie)
+- **Quelle der Wahrheit:** `horror_creator/world/k3d/` (`STAFFEL1.md`, `state.json`, `episodes/`). Vor jeder Folge lesen und `hc/world.py` laufen lassen.
+- **Folge 1 THE ESCAPE (fertig):** THE WIDOW (K-13) + SANDUHR, beide echt gezogen, Ort Dorf Fadenau. Die Widow ist weiter frei. Die Sanduhr ist verbraucht. Die Uhren standen auf 03:17:00; die Turmuhr lief in der angehaltenen Zeit genau 3 Sekunden weiter.
+- **Wendung:** Ihre Fäden hielten das Tor zu, der Glockenschlag des Helden hat sie zerrissen. Dahinter liegt KAMMER 00, von innen klopft es dreimal.
+- **Folge 2 THE MISSING ROOM** beginnt genau dort.

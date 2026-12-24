@@ -37,7 +37,14 @@ STUECKE = [(1, 0.0, 3.68, .30), (1, 3.90, 5.08, at("a_uhr", .45)), (1, 5.20, 9.0
            (1, 54.22, 58.45, at("t_null", .30)), (1, 58.45, 59.82, fr("t_null", K1) + .38), (1, 59.82, 60.72, fr("t_null", K2) + .42)]
 ROT, ORA, VIO, BLA, GRU = "#ff2a2a", "#ff8a2a", "#b07cff", "#5a8cff", "#5dff9a"
 FARBE = {ROT: "monster widow springt schlag schreit zittern zittert klopft innen null fangen jagt greift genau".split(), ORA: "siebzehn faden fäden berührung notfallkiste glockenseil glockenschlag zerrissen tür tor fensterladen".split(),
-         VIO: "niemand labor kammern steht weiter uhr".split(), GRU: "sanduhr stillsteht still sekunden".split()}
+         VIO: "niemand labor kammern weiter uhr".split(), GRU: "sanduhr stillsteht still sekunden".split()}
+
+
+# Sinneinheiten, die die Automatik falsch trennen würde
+FEST = [x.split() for x in ("und auch diese|uhr steht auf|drei uhr siebzehn|sie gibt dir|genau eine sache|dann streifst du|einen faden|das zittern läuft|von haus zu haus|sie muss dich|nicht sehen|nur spannt sie|gerade neue|"
+        "nur die uhr|am turm nicht|sie geht zum|ersten mal weiter|und jeder faden|an dem du|im dorf schreit|zum turm|aber sie greift|dich nicht an|sie stellt sich|vor das tor|die fäden sollten|nie dich fangen|"
+        "und dein glockenschlag|hat sie zerrissen|jetzt weiß sie|genau wo du bist|das labor hat|zwanzig kammern").split("|")]
+nackt = lambda w: re.sub(r"[^a-zäöüß]", "", w.lower())  # noqa: E731
 
 
 def worte(k):
@@ -59,7 +66,13 @@ def untertitel():
         if 9 <= i <= 11:                                    # 3 – 2 – 1 steht groß im Bild
             continue
         ws = [(t, s - a + z, e - a + z) for t, s, e in W[k] if a <= s < b]; g = []
+        fest = 0
         for j, w in enumerate(ws):
+            if fest:
+                fest -= 1; continue
+            v = [] if g else max((q for q in FEST if [nackt(x[0]) for x in ws[j:j + len(q)]] == q), key=len, default=[])
+            if v:
+                U.append(ws[j:j + len(v)]); fest = len(v) - 1; continue
             g.append(w); satz = w[0][-1] in ".!?:"; rest = 0
             for x in ws[j + 1:]:
                 rest += 1
@@ -107,7 +120,7 @@ def farbig(s):
     o, n = [], 0
     for w in s.split():
         k = re.sub(r"[^a-zäöüß]", "", w.lower()); c = next((c for c, l in FARBE.items() if k in l), None)
-        if c and n:
+        if c and n and not (o and o[-1][0] == w.upper().strip(",.")):
             c = None
         n += c is not None; o.append((w.upper().strip(",."), c or "#ffffff"))
     return o
@@ -314,13 +327,13 @@ if __name__ == "__main__":
     if "--nur-ton" in sys.argv:
         sys.exit()
     W, H = (540, 960) if draft else (1080, 1920); ziel = os.path.join(OUT, f"folge1{'_entwurf' if draft else ''}.mp4")
-    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-pix_fmt", "yuv420p",
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", ziel], stdin=subprocess.PIPE)
     for f, x in enumerate(film()):
         x = x.copy(); z = f / FPS
         for s, a, b in UT:
             if a <= z < b:
-                male(x, text(s), 540, 1510, 1 + .08 * max(0, 1 - (z - a) / .1))
+                male(x, text(s), 540, 1510 if z >= at("a_uhr") else 1095, 1 + .08 * max(0, 1 - (z - a) / .1))
         for teile, px, y, a, b, art in BILDTEXT:
             if a <= z < b:
                 u = z - a; al = min(1, u / .25, (b - z) / .25) if art == "blende" else min(1, u / .06, (b - z) / .08); sk = 1 + (.5 * math.exp(-u * 16) if art == "schlag" else .1 * math.exp(-u * 20) if art == "pop" else 0)

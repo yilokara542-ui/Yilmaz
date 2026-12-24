@@ -1,4 +1,4 @@
-{"episode": 1, "series": "k3d", "titel": "THE ESCAPE", "story": "stories/k3d_f1.py", "status": "in Produktion",
+{"episode": 1, "series": "k3d", "titel": "THE ESCAPE", "story": "stories/k3d_f1.py", "status": "fertig", "video": "renders/k3d_f1/folge1.mp4",
 "ausbruch": {"monster": "widow", "gezeigt": "3D-Monster-Roulette: Stopp auf K-13, drei Schläge, Glas bricht"},
 "orte": ["Labor (Kammerhalle)", "Fadenau (Dorfstraße)", "Fadenau (Kapelle)"],
 "monster_ereignisse": [
