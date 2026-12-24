@@ -20,7 +20,7 @@ _M = {}
 # Farbwelt aus Bild 3 (entsättigt; Bernstein nur für Licht)
 PAL = dict(bark="#4d3a35", wood="#5e463d", wood_dark="#46342f", wood_warm="#7a5a45", shingle="#4c3b38", needle="#3f443b", needle2="#4a4c40",
            leaf="#4b4d33", moss="#53523a", ground="#4d453a", path="#665a49", stone="#6d6a70", felt="#68403a", felt2="#4f302c",
-           knit="#cbb795", pants="#483931", skin="#bd946f", hair="#3a2826", leather="#6a452c", thread="#cdb58c", boots="#3a2c26",
+           knit="#cbb795", pants="#483931", skin="#b5865f", hair="#3a2826", leather="#6a452c", thread="#cdb58c", boots="#3a2c26",
            widow="#55403f", widow2="#3f2f33", leg="#5f463f", mask="#cfc0a6", red="#a02824", silk="#cfcdc6", plaster="#8b8073")
 
 

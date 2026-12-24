@@ -128,7 +128,7 @@ def rock_protos(coll):
     out = []
     for i in range(4):
         k = K.Kit(f"rock{i}", 380 + i, coll)
-        k.rock((0, 0, .12), (k.r.uniform(.36, .5), k.r.uniform(.3, .42), k.r.uniform(.26, .36)), K.mat("stone", "stone", 1.3, 1.0, moss=.55))
+        k.rock((0, 0, .12), (k.r.uniform(.36, .5), k.r.uniform(.3, .42), k.r.uniform(.26, .36)), K.mat("stone", "#625963", 1.3, 1.0, moss=.45))
         out.append(k.build())
     return out
 
@@ -141,10 +141,10 @@ def house(name, loc, rot, seed, W=4.6, D=3.8, H=2.35, pitch=36, porch=True, lit=
     wood = K.mat("wood", tint, 1.15, 1.0, var=.26, contrast=1.2)
     dark = K.mat("wood", "wood_dark", 1.2, 1.0, var=.2)
     door = K.mat("wood", "wood_warm", 1.3, 1.0, var=.15)
-    shing = K.mat("wood", "shingle", 1.7, 1.0, var=.32, contrast=1.1, moss=.62)
+    shing = K.mat("wood", "shingle", 1.7, 1.0, var=.32, contrast=1.1, moss=.80, moss_col="#6d6f3a")
     stone = K.mat("stone", "stone", 1.8, 1.0, var=.22, moss=.3)
     iron = K.mat("stone", "#2d2a2b", 4, .5, rough=.7, spec=.3)
-    pane = K.mat("stone", "#ff7016", 1.6, 0, var=0, contrast=.6, emit=1.25) if lit else K.mat("stone", "#2b303a", 3, .2, rough=.5, spec=.4)
+    pane = K.mat("stone", "#ff7a2c", 1.1, 0, var=0, contrast=1.0, emit=.85) if lit else K.mat("stone", "#2b303a", 3, .2, rough=.5, spec=.4)
     base = .34 if porch else .12
     zt = base + H
     hw, hd = W / 2, D / 2
@@ -298,7 +298,7 @@ def house(name, loc, rot, seed, W=4.6, D=3.8, H=2.35, pitch=36, porch=True, lit=
 
 
 def lantern(k, p, iron, lit=True, s=1.0):
-    g = K.glow("lamp", "#ff8226", 1.7) if lit else K.mat("stone", "#39404a", 3, .2)
+    g = K.glow("lamp", "#ff9440", 1.5) if lit else K.mat("stone", "#39404a", 3, .2)
     p = Vector(p)
     k.limb([p + Vector((0, 0, -.115 * s)), p + Vector((0, 0, .115 * s))], [.062 * s, .07 * s], g, sides=6, jitter=.02)
     for i in range(6):

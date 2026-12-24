@@ -9,7 +9,7 @@ TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "
 FAR = 100.0                       # Mist-Pass: 0..100 m
 SKY_BG = np.array((.225, .245, .30), np.float32) * 1.15
 LOOK = dict(fog_start=6.0, fog=.030, fog_max=.93, fog_lo=(.080, .092, .112), fog_hi=(.112, .127, .156), wisp=.55,
-            sky_top=(.070, .084, .112), sky_hor=(.128, .142, .170), glow=.10, warm=.16, expo=2.0, sat=.96, lift=(.0125, .0120, .0130), vig=.22, dust=60, grain=.0045)
+            sky_top=(.082, .088, .112), sky_hor=(.140, .146, .170), glow=.10, warm=.16, expo=2.0, sat=.96, lift=(.0125, .0120, .0130), vig=.22, dust=60, grain=.0045)
 
 
 def _noise(n, beta, seed):
@@ -61,7 +61,8 @@ class Post:
         d = mist * FAR
         # Leuchten zuerst (aus dem Rohbild), damit es auch im Nebel steht
         small = cv2.resize(rgb, (self.w // 4, self.h // 4), interpolation=cv2.INTER_AREA)
-        br = np.maximum(small - np.array((.55, .42, .40), np.float32), 0) * (1 - cv2.resize(skym[..., 0], (self.w // 4, self.h // 4))[..., None])
+        lu = small.max(-1, keepdims=True)                                      # Leuchtfarbe: Bernstein, nicht Rot
+        br = np.maximum(lu - .5, 0) * np.where(small[..., :1] > small[..., 2:] * 1.4, np.array((1, .56, .24), np.float32), np.array((.9, .92, 1), np.float32)) * (1 - cv2.resize(skym[..., 0], (self.w // 4, self.h // 4))[..., None])
         br = np.minimum(br, 3)
         g = cv2.GaussianBlur(br, (0, 0), 7) * .8 + cv2.GaussianBlur(br, (0, 0), 30) * 1.3
         g = cv2.resize(g, (self.w, self.h), interpolation=cv2.INTER_LINEAR)
@@ -70,7 +71,7 @@ class Post:
         f = np.clip(f * (1 + L["wisp"] * w) + np.clip(d / 14, 0, 1) * L["wisp"] * .10 * np.maximum(w, 0), 0, L["fog_max"])[..., None]
         fogc = self.fogc * (1 + .22 * w[..., None]) + g * L["warm"] * 2.2
         body = rgb * (1 - f) + fogc * f
-        sky = self.sky * (1 + .42 * w[..., None] + .10 * self.paper[..., None]) + np.maximum(0, rgb - SKY_BG) * .62
+        sky = self.sky * (1 + .42 * w[..., None] + .10 * self.paper[..., None]) + np.maximum(0, rgb - SKY_BG) * np.array((.64, .60, .66), np.float32)
         out = body * (1 - skym) + sky * skym + g * L["glow"]
         out *= L["expo"] * self.vig[..., None]
         out = tonemap(out + np.asarray(L["lift"], np.float32))

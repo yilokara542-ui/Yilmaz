@@ -74,11 +74,11 @@ def t3(N):
     from mathutils import Matrix, Vector
     from hc import anim as A, core as C, craft as K, widow as W
     V, mk = base()
-    cam = camera((-3.55, -14.9, 1.05), (3.0, -8.3, 2.62), 25)
-    moon_to((.57, .82, .47)); licht(cam, 122, 36, 7.0, 200); frei(cam, 11.5)
+    cam = camera((-3.55, -14.9, 1.05), (2.45, -7.85, 2.62), 25)
+    moon_to((.57, .82, .47)); licht(cam, 122, 36, 6.4, 120); frei(cam, 11.5)
     cab = mk["cabin"]
-    hp = (-1.02, -11.82)
-    h = hero((*hp, V.ground_z(*hp)), 38)
+    hp = (-1.79, -12.22)
+    h = hero((*hp, V.ground_z(*hp)), 12)
     z = V.ground_z(*hp)
     halt(h, 1, "vorsicht", z); halt(h, 20, "vorsicht", z, 1.08); halt(h, 30, "vorsicht", z, .95)
     halt(h, 35, "ausholen", z); halt(h, 42, "schreck", z, 1.1); halt(h, 49, "schreck", z, .97); halt(h, 74, "schreck", z, 1.02); halt(h, N, "schreck", z, .98)
@@ -86,8 +86,8 @@ def t3(N):
         h.rig.location.x, h.rig.location.y = hp[0] + x * .7, hp[1] - x * -.25
         h.rig.keyframe_insert("location", frame=f)
     h.expr(1, "nervös", blend=0); h.expr(39, "verängstigt", blend=5); h.blink(8); h.blink(72)
-    h.pose(1, {"head": (0, -16, 0)}); h.pose(14, {"head": (0, -16, 0)}); h.pose(24, {"head": (-7, 4, 0)}); h.pose(34, {"head": (-4, 6, 0)})
-    h.pose(42, {"head": (-22, 12, 0)}); h.pose(52, {"head": (-18, 13, 0)}); h.pose(N, {"head": (-21, 16, 0)})
+    h.pose(1, {"head": (0, -22, 0)}); h.pose(14, {"head": (0, -22, 0)}); h.pose(24, {"head": (-5, 10, 0)}); h.pose(34, {"head": (-3, 12, 0)})
+    h.pose(42, {"head": (-14, 0, 0)}); h.pose(52, {"head": (-10, 1, 0)}); h.pose(N, {"head": (-12, 4, 0)})
     h.look(10, 0, 0); h.look(16, .16, .16)
     M = cab["M"]
     w = W.CraftWidow("wd", scale=1.12, coll=C.collection("dyn"))
@@ -103,10 +103,12 @@ def t3(N):
     fg = C.collection("env")
     f, r = Vector((.70, .714, 0)), Vector((.714, -.70, 0))
     at = lambda d, x: Vector((-3.55, -14.9, 0)) + f * d + r * x  # noqa: E731
-    for i, d, x, z_, q in ((1, 2.0, .50, -.05, .95), (3, 1.75, -.02, -.05, .42), (0, 5.4, 1.15, 0, .7)):
+    for i, d, x, z_, q in ((1, 2.15, .42, -.05, 1.75), (3, 1.95, -.12, -.05, .8), (0, 5.4, 1.15, 0, .7)):
         p = at(d, x); V._inst(mk["protos"]["rocks"][i], (p.x, p.y, z_), 1.1 * i, q, fg)
     for i, d, x, q in ((0, 2.5, -.55, 1.1), (1, 2.9, .75, 1.3), (2, 2.35, .98, 1.0), (0, 4.6, .55, 1.0), (3, 4.2, -.2, 1.4), (4, 5.0, .9, 1.4)):
         p = at(d, x); V._inst(mk["protos"]["plants"][i], (p.x, p.y, V.ground_z(p.x, p.y)), d * 7, q, fg)
+    for i, d, x, q in ((0, 14, -6.4, .95), (1, 19, -7.6, 1.0), (2, 25, -11.6, 1.1), (1, 29, -11, 1.1), (0, 12.5, -7.0, .8)):    # gestaffelte Tannen im Dunst
+        p = at(d, x); V._inst(mk["protos"]["pines"][i], (p.x, p.y, -.05), i * 2.1, q, fg)
     roof = cab["roof"]; Mi = M.inverted()
     gnd = lambda x, y: roof(x, y) if abs((Mi @ Vector((x, y, 0))).x) < 2.9 and abs((Mi @ Vector((x, y, 0))).y) < 2.6 else V.ground_z(x, y)  # noqa: E731
     p = at(5.6, -2.75); V._inst(mk["protos"]["gnarl"][0], (p.x, p.y, -.05), 5.3, 1.25, fg)
