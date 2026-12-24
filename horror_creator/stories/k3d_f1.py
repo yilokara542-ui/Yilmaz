@@ -302,13 +302,19 @@ FX, FY, FZ = .45, -.35, 1.72                               # hier hängt sie in 
 
 def _frost(warm=1.0):
     """angehaltene Zeit: Farbe weicht, nur der goldene Sand bleibt"""
+    import cv2
     import numpy as np
 
     def fn(im, f, t):
         k = min(1, f / 5) if warm else 1
         l = im @ np.array((.3, .59, .11), np.float32); c = np.stack([l * .80, l * .95, l * 1.12], -1)
         gold = np.clip((im[..., 0] - im[..., 2]) * 4.2 - 1.25, 0, 1)[..., None]
-        return np.clip(im * (1 - k) + k * (c * (1 - gold) + im * gold), 0, 1).astype(np.float32)
+        o = im * (1 - k) + k * (c * (1 - gold) + im * gold)
+        if warm:                                            # überstrahlter Sand: Gold zurückholen und weich leuchten lassen
+            g = cv2.GaussianBlur(cv2.dilate(gold[..., 0], np.ones((9, 9))), (0, 0), 6); near = np.clip(g * 3, 0, 1) * np.clip((l - .42) / .25, 0, 1)
+            o = o * (1 - near[..., None]) + np.array((1.0, .70, .22), np.float32) * (near * np.clip(l * 1.05, 0, 1))[..., None]
+            o = o + cv2.GaussianBlur(np.maximum(near, gold[..., 0]), (0, 0), 34)[..., None] * np.array((1.0, .58, .16), np.float32) * .9
+        return np.clip(o, 0, 1).astype(np.float32)
     return fn
 
 
