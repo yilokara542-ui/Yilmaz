@@ -70,7 +70,8 @@ def light(name, kind="AREA", loc=(0, 0, 3), target=(0, 0, 1), energy=200, color=
         ld.angle = size
     if kind == "SPOT" and spot:
         ld.spot_size, ld.spot_blend = spot
-    ld.use_contact_shadow = True
+    if hasattr(ld, "use_contact_shadow"):      # nur EEVEE alt
+        ld.use_contact_shadow = True
     ob = bpy.data.objects.new(name, ld)
     C.link(ob, coll)
     ob.location = loc

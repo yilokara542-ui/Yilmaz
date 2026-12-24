@@ -34,7 +34,8 @@ def lace_mat(name):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     m.blend_method = "BLEND"
-    m.shadow_method = "HASHED"
+    if hasattr(m, "shadow_method"):
+        m.shadow_method = "HASHED"
     m.show_transparent_back = False
     nt = m.node_tree
     b = nt.nodes["Principled BSDF"]
@@ -81,15 +82,6 @@ class Widow:
     def _build(self):
         n = self.name
         cl = self.coll
-        m_body = C.mat("wd_body", _hex("#0c0b0e"), 0.16, spec=0.8)
-        m_leg = C.mat("wd_leg", _hex("#1b1a20"), 0.22, spec=0.7)
-        m_joint = C.mat("wd_joint", _hex("#2c2a33"), 0.3, spec=0.6)
-        m_mask = C.mat("wd_mask", _hex("#efe8e0"), 0.42, sss=0.12)
-        m_dark = C.mat("wd_socket", (0.01, 0.008, 0.01), 0.7)
-        m_lip = C.mat("wd_lip", (0.22, 0.02, 0.04), 0.4)
-        self.m_glass = C.emission_mat("wd_hourglass", (0.95, 0.08, 0.12), 7.0)
-        self.m_eye = C.emission_mat("wd_eye", (1.0, 0.18, 0.15), 9.0)
-        m_lace = lace_mat("wd_lace")
         arm = bpy.data.armatures.new(n + "_rig")
         rig = bpy.data.objects.new(n + "_rig", arm)
         C.link(rig, cl)
@@ -123,7 +115,20 @@ class Widow:
         bpy.ops.object.mode_set(mode="OBJECT")
         for pb in rig.pose.bones:
             pb.rotation_mode = "XYZ"
-        A = self.add
+        self._parts()
+        self._ik()
+
+    def _parts(self):
+        n, cl, A = self.name, self.coll, self.add
+        m_body = C.mat("wd_body", _hex("#0c0b0e"), 0.16, spec=0.8)
+        m_leg = C.mat("wd_leg", _hex("#1b1a20"), 0.22, spec=0.7)
+        m_joint = C.mat("wd_joint", _hex("#2c2a33"), 0.3, spec=0.6)
+        m_mask = C.mat("wd_mask", _hex("#efe8e0"), 0.42, sss=0.12)
+        m_dark = C.mat("wd_socket", (0.01, 0.008, 0.01), 0.7)
+        m_lip = C.mat("wd_lip", (0.22, 0.02, 0.04), 0.4)
+        self.m_glass = C.emission_mat("wd_hourglass", (0.95, 0.08, 0.12), 7.0)
+        self.m_eye = C.emission_mat("wd_eye", (1.0, 0.18, 0.15), 9.0)
+        m_lace = lace_mat("wd_lace")
         # Körper
         A(C.sphere(n + "_ceph", (0, CEPH_Y, HZ + 0.03), (0.27, 0.3, 0.2), material=m_body, seg=32, rings=20, coll=cl), "body")
         A(C.sphere(n + "_pedicel", (0, 0.12, HZ + 0.06), (0.1, 0.1, 0.09), material=m_joint, coll=cl), "body")
@@ -192,6 +197,8 @@ class Widow:
             A(C.sphere(n + f"_kn{k}", r["knee"], (th * 1.1,) * 3, material=m_joint, coll=cl), f"lg{k}b")
             A(C.capsule(n + f"_ti{k}", r["knee"], r["ank"], th * 0.85, th * 0.6, m_leg, seg=12, coll=cl), f"lg{k}b")
             A(C.capsule(n + f"_ta{k}", r["ank"], r["tip"], th * 0.6, 0.008, m_leg, seg=10, coll=cl), f"lg{k}c")
+    def _ik(self):
+        n, cl, rig = self.name, self.coll, self.rig
         # IK: Fuß-Ziele (Welt) + Pol-Ziele (am Körper)
         self.feet, self.poles = {}, {}
         for side, i in self.LEGS:
@@ -309,7 +316,10 @@ class Widow:
             return r["att"] + r["d"] * 1.1 + Vector((0, 0, -0.4))
         return Vector((r["tip"].x, r["tip"].y, 0))
 
+    surface = None                 # Funktion (x, y) -> Höhe: Füße auf Dach oder Gelände statt auf z = 0
+
     def finish(self, f0, f1, ground=0.02):
+        gz = (lambda p: self.surface(p.x, p.y) + 0.02) if self.surface else (lambda p: ground)
         keys = {k: {} for k in self.feet}
         planted = {}
         stepping = {}                  # k -> end frame
@@ -330,7 +340,7 @@ class Widow:
                 continue
             for k in order:
                 want = M @ self._local(k, "stand")
-                want.z = ground
+                want.z = gz(want)
                 if k not in planted:
                     planted[k] = want
                     keys[k][f + 4] = want.copy()
@@ -346,10 +356,10 @@ class Widow:
                         continue
                     dur = 3 if speed > 3 else 5
                     tgt = want + vel * dur * 0.9
-                    tgt.z = ground
+                    tgt.z = gz(tgt)
                     keys[k][f] = planted[k].copy()
                     mid = planted[k].lerp(tgt, 0.5)
-                    mid.z = ground + (0.3 if speed > 3 else 0.2)
+                    mid.z = max(planted[k].z, tgt.z) + (0.3 if speed > 3 else 0.2)
                     keys[k][f + dur // 2 + 1] = mid
                     keys[k][f + dur] = tgt
                     planted[k] = tgt
@@ -381,3 +391,130 @@ class Widow:
             for ff in sorted(kk):
                 ft.location = kk[ff]
                 ft.keyframe_insert("location", frame=ff)
+
+
+class CraftWidow(Widow):
+    """THE WIDOW, handgefertigt (Bild 3): grober Stoff mit Nähten und Fäden, geschnitzte Holzbeine, aufgenähte rote
+    Filz-Sanduhr, rissige Maske mit hellen Augen, zerrissener Schleier.  Skelett, IK und Bewegung wie Widow."""
+
+    def _parts(self):
+        from . import craft as K
+        n, cl = self.name, self.coll
+        cloth = K.mat("weave", "widow", 1.9, 1.0, var=0.12, contrast=1.15)
+        cloth2 = K.mat("weave", "widow2", 1.9, 1.0, var=0.2, contrast=1.1)
+        leg = K.mat("bark", "leg", 1.7, 1.0, var=0.16, contrast=1.1)
+        thr = K.mat("felt", "thread", 5, 0, var=0.15)
+        red = K.mat("felt", "red", 2.2, 0.9, var=0.05, emit=0.35)
+        bone = K.mat("carved", "mask", 2.2, 0.8, var=0.04, contrast=1.1)
+        dark = K.mat("felt", "#120c0d", 4, 0.2, var=0, contrast=0.4)
+        self.m_eye = K.glow("wd_eye", "#ffd98a", 5.0)
+        kit = lambda nm, sd: K.Kit(f"{n}_{nm}", sd, cl)  # noqa: E731
+
+        def seam(k, c, rad, ax, tilt, a0, a1, size=.05, gap=.07, cnt=30):
+            """Naht als Großkreis-Bogen auf einem Ellipsoid"""
+            u = Vector(ax).normalized(); v = u.cross(Vector(tilt)).normalized()
+            pts = []
+            for i in range(cnt + 1):
+                a = a0 + (a1 - a0) * i / cnt
+                d = u * math.cos(a) + v * math.sin(a)
+                pts.append(Vector(c) + Vector((d.x * rad[0], d.y * rad[1], d.z * rad[2])) * 1.012)
+            nr = lambda p: Vector(((p.x - c[0]) / rad[0] ** 2, (p.y - c[1]) / rad[1] ** 2, (p.z - c[2]) / rad[2] ** 2))  # noqa: E731
+            k.limb(pts, [.007] * len(pts), cloth2, sides=4, jitter=.2)
+            k.stitches(pts, nr, thr, size, .0042, gap)
+            k.frays([(p, nr(p)) for p in pts[::3]], thr, .075, .0026)
+
+        def fuzz(k, c, rad, cnt):
+            pts = []
+            for _ in range(cnt):
+                d = Vector([k.r.gauss(0, 1) for _ in range(3)]).normalized()
+                pts.append((Vector(c) + Vector((d.x * rad[0], d.y * rad[1], d.z * rad[2])), d))
+            k.frays(pts, thr, .07, .0024)
+
+        # Vorderkörper
+        c, rad = (0, CEPH_Y, HZ + .05), (.31, .33, .24)
+        k = kit("ceph", 1)
+        k.ball(c, rad, cloth, seg=28, rg=18, wob=.12, freq=1.8)
+        seam(k, c, rad, (0, -1, .3), (1, 0, 0), -.4, 2.6)
+        seam(k, c, rad, (1, 0, .4), (0, 0, 1), 0, 3.0)
+        fuzz(k, c, rad, 26)
+        k.limb([(0, .02, HZ + .08), (0, .14, HZ + .11), (0, .26, HZ + .16)], [.15, .11, .15], cloth2, sides=10, jitter=.1)
+        self.add(k.build(), "body")
+        # Hinterleib mit aufgenähter Sanduhr
+        self.abd_c = c = Vector((0, .70, HZ + .27)); rad = (.50, .60, .47)
+        k = kit("abd", 2)
+        k.ball(c, rad, cloth, seg=36, rg=24, wob=.10, freq=1.7)
+        seam(k, c, rad, (0, -.55, 1), (0, 1, .6), -2.0, 2.0)
+        seam(k, c, rad, (.6, .2, 1), (.7, -1, 0), -1.6, 1.7)
+        seam(k, c, rad, (-.7, .1, .8), (.2, 1, .3), -1.5, 1.4)
+        fuzz(k, c, rad, 80)
+
+        def on_abd(q):                               # Umriss (x, z) -> Oberseite des Hinterleibs
+            d = Vector((q.x / rad[0], .30 + q.z / rad[1] * 1.0, 0))
+            d.z = math.sqrt(max(.02, 1 - d.x ** 2 - d.y ** 2))
+            return c + Vector((d.x * rad[0], d.y * rad[1], d.z * rad[2])) * (1.035 + q.y * 1.5)
+        for tri in ([(-.15, .22), (0, .235), (.15, .22), (.075, .10), (.012, .005), (-.012, .005), (-.075, .10)],
+                    [(-.15, -.22), (-.075, -.10), (-.012, -.005), (.012, -.005), (.075, -.10), (.15, -.22), (0, -.235)]):
+            k.slab(tri, .012, red, None, on_abd, smooth=False)
+            loop = [on_abd(Vector((x * .86, .006, z * .9 + (.012 if z > 0 else -.012)))) for x, z in tri + tri[:1]]
+            k.stitches(loop, lambda p: p - c, thr, .034, .0038, .045)
+        k.ball(c + Vector((0, .6, -.08)), (.08, .09, .08), cloth2, wob=.2)
+        self.add(k.build(), "abd")
+        # Maske: geschnitzt, rissig, gesenkter Mund, helle Augen
+        fc = self.face_c = Vector((0, CEPH_Y - .36, HZ + .47))
+        k = kit("neck", 3)
+        k.limb([(0, CEPH_Y - .14, HZ + .1), (0, CEPH_Y - .22, HZ + .24), (0, CEPH_Y - .28, HZ + .4)], [.13, .10, .11], cloth2, sides=10, jitter=.1)
+        k.ball(fc + Vector((0, .09, .02)), (.17, .15, .22), cloth2, wob=.12)
+        self.add(k.build(), "head")
+        k = kit("mask", 4)
+        mr = Vector((.172, .115, .235))
+        k.ball(fc, mr, bone, seg=26, rg=18, wob=.03, sharp=.03, smooth=False)
+
+        def fp(x, z, out=0.):
+            return fc + Vector((x, -mr.y * math.sqrt(max(.03, 1 - (x / mr.x) ** 2 - (z / mr.z) ** 2)) - out, z))
+        for x in (1, -1):
+            k.ball(fp(x * .066, .035, -.006), (.045, .022, .052), dark, seg=14, rg=9, wob=.12)
+            k.ball(fp(x * .066, .030, .012), (.0215, .012, .0235), self.m_eye, seg=12, rg=8, wob=0)
+            k.limb([fp(x * .02, .10, .004), fp(x * .07, .115, .006), fp(x * .125, .075, .002)], [.009, .014, .006], bone, sides=5, jitter=.12)
+            k.limb([fp(x * .07, -.03, .001), fp(x * .078, -.08, .001), fp(x * .07, -.13, .001)], [.004, .0055, .002], dark, sides=4, jitter=.2)   # Tränenriss
+        k.limb([fp(0, .06), fp(0, .0, .012), fp(0, -.035, .02)], [.009, .014, .019], bone, sides=5, jitter=.06)
+        k.slab([(-.062, -.026), (-.04, .004), (0, .016), (.04, .004), (.062, -.026), (.03, -.012), (0, -.007), (-.03, -.012)], .012, dark,
+               Matrix.Translation(fp(0, -.10, .002)))
+        for i in range(6):
+            x = -.042 + i * .017
+            k.limb([fp(x, -.092 - abs(x) * .32, .006), fp(x + .002, -.112 - abs(x) * .32, .007)], [.006, .001], bone, sides=4, jitter=.1)
+        for pts in ([(.03, .20), (.045, .15), (.028, .12), (.05, .09)], [(-.12, .02), (-.105, -.03), (-.12, -.07)], [(-.05, .2), (-.07, .17), (-.06, .14)]):
+            k.limb([fp(x, z, .0005) for x, z in pts], [.0022, .0035, .003, .001][:len(pts)], dark, sides=4, jitter=.2)
+        self.add(k.build(), "head")
+        # Schleier: dunkler Stoff über dem Hinterkopf, Fetzen hängen seitlich herunter
+        k = kit("veil", 6)
+        k.ball(fc + Vector((0, .035, .035)), (.205, .185, .262), cloth2, seg=26, rg=16, wob=.08, smooth=True,
+               cut=lambda v: (v.y > -.045 - .25 * max(0, v.z - .1)) and v.z > -.12)
+        for i in range(13):
+            a = math.radians(-18 + 216 * i / 12)
+            p = fc + Vector((math.cos(a) * .2, math.sin(a) * .18 + .035, -.02))
+            L = k.r.uniform(.22, .4)
+            M = Matrix.Translation(p) @ Matrix.Rotation(a - math.pi / 2, 4, "Z")
+            k.slab([(-.04, .06), (.04, .06), (.034, -L * .6), (.01, -L), (-.004, -L * .7), (-.03, -L * .92)], .008, cloth2, M,
+                   lambda q, L=L, s=k.r.uniform(-.05, .05): q + Vector((s * q.z / L, .22 * (q.z / L) ** 2 * L, 0)))
+        v = k.build()
+        self.add(v, "head")
+        self.veil = v
+        # Beine: geschnitzte Glieder, Gelenke mit Garn umwickelt, Splitter
+        for side, i in self.LEGS:
+            nm = f"{side}{i}"
+            r = self.rest[nm]
+            th = .062 - .004 * abs(i - 1.5)
+            for b, p0, p1, r0, r1 in (("a", r["att"], r["knee"], th * 1.05, th * .92), ("b", r["knee"], r["ank"], th * .9, th * .68), ("c", r["ank"], r["tip"], th * .7, .012)):
+                k = kit(f"leg{nm}{b}", 100 + i * 7 + ord(b) + (50 if side == "L" else 0))
+                d = p1 - p0
+                sd = d.cross(Vector((0, 0, 1))).normalized() * d.length * k.r.uniform(-.025, .025)
+                pts = [p0 - d * .03] + [p0 + d * t + sd * math.sin(math.pi * t) for t in (.15, .4, .65, .88)] + [p1 + d * (.035 if b != "c" else 0)]
+                k.limb(pts, [r0 * .9, r0 * 1.12, r0 * .92, (r0 + r1) / 2, r1 * 1.05, r1 * .95], leg, sides=6, jitter=.11)
+                for _ in range(3 if b != "c" else 2):
+                    t = k.r.uniform(.15, .85); o = p0 + d * t
+                    nn = d.cross(Vector([k.r.gauss(0, 1) for _ in range(3)])).normalized()
+                    k.limb([o + nn * r1 * .7, o + nn * (r1 + .05) + d.normalized() * .05], [.011, .002], leg, sides=4, jitter=.1)
+                if b != "a":
+                    x, y = K._basis(p0, p1)[0].col[0].xyz, K._basis(p0, p1)[0].col[1].xyz
+                    k.limb([p0 + (x * math.cos(q) + y * math.sin(q)) * r0 * 1.16 + d.normalized() * (q * .0042 - .03) for q in [j * .75 for j in range(20)]], [.0065] * 20, thr, sides=4, jitter=.12)
+                self.add(k.build(), f"lg{nm}{b}")

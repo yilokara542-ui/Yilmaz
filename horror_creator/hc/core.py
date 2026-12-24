@@ -61,7 +61,8 @@ def mat(name, color, rough=0.6, metal=0.0, emit=None, emit_strength=0.0, alpha=1
     if alpha < 1.0:
         b.inputs["Alpha"].default_value = alpha
         m.blend_method = "BLEND"
-        m.shadow_method = "NONE"
+        if hasattr(m, "shadow_method"):          # ab Blender 4.2 entfallen
+            m.shadow_method = "NONE"
     _MATS[name] = m
     return m
 
