@@ -11,8 +11,14 @@
    "bewegung": "unberechenbar: friert mitten im Schritt ein, springt dann ruckartig zur Seite, Kopf kippt bis 40°, tänzelnder Seitschritt",
    "sound": "rückwärts laufendes Kichern, quietschende Gummisohlen, ein einzelner Hupton",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "mimic": "Der eine stiehlt Stimmen, der andere Gesichter. Zusammen ergeben sie einen ganzen Menschen, deshalb jagen sie einander.",
+    "broken_mascot": "Er hat Angst vor Peppos Lied. Es ist das Lied seiner letzten Vorstellung."
+   },
+   "referenz": null,
+   "aussehen": "Hagerer Clown mit kreidebleichem, rissigem Schminkgesicht, schwarzen Rauten um die Augen, gelblichem Grinsen und kleinem schwarzem Melonenhut. Schachbrett-Anzug in verblichenem Mintgrün und Knochenweiß, schwarze Halskrause, weiße Handschuhe, viel zu große rote Schuhe.",
+   "verhalten": "verspielt, geduldig, genießt Angst mehr als die Jagd",
+   "auftritte": []
   },
   "tall_one": {
    "name": "THE TALL ONE",
@@ -25,8 +31,13 @@
    "bewegung": "fast regungslos: gleitet ohne Schritte, neigt nur den Kopf sehr langsam; ist nach jedem Lichtflackern ein Stück näher",
    "sound": "tiefes Rauschen, das lauter wird, wenn er näher ist; ein Ton wie ein gedehnter Atemzug",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "nightmare": "Er meidet den Großen: In gedehnten Räumen erreicht kein Schatten mehr einen anderen."
+   },
+   "referenz": null,
+   "aussehen": "Extrem großer, schmaler Mann im schwarzen Anzug mit schmaler grauer Krawatte. Glatter, graublasser Kopf ohne Gesicht, nur eine feine senkrechte Naht. Zu lange Arme mit grauen Händen, die bis zu den Knien reichen.",
+   "verhalten": "kalt, beobachtend, unendlich geduldig",
+   "auftritte": []
   },
   "hollow_sister": {
    "name": "THE HOLLOW SISTER",
@@ -39,11 +50,18 @@
    "bewegung": "gleitet auf fester Höhe, Hände gefaltet; plötzliche Drehung des Kopfes, ohne dass der Körper folgt",
    "sound": "leises Summen eines Chors, Flüstern ohne Worte, Zischen erlöschender Kerzen",
    "taten": [],
-   "beziehungen": {},
+   "beziehungen": {
+    "widow": "Die Glocke, die die Witwe anlockt, lähmt die Schwester: Wer läutet, wird eine los und ruft die andere.",
+    "nightmare": "Sie löscht das Licht, er springt in jeden Schatten. Wo sie betet, taucht er auf.",
+    "drowned": "Beide wandern nachts zur selben überfluteten Krypta, ohne sich zu beachten."
+   },
    "referenz": {
     "modell": "videos/_serie/beasts.py hollow_sister (2D); 3D-Modell erst in Folge 2",
     "merkmale": "grauer Habit, Schleier, darunter Schwärze, weißer Kragen, gefaltete Hände"
-   }
+   },
+   "aussehen": "Schwebende Nonne in aschgrauem, bodenlangem Habit mit violettem Unterkleid. Ein grauer Schleier hängt VOR dem Gesicht, darunter nur Schwärze. Gesprungener weißer Kragen, gefaltete graue Hände mit einer Kette aus alten Schlüsseln.",
+   "verhalten": "streng, stumm, betet unaufhörlich",
+   "auftritte": []
   },
   "broken_mascot": {
    "name": "THE BROKEN MASCOT",
@@ -56,8 +74,13 @@
    "bewegung": "mechanisch und ruckartig: Kopf dreht sich in Rasterschritten, Servos stottern, erstarrt mitten in einer Tanzpose",
    "sound": "Servo-Surren, metallische Schritte, verzerrtes Jingle 'Peppo ist da'",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "laughing_man": "Er hat Angst vor Peppos Lied. Es ist das Lied seiner letzten Vorstellung."
+   },
+   "referenz": null,
+   "aussehen": "Elefanten-Maskottchen PEPPO eines geschlossenen Freizeitparks: verblichenes Babyblau-Fell, ein Ohr abgerissen, darunter Metallgestänge. Der Rüssel hängt schlaff, ein Glasauge hängt am Kabel. Gestreifte Weste mit Namensschild 'PEPPO', Lautsprecher im Bauch.",
+   "verhalten": "folgt seinem alten Show-Programm, freundlich-tödlich",
+   "auftritte": []
   },
   "abomination": {
    "name": "THE ABOMINATION",
@@ -70,8 +93,13 @@
    "bewegung": "schwer und schleppend, zieht den großen Arm über den Boden; plötzlicher Ansturm in gerader Linie",
    "sound": "nasses Atmen, Knacken von Knochenplatten, dumpfe Bodenschläge",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "doctor": "TEST 05 erkennt seinen Mantel und stürmt auf ihn los."
+   },
+   "referenz": null,
+   "aussehen": "Massiger, schiefer Koloss mit buckligem Rücken. Der rechte Arm ist riesig und mit Knochenplatten bedeckt, der linke klein und dünn. Grünlich leuchtende Wucherung an der Brust. Gerissene Laborfesseln an Handgelenk und Hals, Etikett 'TEST 05'.",
+   "verhalten": "wütend, verwirrt, sucht die Menschen, die ihn gebaut haben",
+   "auftritte": []
   },
   "nightmare": {
    "name": "THE NIGHTMARE",
@@ -84,8 +112,14 @@
    "bewegung": "springt von Schatten zu Schatten (Verwischen, Auftauchen), schreitet sonst lautlos; der Hut kippt langsam nach vorn",
    "sound": "tiefes Brummen, Rascheln von Stoff, ein Knarzen wie Dielen",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "hollow_sister": "Sie löscht das Licht, er springt in jeden Schatten. Wo sie betet, taucht er auf.",
+    "tall_one": "Er meidet den Großen: In gedehnten Räumen erreicht kein Schatten mehr einen anderen."
+   },
+   "referenz": null,
+   "aussehen": "Schattengestalt in langem Mantel mit breitkrempigem, verbeultem Hut. Kein Gesicht, nur zwei winzige violette Lichtpunkte unter der Krempe. Der Mantelsaum zerfasert in Schattenfäden.",
+   "verhalten": "lauernd, still, steht am Bettende und wartet",
+   "auftritte": []
   },
   "weeping_girl": {
    "name": "THE WEEPING GIRL",
@@ -98,8 +132,13 @@
    "bewegung": "schwebend und schwankend, gleitet auch rückwärts; Haare wehen langsam, Füße hängen schlaff",
    "sound": "leises Schluchzen hinter dir, Tropfen, eine Melodie, die sie summt",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "porcelain_doll": "Die Puppe folgt dem Weinen, erstarrt aber, sobald das Mädchen sich umdreht."
+   },
+   "referenz": null,
+   "aussehen": "Schwebendes Mädchen in nassem, grauweißem Nachthemd. Sehr lange schwarze Haare hängen vor dem Gesicht. Unter den Haaren laufen schwarze Tränen und hinterlassen Tropfspuren. Nackte Füße, die den Boden nie berühren.",
+   "verhalten": "traurig, verloren, sucht jemanden, der sich umdreht",
+   "auftritte": []
   },
   "crawler": {
    "name": "THE CRAWLER",
@@ -112,8 +151,13 @@
    "bewegung": "schnell und vielgliedrig, Beine laufen in Wellen; klettert an Wänden und Decken; erstarrt mit zitternden Fühlern",
    "sound": "schnelles Klicken, Schaben von Panzer auf Metall, Zischen der Atemlöcher",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "machine": "Ihre Schritte klingen gleich. Er hält sie für Beute."
+   },
+   "referenz": null,
+   "aussehen": "Gepanzerte Riesenkreatur zwischen Tausendfüßer und Käfer: ockerschwarze Panzerplatten, zwölf spitze Beine, Mandibeln und orange glühende Atemlöcher an den Seiten. Der Kopf hat keine sichtbaren Augen.",
+   "verhalten": "Instinkt, Jagdtrieb, kein Verstand",
+   "auftritte": []
   },
   "porcelain_doll": {
    "name": "THE PORCELAIN DOLL",
@@ -126,8 +170,13 @@
    "bewegung": "minimale Positionsänderungen: zwischen zwei Blicken steht sie etwas anders; der Kopf dreht sich mit einem Klick",
    "sound": "Klicken von Porzellan, kurzes Kinderkichern, Schleifen von Stoff",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "weeping_girl": "Die Puppe folgt dem Weinen, erstarrt aber, sobald das Mädchen sich umdreht."
+   },
+   "referenz": null,
+   "aussehen": "Lebensgroße Porzellanpuppe mit glänzend weißem Gesicht, rosigen Wangen und starren blauen Glasaugen. Ein Stück der linken Wange fehlt, dahinter ist nur Schwärze. Kupferrote Korkenzieherlocken, staubrosa Rüschenkleid mit Spitzenkragen.",
+   "verhalten": "kindlich, besitzergreifend, will 'spielen'",
+   "auftritte": []
   },
   "mimic": {
    "name": "THE MIMIC",
@@ -140,8 +189,14 @@
    "bewegung": "kopiert deine Bewegungen mit einer halben Sekunde Verzögerung, leicht falsch; eigene Bewegung knickt in den Extra-Gelenken",
    "sound": "Stimmfetzen, die abbrechen; feuchtes Klicken im Kehlsack",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "widow": "Seine Stimmen haben keine Vibration. Die Witwe glaubt ihm nie und greift ihn an.",
+    "laughing_man": "Der eine stiehlt Stimmen, der andere Gesichter. Zusammen ergeben sie einen ganzen Menschen, deshalb jagen sie einander."
+   },
+   "referenz": null,
+   "aussehen": "Hagerer, glatter, beigegrauer Humanoid mit zu vielen Gelenken in Armen und Fingern. Statt eines Gesichts eine flache ovale Fläche mit einem Mund-Schlitz. Am Hals ein Kehlsack, der rosa leuchtet, wenn er spricht.",
+   "verhalten": "neugierig, lernend, lockend",
+   "auftritte": []
   },
   "hollow_deer": {
    "name": "THE HOLLOW DEER",
@@ -154,8 +209,13 @@
    "bewegung": "steht tot still, dann ein einzelner, gestelzter Schritt; Kopf dreht sich weiter, als ein Tier es könnte; Ohren zucken",
    "sound": "Knacken von Ästen, hohles Atmen durch den Schädel, Glöckchen aus dem Geweih",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "drowned": "Der Hirsch kommt nicht über das Wasser, in dem der Ertrunkene wartet."
+   },
+   "referenz": null,
+   "aussehen": "Ausgezehrter Hirsch mit zu langen Beinen und einem blanken Schädel als Kopf. Das Geweih ist mit Moos und Stofffetzen behangen. Der Brustkorb ist offen und leer, darin glimmt ein schwaches grünes Licht.",
+   "verhalten": "lautlos, ungeduldig, wartet nicht",
+   "auftritte": []
   },
   "drowned": {
    "name": "THE DROWNED",
@@ -168,26 +228,38 @@
    "bewegung": "langsames Waten, als ginge er gegen Strömung; versinkt in einer Pfütze und steigt aus einer anderen",
    "sound": "Gurgeln, Blasen, Knarzen des Helms, Kettenrasseln",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "hollow_sister": "Beide wandern nachts zur selben überfluteten Krypta, ohne sich zu beachten.",
+    "hollow_deer": "Der Hirsch kommt nicht über das Wasser, in dem der Ertrunkene wartet."
+   },
+   "referenz": null,
+   "aussehen": "Gestalt aus schwarzgrünem Seetang und Ketten unter einem alten Messing-Taucherhelm. Hinter dem runden Fenster schwappt dunkles Wasser mit einem türkisen Licht. Aus Ärmeln und Helm läuft ständig Wasser.",
+   "verhalten": "traurig, schwer, zieht nach unten",
+   "auftritte": []
   },
   "widow": {
    "name": "THE WIDOW",
    "kammer": "K-13",
    "status": "frei",
-   "ort": "Hütte am Waldrand (draußen, vor dem Fenster)",
+   "ort": "Fadenau, Dächer um die Kapelle",
    "aktiv": true,
    "faehigkeit": "Spannt unsichtbare Fäden. Jede Berührung meldet ihr, wo du bist.",
    "schwaeche": "Vibration lockt sie: Ein Glockenton an einem Faden lässt sie dorthin rennen.",
    "bewegung": "lange Pausen, dann eine schnelle Kaskade aller Beine; seilt sich lautlos ab",
    "sound": "Tickern vieler Beine, ein Seufzen hinter dem Schleier, das Zupfen eines Fadens",
    "taten": [
-    "F1: spannt Fäden zwischen allen Bäumen; jede Berührung verrät die Position",
-    "F1: rast zu einem Faden, auf den Schnee fällt (Beweis der Regel)",
-    "F1: hängt über dem Helden, fällt nach dem Zeitstopp auf die Stelle, an der er stand",
-    "F1: zupft am Faden vor dem Fenster der Hütte – weiß, wo er ist"
+    "F1: überzieht Fadenau mit Fäden; jede Berührung meldet ihr den Ort",
+    "F1: zerschlägt eine Bank, weil ein Fensterladen einen Faden trifft",
+    "F1: folgt dem Glockenschlag auf den Kapellenturm",
+    "F1: stellt sich vor das Kapellentor und greift ihn nicht an",
+    "F1: flieht, als es hinter der Tür klopft"
    ],
-   "beziehungen": {},
+   "beziehungen": {
+    "hollow_sister": "Die Glocke, die die Witwe anlockt, lähmt die Schwester: Wer läutet, wird eine los und ruft die andere.",
+    "mimic": "Seine Stimmen haben keine Vibration. Die Witwe glaubt ihm nie und greift ihn an.",
+    "forgotten": "Ihre Fäden sind das Einzige, was ein gelöschter Weg übrig lässt.",
+    "horned_king": "Sie ist die Einzige, die vor ihm nicht kniet."
+   },
    "referenz": {
     "modell": "hc/widow.py (Widow, scale 0.85)",
     "groesse_m": "Körper 1,0 m hoch, Beinspanne ca. 2,6 m",
@@ -199,7 +271,12 @@
     ],
     "2d": "videos/_serie/beasts.py widow (gleiche Merkmale)"
    },
-   "ausgebrochen_in": 1
+   "ausgebrochen_in": 1,
+   "aussehen": "Große schwarze Spinne mit acht langen, glänzenden Beinen. Statt eines Spinnenkopfs eine blasse Frauen-Maske unter einem schwarzen Spitzenschleier. Auf dem Hinterleib glüht eine rote Sanduhr.",
+   "verhalten": "geduldig, elegant, trauernd",
+   "auftritte": [
+    1
+   ]
   },
   "scarecrow": {
    "name": "THE SCARECROW",
@@ -212,8 +289,13 @@
    "bewegung": "hängt starr am Pfahl, bis er kippt: dann taumelnder, steifer Gang, die Glieder schlackern lose",
    "sound": "Rascheln von Stroh, Knarzen des Pfahls, Glut knistert",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "raven": "Raben setzen sich nie auf ihn. So verrät er sich."
+   },
+   "referenz": null,
+   "aussehen": "Vogelscheuche mit Sackleinen-Kopf, grob vernähtem Lächeln und einem glühenden Glutstück als Auge. Breiter, zerfranster Strohhut, geflickter Mantel mit roten Flicken, Stroh quillt aus Ärmeln und Kragen. Ein krummer Pfahl als Rückgrat.",
+   "verhalten": "listig, still, versteckt sich unter echten Vogelscheuchen",
+   "auftritte": []
   },
   "horned_king": {
    "name": "THE HORNED KING",
@@ -226,8 +308,15 @@
    "bewegung": "langsame, schwere Schritte mit Klirren; Schwert schleift Funken; kniet nieder und erhebt sich wie eine Maschine",
    "sound": "Klirren von Platten, schleifendes Schwert, tiefe Glocke, Atem wie ein Blasebalg",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "machine": "Die Maschine gehorcht ihm nicht. Sie hat keinen Willen, den er brechen kann.",
+    "raven": "Ihre Raben melden ihm, wer sich bewegt.",
+    "widow": "Sie ist die Einzige, die vor ihm nicht kniet."
+   },
+   "referenz": null,
+   "aussehen": "Hünenhafte Gestalt in schwarzer, schartiger Eisenrüstung. Widderhörner wachsen aus dem Helm, mit einer verbogenen Krone dazwischen. Ein glühender orangefarbener Sehschlitz. Zerrissener ochsenblutroter Umhang, ein langes Schwert schleift am Boden.",
+   "verhalten": "herrschend, stolz, befiehlt",
+   "auftritte": []
   },
   "doctor": {
    "name": "THE DOCTOR",
@@ -240,8 +329,15 @@
    "bewegung": "präzise und klinisch: gemessene Schritte, legt das Stethoskop an Wände, neigt den Kopf beim 'Untersuchen'",
    "sound": "gedämpftes Atmen durch den Schnabel, Knarzen von Leder, ein Herzschlag aus dem Stethoskop",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "forgotten": "Es nimmt Erinnerungen, er behandelt Menschen ohne Erinnerung. Er folgt ihm wie ein Arzt einer Seuche.",
+    "grinner": "Der Grinser trägt sein Patientenarmband und versteckt sich vor ihm.",
+    "abomination": "TEST 05 erkennt seinen Mantel und stürmt auf ihn los."
+   },
+   "referenz": null,
+   "aussehen": "Gestalt in langem dunkelbraunem Ledermantel mit Kapuze und einer alten Schnabelmaske mit runden Messinglinsen, die blassgrün leuchten. Helle Schürze, Lederhandschuhe, ein Stethoskop um den Hals und eine Arzttasche.",
+   "verhalten": "ruhig, höflich, unerbittlich",
+   "auftritte": []
   },
   "machine": {
    "name": "THE MACHINE",
@@ -254,8 +350,14 @@
    "bewegung": "präzise und robotisch: Sensorkopf schwenkt in festen Bögen, Körper bleibt waagerecht, plötzlich schneller Trab",
    "sound": "Hydraulikzischen, Piepen beim Scan, Relais-Klacken",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "horned_king": "Die Maschine gehorcht ihm nicht. Sie hat keinen Willen, den er brechen kann.",
+    "crawler": "Ihre Schritte klingen gleich. Er hält sie für Beute."
+   },
+   "referenz": null,
+   "aussehen": "Vierbeiniger Wachroboter mit grauem Industriepanzer, gelb-schwarzen Warnstreifen, offenen Kabeln und einem drehbaren Sensorkopf mit einem roten Scanbalken. Laborlogo und Nummer 17 auf der Seite.",
+   "verhalten": "Programm: finden, melden, verriegeln",
+   "auftritte": []
   },
   "grinner": {
    "name": "THE GRINNER",
@@ -268,8 +370,13 @@
    "bewegung": "steht still und lächelt, der Kopf kippt langsam zur Seite; dann schnell auf allen vieren",
    "sound": "leises, gleichmäßiges Ausatmen durch die Zähne, Knöchelknacken",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "doctor": "Der Grinser trägt sein Patientenarmband und versteckt sich vor ihm."
+   },
+   "referenz": null,
+   "aussehen": "Ausgemergelte, kahle, kreideblasse Gestalt in einem grauen Krankenhemd. Die Augen sind weit aufgerissen und blinzeln nie. Das Lächeln reicht von Ohr zu Ohr und zeigt viele kleine Zähne. Lange, dünne Finger.",
+   "verhalten": "stumm, fröhlich auf falsche Art",
+   "auftritte": []
   },
   "raven": {
    "name": "THE RAVEN",
@@ -282,8 +389,14 @@
    "bewegung": "ruckartige Vogel-Kopfbewegungen, kurze Hüpfer, Flügel schlagen auf; hockt auf Kanten",
    "sound": "Krächzen, Flügelschlag, Klacken des Schnabels",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "horned_king": "Ihre Raben melden ihm, wer sich bewegt.",
+    "scarecrow": "Raben setzen sich nie auf ihn. So verrät er sich."
+   },
+   "referenz": null,
+   "aussehen": "Große, gebeugte Gestalt mit blauschwarzem Gefieder. Der Kopf ist ein knöcherner Rabenschädel mit drei goldenen Augen. Die Flügel trägt sie wie einen zerrissenen Mantel, die Finger sind lange Krallen.",
+   "verhalten": "wachsam, sammelt, merkt sich alles",
+   "auftritte": []
   },
   "forgotten": {
    "name": "THE FORGOTTEN",
@@ -296,18 +409,47 @@
    "bewegung": "bewegt sich kaum; die ganze Dunkelheit atmet; Augen öffnen sich einzeln, Wurzeln kriechen langsam",
    "sound": "tiefer Atem eines Gebäudes, Flüstern vieler Stimmen, Knacken von Wurzeln",
    "taten": [],
-   "beziehungen": {},
-   "referenz": null
+   "beziehungen": {
+    "widow": "Ihre Fäden sind das Einzige, was ein gelöschter Weg übrig lässt.",
+    "doctor": "Es nimmt Erinnerungen, er behandelt Menschen ohne Erinnerung. Er folgt ihm wie ein Arzt einer Seuche."
+   },
+   "referenz": null,
+   "aussehen": "Riesige Masse aus Schatten und Wurzeln, die ihre Kammer ganz ausfüllt. In der Mitte eine gesprungene weiße Maske. In der Dunkelheit öffnen sich nach und nach Dutzende blasse Augen.",
+   "verhalten": "alt, hungrig nach Erinnerungen",
+   "auftritte": []
   }
  },
  "inventar": {
   "hourglass": {
    "status": "verbraucht",
    "ladungen": 0,
-   "grund": "einmal umgedreht, Sand durchgelaufen"
+   "grund": "einmal umgedreht, drei Sekunden"
   }
  },
  "frei": [
   "widow"
- ]
+ ],
+ "memory": {
+  "ereignisse": [
+   "F1: Der Glockenschlag zerreißt die Fäden vor dem Kapellentor.",
+   "F1: Hinter dem Tor liegt eine Labortür mit der Nummer 00."
+  ],
+  "hinweise_0317": [
+   "F1: Die Turmuhr von Fadenau steht auf 03:17.",
+   "F1: Nur in der angehaltenen Zeit bewegt sie sich: drei Sekunden vor."
+  ],
+  "geheimnisse_offen": [
+   "Wo sind die Bewohner von Fadenau?",
+   "Warum steht eine Labortür in einer Kapelle?",
+   "Wer klopft in Kammer 00?",
+   "Wovor hat THE WIDOW Angst?"
+  ],
+  "geheimnisse_geklaert": [],
+  "uhr": "03:17:03",
+  "staffel": {
+   "folge": 1,
+   "von": 8,
+   "naechste": "THE MISSING ROOM"
+  }
+ }
 }

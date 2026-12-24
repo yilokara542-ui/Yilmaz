@@ -1,0 +1,33 @@
+{
+ "series": "k3d",
+ "episode": 1,
+ "monster": "widow",
+ "name": "THE WIDOW",
+ "kammer": "K-13",
+ "reel_seed": 648054115,
+ "quelle": "secrets.SystemRandom (Gegenstand)",
+ "pool": 20,
+ "reihe": [
+  "hollow_sister",
+  "crawler",
+  "hollow_deer",
+  "broken_mascot",
+  "nightmare",
+  "laughing_man",
+  "tall_one",
+  "scarecrow",
+  "porcelain_doll",
+  "forgotten",
+  "weeping_girl",
+  "grinner",
+  "mimic",
+  "raven",
+  "drowned",
+  "widow",
+  "doctor",
+  "horned_king",
+  "machine",
+  "abomination"
+ ],
+ "stopp": 15
+}

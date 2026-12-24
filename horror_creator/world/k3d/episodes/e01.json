@@ -1,16 +1,15 @@
-{
- "episode": 1,
- "series": "k3d",
- "story": "stories/k3d_e01.json",
- "ausbruch": {"monster": "widow", "gezeigt": "2D-Kammerwand: drei Schläge, Glas springt (ui/k3d_e01); 3D: tritt aus dem Bunkertor NOTAUSGANG B3"},
- "orte": ["Labor (Kammerwand, nur Spieloberfläche)", "Bunker-Notausgang B3", "Waldrand mit Fäden", "Hütte am Waldrand"],
- "monster_ereignisse": [
-  {"monster": "widow", "was": "spannt Fäden zwischen allen Bäumen; jede Berührung verrät die Position", "gezeigt": true},
-  {"monster": "widow", "was": "rast zu einem Faden, auf den Schnee fällt (Beweis der Regel)", "gezeigt": true},
-  {"monster": "widow", "was": "hängt über dem Helden, fällt nach dem Zeitstopp auf die Stelle, an der er stand", "gezeigt": true},
-  {"monster": "widow", "was": "zupft am Faden vor dem Fenster der Hütte – weiß, wo er ist", "gezeigt": true}
- ],
- "ende": {"widow": {"status": "frei", "ort": "Hütte am Waldrand (draußen, vor dem Fenster)", "aktiv": true}},
- "inventar": {"hourglass": {"status": "verbraucht", "ladungen": 0, "grund": "einmal umgedreht, Sand durchgelaufen"}},
- "cliffhanger": {"monster": "hollow_sister", "gezeigt": "2D-Kammerwand: Auswahl-Licht stoppt auf K-03", "quelle": "draws20.json k3d Folge 2 (echt gezogen)"}
-}
+{"episode": 1, "series": "k3d", "titel": "THE ESCAPE", "story": "stories/k3d_f1.py", "status": "in Produktion",
+"ausbruch": {"monster": "widow", "gezeigt": "3D-Monster-Roulette: Stopp auf K-13, drei Schläge, Glas bricht"},
+"orte": ["Labor (Kammerhalle)", "Fadenau (Dorfstraße)", "Fadenau (Kapelle)"],
+"monster_ereignisse": [
+ {"monster": "widow", "was": "überzieht Fadenau mit Fäden; jede Berührung meldet ihr den Ort", "gezeigt": true},
+ {"monster": "widow", "was": "zerschlägt eine Bank, weil ein Fensterladen einen Faden trifft", "gezeigt": true},
+ {"monster": "widow", "was": "folgt dem Glockenschlag auf den Kapellenturm", "gezeigt": true},
+ {"monster": "widow", "was": "stellt sich vor das Kapellentor und greift ihn nicht an", "gezeigt": true},
+ {"monster": "widow", "was": "flieht, als es hinter der Tür klopft", "gezeigt": true}],
+"ende": {"widow": {"status": "frei", "ort": "Fadenau, Dächer um die Kapelle", "aktiv": true}},
+"inventar": {"hourglass": {"status": "verbraucht", "ladungen": 0, "grund": "einmal umgedreht, drei Sekunden"}},
+"ereignisse": ["Der Glockenschlag zerreißt die Fäden vor dem Kapellentor.", "Hinter dem Tor liegt eine Labortür mit der Nummer 00."],
+"hinweise_0317": ["Die Turmuhr von Fadenau steht auf 03:17.", "Nur in der angehaltenen Zeit bewegt sie sich: drei Sekunden vor."],
+"geheimnisse": {"offen": ["Wo sind die Bewohner von Fadenau?", "Warum steht eine Labortür in einer Kapelle?", "Wer klopft in Kammer 00?", "Wovor hat THE WIDOW Angst?"], "geklaert": []},
+"cliffhanger": {"text": "Kammer 00. Es klopft von innen.", "fuehrt_zu": "Folge 2 THE MISSING ROOM", "monster": "hollow_sister", "gezeigt": "nicht im Bild (die nächste Auswahl zeigt das Roulette der Folge 2)", "quelle": "draws20.json k3d Folge 2 (echt gezogen)"}}

@@ -1,0 +1,16 @@
+{
+ "episode": 1,
+ "series": "k3d",
+ "story": "stories/k3d_e01.json",
+ "ausbruch": {"monster": "widow", "gezeigt": "2D-Kammerwand: drei Schläge, Glas springt (ui/k3d_e01); 3D: tritt aus dem Bunkertor NOTAUSGANG B3"},
+ "orte": ["Labor (Kammerwand, nur Spieloberfläche)", "Bunker-Notausgang B3", "Waldrand mit Fäden", "Hütte am Waldrand"],
+ "monster_ereignisse": [
+  {"monster": "widow", "was": "spannt Fäden zwischen allen Bäumen; jede Berührung verrät die Position", "gezeigt": true},
+  {"monster": "widow", "was": "rast zu einem Faden, auf den Schnee fällt (Beweis der Regel)", "gezeigt": true},
+  {"monster": "widow", "was": "hängt über dem Helden, fällt nach dem Zeitstopp auf die Stelle, an der er stand", "gezeigt": true},
+  {"monster": "widow", "was": "zupft am Faden vor dem Fenster der Hütte – weiß, wo er ist", "gezeigt": true}
+ ],
+ "ende": {"widow": {"status": "frei", "ort": "Hütte am Waldrand (draußen, vor dem Fenster)", "aktiv": true}},
+ "inventar": {"hourglass": {"status": "verbraucht", "ladungen": 0, "grund": "einmal umgedreht, Sand durchgelaufen"}},
+ "cliffhanger": {"monster": "hollow_sister", "gezeigt": "2D-Kammerwand: Auswahl-Licht stoppt auf K-03", "quelle": "draws20.json k3d Folge 2 (echt gezogen)"}
+}

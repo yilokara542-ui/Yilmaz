@@ -57,7 +57,11 @@ class Director:
             self.marks.update({k: v for k, v in m.items() if k not in self.marks})
         for c in s.d["cast"]:
             if c["kind"] == "character":
-                ch = CH.Character(c["id"], c.get("preset", "outcast"), loc=tuple(c["loc"]) + (0,), rot_z=math.radians(c.get("rot", 0)))
+                if c.get("preset", "outcast") == "outcast":          # Hauptfigur: überall dasselbe Modell
+                    from .hero_plain import Hero
+                    ch = Hero(loc=tuple(c["loc"]) + (0,), rot=c.get("rot", 0), coll=C.collection(c["id"]), name=c["id"])
+                else:
+                    ch = CH.Character(c["id"], c["preset"], loc=tuple(c["loc"]) + (0,), rot_z=math.radians(c.get("rot", 0)))
                 ch.expr(1, c.get("expr", "neutral"), blend=0)
                 ch.move(1, loc=tuple(c["loc"]) + (0,), rot_z=c.get("rot", 0))
             elif c["type"] == "widow":

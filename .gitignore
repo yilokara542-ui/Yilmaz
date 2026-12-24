@@ -4,3 +4,8 @@ horror_creator/renders/*/cache/
 horror_creator/renders/stiltest/*_entwurf.mp4
 horror_creator/renders/stiltest/*.png
 horror_creator/ui/einstieg/.hyperframes/
+horror_creator/renders/roulette/*/cache/
+horror_creator/renders/roulette/*/*.png
+horror_creator/renders/roulette/*/*_entwurf.mp4
+horror_creator/renders/roulette/*/_*
+horror_creator/renders/roulette/test_*/

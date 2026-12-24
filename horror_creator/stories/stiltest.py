@@ -62,8 +62,8 @@ def frei(cam, dist, winkel=17):
 
 def hero(loc, rot):
     from hc import core as C
-    from hc.hero_craft import CraftHero
-    h = CraftHero("hero", loc=loc, coll=C.collection("dyn"))
+    from hc.hero_plain import Hero                   # Hauptfigur ab 24.12.2026 (Referenzbild des Nutzers)
+    h = Hero(loc=loc, coll=C.collection("dyn"))
     h.move(1, loc=loc, rot_z=rot)
     return h
 

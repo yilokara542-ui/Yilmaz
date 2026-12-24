@@ -66,6 +66,66 @@
      "pool_item": 19,
      "zeit": "2026-12-20T16:11:05+00:00",
      "quelle": "secrets.SystemRandom (Gegenstand)"
+    },
+    "3": {
+     "monster": "mimic",
+     "monster_quelle": "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge)",
+     "item": "radio",
+     "reel_seed": 1519477057,
+     "pool_monster": 16,
+     "pool_item": 18,
+     "zeit": "2026-12-24T15:55:16+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
+    },
+    "4": {
+     "monster": "laughing_man",
+     "monster_quelle": "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge)",
+     "item": "polaroid",
+     "reel_seed": 790531745,
+     "pool_monster": 15,
+     "pool_item": 17,
+     "zeit": "2026-12-24T15:55:16+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
+    },
+    "5": {
+     "monster": "forgotten",
+     "monster_quelle": "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge)",
+     "item": "old_key",
+     "reel_seed": 335974646,
+     "pool_monster": 15,
+     "pool_item": 16,
+     "zeit": "2026-12-24T15:55:16+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
+    },
+    "6": {
+     "monster": "doctor",
+     "monster_quelle": "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge)",
+     "item": "silver_bell",
+     "reel_seed": 871090791,
+     "pool_monster": 14,
+     "pool_item": 15,
+     "zeit": "2026-12-24T15:55:16+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
+    },
+    "7": {
+     "monster": "nightmare",
+     "monster_quelle": "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge)",
+     "item": "rewind_watch",
+     "reel_seed": 1370015384,
+     "pool_monster": 12,
+     "pool_item": 14,
+     "zeit": "2026-12-24T15:55:16+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
+    },
+    "8": {
+     "monster": "horned_king",
+     "monster_quelle": "secrets.SystemRandom (ohne Nachbarkammern der Vorfolge)",
+     "item": "music_box",
+     "reel_seed": 603050441,
+     "pool_monster": 11,
+     "pool_item": 13,
+     "zeit": "2026-12-24T15:55:16+00:00",
+     "quelle": "secrets.SystemRandom (Gegenstand)"
     }
    }
   }

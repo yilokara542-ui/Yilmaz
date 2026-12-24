@@ -51,10 +51,10 @@ for k_, f_ in (("figur", float), ("gi", int), ("spp", int)):   # Messläufe: --f
 
 def key():
     h = hashlib.sha256()
-    for m in ("core", "craft", "render", "village", "hero_craft", "widow", "anim", "character"):
+    for m in ("core", "craft", "render", "village", "hero_craft", "widow", "anim", "character") + tuple(shot.get("module", ())):
         h.update(open(os.path.join(ROOT, "hc", m + ".py"), "rb").read())
     h.update(inspect.getsource(shot["setup"]).encode())
-    h.update(json.dumps({k: v for k, v in shot.items() if k not in ("setup", "look", "move")}, default=str, sort_keys=True).encode())
+    h.update(json.dumps({k: v for k, v in shot.items() if k not in ("setup", "look", "move", "verwischen", "nachher", "alle", "klein")}, default=str, sort_keys=True).encode())
     h.update(json.dumps([W, H, q]).encode())
     return h.hexdigest()[:12]
 
@@ -129,11 +129,14 @@ def do_render(todo):
     print(f"[{shot['id']}] Aufbau {time.time() - t0:.1f} s", flush=True)
     if full:
         if "--alle" not in A and "--still" not in A:           # ruhige Fahrt: jedes zweite Bild, dazwischen Bewegungsausgleich
-            todo = [f for f in todo if f % 2 == 1 or f == N]
+            todo = [f for f in todo if f % 2 == 1 or f == N or any(a <= f <= b for a, b in shot.get("alle", ()))]   # schnelle Teile vollständig
         print(f"[{shot['id']}] rendert {len(todo)} von {len(frames)} Bildern", flush=True)
         for f in todo:
             t = time.time(); sc.frame_set(f)
-            rgb, mist = shoot(q["full"])
+            sk = next((s for a, b, s in shot.get("klein", ()) if a <= f <= b), 1.0)   # stark verwischte Bilder kleiner rechnen
+            rgb, mist = shoot(q["full"], None, sk)
+            if sk != 1:
+                rgb, mist = np.maximum(0, cv2.resize(np.ascontiguousarray(rgb), (W, H), interpolation=cv2.INTER_CUBIC)), cv2.resize(np.ascontiguousarray(mist), (W, H), interpolation=cv2.INTER_LINEAR)
             np.savez(raw(f), rgb=rgb.astype(np.float16), mist=mist.astype(np.float16), box=(0, 0, W, H))
             log.write(f"{f} {time.time() - t:.2f} 1.00\n"); log.flush()
         os.path.exists(tmp) and os.remove(tmp)
@@ -292,14 +295,21 @@ P_ = PO.Post(W, H, {**getattr(story, "LOOK", {}), **shot.get("look", {})})
 out = (540, 960) if draft else (1080, 1920)
 mv = shot.get("move")
 sf = .5 if draft else 1
-dst = os.path.join(ROOT, "renders", story.ID)
+dst = os.path.join(ROOT, "renders", story.ID); os.makedirs(dst, exist_ok=True)
 t = time.time()
 name = os.path.join(dst, f"{shot['id']}{'_entwurf' if draft else ''}.mp4")
 
 
 def job(f):
     cv2.setNumThreads(1)
-    im = P_.frame(*image(f, plate), t=(f - 1) / FPS)
+    rgb, mist = image(f, plate)
+    if "verwischen" in shot:                                 # Glas und Nebelbahnen: Tiefe ist verrauscht, glätten
+        mist = cv2.GaussianBlur(cv2.medianBlur(np.ascontiguousarray(mist), 5), (0, 0), 3 * sf + .5)
+    if "verwischen" in shot:
+        rgb = shot["verwischen"](rgb, mist, f)
+    im = P_.frame(rgb, mist, t=(f - 1) / FPS)
+    if "nachher" in shot:
+        im = shot["nachher"](im, f, (f - 1) / FPS)
     cr = tuple(c * sf for c in mv((f - 1) / max(1, N - 1))) if mv else None
     P_.rng = np.random.default_rng(f)
     return P_.finish(im, (f - 1) / FPS, cr, out)

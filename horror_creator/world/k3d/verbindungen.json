@@ -1,0 +1,21 @@
+{"_doc": "Beziehungen der 20 Monster (Kanon). a -> b: wie a auf b reagiert. Wird von hc/world.py ins Monster-Memory übernommen.",
+"paare": [
+["widow","hollow_sister","Die Glocke, die die Witwe anlockt, lähmt die Schwester: Wer läutet, wird eine los und ruft die andere."],
+["widow","mimic","Seine Stimmen haben keine Vibration. Die Witwe glaubt ihm nie und greift ihn an."],
+["widow","forgotten","Ihre Fäden sind das Einzige, was ein gelöschter Weg übrig lässt."],
+["hollow_sister","nightmare","Sie löscht das Licht, er springt in jeden Schatten. Wo sie betet, taucht er auf."],
+["hollow_sister","drowned","Beide wandern nachts zur selben überfluteten Krypta, ohne sich zu beachten."],
+["mimic","laughing_man","Der eine stiehlt Stimmen, der andere Gesichter. Zusammen ergeben sie einen ganzen Menschen, deshalb jagen sie einander."],
+["laughing_man","broken_mascot","Er hat Angst vor Peppos Lied. Es ist das Lied seiner letzten Vorstellung."],
+["forgotten","doctor","Es nimmt Erinnerungen, er behandelt Menschen ohne Erinnerung. Er folgt ihm wie ein Arzt einer Seuche."],
+["doctor","grinner","Der Grinser trägt sein Patientenarmband und versteckt sich vor ihm."],
+["doctor","abomination","TEST 05 erkennt seinen Mantel und stürmt auf ihn los."],
+["nightmare","tall_one","Er meidet den Großen: In gedehnten Räumen erreicht kein Schatten mehr einen anderen."],
+["horned_king","machine","Die Maschine gehorcht ihm nicht. Sie hat keinen Willen, den er brechen kann."],
+["horned_king","raven","Ihre Raben melden ihm, wer sich bewegt."],
+["horned_king","widow","Sie ist die Einzige, die vor ihm nicht kniet."],
+["porcelain_doll","weeping_girl","Die Puppe folgt dem Weinen, erstarrt aber, sobald das Mädchen sich umdreht."],
+["scarecrow","raven","Raben setzen sich nie auf ihn. So verrät er sich."],
+["crawler","machine","Ihre Schritte klingen gleich. Er hält sie für Beute."],
+["hollow_deer","drowned","Der Hirsch kommt nicht über das Wasser, in dem der Ertrunkene wartet."]
+]}

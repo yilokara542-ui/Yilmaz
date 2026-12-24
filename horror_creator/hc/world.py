@@ -10,6 +10,10 @@ Regeln:
   R2  Ein freies Monster verschwindet nie ohne gezeigte Erklärung (Status bleibt frei, Ort = letzter bekannter Ort).
   R3  Pro Folge genau ein neuer Ausbruch; der Cliffhanger nennt das echt gezogene Monster der nächsten Folge.
   R4  Verbrauchte Gegenstände bleiben verbraucht.
+  R5  Jedes Monster hat mindestens eine Verbindung (world/k3d/verbindungen.json).
+  R6  Staffelplan (world/k3d/staffel1.json) = gespeicherte Ziehung.
+  R7  Ab Folge 2 kommt mindestens ein bekanntes, freies Monster vor.
+  R8  Die Uhr rückt mit jeder Folge vor (03:17:00 bis 03:18).
 """
 import json
 import os
@@ -31,6 +35,9 @@ REFERENCE = {
     # Neuer Look ab v3 (Testaufnahmen vom 24.12.2026, noch nicht freigegeben); die Einträge oben gelten für v1/v2
     "hero_v3": {"modell": "hc/hero_craft.py", "groesse_m": 1.85, "kleidung": "weinroter Filzmantel mit heller Handnaht, Strickpullover, braune Hose, Rucksack mit Rolle",
                 "kopf": "geschnitzter Kopf, große dunkle Augen, braunes Haar aus Filzlappen"},
+    "hero_v4": {"modell": "hc/hero_plain.py", "groesse_m": 1.70, "vorlage": "assets/referenz/hauptfigur.png", "gilt": "ab 24.12.2026, ersetzt hero und hero_v3",
+                "kleidung": "gedämpft blaues Oberteil mit feinen Streifen und V-Ausschnitt, schwarze Hose, schwarze Handschuhe, weiße Schuhe",
+                "kopf": "großer runder heller Kopf, zwei kleine schwarze Ovalaugen, Strichmund, dezente Brauen, dunkelblaue Mütze"},
     "widow_v3": {"modell": "hc/widow.py CraftWidow (scale 1.12)", "merkmale": "dunkler Filzkörper mit Nähten, Holzbeine mit Garnbindung, rissige Maske, helle Augen",
                  "2d": "ui/einstieg/build_ui.py (gleiche Farben und Augen)"},
     "hollow_sister": {"modell": "videos/_serie/beasts.py hollow_sister (2D); 3D-Modell erst in Folge 2",
@@ -82,11 +89,36 @@ def build():
         if nx and str(n + 1) in draws and draws[str(n + 1)]["monster"] != nx:
             errors.append(f"R3 Folge {n}: Cliffhanger {nx} ist nicht das gezogene Monster der nächsten Folge")
     free = [k for k, v in st.items() if v["status"] == "frei"]
-    for a in free:
-        for b in free:
-            if a != b:
-                st[a]["beziehungen"][b] = "Konkurrenz (keine Verbündeten)"
-    return dict(monster=st, inventar=inv, frei=free), errors
+    for a, b, was in json.load(open(os.path.join(WDIR, "verbindungen.json"), encoding="utf-8"))["paare"]:
+        st[a]["beziehungen"][b] = st[b]["beziehungen"][a] = was
+    for k, m in db.items():                                      # Monster-Memory: alles, was die Akte braucht
+        st[k].update(aussehen=m["aussehen"], verhalten=m["persoenlichkeit"], auftritte=[e["episode"] for e in episodes() if e["ausbruch"]["monster"] == k or any(x["monster"] == k for x in e["monster_ereignisse"])])
+        if not st[k]["beziehungen"]:
+            errors.append(f"R5 {k} hat keine Verbindung zu einem anderen Monster")
+    # Staffel: Ziehung, freie Monster und Uhr müssen zusammenpassen
+    staffel = json.load(open(os.path.join(WDIR, "staffel1.json"), encoding="utf-8")); frei_bis = []
+    uhr = staffel["uhr"]["stand_nach_folge"]
+    for f in staffel["folgen"]:
+        n = str(f["nr"])
+        if n in draws and (draws[n]["monster"], draws[n]["item"]) != (f["monster"], f["item"]):
+            errors.append(f"R6 Staffelplan Folge {n}: {f['monster']}/{f['item']} passt nicht zur Ziehung")
+        text = " ".join(f["bekannte"])
+        if frei_bis and not text:
+            errors.append(f"R7 Folge {n}: kein bekanntes Monster kommt vor")
+        for k in db:
+            if any(t.split(":")[0].find(k) >= 0 for t in f["bekannte"]) and k not in frei_bis:
+                errors.append(f"R7 Folge {n}: {k} kommt vor, ist aber noch nicht frei")
+        if f["nr"] > 1 and uhr[n] <= uhr[str(f["nr"] - 1)]:
+            errors.append(f"R8 Folge {n}: Uhr läuft nicht vorwärts")
+        frei_bis.append(f["monster"])
+    offen, geklaert = [], []
+    for ep in episodes():
+        g = ep.get("geheimnisse", {}); geklaert += g.get("geklaert", []); offen += [x for x in g.get("offen", []) if x not in offen]
+    n = max([e["episode"] for e in episodes()], default=0)
+    memory = dict(ereignisse=[f"F{e['episode']}: {x}" for e in episodes() for x in e.get("ereignisse", [])], hinweise_0317=[f"F{e['episode']}: {x}" for e in episodes() for x in e.get("hinweise_0317", [])],
+                  geheimnisse_offen=[x for x in offen if x not in geklaert], geheimnisse_geklaert=geklaert, uhr=f"03:17:{uhr.get(str(n), 0):02d}",
+                  staffel=dict(folge=n, von=len(staffel["folgen"]), naechste=next((f["titel"] for f in staffel["folgen"] if f["nr"] == n + 1), None)))
+    return dict(monster=st, inventar=inv, frei=free, memory=memory), errors
 
 
 def write(state):
@@ -103,8 +135,13 @@ def write(state):
         if v.get("referenz"):
             lines.append(f"- Referenz (fest): {json.dumps(v['referenz'], ensure_ascii=False)}")
         lines.append("")
-    lines += ["## Inventar", ""] + [f"- {k}: {v['status']} ({v.get('grund', '')})" for k, v in state["inventar"].items()]
-    lines += ["", "## Referenz Hauptfigur", "", f"- {json.dumps(REFERENCE['hero'], ensure_ascii=False)}", ""]
+    m = state["memory"]
+    lines += ["## Story-Memory", "", f"- Staffel: Folge {m['staffel']['folge']} von {m['staffel']['von']}, als Nächstes: {m['staffel']['naechste']}", f"- Uhr: {m['uhr']}"]
+    for titel, k in (("Ereignisse", "ereignisse"), ("Hinweise auf 03:17", "hinweise_0317"), ("Offene Geheimnisse", "geheimnisse_offen"), ("Geklärt", "geheimnisse_geklaert")):
+        lines += [f"- {titel}:"] + [f"  - {x}" for x in m[k]]
+    lines += ["", "## Verbindungen der Monster", ""] + [f"- {state['monster'][a]['name']} / {state['monster'][b]['name']}: {t}" for a in state["monster"] for b, t in state["monster"][a]["beziehungen"].items() if a < b]
+    lines += ["", "## Inventar", ""] + [f"- {k}: {v['status']} ({v.get('grund', '')})" for k, v in state["inventar"].items()]
+    lines += ["", "## Referenz Hauptfigur", "", f"- {json.dumps(REFERENCE['hero_v4'], ensure_ascii=False)}", ""]
     open(os.path.join(WDIR, "WELTZUSTAND.md"), "w", encoding="utf-8").write("\n".join(lines))
 
 
