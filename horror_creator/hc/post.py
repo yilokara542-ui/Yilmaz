@@ -33,7 +33,7 @@ class Post:
         self.w, self.h, self.L = w, h, {**LOOK, **(look or {})}
         self.n1, self.n2 = _noise(512, 1.9, seed), _noise(512, 1.5, seed + 1)
         st = cv2.imread(os.path.join(TEX, "stone.png"))[:, :, 2].astype(np.float32) / 255
-        self.paper = cv2.resize(st, (900, 900)); self.paper = np.tile(self.paper, (3, 4))[:h, :w] - self.paper.mean()
+        self.paper = cv2.resize(st, (900, 900)); self.paper = np.tile(self.paper, (h // 900 + 1, w // 900 + 2))[:h, :w] - self.paper.mean()
         r = np.random.default_rng(seed)
         self.dust = r.uniform(0, 1, (self.L["dust"], 5))
         yy = np.linspace(0, 1, h, dtype=np.float32)[:, None]
