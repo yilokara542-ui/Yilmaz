@@ -1,0 +1,28 @@
+# `[FB]` 3D-HORROR – Stil-System der Monsterwelt (ab 25.12.2026)
+
+Auftrag „MONSTER WORLD – KOMPLETTE ÄNDERUNG DES ANIMATIONSSTILS“ + Referenzvideo. **Gilt ab dem Ende des Roulettes und hat dort Vorrang vor `stil-handcrafted.md`.** Das Roulette bleibt unverändert.
+Umsetzung: `horror_creator/hc/horror3d.py` (Held, Widow3D, Welt, Licht, Kamera), `hc/stil3d_look.py` (Farben), Vorlage `stories/stil3d.py`. **Status: Testsequenz, Freigabe durch den Nutzer steht aus.**
+
+## Was das Referenzvideo macht (gemessen)
+| Punkt | Referenz | Folge 1 bisher | Regel |
+|---|---|---|---|
+| Einstellungslänge | Median 2,1 s | 5,9 s | 1,5–2,5 s, höchstens 3,5 s |
+| Figur im Bild | 45–70 % der Höhe, oft Gesicht | klein, oft von hinten | jede dritte Einstellung ein Gesicht (Held oder Monster) |
+| Körper | weich modelliert, keine Umrisslinie | schwarze Konturen | keine Konturen |
+| Mimik | Brauen als 3D-Körper, Augen, Mund, ständig in Bewegung | selten | alle 0,5–1 s ändert sich etwas im Gesicht |
+| Kamera | fährt, drückt heran | Ausschnitt im stehenden Bild | echte Fahrt im Raum (`fahrt`, mode `full`) |
+
+Nur die Technik übernehmen, nie Figuren, Farben oder Stimmung des Referenzvideos.
+
+## Feste Werte
+- **Held (`horror3d.Held`):** gleiche Form wie `hero_plain`, dunkle schlichte Kleidung (`KLEID`), sieben Ausdrücke (`MIMIK`). Augen gehen zuerst, dann Brauen, dann Kopf, dann Schultern.
+- **Licht (`nacht`):** ein hartes kaltes Mondlicht mit echten Schatten, dunkelblauer Himmel, warme Fenster und Laternen, höchstens ein roter Akzent. Eine Gesichtshälfte darf im warmen Licht oder im Schatten liegen. Nie flächig grau.
+- **Welt:** nasser Weg (`naesse`), Radnetze, eingesponnene Dorfbewohner (`kokon`): verstörende Details, kein Blut.
+- **Monster:** bekanntes Design plus eigenes Gesicht. THE WIDOW (`Widow3D`): Maske reißt an einer feinen Linie auf (`kiefer`), Augen werden eng oder weit (`augen`), Kopf kippt ruckweise und hält dann (`kopf`).
+- **Bewegung der Monster:** lange still, dann plötzlich, dann wieder still. Der Zuschauer sieht das Monster vor dem Helden.
+- **Ton:** jede Kopfdrehung knackt, jeder Schritt schlägt ein, vor dem Schreck 0,3 s Stille. Zeiten hängen an den Bildnummern der Bewegung.
+
+## Gelernt
+- Tiefenunschärfe nie in der Kamera, sondern im Nachgang (`unscharf=(Trennabstand, Stärke)`), sonst entsteht ein heller Saum um die Figuren.
+- Kanten, die sich öffnen (Mund), als eigene Schale bauen (`_schale`), nicht aus einer Kugel ausschneiden: Das gibt Treppenstufen.
+- Erst Standbilder, dann Bewegungsentwurf in halber Größe, erst dann voll rendern.

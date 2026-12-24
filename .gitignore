@@ -16,3 +16,7 @@ horror_creator/renders/k3d_f1/*_entwurf.mp4
 horror_creator/renders/k3d_f1/[a-z]_*.mp4
 horror_creator/renders/roulette/*/roulette.mp4
 horror_creator/renders/roulette/*/vorschau.mp4
+horror_creator/renders/stil3d/*.png
+horror_creator/renders/stil3d/_*
+horror_creator/renders/stil3d/*_entwurf.mp4
+horror_creator/renders/stil3d/s_*.mp4

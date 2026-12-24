@@ -54,7 +54,19 @@ class Post:
         a = lay(self.n1, .85, 9, 1.5) * .6 + lay(self.n2, .5, -15, 2.5) * .4
         return cv2.resize(a, (self.w, self.h), interpolation=cv2.INTER_LINEAR) - .5
 
-    def frame(self, rgb, mist, t):
+    def _hof(self, lampen, d, t):
+        """Lichthof und Strahlen einer Lampe im Nebel; Vordergrund verdeckt ihn"""
+        w, h = self.w // 4, self.h // 4; o = np.zeros((h, w, 3), np.float32); D = cv2.resize(d, (w, h), interpolation=cv2.INTER_AREA); gx, gy = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+        for x, y, z, c, k in lampen:
+            if z < .3 or not -.4 < x < 1.4 or not -.4 < y < 1.4:
+                continue
+            dx, dy = gx - x * w, gy - (1 - y) * h; r = np.hypot(dx, dy) * z / h; a = np.arctan2(dy, dx)
+            st = 1 + .35 * np.sin(a * 6 + .7) * np.sin(a * 11 + t * .5) * np.clip(r * 4, 0, 1)
+            v = (.055 * np.exp(-r * 7.5) + .020 * np.exp(-r * 2.2) + .0045 * np.exp(-r * .8)) * st * np.clip((D - z + 1.2) / 2.4, .12, 1)
+            o += v[..., None] * np.asarray(c, np.float32) * k * min(1, 9 / z) * 1.6
+        return cv2.resize(o, (self.w, self.h), interpolation=cv2.INTER_LINEAR)
+
+    def frame(self, rgb, mist, t, lampen=None):
         """rgb linear (h, w, 3), mist 0..1 -> Bild 0..1 (sRGB-Werte), gleiche Größe"""
         L = self.L
         skym = np.clip((mist - .90) / .09, 0, 1)[..., None]
@@ -73,6 +85,8 @@ class Post:
         body = rgb * (1 - f) + fogc * f
         sky = self.sky * (1 + .42 * w[..., None] + .10 * self.paper[..., None]) + np.maximum(0, rgb - SKY_BG) * np.array((.64, .60, .66), np.float32)
         out = body * (1 - skym) + sky * skym + g * L["glow"]
+        if lampen:
+            out = out + self._hof(lampen, d, t) * (1 + .7 * w[..., None])
         out *= L["expo"] * self.vig[..., None]
         out = tonemap(out + np.asarray(L["lift"], np.float32))
         out = out + .16 * out * (1 - out) * (2 * out - .55)                    # etwas Kontrast, Schatten bleiben offen

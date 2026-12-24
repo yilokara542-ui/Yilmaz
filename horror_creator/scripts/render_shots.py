@@ -54,7 +54,7 @@ def key():
     for m in ("core", "craft", "render", "village", "hero_craft", "widow", "anim", "character") + tuple(shot.get("module", ())):
         h.update(open(os.path.join(ROOT, "hc", m + ".py"), "rb").read())
     h.update(inspect.getsource(shot["setup"]).encode())
-    h.update(json.dumps({k: v for k, v in shot.items() if k not in ("setup", "look", "move", "verwischen", "nachher", "alle", "klein")}, default=str, sort_keys=True).encode())
+    h.update(json.dumps({k: v for k, v in shot.items() if k not in ("setup", "look", "move", "verwischen", "nachher", "alle", "klein", "unscharf")}, default=str, sort_keys=True).encode())
     h.update(json.dumps([W, H, q]).encode())
     return h.hexdigest()[:12]
 
@@ -125,6 +125,12 @@ def do_render(todo):
     sun = next((o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"), None)
     sd = -(sun.matrix_world.to_3x3() @ Vector((0, 0, 1))) if sun else Vector((0, 0, -1))
     gz = ctx.get("ground", lambda x, y: 0.0)
+    if ctx.get("lampen"):                                     # Lampen im Bild für Lichthöfe im Nebel (Nachgang kennt keine Szene)
+        from bpy_extras.object_utils import world_to_camera_view as w2c_
+        L_ = {}
+        for f in range(1, N + 1):
+            sc.frame_set(f); L_[f] = [(*w2c_(sc, cam, Vector(p)), list(c), k) for p, c, k in ctx["lampen"]]
+        json.dump(L_, open(os.path.join(cache, "lampen.json"), "w"))
     log = open(os.path.join(cache, "zeiten.txt"), "a")
     print(f"[{shot['id']}] Aufbau {time.time() - t0:.1f} s", flush=True)
     if full:
@@ -302,6 +308,10 @@ t = time.time()
 name = os.path.join(dst, f"{shot['id']}{'_entwurf' if draft else ''}.mp4")
 
 
+_lp = os.path.join(cache, "lampen.json")
+LAMPEN = json.load(open(_lp)) if os.path.exists(_lp) else {}
+
+
 def job(f):
     cv2.setNumThreads(1)
     rgb, mist = image(f, plate)
@@ -309,7 +319,10 @@ def job(f):
         mist = cv2.GaussianBlur(cv2.medianBlur(np.ascontiguousarray(mist), 5), (0, 0), 3 * sf + .5)
     if "verwischen" in shot:
         rgb = shot["verwischen"](rgb, mist, f)
-    im = P_.frame(rgb, mist, t=(f - 1) / FPS)
+    im = P_.frame(rgb, mist, t=(f - 1) / FPS, lampen=LAMPEN.get(str(f)))
+    if "unscharf" in shot:                                   # Tiefenunschärfe im Nachgang: Hintergrund weich, Figur scharf, kein Saum
+        gr, sg = shot["unscharf"]; vg = np.clip((gr - mist * PO.FAR) / (.06 * gr) + .5, 0, 1).astype(np.float32); hi = 1 - cv2.dilate(vg, np.ones((3, 3), np.uint8)); g_ = lambda x: cv2.GaussianBlur(x, (0, 0), sg * sf)  # noqa: E731
+        im = im * vg[..., None] + (1 - vg[..., None]) * (g_(im * hi[..., None]) / (g_(hi)[..., None] + 1e-3))
     if "nachher" in shot:
         im = shot["nachher"](im, f, (f - 1) / FPS)
     cr = tuple(c * sf for c in mv((f - 1) / max(1, N - 1))) if mv else None
