@@ -41,6 +41,11 @@ def lampen(mk, *n, k=1.0):
 def s_dorf(N):
     from hc import core as C, render as R
     V, mk, S = welt(); hx = lambda y: V.street_x(y) + .15  # noqa: E731
+    import bpy
+    for m in bpy.data.materials:                      # lange Fahrt: starker Glanz läse sich als verwischter Fleck auf dem Weg
+        b = m.node_tree and m.node_tree.nodes.get("Principled BSDF")
+        if b and "ground_path" in m.name:
+            b.inputs["Roughness"].default_value, b.inputs["Specular IOR Level"].default_value = .62, .35
     cam = camera((V.street_x(-4) - .5, -5.2, 2.7), (V.street_x(6), 7, 2.2), 24)
     S.fahrt(cam, [(1, (V.street_x(-4) - 1.0, -5.6, 3.0), (V.street_x(6) + .3, 7, 1.75), 25), (N, (V.street_x(0) + .15, -1.7, 1.55), (V.street_x(8) + .1, 9, 2.25), 25)], N, .05, 1)
     moon_to((.10, 1, .62)); S.nacht(cam, az=-66, el=40, mond=5.6, himmel=.75); frei(cam, 9, 16)
@@ -126,5 +131,5 @@ def shot(i, n, fn, **k):
     return dict(id=i, frames=n, setup=fn, mode="full", module=ACH, quality=Q, **k)
 
 
-SHOTS = [shot("s_dorf", 60, s_dorf), shot("s_gesicht", 66, s_gesicht, alle=((1, 66),), unscharf=(3.2, 5.5), look=dict(fog=.05)), shot("s_dach", 54, s_dach, alle=((1, 54),)),
+SHOTS = [shot("s_dorf", 60, s_dorf, alle=((1, 60),)), shot("s_gesicht", 66, s_gesicht, alle=((1, 66),), unscharf=(3.2, 5.5), look=dict(fog=.05)), shot("s_dach", 54, s_dach, alle=((1, 54),)),
          shot("s_maske", 45, s_maske, unscharf=(6.5, 7), alle=((1, 45),), look=dict(fog=.05)), shot("s_beide", 75, s_beide, alle=((1, 75),))]
