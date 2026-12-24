@@ -30,6 +30,18 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
 
+### `[FB]` MONSTER WORLD (24.12.2026, höchster Vorrang; bei Widerspruch gilt dieser Block vor allen darunter)
+Aufträge: „MONSTER ROULETTE – VIRAL HORROR INTRO“, „CHARACTER REDESIGN – SIMPLE HORROR PROTAGONIST“, „MONSTER WORLD – HORROR STORY“.
+- `[FB]` **Einstieg = 3D-Monster-Roulette** in jeder Folge (`scripts/roulette.py`, echte Ziehung aus `draws20.json`). Es löst 2D-Einstieg und Kammerwand ab. 0–2 s große Auswahl, 2–5 s Fahrt, 5–8 s Stopp mit ganzem Monster und Name, 8–10 s beginnt die Geschichte. Das gewählte Monster wird von Anfang an ganz gezeigt.
+- `[FB]` **Danach Gegenstands-Roulette in der Spielwelt** (Folge 1: Notfallkiste am Wegrand), nie als Menü. Der Gegenstand wird benutzt und hat einen Preis.
+- `[FB]` **Hauptfigur = `hc/hero_plain.py`** nach Referenzbild (`assets/referenz/hauptfigur.png`): runder weißer Kopf, Ovalaugen, kleine blaue Mütze, blaues gestreiftes Oberteil, schwarze Hose und Handschuhe, weiße Schuhe. Der Fingerabdruck im Test sperrt das Design; Änderungen nur mit Freigabe. Ist er zu hell, wird das Licht geändert, nicht die Figur.
+- `[FB]` **Kamera:** er klein, oft von hinten, seitlich oder über die Schulter, viel Weitwinkel. Das Monster ist deutlich größer und möglichst in jeder Einstellung sichtbar, oft bevor er es bemerkt. Keine Einstellung der Welt über 7 s ohne Spur des Monsters.
+- `[FB]` **Story-Memory zuerst:** vor jeder Folge `world/k3d/staffel1.json`, `verbindungen.json` und `episodes/` lesen, danach `python3 hc/world.py` (0 Fehler). Entkommene Monster bleiben in der Welt und handeln mit eigenen Zielen.
+- `[FB]` **03:17 in jeder Folge**, Uhrstand exakt nach Staffelplan (Folge 1: Sekunde 0 → 3). Kleinste Details wie Sekundenzeiger gegen den Plan prüfen.
+- `[FB]` **Skript:** jede Szene bringt etwas Neues; Wendung aus der eigenen Regel des Monsters. Verboten: „Er geht durch den Wald.“, „Plötzlich erscheint ein Monster.“, „Er rennt weg.“ Drehbuch mit 11 Feldern je Szene (Dauer, Umgebung, Monster, Aktion, Perspektive, Bewegung, Licht, Ton, Sprecher, Text, Übergang).
+- `[FB]` **Länge 90–120 s**, Schluss führt direkt in die nächste Folge.
+- **Gelernt:** erst Standbilder jeder Einstellung im Entwurf ansehen (Kamera in einer Hauswand, Baum vor dem Turm, Monster durch die Kamera – alles nur im Bild erkennbar), dann Endrender. Höchstens zwei Ausschnittgruppen pro Bild (`sammeln()` in `stories/k3d_f1.py`), sonst rechnet jedes Trümmerstück einzeln.
+
 ### `[FB]` KAMMERWELT 3D – HANDCRAFTED (24.12.2026, oberster Vorrang)
 **Vor jeder Arbeit an einer 3D-Folge `stil-handcrafted.md` lesen und `stilreferenz-bild3.png` ansehen.** Kurzfassung:
 - Look wie Bild 3: matte Bastelwelt aus Filz, Holz, Stein, Moos mit Nähten und schiefen Formen. Kein Plastik, kein Glanz, kein Schwarz.
@@ -704,6 +716,9 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
   - Dafür gibt es eine kurze neue Viktor-Zeile (1 Take). Sie ersetzt „Aber in Kammer eins hat sich etwas bewegt.“
   - Weltzustand: Kugel `verbraucht`. Folge-3-Konzept angepasst (keine Kugel mehr, Folge 6 ohne „letzte Vision“).
 
+- 2026-12-24 – Auftrag „PROJEKT: MONSTER WORLD – HORROR STORY“ + „Fange mit Folge 1 an“ + „Wähle alles zufällig“ + „Und benutze meinen skill und was du gelernt hast“ → Abschnitt 2, neuer Block MONSTER WORLD (Zeitplan, Story-Memory, Staffel 1, Gegenstands-Roulette, 03:17-Regel, Skriptverbote, 11 Felder).
+- 2026-12-24 – Auftrag „CHARACTER REDESIGN – SIMPLE HORROR PROTAGONIST“ mit Referenzbild → neue Hauptfigur `hc/hero_plain.py`, ersetzt alle früheren Figuren; Kameraregeln: er klein, Monster dominiert.
+- 2026-12-24 – Auftrag „MONSTER ROULETTE – VIRAL HORROR INTRO“ → 3D-Kamerafahrt durch 20 Kammern ersetzt 2D-Einstieg und Kammerwand.
 - 2026-12-19 – „Mache mir folge 2 komplett neu und benutze meinen skill“. Folge 2 nach dem Block FORTLAUFENDE MONSTERWELT neu produziert (`videos/17_kammerwelt_m07_e02_neu/`, v4 bleibt in `15_…`). Ablauf: Drehbuch → Weltzustand (`episodes/m07_e02.json`, R1–R6 grün, 15 Tests OK) → ein Viktor-Take (102 s, 1 Generierung) → Schnitte an gemessenen Atempausen → Bau → Check → Probebilder → Render beider Enden. Inhalt:
   - Hook im Wald direkt nach Folge 1 mit ihren Tränen; Titel auf Bild 1; kein neues Monster davor.
   - 03:17-Labor, Ausbruch Kammer 8.

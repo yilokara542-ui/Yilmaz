@@ -9,3 +9,8 @@ horror_creator/renders/roulette/*/*.png
 horror_creator/renders/roulette/*/*_entwurf.mp4
 horror_creator/renders/roulette/*/_*
 horror_creator/renders/roulette/test_*/
+horror_creator/renders/heldtest/*.png
+horror_creator/renders/k3d_f1/*.png
+horror_creator/renders/k3d_f1/_*
+horror_creator/renders/k3d_f1/*_entwurf.mp4
+horror_creator/renders/k3d_f1/[a-z]_*.mp4
