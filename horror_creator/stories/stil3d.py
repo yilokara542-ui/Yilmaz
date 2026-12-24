@@ -42,7 +42,7 @@ def s_dorf(N):
     from hc import core as C, render as R
     V, mk, S = welt(); hx = lambda y: V.street_x(y) + .15  # noqa: E731
     cam = camera((V.street_x(-4) - .5, -5.2, 2.7), (V.street_x(6), 7, 2.2), 24)
-    S.fahrt(cam, [(1, (V.street_x(-4) - 1.0, -5.6, 3.0), (V.street_x(6) + .3, 7, 2.5), 25), (N, (V.street_x(0) + .15, -1.7, 1.55), (V.street_x(8) + .1, 9, 2.75), 25)], N, .05, 1)
+    S.fahrt(cam, [(1, (V.street_x(-4) - 1.0, -5.6, 3.0), (V.street_x(6) + .3, 7, 1.75), 25), (N, (V.street_x(0) + .15, -1.7, 1.55), (V.street_x(8) + .1, 9, 2.25), 25)], N, .05, 1)
     moon_to((.10, 1, .62)); S.nacht(cam, az=-66, el=40, mond=5.6, himmel=.75); frei(cam, 9, 16)
     h = held(S, V, hx(2.2), 2.2, 180); h.gehen(1, N, (hx(2.2), 2.2), (hx(4.3), 4.3), z=lambda x, y: V.ground_z(x, y) + .03, angst=.8)
     h._kopf = True
@@ -77,8 +77,8 @@ def s_dach(N):
     cam = camera((sx + .9, 5.4, .75), (-4.3, 10.3, 3.9), 24); S.fahrt(cam, [(1, (sx + 1.7, 3.9, 1.5), (-4.4, 10.8, 4.75), 25), (N, (sx + .5, 4.1, .95), (-3.95, 9.9, 4.75), 26)], N, .035, 3)
     moon_to((-.42, 1, .84)); S.nacht(cam, az=-62, el=40, mond=5.2, himmel=.65, fuell=150)
     w = widow(S, V, roof); face = 38
-    w.key(1, (*A, z(A)), (6, 0, face - 22)); w.key(20, (*B, z(B, .06)), (12, 0, face - 10)); w.key(27, (*B, z(B, .0)), (9, 0, face - 8)); w.key(35, (*D_, z(D_, .12)), (28, 0, face)); w.key(N, (*D_, z(D_, .02)), (31, 0, face + 2))
-    w.kopf(1, 26, 2, 0); w.kopf(14, 22, 0, 6); w.kopf(17, -14, -4, -12); w.kopf(27, -12, -4, -12); w.kopf(34, 0, -20, 0); w.kopf(42, 2, -22, 10); w.kopf(45, 4, -22, 38); w.kopf(N, 4, -23, 41)
+    w.key(1, (*A, z(A)), (6, 0, face - 22)); w.key(20, (*B, z(B, .06)), (12, 0, face - 10)); w.key(27, (*B, z(B, .0)), (9, 0, face - 8)); w.key(35, (*D_, z(D_, .22)), (17, 0, face)); w.key(N, (*D_, z(D_, .16)), (19, 0, face + 2))
+    w.kopf(1, 26, 2, 0); w.kopf(14, 22, 0, 6); w.kopf(17, -14, -4, -12); w.kopf(27, -12, -4, -12); w.kopf(34, 0, -8, 0); w.kopf(42, 0, -8, 4); w.kopf(45, 6, -8, -36); w.kopf(N, 6, -9, -40)
     w.kiefer(1, 2); w.kiefer(36, 3); w.kiefer(44, 24); w.kiefer(N, 19); w.augen(1, .8); w.augen(30, .5); w.augen(37, 1.1)
     w.wind(1, N, 1.4); w.finish(1, N)
     return dict(cam=cam, dyn=[], ground=roof, lampen=lampen(mk, 0, 1))
@@ -92,9 +92,9 @@ def s_maske(N):
     e = Vector((wx, wy, wz)) + v * .42; w.key(N, (e.x, e.y, e.z - .02), (-3, 0, a))
     fc = w._matrix(1) @ Vector((0, -.60, 1.17)); rt = Vector((v.y, -v.x, 0))
     p0, p1 = fc + v * 2.75 + rt * 1.25 + Vector((0, 0, -.55)), fc + v * 2.45 + rt * .30 + Vector((0, 0, -.30))
-    cam = camera(p0, fc, 36); S.fahrt(cam, [(1, p0, fc + Vector((0, 0, -.04)), 35), (N, p1, fc + Vector((0, 0, -.03)), 38)], N, .014, 4)
+    cam = camera(p0, fc, 36); S.fahrt(cam, [(1, p0, fc + Vector((0, 0, -.04)), 35), (25, (p0 + p1) / 2, fc - rt * .15 + Vector((0, 0, -.09)), 35), (N, p1, fc + Vector((0, 0, -.03)), 38)], N, .014, 4)
     moon_to((-.5, 1, .75)); S.nacht(cam, az=100, el=28, mond=4.6, himmel=.36, kante=130, kante_ziel=fc)
-    w.kopf(1, -20, 2, 0); w.kopf(9, -18, 2, 4); w.kopf(12, -2, 0, 22); w.kopf(19, -1, 0, 25); w.kopf(22, 0, -2, 46); w.kopf(31, 0, -3, 50); w.kopf(34, 0, -5, 8); w.kopf(N, 0, -4, 0)
+    w.kopf(1, 34, 2, 0); w.kopf(9, 31, 2, -3); w.kopf(12, 6, 0, -20); w.kopf(19, 5, 0, -23); w.kopf(22, -4, -2, -31); w.kopf(31, -6, -3, -35); w.kopf(34, 0, -5, -6); w.kopf(N, 0, -4, 0)
     w.kiefer(1, 0); w.kiefer(13, 1); w.kiefer(30, 17); w.kiefer(34, 12); w.kiefer(39, 40); w.kiefer(N, 44)
     w.augen(1, .9); w.augen(11, .9); w.augen(13, .12); w.augen(15, .9); w.augen(28, .45); w.augen(35, 1.25)
     w.wind(1, N, 1.6); w.finish(1, N)
@@ -126,5 +126,5 @@ def shot(i, n, fn, **k):
     return dict(id=i, frames=n, setup=fn, mode="full", module=ACH, quality=Q, **k)
 
 
-SHOTS = [shot("s_dorf", 60, s_dorf), shot("s_gesicht", 66, s_gesicht, unscharf=(3.2, 5.5), look=dict(fog=.05)), shot("s_dach", 54, s_dach, alle=((20, 48),)),
-         shot("s_maske", 45, s_maske, unscharf=(6.5, 7), alle=((8, 45),), look=dict(fog=.05)), shot("s_beide", 75, s_beide, alle=((14, 60),))]
+SHOTS = [shot("s_dorf", 60, s_dorf), shot("s_gesicht", 66, s_gesicht, alle=((1, 66),), unscharf=(3.2, 5.5), look=dict(fog=.05)), shot("s_dach", 54, s_dach, alle=((1, 54),)),
+         shot("s_maske", 45, s_maske, unscharf=(6.5, 7), alle=((1, 45),), look=dict(fog=.05)), shot("s_beide", 75, s_beide, alle=((1, 75),))]

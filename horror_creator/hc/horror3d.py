@@ -158,7 +158,8 @@ class Widow3D(P.Weberin):
             e.delta_scale = (1.0 + .15 * (1 - weite), 1, max(.06, weite)); e.keyframe_insert("delta_scale", frame=f)
 
     def kopf(self, f, yaw=0, pitch=0, roll=0):
-        self.mask(f, yaw, pitch, roll)
+        """yaw = nach links/rechts sehen, roll = Kopf zur Schulter kippen (Knochenachsen des Kopfes: y zeigt nach oben)"""
+        self.mask(f, roll, pitch, yaw)
 
     def wind(self, f0, f1, k=1.0):
         for f in range(f0, f1 + 1, 7):
