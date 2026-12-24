@@ -33,10 +33,10 @@ Automatisch erzeugt von `hc/world.py`. Nicht von Hand ändern.
 - Letzter bekannter Ort: Fadenau, Dächer um die Kapelle
 - Taten:
   - F1: überzieht Fadenau mit Fäden; jede Berührung meldet ihr den Ort
-  - F1: zerschlägt eine Bank, weil ein Fensterladen einen Faden trifft
+  - F1: zerschlägt einen losen Fensterladen, weil er an einen Faden stößt
   - F1: folgt dem Glockenschlag auf den Kapellenturm
   - F1: stellt sich vor das Kapellentor und greift ihn nicht an
-  - F1: flieht, als es hinter der Tür klopft
+  - F1: flieht über die Dächer, als das Tor aufschwingt und Kammer 00 dahinter liegt
 - Referenz (fest): {"modell": "hc/widow.py (Widow, scale 0.85)", "groesse_m": "Körper 1,0 m hoch, Beinspanne ca. 2,6 m", "merkmale": "glänzend schwarzer Körper, rote Sanduhr auf dem Hinterleib, blasse Frauenmaske mit roten Pupillen, Spitzenschleier", "farben": ["#050505", "#d0101a", "#efe8e0"], "2d": "videos/_serie/beasts.py widow (gleiche Merkmale)"}
 
 ## Story-Memory
@@ -48,6 +48,7 @@ Automatisch erzeugt von `hc/world.py`. Nicht von Hand ändern.
   - F1: Hinter dem Tor liegt eine Labortür mit der Nummer 00.
 - Hinweise auf 03:17:
   - F1: Die Turmuhr von Fadenau steht auf 03:17.
+  - F1: In einer leeren Stube dampft noch der Tee, auch dort ist es 03:17.
   - F1: Nur in der angehaltenen Zeit bewegt sie sich: drei Sekunden vor.
 - Offene Geheimnisse:
   - Wo sind die Bewohner von Fadenau?

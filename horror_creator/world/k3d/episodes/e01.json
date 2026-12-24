@@ -3,13 +3,13 @@
 "orte": ["Labor (Kammerhalle)", "Fadenau (Dorfstraße)", "Fadenau (Kapelle)"],
 "monster_ereignisse": [
  {"monster": "widow", "was": "überzieht Fadenau mit Fäden; jede Berührung meldet ihr den Ort", "gezeigt": true},
- {"monster": "widow", "was": "zerschlägt eine Bank, weil ein Fensterladen einen Faden trifft", "gezeigt": true},
+ {"monster": "widow", "was": "zerschlägt einen losen Fensterladen, weil er an einen Faden stößt", "gezeigt": true},
  {"monster": "widow", "was": "folgt dem Glockenschlag auf den Kapellenturm", "gezeigt": true},
  {"monster": "widow", "was": "stellt sich vor das Kapellentor und greift ihn nicht an", "gezeigt": true},
- {"monster": "widow", "was": "flieht, als es hinter der Tür klopft", "gezeigt": true}],
+ {"monster": "widow", "was": "flieht über die Dächer, als das Tor aufschwingt und Kammer 00 dahinter liegt", "gezeigt": true}],
 "ende": {"widow": {"status": "frei", "ort": "Fadenau, Dächer um die Kapelle", "aktiv": true}},
 "inventar": {"hourglass": {"status": "verbraucht", "ladungen": 0, "grund": "einmal umgedreht, drei Sekunden"}},
 "ereignisse": ["Der Glockenschlag zerreißt die Fäden vor dem Kapellentor.", "Hinter dem Tor liegt eine Labortür mit der Nummer 00."],
-"hinweise_0317": ["Die Turmuhr von Fadenau steht auf 03:17.", "Nur in der angehaltenen Zeit bewegt sie sich: drei Sekunden vor."],
+"hinweise_0317": ["Die Turmuhr von Fadenau steht auf 03:17.", "In einer leeren Stube dampft noch der Tee, auch dort ist es 03:17.", "Nur in der angehaltenen Zeit bewegt sie sich: drei Sekunden vor."],
 "geheimnisse": {"offen": ["Wo sind die Bewohner von Fadenau?", "Warum steht eine Labortür in einer Kapelle?", "Wer klopft in Kammer 00?", "Wovor hat THE WIDOW Angst?"], "geklaert": []},
 "cliffhanger": {"text": "Kammer 00. Es klopft von innen.", "fuehrt_zu": "Folge 2 THE MISSING ROOM", "monster": "hollow_sister", "gezeigt": "nicht im Bild (die nächste Auswahl zeigt das Roulette der Folge 2)", "quelle": "draws20.json k3d Folge 2 (echt gezogen)"}}

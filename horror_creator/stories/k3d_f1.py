@@ -348,7 +348,7 @@ def m_uhr(N):
     """alles steht, nur der Sekundenzeiger läuft an"""
     from hc import f1_props as P
     V, mk = base(); P.portal(E(), E()); s = P.turmuhr(E(), D())
-    cam = camera((P.TX - .9, 12.5, 1.5), (P.TX, 30.2, 3.75), 45); turmfrei()
+    cam = camera((P.TX + .45, 12.5, 1.5), (P.TX, 30.2, 3.75), 45); turmfrei()
     moon_to((.15, 1, .36)); licht(cam, -116, 34, 5.4, 60)
     a0 = s.rotation_euler.y
     for f in range(1, N + 1):
@@ -365,12 +365,12 @@ def n_zurueck(N):
     """die Zeit läuft weiter: sie schlägt leer auf, alle Fäden zittern gleichzeitig"""
     from hc import f1_props as P, render as R
     V, mk = base()
-    cam = camera((-4.75, -7.5, 1.35), (FX - .05, .35, 2.08), 26); frei(cam, 10, 18)
+    cam = camera((-4.75, -7.5, 1.35), (FX + .62, .20, 1.66), 25); frei(cam, 10, 18)
     moon_to((.36, .85, .52)); licht(cam, 118, 36, 5.6, 110)
     w = widow(V); w.mode(0, "sprung"); w.mode(13, "stand")
-    w.key(1, (FX, FY, FZ), (2, 0, 6)); w.key(8, (FX, FY, FZ), (2, 0, 6)); w.key(14, (FX + .05, FY - 1.0, -.35), (10, 0, 4)); w.key(22, (FX + .05, FY - 1.1, .05), (0, 0, 4)); w.key(62, (FX + .05, FY - 1.1, .02), (0, 0, 4))
-    w.key(74, (FX, FY - .9, .25), (-4, 0, 80)); w.key(90, (FX, FY - .6, .3), (-6, 0, 168)); w.key(N, (FX, FY - .2, .15), (-3, 0, 172))
-    w.mask(1, 0, -16, 0); w.mask(16, 0, 10, 0); w.mask(34, 30, 0, 12); w.mask(50, -30, 0, -12); w.mask(66, 0, 0, 0); w.finish(1, N)
+    w.key(1, (FX, FY, FZ), (2, 0, 6)); w.key(8, (FX, FY, FZ), (2, 0, 6)); w.key(14, (FX + .25, FY - .8, -.30), (3, 0, -12)); w.key(22, (FX + .25, FY - .9, .10), (-3, 0, -16)); w.key(62, (FX + .25, FY - .9, .08), (-3, 0, -18))
+    w.key(76, (FX + .30, FY - .9, .30), (-6, 0, -48)); w.key(98, (FX + .35, FY - .8, .32), (-5, 0, -84)); w.key(N, (FX + .35, FY - .7, .22), (-3, 0, -106))   # dreht sich an der Kamera vorbei zu ihm
+    w.mask(1, 0, -16, 0); w.mask(16, 0, -6, 0); w.mask(34, 26, -4, 12); w.mask(50, -26, -4, -12); w.mask(66, -8, 0, 0); w.mask(100, -8, 6, 8); w.finish(1, N)
     x1 = FX - .05; h = held(x1, 1.7, 180, V); h.stehen(1, 40, 1); h.umdrehen(52, 150, 26); h.schreck(92); h.expr(60, "erschrocken")
     r = random.Random(12)
     for i in range(11):
@@ -529,7 +529,7 @@ SHOTS = [
     shot("j_weben", 138, j_weben, push(567, 1008, 1134, 567, 960, 1010)),
     shot("k_sprung", 46, k_sprung, push(567, 1008, 1134, 567, 960, 1060), look=KLAR),
     shot("l_frei", 115, l_frei, push(*Z, 545, 985, 1040), nachher=_frost()),
-    shot("m_uhr", 145, m_uhr, lambda t: tuple(a * 1.6 for a in push(567, 1008, 1134, 560, 800, 600)(t)), WEB, size=(1814, 3226), look=dict(fog=.010, wisp=.35), nachher=_frost(0)),
+    shot("m_uhr", 145, m_uhr, lambda t: tuple(a * 1.6 for a in push(567, 1008, 1134, 567, 850, 720)(t)), WEB, flach=True, size=(1814, 3226), look=dict(fog=.010, wisp=.35), nachher=_frost(0)),
     shot("n_zurueck", 146, n_zurueck, push(545, 985, 1040, *Z), stoss=(14,), amp=14),
     shot("o_jagd", 84, o_jagd, push(567, 985, 1070, *Z)),
     shot("p_glocke", 150, p_glocke, push(567, 1030, 1134, 567, 960, 1080), look=KLAR),

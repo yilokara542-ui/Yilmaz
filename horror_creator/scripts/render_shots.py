@@ -239,6 +239,8 @@ def compose(f, plate):
             kn = np.ones((3, 3), np.uint8); lo, hi = np.minimum(cv2.erode(b, kn), b2), np.maximum(cv2.dilate(b, kn), b2)
             b2 = np.clip(mist, lo, hi)
         geo = cv2.dilate((np.abs(mist - b2) > .0010 + .004 * b).astype(np.float32), np.ones((3, 3) if k >= 1 else (7, 7), np.uint8))
+        if shot.get("flach"):                                  # bewegtes Teil liegt direkt auf der Kulisse (Uhrzeiger): Tiefe unterscheidet es nicht
+            geo = np.ones_like(geo)
         wt = 1 - cv2.dilate(geo, np.ones((5, 5), np.uint8))
         sg = 4.0 if draft else 8.0
         bl = lambda x: cv2.GaussianBlur(x * wt[..., None], (0, 0), sg)  # noqa: E731

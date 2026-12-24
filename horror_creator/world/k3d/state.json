@@ -249,10 +249,10 @@
    "sound": "Tickern vieler Beine, ein Seufzen hinter dem Schleier, das Zupfen eines Fadens",
    "taten": [
     "F1: überzieht Fadenau mit Fäden; jede Berührung meldet ihr den Ort",
-    "F1: zerschlägt eine Bank, weil ein Fensterladen einen Faden trifft",
+    "F1: zerschlägt einen losen Fensterladen, weil er an einen Faden stößt",
     "F1: folgt dem Glockenschlag auf den Kapellenturm",
     "F1: stellt sich vor das Kapellentor und greift ihn nicht an",
-    "F1: flieht, als es hinter der Tür klopft"
+    "F1: flieht über die Dächer, als das Tor aufschwingt und Kammer 00 dahinter liegt"
    ],
    "beziehungen": {
     "hollow_sister": "Die Glocke, die die Witwe anlockt, lähmt die Schwester: Wer läutet, wird eine los und ruft die andere.",
@@ -436,6 +436,7 @@
   ],
   "hinweise_0317": [
    "F1: Die Turmuhr von Fadenau steht auf 03:17.",
+   "F1: In einer leeren Stube dampft noch der Tee, auch dort ist es 03:17.",
    "F1: Nur in der angehaltenen Zeit bewegt sie sich: drei Sekunden vor."
   ],
   "geheimnisse_offen": [
