@@ -30,7 +30,18 @@ Grundlage: Analyse von 3 Referenzvideos der Nische (Stand 17.12.2026), danach Fe
 
 ## 2. Einstieg `[FB]` NEU ab Video 03: WÄHLE DEIN MONSTER – WÄHLE SEINE WAFFE – ÜBERLEBE DIE NACHT
 
-### `[FB]` KAMMERWELT 3D – ULTIMATE MASTER PRODUCTION PROMPT (21.12.2026, Vorrang vor allem darunter, auch vor dem 3D-Block)
+### `[FB]` KAMMERWELT 3D – HANDCRAFTED (24.12.2026, oberster Vorrang)
+**Vor jeder Arbeit an einer 3D-Folge `stil-handcrafted.md` lesen und `stilreferenz-bild3.png` ansehen.** Kurzfassung:
+- Look wie Bild 3: matte Bastelwelt aus Filz, Holz, Stein, Moos mit Nähten und schiefen Formen. Kein Plastik, kein Glanz, kein Schwarz.
+- Auswahl 4–6 s, Geschichte ab spätestens 6–8 s. Danach **nie wieder** Kammer, Labor oder Auswahl, auch nicht als Cliffhanger.
+- Jede Folge bekommt einen eigenen Schauplatz, der zum Monster passt und in der Handlung mitspielt.
+- Gleiches Monster und gleicher Held in jeder Einstellung. Neue Monster nur durch die Handlung.
+- Flüssige, posenbetonte Animation. Held nicht ständig von hinten.
+- Erst fünf Testaufnahmen und Freigabe, dann die ganze Folge.
+
+**Dadurch ungültig:** Cliffhanger auf der Kammerwand, Zoom auf die gewählte Kammer mit drei Schlägen, Bunker/Labor als Handlungsort, das glatte Kugelkopf-Design des Helden, Glanzschwarz bei THE WIDOW.
+
+### `[FB]` KAMMERWELT 3D – ULTIMATE MASTER PRODUCTION PROMPT (21.12.2026, Vorrang vor allem darunter; bei Widerspruch gilt der HANDCRAFTED-Block darüber)
 Vorlage: `horror_creator/stories/k3d_e01_gen.py` (v2) + `horror_creator/ui/k3d_e01/build_ui.py`. Vergleich alt/neu: `horror_creator/VERGLEICH_F1.md`.
 - `[FB]` **Auswahl = 2D-Game-UI, Story = 3D-Welt. Nie vermischen.**
   - Monsterauswahl, Ausbruch-Moment und Cliffhanger-Auswahl laufen auf der flachen Kammerwand (`videos/_serie/kammern.py`, 4 x 5, frontal, HyperFrames).
@@ -681,6 +692,7 @@ Eigene Marke (Pflicht): Serientitel, Halle, Figur und Logo selbst gestalten. **N
 
 ## 10. Feedback-Log
 
+- **2026-12-24 · Vier Aufträge: Renderzeit senken · Intro/Story/Umgebungen · Handcrafted-Stil nach Bild 3 · Master-Feedback.** Neue Datei `stil-handcrafted.md`, neuer oberster Block in Abschnitt 2. Aufgelöste Widersprüche: Cliffhanger nicht mehr auf der Kammerwand; Auswahl 4–6 s statt ca. 17 s; „flüssig“ geht vor „15–18 Bewegungsbilder“; Heldendesign durch Bild 3 neu freigegeben.
 - **2026-12-21 · „KAMMERWELT – ULTIMATE MASTER PRODUCTION PROMPT“ (Feedback zu Folge 1, 3D).** Neuer Block ganz oben in Abschnitt 2. Kern: Auswahl nur als flache 2D-Spieloberfläche, keine 3D-Laborflure; Kamera mit Abstand (automatische Bildgestaltung + Hindernistest); heller; Orte erkennbar; native 1080×1920; Monster-Gedächtnis; QA mit Helligkeit, Bildausschnitt und Kontaktbogen. Folge 1 neu produziert (v2).
 - **2026-12-20 · „Mache mir ein komplettes neues Video mit Folge eins und einem neuen Monster“.** 3D-Serie `k3d`, Folge 1 = K-13 THE WIDOW + SANDUHR (echte Ziehung), Cliffhanger K-03 THE HOLLOW SISTER (echt gezogen für Folge 2). Neue Module `widow.py`, `props.py`, `lab.py`. Regeln ergänzt im 3D-Block: Strahltest vor dem Vollrender, harte Teleports, Laufwege gegen Stämme, ehrliche Renderauflösung.
 - **2026-12-20 · MASTER PROMPT „AUTOMATISIERTE 3D-HORROR-TIKTOK-PRODUKTION“ + 3 Referenzvideos.** Neuer Block „3D-PRODUKTION – horror_creator“ (Abschnitt 2):
