@@ -76,3 +76,10 @@ Kurze natürliche Sätze, keine Floskeln („Du hast keine Chance“).
 - Jede Einstellung rendert für sich; Unverändertes wird nicht neu gerechnet. Zeiten pro Bild messen und dokumentieren.
 - Ausgabe 1080×1920, 30 Bilder/s. Keine Bilder weglassen, wenn dadurch Ruckler entstehen.
 - Im Bericht nennen: geänderte Dateien, echte Messwerte, offene Schwächen.
+
+## Gelernt bei den Testaufnahmen (24.12.2026)
+- Renderstrecke „Kulisse + Ausschnitt“ (`horror_creator/scripts/render_shots.py`, Werte in `RENDERZEIT.md`). Erst `--draft`, dann ansehen, dann Endqualität.
+- Figuren mit 75 % Auflösung vor voller Kulisse sparen rund 40 % Zeit. Gesicht groß im Bild: volle Auflösung.
+- Zwischenbilder nur bei ruhiger Bewegung; schnelle Bewegung und fertige Kamerafahrten immer echt rechnen.
+- Hautton über die ganze Einstellung prüfen (erstes, mittleres, letztes Bild). Läuft die Figur auf die Kamera zu, braucht es ein zweites Fülllicht auf der Strecke.
+- 2D-Zeichnung im Einstieg trägt dieselben Merkmale wie das 3D-Modell (helle offene Augen, Nähte, Filzfarben); das Suchlicht darf das Gesicht nicht überstrahlen.

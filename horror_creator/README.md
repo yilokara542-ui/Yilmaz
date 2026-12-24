@@ -15,6 +15,11 @@ python3 scripts/produce.py stories/<id>.json --jobs 2
 Einzelschritte: `blender -b -P scripts/render_story.py -- stories/<id>.json [--preview] [--stills ..] [--frames A:B]`,
 `python3 scripts/assemble.py stories/<id>.json [--dummy]`, `python3 scripts/qa.py stories/<id>.json`.
 
+## Neue Renderstrecke und neuer Stil (Handcrafted, ab v3)
+Schnelle Strecke, Messwerte und Einrichtung: **[RENDERZEIT.md](RENDERZEIT.md)**. Aufruf: `scripts/render_shots.py stories/stiltest.py t1 [--draft]`.
+Neue Module: `craft.py` (Filz, Holz, Papier, Nähte), `hero_craft.py` (Held), `widow.py` `CraftWidow`, `village.py` (Dorf Fadenau und Wald), `post.py` (Nebel, Himmel, Leuchten, Farbe).
+2D-Einstieg 5,2 s: `ui/einstieg/`. Testaufnahmen: `renders/stiltest/`. Drehbuch-Entwurf: `stories/DREHBUCH-F1-v3.md`.
+
 ## Module (`hc/`)
 | Modul | Inhalt |
 |---|---|

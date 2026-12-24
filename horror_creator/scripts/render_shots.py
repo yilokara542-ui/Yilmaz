@@ -40,10 +40,13 @@ N = shot["frames"]
 W, H = shot.get("size", (1080, 1920))
 if draft:
     W, H = W // 2, H // 2
-q = dict(plate=24, spp=5, full=4)
+q = dict(plate=24, spp=5, full=4)                              # shot['quality'] kann überschreiben, z. B. figur=.75
 q.update(shot.get("quality", {}))
 if draft:
     q = dict(plate=8, spp=3, full=3)
+for k_, f_ in (("figur", float), ("gi", int), ("spp", int)):   # Messläufe: --figur .75 (Ausschnitt kleiner rechnen) · --gi 1 (schnelles Umgebungslicht) · --spp n
+    if "--" + k_ in A:
+        q[k_] = f_(opt("--" + k_))
 
 
 def key():
@@ -58,6 +61,8 @@ def key():
 
 cache = os.path.join(ROOT, "renders", story.ID, "cache", f"{shot['id']}_{'d_' if draft else ''}{key()}")
 os.makedirs(cache, exist_ok=True)
+if "--zeige-cache" in A:
+    print(cache); sys.exit()
 f0, f1 = int(opt("--from", 1)), int(opt("--to", N))
 frames = [int(x) for x in opt("--still").split(",")] if "--still" in A else list(range(f0, f1 + 1))
 raw = lambda f: os.path.join(cache, f"r{f:04d}.npz")  # noqa: E731
@@ -90,6 +95,8 @@ def do_render(todo):
     cy.denoiser, cy.denoising_prefilter = "OPENIMAGEDENOISE", "FAST"
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces = 2, 2, 1, 0
     cy.caustics_reflective = cy.caustics_refractive = False
+    if q.get("gi"):
+        cy.use_fast_gi, cy.fast_gi_method, cy.ao_bounces_render = True, "ADD" if q["gi"] == 2 else "REPLACE", 1
     cy.sample_clamp_indirect, cy.sample_clamp_direct = 2.0, 12.0
     cy.seed = 7
     for m_ in bpy.data.materials:                            # leuchtende Flächen nur sehen, nicht als Lampe abtasten
@@ -103,8 +110,9 @@ def do_render(todo):
     im.file_format, im.color_depth, im.exr_codec = "OPEN_EXR_MULTILAYER", "16", "ZIP"
     tmp = os.path.join(cache, f"tmp_{os.getpid()}.exr")
 
-    def shoot(spp, border=None):
+    def shoot(spp, border=None, scale=1.0):
         cy.samples = spp
+        sc.render.resolution_percentage = round(100 * scale)
         cy.denoising_quality = "BALANCED" if spp > 20 else "FAST"
         sc.render.use_border = sc.render.use_crop_to_border = border is not None
         if border:
@@ -195,11 +203,14 @@ def do_render(todo):
                 bx = [u]
         d, fr = {}, 0
         for i, (X0, X1, Y0, Y1) in enumerate(bx):
-            rgb, mist = shoot(q["spp"], (X0 / W, X1 / W, 1 - Y1 / H, 1 - Y0 / H))
+            rgb, mist = shoot(q["spp"], (X0 / W, X1 / W, 1 - Y1 / H, 1 - Y0 / H), q.get("figur", 1.0))
+            if q.get("figur", 1.0) != 1:                       # Figuren kleiner gerechnet, Kulisse bleibt voll aufgelöst
+                rgb = np.maximum(0, cv2.resize(np.ascontiguousarray(rgb), (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_CUBIC))
+                mist = cv2.resize(np.ascontiguousarray(mist), (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_LINEAR)
             h, w = mist.shape
             d.update({f"rgb{i}": rgb.astype(np.float16), f"mist{i}": mist.astype(np.float16), f"box{i}": (X0, Y0, min(W, X0 + w), min(H, Y0 + h))})
             fr += w * h / (W * H)
-        np.savez(raw(f), n=len(bx), **d)
+        np.savez(raw(f), n=len(bx), skal=q.get("figur", 1.0), **d)
         log.write(f"{f} {time.time() - t:.2f} {fr:.2f}\n"); log.flush()
     os.path.exists(tmp) and os.remove(tmp)
 
@@ -218,7 +229,13 @@ def compose(f, plate):
         a, b = R_[Y0:Y1, X0:X1], M_[Y0:Y1, X0:X1]
         # Figur (andere Tiefe): neues Bild.  Nur Schatten/Licht (gleiche Tiefe): Kulisse x weiche Helligkeitsänderung,
         # so bleibt die Bodenstruktur der hochwertigen Kulisse erhalten.
-        geo = cv2.dilate((np.abs(mist - b) > .0010 + .004 * b).astype(np.float32), np.ones((3, 3), np.uint8))
+        k = float(z["skal"]) if "skal" in z else 1.0           # Kulisse zum Vergleich gleich unscharf machen, sonst gelten feste Kanten als bewegt
+        b2 = cv2.resize(cv2.resize(b, (max(1, round(w * k)), max(1, round(h * k))), interpolation=cv2.INTER_AREA), (w, h), interpolation=cv2.INTER_LINEAR) if k < 1 else b
+        if k < 1:
+            mist = cv2.GaussianBlur(mist, (0, 0), 1.1)         # Tiefe ist nicht entrauscht: Kanten glätten, sonst zackt der Nebel daran
+            kn = np.ones((3, 3), np.uint8); lo, hi = np.minimum(cv2.erode(b, kn), b2), np.maximum(cv2.dilate(b, kn), b2)
+            b2 = np.clip(mist, lo, hi)
+        geo = cv2.dilate((np.abs(mist - b2) > .0010 + .004 * b).astype(np.float32), np.ones((3, 3) if k >= 1 else (7, 7), np.uint8))
         wt = 1 - cv2.dilate(geo, np.ones((5, 5), np.uint8))
         sg = 4.0 if draft else 8.0
         bl = lambda x: cv2.GaussianBlur(x * wt[..., None], (0, 0), sg)  # noqa: E731
@@ -227,7 +244,7 @@ def compose(f, plate):
         act = cv2.GaussianBlur(act, (0, 0), sg)
         ed = (ramp(h, Y0 > 0, Y1 < H)[:, None] * ramp(w, X0 > 0, X1 < W)[None]).astype(np.float32)
         lit = a * (1 + (ratio - 1) * (act * ed)[..., None])
-        m = cv2.GaussianBlur(geo, (0, 0), .7) * ed
+        m = cv2.GaussianBlur(geo, (0, 0), .7 if k >= 1 else 1.2) * ed
         R_[Y0:Y1, X0:X1] = lit + (rgb - lit) * m[..., None]
         M_[Y0:Y1, X0:X1] = b + (mist - b) * m
     return R_, M_

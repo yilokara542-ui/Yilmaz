@@ -28,6 +28,11 @@ REFERENCE = {
     "widow": {"modell": "hc/widow.py (Widow, scale 0.85)", "groesse_m": "Körper 1,0 m hoch, Beinspanne ca. 2,6 m",
               "merkmale": "glänzend schwarzer Körper, rote Sanduhr auf dem Hinterleib, blasse Frauenmaske mit roten Pupillen, Spitzenschleier",
               "farben": ["#050505", "#d0101a", "#efe8e0"], "2d": "videos/_serie/beasts.py widow (gleiche Merkmale)"},
+    # Neuer Look ab v3 (Testaufnahmen vom 24.12.2026, noch nicht freigegeben); die Einträge oben gelten für v1/v2
+    "hero_v3": {"modell": "hc/hero_craft.py", "groesse_m": 1.85, "kleidung": "weinroter Filzmantel mit heller Handnaht, Strickpullover, braune Hose, Rucksack mit Rolle",
+                "kopf": "geschnitzter Kopf, große dunkle Augen, braunes Haar aus Filzlappen"},
+    "widow_v3": {"modell": "hc/widow.py CraftWidow (scale 1.12)", "merkmale": "dunkler Filzkörper mit Nähten, Holzbeine mit Garnbindung, rissige Maske, helle Augen",
+                 "2d": "ui/einstieg/build_ui.py (gleiche Farben und Augen)"},
     "hollow_sister": {"modell": "videos/_serie/beasts.py hollow_sister (2D); 3D-Modell erst in Folge 2",
                       "merkmale": "grauer Habit, Schleier, darunter Schwärze, weißer Kragen, gefaltete Hände"},
 }

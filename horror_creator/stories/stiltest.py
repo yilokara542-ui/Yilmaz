@@ -220,7 +220,9 @@ def t5(N):
     from hc import anim as A, core as C, widow as W
     V, mk = base()
     cam = camera((.95, -4.4, 1.02), (.30, 8.0, 1.70), 25)
-    moon_to((-.17, 1, .45)); licht(cam, -124, 36, 5.2)
+    moon_to((-.17, 1, .45)); licht(cam, -138, 32, 5.6, fuell=260)
+    from hc import render as R
+    R.light("aufheller2", "AREA", (1.9, 3.0, 3.0), (.3, 9.0, 1.2), 170, (.86, .88, 1.0), 2.4)      # Gesicht bleibt auf der ganzen Strecke lesbar
     vordergrund(V, mk, cam, [("rocks", 1, 2.2, -.70, .6), ("rocks", 3, 2.7, -.30, .3), ("plants", 0, 2.5, -.95, 1.1), ("plants", 2, 2.6, .78, 1.2), ("plants", 3, 3.1, .55, 1.4),
                              ("rocks", 2, 3.6, 1.1, .5), ("plants", 4, 3.7, -.95, 1.4), ("plants", 3, 4.9, 1.2, 1.5), ("rocks", 0, 5.4, -1.25, .4)])
     X = lambda y: V.street_x(y) + .05  # noqa: E731
@@ -249,5 +251,5 @@ SHOTS = [
     dict(id="t2", frames=110, size=(1134, 2016), setup=t2, move=push(567, 1008, 1134, 567, 985, 1080)),
     dict(id="t3", frames=105, size=(1134, 2016), setup=t3, move=push(567, 1008, 1134, 585, 995, 1080)),
     dict(id="t4", frames=105, setup=t4, mode="full"),
-    dict(id="t5", frames=78, size=(1134, 2016), setup=t5, move=push(567, 985, 1080, 567, 1008, 1134)),
+    dict(id="t5", frames=78, size=(1134, 2016), setup=t5, quality=dict(figur=.75), move=push(567, 985, 1080, 567, 1008, 1134)),
 ]

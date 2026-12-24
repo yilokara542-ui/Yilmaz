@@ -5,3 +5,4 @@ renders/*/*.blend
 __pycache__/
 exports/*_dummy.mp4
 exports/*_preview.mp4
+.hyperframes/
