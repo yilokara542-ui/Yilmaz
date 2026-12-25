@@ -12,6 +12,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import f1_schnitt as F  # noqa: E402
+import f1_3d_takt as TK_  # noqa: E402
 
 sys.path.insert(0, os.path.join(F.ROOT, "stories"))
 import f1_3d as ST  # noqa: E402
@@ -19,28 +20,16 @@ import f1_3d as ST  # noqa: E402
 T = ST.T; SR, FPS, draft = 48000, 30, "--entwurf" in sys.argv
 OUT, TEST = os.path.join(F.ROOT, "renders", "f1_3d"), os.path.join(F.ROOT, "renders", "stil3d")
 ROU, BLENDE = 248, 11
-# (Name, Einstellung, erstes Bild, Anzahl)
-CLIPS = [("roulette", "roulette", 1, ROU - BLENDE), ("a_uhr", 0, 1, 75), ("s_dorf", 1, 1, 60), ("s_gesicht", 1, 1, 66), ("b_netze", 0, 1, 68), ("c_fenster", 0, 1, 70), ("c_tasse", 0, 1, 45), ("c_wanduhr", 0, 1, 72),
-         ("d_kiste", 0, 1, 136), ("e_sanduhr", 0, 1, 95), ("e_nah", 0, 1, 52), ("f_arm", 0, 1, 50), ("f_faden", 0, 1, 92), ("s_dach", 1, 1, 54), ("s_maske", 1, 1, 45), ("i_laden", 0, 1, 88), ("j_weben", 0, 1, 66), ("s_beide", 1, 1, 68),
-         ("k_sprung", 0, 1, 40), ("k_dreht", 0, 1, 42), ("u_sand", 0, 1, 34), ("v_netze", 0, 1, 52), ("v_beine", 0, 1, 46), ("v_faden", 0, 1, 42), ("l_frei", 0, 1, 66), ("m_uhr", 0, 1, 60), ("m_nah", 0, 1, 105),
-         ("n_leer", 0, 1, 40), ("n_zurueck", 0, 1, 98), ("o_jagd", 0, 1, 60), ("p_zug", 0, 1, 64), ("p_turm", 0, 63, 70), ("q_tor_a", "q_tor", 13, 62), ("q_nah", 0, 1, 48), ("q_tor_b", "q_tor", 84, 48),
-         ("r_riss_a", "r_riss", 1, 62), ("r_held", 0, 1, 50), ("m_seit", 0, 1, 42), ("r_riss_b", "r_riss", 63, 50), ("s_auf", 0, 1, 80), ("t_held", 0, 1, 56), ("t_null", 0, 1, 214), ("karte", "karte", 1, 112)]
-START, AB, t = {}, {}, 0
-for n_, _, a_, c_n in CLIPS:
-    START[n_], AB[n_] = t, a_; t += c_n
+# Länge jeder Einstellung und Beginn jedes Satzes kommen aus f1_3d_takt.py (Pausen); gedehnte Einstellungen aus f1_3d_dehnen.py
+CLIPS, SPRECH = TK_.takt()
+START, AB, DEHN, MEHR, t = {}, {}, {}, {}, 0
+for n_, _, a_, r_n, c_n in CLIPS:
+    START[n_], AB[n_], DEHN[n_], MEHR[n_] = t, a_, c_n / r_n, c_n - r_n; t += c_n
 GES = t
-at = lambda s, x=0.0: START[s] / FPS + x  # noqa: E731
-fr = lambda s, f: (START[s] + f - AB[s]) / FPS  # noqa: E731
+at = lambda s, x=0.0: START[s] / FPS + x * DEHN[s]  # noqa: E731
+fr = lambda s, f: (START[s] + TK_.lage(s, f - AB[s], MEHR[s])) / FPS  # noqa: E731
 K1, K2, K_3 = ST.KLOPF
-SAETZE = [(.09, 1.65, .25), (1.65, 3.83, 2.0), (3.83, 5.17, 4.55), (5.17, 6.37, 6.0), (6.37, 9.19, at("a_uhr", -.2)), (9.19, 11.31, at("s_dorf", .1)), (11.31, 13.0, at("s_gesicht", .15)), (13.0, 15.73, at("b_netze", -.05)),
-          (15.73, 18.09, at("c_fenster", .15)), (18.09, 19.26, at("c_tasse", .2)), (19.26, 21.70, at("c_wanduhr", .1)), (21.70, 23.73, at("d_kiste", .1)), (23.73, 25.59, at("d_kiste", 2.1)), (25.59, 26.81, fr("d_kiste", T.REEL_STOP) + .08),
-          (26.81, 29.99, at("e_sanduhr", .15)), (29.99, 31.77, at("e_nah", .15)), (31.77, 33.61, at("f_arm", .1)), (33.61, 35.92, at("f_faden", .15)), (35.92, 37.02, at("f_faden", 2.25)), (37.02, 38.36, at("s_dach", .15)), (38.36, 40.15, at("s_maske", .03)),
-          (40.15, 42.15, at("i_laden", .1)), (42.15, 43.89, at("j_weben", .2)), (43.89, 45.16, at("s_beide", .2)), (45.16, 46.15, at("k_sprung", .1)), (46.15, 47.66, at("k_dreht", .1)), (47.66, 48.82, at("v_netze", .25)), (48.82, 49.70, at("v_beine", .3)),
-          (49.70, 50.60, at("v_faden", .25)), (50.60, 51.72, at("l_frei", .15)), (51.72, 55.27, at("m_uhr", -.42)), (55.27, 56.05, fr("m_nah", ST.TICK[0]) + .04), (56.05, 56.93, fr("m_nah", ST.TICK[1]) + .04), (56.93, 57.72, fr("m_nah", ST.TICK[2]) + .04),
-          (57.72, 59.21, at("n_leer", .05)), (59.21, 61.85, at("n_zurueck", .25)), (61.85, 63.88, at("o_jagd", .1)), (63.88, 65.33, at("p_zug", .02)), (65.33, 66.22, fr("p_zug", T.ZUG + 5)), (66.22, 68.69, at("p_turm", .1)), (68.69, 69.75, at("q_tor_a", .5)),
-          (69.75, 71.09, at("q_nah", .2)), (71.09, 72.68, at("q_tor_b", .15)), (72.68, 74.60, at("r_riss_a", .15)), (74.60, 76.52, at("r_held", .0)), (76.52, 78.06, at("m_seit", .06)), (78.06, 80.37, at("r_riss_b", -.12)), (80.37, 82.34, at("s_auf", .8)),
-          (82.34, 83.73, at("t_held", .35)), (83.73, 84.83, at("t_null", .05)), (84.83, 85.99, fr("t_null", 122)), (85.99, 86.87, fr("t_null", 154)), (86.87, 88.66, at("karte", .40))]
-F.STUECKE = [(a - .06, b - .06, z - .06) for a, b, z in SAETZE]
+F.STUECKE = [(TK_.SATZ[i]["start"] - .03, TK_.SATZ[i]["end"] + .10, z - .03) for i, z in SPRECH]      # Stille reicht auf beiden Seiten, kein Laut wird angeschnitten
 F.FEST = [x.split() for x in ("in fadenau|brennt jedes licht|aber niemand|ist mehr da|nur ihre netze|von haus zu haus|hinter einem fenster|steht eine tasse tee|sie ist noch warm|und auch hier ist|es drei uhr siebzehn|drei uhr siebzehn|draußen hängt|eine notfallkiste|sie gibt dir|genau eine sache|"
           "drehst du sie um|steht drei sekunden lang|alles still|aber nur|ein einziges mal|dann streifst du|einen faden|das zittern läuft|von haus zu haus|bis zu ihr|sie muss dich|nicht sehen|sie fühlt jede berührung|ein loser|fensterladen reicht|und sie spannt|schon neue fäden|direkt hinter dir|"
           "du drehst|die sanduhr um|alles steht still|sogar der wind|nur die turmuhr nicht|sie läuft zum|ersten mal weiter|dann ist|die sanduhr leer|und jeder faden|hinter dir|zittert auf einmal|jetzt weiß sie|genau wo du bist|du ziehst|am glockenseil|im dorf führt sie|zum turm|sie kommt zurück|"
@@ -49,14 +38,7 @@ F.FARBE[F.ORA] += ["netze", "berührung", "notfallkiste"]; F.FARBE[F.GRU] += ["w
 
 
 def worte():
-    d = json.load(open(os.path.join(F.F1, "words4.json"), encoding="utf-8")); d = d["words"] if isinstance(d, dict) else d; o, tag = [], False
-    for w in d:
-        tag = tag or w["text"].startswith("[")
-        if not tag:
-            o.append((w["text"], w["start"], w["end"]))
-        if w["text"].endswith("]"):
-            tag = False
-    return o
+    return [(w["text"], w["start"], w["end"]) for q in TK_.SATZ for w in q["words"]]
 
 
 F.worte = worte
@@ -187,24 +169,30 @@ def ton(wav):
     z = fr("t_null", ST.SPALT); add(S("sfx_door.mp3", 0, .3), z, .45); bass(z, .5, 60, 34, .5); knarren(z + .35, .95, .45, .4, 48); add(norm(filt(r.standard_normal(int(1.0 * SR)), 90, 620)) * np.linspace(.2, 1, int(1.0 * SR)), z + .38, .30, .3, None, .05, .05)
     bass(at("karte"), .9, 70, 24, 2.4); bass(at("karte", .75), .5, 50, 24, 2.0)
     # Stimme
-    qu = datei(f"{F.F1}/vo4.mp3"); laut = lambda x: np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)); ziel = laut(qu)  # noqa: E731
+    # [FB 25.12.] nicht mehr in die Begrenzung fahren (klang gequetscht): Sätze nur vorsichtig angleichen, sanft verdichten, Musik macht Platz
+    qu = datei(f"{F.F1}/vo5.mp3"); laut = lambda x: np.sqrt(np.mean(x[np.abs(x) > .01] ** 2)); ziel = np.median([laut(qu[int(a * SR):int(b * SR)]) for a, b, _ in F.STUECKE])  # noqa: E731
     for a, b, z in F.STUECKE:
-        x = qu[int(max(0, a) * SR):int(b * SR)].copy(); x *= np.clip((ziel / laut(x)) ** .8, .6, 1.8); x[:480] *= np.linspace(0, 1, 480); x[-480:] *= np.linspace(1, 0, 480); i = int(z * SR); x = x[:n - i]; vo[i:i + len(x)] += x
-    vo = np.tanh(vo / laut(vo) * .15 * 1.25) / 1.1; h = np.convolve(np.abs(vo), np.ones(7200) / 7200, "same"); du = 1 - .45 * np.clip(h / .05, 0, 1); du[:int(at("a_uhr") * SR)] = 1
-    m = bg * du[:, None] + np.tanh(fx * .62) * (.55 + .45 * du)[:, None] + vo[:, None] * 1.28; m[-7200:] *= np.linspace(1, 0, 7200)[:, None]
+        x = qu[int(max(0, a) * SR):int(b * SR)].copy(); x *= np.clip((ziel / laut(x)) ** .7, .7, 1.6); x[:480] *= np.linspace(0, 1, 480); x[-1440:] *= np.linspace(1, 0, 1440); i = int(z * SR); x = x[:n - i]; vo[i:i + len(x)] += x
+    vo = vo / laut(vo) * .10; vo = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-f", "f64le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "acompressor=threshold=0.10:ratio=2.2:attack=15:release=220:knee=6:makeup=1.25", "-f", "f64le", "-"], input=vo.astype("<f8").tobytes(), capture_output=True, check=True).stdout, "<f8").copy(); vo = np.pad(vo, (0, max(0, n - len(vo))))[:n]
+    h = np.convolve(np.abs(vo), np.ones(14400) / 14400, "same"); du = 1 - .70 * np.clip(h / .030, 0, 1); du[:int(at("a_uhr") * SR)] = np.minimum(1, du[:int(at("a_uhr") * SR)] + .25)
+    k0 = int(at("a_uhr") * SR); lei = np.where(np.arange(n) < k0, .60, .46); lei = np.convolve(np.pad(lei, 4800, "edge"), np.ones(4801) / 4801, "same")[4800:-4800]      # Roulette behält seinen Druck
+    np.save(os.path.join(OUT, "_stimme.npy"), vo.astype("<f4"))
+    m = lei[:, None] * (.8 * bg * du[:, None] + np.tanh(fx * .62) * (.20 + .80 * du)[:, None]) + vo[:, None]; m[-7200:] *= np.linspace(1, 0, 7200)[:, None]
     roh = m.astype("<f8").tobytes(); kopf = ["-f", "f64le", "-ar", str(SR), "-ac", "2", "-i", "-"]
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", subprocess.run(["ffmpeg", "-hide_banner"] + kopf + ["-af", "ebur128", "-f", "null", "-"], input=roh, capture_output=True).stderr.decode())[-1])
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + kopf + ["-af", f"volume={-14 - lufs:.2f}dB,alimiter=limit=0.8:level=0", "-ar", str(SR), wav], input=roh, check=True); print(f"Ton {n / SR:.2f} s, vorher {lufs} LUFS", flush=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + kopf + ["-af", f"volume={-14 - lufs:.2f}dB,alimiter=limit=0.82:level=0:attack=4:release=120", "-ar", str(SR), wav], input=roh, check=True); print(f"Ton {n / SR:.2f} s, vorher {lufs} LUFS", flush=True)
 
 
 def film():
     W, H = (540, 960) if draft else (1080, 1920); alt = []
-    for name, quelle, ab, anz in CLIPS:
+    for name, quelle, ab, roh_n, anz in CLIPS:
         if quelle == "karte":
             for _ in range(anz):
                 yield np.zeros((H, W, 3), np.uint8)
             continue
         q = quelle if isinstance(quelle, str) else name; e = "_entwurf" if draft else ""; p = os.path.join(F.ROOT, "renders/roulette/k3d_e1/roulette_fertig.mp4") if q == "roulette" else os.path.join(TEST if quelle == 1 else OUT, f"{q}{'' if quelle == 1 else e}.mp4")
+        if roh_n != anz:                                    # verlängerte Fassung, beginnt schon beim richtigen Bild
+            p, ab = os.path.join(OUT, "dehnung", f"{name}.mp4"), 1
         pr = subprocess.Popen(["ffmpeg", "-v", "error", "-i", p, "-vf", f"scale={W}:{H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE); k = 0; m = anz + (BLENDE if q == "roulette" else 0)
         while k < ab - 1 + m:
             b = pr.stdout.read(W * H * 3)
@@ -233,7 +221,7 @@ if __name__ == "__main__":
     if "--nur-ton" in sys.argv:
         sys.exit()
     W, H = (540, 960) if draft else (1080, 1920); ziel = os.path.join(OUT, f"folge1{'_entwurf' if draft else ''}.mp4")
-    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "21.5", "-preset", "medium", "-pix_fmt", "yuv420p",
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "22", "-preset", "medium", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", ziel], stdin=subprocess.PIPE)
     for f, x in enumerate(film()):
         x = x.copy(); z = f / FPS

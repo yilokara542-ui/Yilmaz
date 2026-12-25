@@ -1,0 +1,1584 @@
+[
+{
+"text": "Zwanzig Monster.",
+"start": 2.16,
+"end": 3.35,
+"words": [
+{
+"text": "Zwanzig",
+"start": 2.2,
+"end": 2.659
+},
+{
+"text": "Monster.",
+"start": 2.8,
+"end": 3.34
+}
+]
+},
+{
+"text": "Eins kommt heute Nacht frei.",
+"start": 3.96,
+"end": 5.6,
+"words": [
+{
+"text": "Eins",
+"start": 3.98,
+"end": 4.28
+},
+{
+"text": "kommt",
+"start": 4.42,
+"end": 4.579
+},
+{
+"text": "heute",
+"start": 4.679,
+"end": 4.859
+},
+{
+"text": "Nacht",
+"start": 4.959,
+"end": 5.139
+},
+{
+"text": "frei.",
+"start": 5.219,
+"end": 5.6
+}
+]
+},
+{
+"text": "Kammer dreizehn.",
+"start": 6.19,
+"end": 7.16,
+"words": [
+{
+"text": "Kammer",
+"start": 6.219,
+"end": 6.499
+},
+{
+"text": "dreizehn.",
+"start": 6.619,
+"end": 7.16
+}
+]
+},
+{
+"text": "The Widow.",
+"start": 7.71,
+"end": 8.34,
+"words": [
+{
+"text": "The",
+"start": 7.71,
+"end": 7.829
+},
+{
+"text": "Widow.",
+"start": 7.87,
+"end": 8.34
+}
+]
+},
+{
+"text": "Drei Uhr siebzehn.",
+"start": 9.05,
+"end": 10.11,
+"words": [
+{
+"text": "Drei",
+"start": 9.089,
+"end": 9.249
+},
+{
+"text": "Uhr",
+"start": 9.329,
+"end": 9.549
+},
+{
+"text": "siebzehn.",
+"start": 9.63,
+"end": 10.11
+}
+]
+},
+{
+"text": "Sie ist schon da.",
+"start": 10.7,
+"end": 11.68,
+"words": [
+{
+"text": "Sie",
+"start": 10.7,
+"end": 10.909
+},
+{
+"text": "ist",
+"start": 10.989,
+"end": 11.109
+},
+{
+"text": "schon",
+"start": 11.129,
+"end": 11.289
+},
+{
+"text": "da.",
+"start": 11.369,
+"end": 11.68
+}
+]
+},
+{
+"text": "In Fadenau brennt jedes Licht.",
+"start": 12.24,
+"end": 14.4,
+"words": [
+{
+"text": "In",
+"start": 12.279,
+"end": 12.399
+},
+{
+"text": "Fadenau",
+"start": 12.5,
+"end": 13.159
+},
+{
+"text": "brennt",
+"start": 13.28,
+"end": 13.58
+},
+{
+"text": "jedes",
+"start": 13.639,
+"end": 13.959
+},
+{
+"text": "Licht.",
+"start": 13.999,
+"end": 14.4
+}
+]
+},
+{
+"text": "Aber niemand ist mehr da.",
+"start": 15.07,
+"end": 16.42,
+"words": [
+{
+"text": "Aber",
+"start": 15.07,
+"end": 15.31
+},
+{
+"text": "niemand",
+"start": 15.39,
+"end": 15.769
+},
+{
+"text": "ist",
+"start": 15.849,
+"end": 15.929
+},
+{
+"text": "mehr",
+"start": 15.95,
+"end": 16.07
+},
+{
+"text": "da.",
+"start": 16.25,
+"end": 16.42
+}
+]
+},
+{
+"text": "Nur ihre Netze,",
+"start": 17.06,
+"end": 17.97,
+"words": [
+{
+"text": "Nur",
+"start": 17.109,
+"end": 17.249
+},
+{
+"text": "ihre",
+"start": 17.26,
+"end": 17.5
+},
+{
+"text": "Netze,",
+"start": 17.62,
+"end": 17.97
+}
+]
+},
+{
+"text": "von Haus zu Haus.",
+"start": 18.29,
+"end": 19.42,
+"words": [
+{
+"text": "von",
+"start": 18.309,
+"end": 18.509
+},
+{
+"text": "Haus",
+"start": 18.53,
+"end": 18.829
+},
+{
+"text": "zu",
+"start": 18.889,
+"end": 18.969
+},
+{
+"text": "Haus.",
+"start": 19.03,
+"end": 19.42
+}
+]
+},
+{
+"text": "Hinter einem Fenster steht eine Tasse Tee.",
+"start": 20.12,
+"end": 22.42,
+"words": [
+{
+"text": "Hinter",
+"start": 20.12,
+"end": 20.28
+},
+{
+"text": "einem",
+"start": 20.38,
+"end": 20.42
+},
+{
+"text": "Fenster",
+"start": 20.66,
+"end": 21.2
+},
+{
+"text": "steht",
+"start": 21.309,
+"end": 21.469
+},
+{
+"text": "eine",
+"start": 21.48,
+"end": 21.64
+},
+{
+"text": "Tasse",
+"start": 21.749,
+"end": 22.009
+},
+{
+"text": "Tee.",
+"start": 22.089,
+"end": 22.42
+}
+]
+},
+{
+"text": "Sie ist noch warm.",
+"start": 23.01,
+"end": 23.9,
+"words": [
+{
+"text": "Sie",
+"start": 23.01,
+"end": 23.09
+},
+{
+"text": "ist",
+"start": 23.209,
+"end": 23.329
+},
+{
+"text": "noch",
+"start": 23.39,
+"end": 23.509
+},
+{
+"text": "warm.",
+"start": 23.57,
+"end": 23.9
+}
+]
+},
+{
+"text": "Und auch hier ist es drei Uhr siebzehn.",
+"start": 24.45,
+"end": 26.65,
+"words": [
+{
+"text": "Und",
+"start": 24.479,
+"end": 24.559
+},
+{
+"text": "auch",
+"start": 24.639,
+"end": 24.819
+},
+{
+"text": "hier",
+"start": 24.879,
+"end": 25.03
+},
+{
+"text": "ist",
+"start": 25.299,
+"end": 25.379
+},
+{
+"text": "es",
+"start": 25.45,
+"end": 25.539
+},
+{
+"text": "drei",
+"start": 25.639,
+"end": 25.83
+},
+{
+"text": "Uhr",
+"start": 25.89,
+"end": 26.079
+},
+{
+"text": "siebzehn.",
+"start": 26.19,
+"end": 26.65
+}
+]
+},
+{
+"text": "Draußen hängt eine Notfallkiste.",
+"start": 34.23,
+"end": 36.03,
+"words": [
+{
+"text": "Draußen",
+"start": 34.23,
+"end": 34.659
+},
+{
+"text": "hängt",
+"start": 34.759,
+"end": 34.919
+},
+{
+"text": "eine",
+"start": 35.039,
+"end": 35.199
+},
+{
+"text": "Notfallkiste.",
+"start": 35.319,
+"end": 36.03
+}
+]
+},
+{
+"text": "Sie gibt dir genau eine Sache.",
+"start": 36.61,
+"end": 38.33,
+"words": [
+{
+"text": "Sie",
+"start": 36.649,
+"end": 36.73
+},
+{
+"text": "gibt",
+"start": 36.83,
+"end": 36.929
+},
+{
+"text": "dir",
+"start": 37.029,
+"end": 37.109
+},
+{
+"text": "genau",
+"start": 37.189,
+"end": 37.57
+},
+{
+"text": "eine",
+"start": 37.689,
+"end": 37.869
+},
+{
+"text": "Sache.",
+"start": 37.929,
+"end": 38.33
+}
+]
+},
+{
+"text": "Eine Sanduhr.",
+"start": 38.94,
+"end": 39.79,
+"words": [
+{
+"text": "Eine",
+"start": 38.999,
+"end": 39.179
+},
+{
+"text": "Sanduhr.",
+"start": 39.259,
+"end": 39.79
+}
+]
+},
+{
+"text": "Drehst du sie um, steht drei Sekunden lang alles still.",
+"start": 40.39,
+"end": 43.64,
+"words": [
+{
+"text": "Drehst",
+"start": 40.39,
+"end": 40.649
+},
+{
+"text": "du",
+"start": 40.689,
+"end": 40.749
+},
+{
+"text": "sie",
+"start": 40.809,
+"end": 40.909
+},
+{
+"text": "um,",
+"start": 40.95,
+"end": 41.509
+},
+{
+"text": "steht",
+"start": 41.609,
+"end": 41.77
+},
+{
+"text": "drei",
+"start": 41.849,
+"end": 42.009
+},
+{
+"text": "Sekunden",
+"start": 42.089,
+"end": 42.51
+},
+{
+"text": "lang",
+"start": 42.649,
+"end": 42.809
+},
+{
+"text": "alles",
+"start": 42.889,
+"end": 43.229
+},
+{
+"text": "still.",
+"start": 43.39,
+"end": 43.64
+}
+]
+},
+{
+"text": "Aber nur ein einziges Mal.",
+"start": 44.24,
+"end": 45.82,
+"words": [
+{
+"text": "Aber",
+"start": 44.24,
+"end": 44.5
+},
+{
+"text": "nur",
+"start": 44.519,
+"end": 44.679
+},
+{
+"text": "ein",
+"start": 44.759,
+"end": 44.939
+},
+{
+"text": "einziges",
+"start": 44.96,
+"end": 45.439
+},
+{
+"text": "Mal.",
+"start": 45.52,
+"end": 45.82
+}
+]
+},
+{
+"text": "Dann streifst du einen Faden.",
+"start": 46.56,
+"end": 48.02,
+"words": [
+{
+"text": "Dann",
+"start": 46.569,
+"end": 46.809
+},
+{
+"text": "streifst",
+"start": 46.889,
+"end": 47.229
+},
+{
+"text": "du",
+"start": 47.269,
+"end": 47.34
+},
+{
+"text": "einen",
+"start": 47.409,
+"end": 47.58
+},
+{
+"text": "Faden.",
+"start": 47.64,
+"end": 48.02
+}
+]
+},
+{
+"text": "Das Zittern läuft von Haus zu Haus.",
+"start": 48.66,
+"end": 50.81,
+"words": [
+{
+"text": "Das",
+"start": 48.66,
+"end": 48.839
+},
+{
+"text": "Zittern",
+"start": 48.919,
+"end": 49.34
+},
+{
+"text": "läuft",
+"start": 49.419,
+"end": 49.66
+},
+{
+"text": "von",
+"start": 49.759,
+"end": 49.839
+},
+{
+"text": "Haus",
+"start": 49.919,
+"end": 50.2
+},
+{
+"text": "zu",
+"start": 50.279,
+"end": 50.359
+},
+{
+"text": "Haus.",
+"start": 50.439,
+"end": 50.8
+}
+]
+},
+{
+"text": "Bis zu ihr.",
+"start": 51.39,
+"end": 52.1,
+"words": [
+{
+"text": "Bis",
+"start": 51.409,
+"end": 51.589
+},
+{
+"text": "zu",
+"start": 51.649,
+"end": 51.749
+},
+{
+"text": "ihr.",
+"start": 51.809,
+"end": 52.1
+}
+]
+},
+{
+"text": "Sie muss dich nicht sehen.",
+"start": 52.77,
+"end": 53.85,
+"words": [
+{
+"text": "Sie",
+"start": 52.809,
+"end": 52.909
+},
+{
+"text": "muss",
+"start": 52.989,
+"end": 53.089
+},
+{
+"text": "dich",
+"start": 53.189,
+"end": 53.23
+},
+{
+"text": "nicht",
+"start": 53.369,
+"end": 53.549
+},
+{
+"text": "sehen.",
+"start": 53.609,
+"end": 53.85
+}
+]
+},
+{
+"text": "Sie fühlt jede Berührung.",
+"start": 54.47,
+"end": 55.96,
+"words": [
+{
+"text": "Sie",
+"start": 54.529,
+"end": 54.629
+},
+{
+"text": "fühlt",
+"start": 54.769,
+"end": 55.07
+},
+{
+"text": "jede",
+"start": 55.15,
+"end": 55.369
+},
+{
+"text": "Berührung.",
+"start": 55.449,
+"end": 55.96
+}
+]
+},
+{
+"text": "Ein loser Fensterladen reicht.",
+"start": 56.63,
+"end": 58.41,
+"words": [
+{
+"text": "Ein",
+"start": 56.659,
+"end": 56.839
+},
+{
+"text": "loser",
+"start": 56.899,
+"end": 57.159
+},
+{
+"text": "Fensterladen",
+"start": 57.239,
+"end": 57.939
+},
+{
+"text": "reicht.",
+"start": 58.01,
+"end": 58.41
+}
+]
+},
+{
+"text": "Und sie spannt schon neue Fäden.",
+"start": 58.97,
+"end": 60.49,
+"words": [
+{
+"text": "Und",
+"start": 58.97,
+"end": 59.069
+},
+{
+"text": "sie",
+"start": 59.149,
+"end": 59.229
+},
+{
+"text": "spannt",
+"start": 59.349,
+"end": 59.55
+},
+{
+"text": "schon",
+"start": 59.59,
+"end": 59.69
+},
+{
+"text": "neue",
+"start": 59.789,
+"end": 60.049
+},
+{
+"text": "Fäden.",
+"start": 60.13,
+"end": 60.49
+}
+]
+},
+{
+"text": "Direkt hinter dir.",
+"start": 61.17,
+"end": 62.19,
+"words": [
+{
+"text": "Direkt",
+"start": 61.229,
+"end": 61.59
+},
+{
+"text": "hinter",
+"start": 61.649,
+"end": 61.91
+},
+{
+"text": "dir.",
+"start": 62.049,
+"end": 62.19
+}
+]
+},
+{
+"text": "Sie springt!",
+"start": 62.72,
+"end": 63.42,
+"words": [
+{
+"text": "Sie",
+"start": 62.779,
+"end": 62.859
+},
+{
+"text": "springt!",
+"start": 62.959,
+"end": 63.42
+}
+]
+},
+{
+"text": "Du drehst die Sanduhr um.",
+"start": 66.24,
+"end": 67.49,
+"words": [
+{
+"text": "Du",
+"start": 66.279,
+"end": 66.36
+},
+{
+"text": "drehst",
+"start": 66.399,
+"end": 66.639
+},
+{
+"text": "die",
+"start": 66.699,
+"end": 66.799
+},
+{
+"text": "Sanduhr",
+"start": 66.92,
+"end": 67.26
+},
+{
+"text": "um.",
+"start": 67.379,
+"end": 67.49
+}
+]
+},
+{
+"text": "Alles steht still.",
+"start": 68.08,
+"end": 69.02,
+"words": [
+{
+"text": "Alles",
+"start": 68.12,
+"end": 68.38
+},
+{
+"text": "steht",
+"start": 68.469,
+"end": 68.609
+},
+{
+"text": "still.",
+"start": 68.76,
+"end": 69.0
+}
+]
+},
+{
+"text": "Ihre Beine.",
+"start": 69.54,
+"end": 70.22,
+"words": [
+{
+"text": "Ihre",
+"start": 69.54,
+"end": 69.709
+},
+{
+"text": "Beine.",
+"start": 69.78,
+"end": 70.22
+}
+]
+},
+{
+"text": "Ihre Netze.",
+"start": 70.56,
+"end": 71.27,
+"words": [
+{
+"text": "Ihre",
+"start": 70.56,
+"end": 70.72
+},
+{
+"text": "Netze.",
+"start": 70.819,
+"end": 71.26
+}
+]
+},
+{
+"text": "Sogar der Wind.",
+"start": 71.65,
+"end": 72.51,
+"words": [
+{
+"text": "Sogar",
+"start": 71.699,
+"end": 71.959
+},
+{
+"text": "der",
+"start": 72.03,
+"end": 72.119
+},
+{
+"text": "Wind.",
+"start": 72.19,
+"end": 72.51
+}
+]
+},
+{
+"text": "Nur die Turmuhr nicht.",
+"start": 73.09,
+"end": 74.29,
+"words": [
+{
+"text": "Nur",
+"start": 73.15,
+"end": 73.339
+},
+{
+"text": "die",
+"start": 73.37,
+"end": 73.419
+},
+{
+"text": "Turmuhr",
+"start": 73.47,
+"end": 73.959
+},
+{
+"text": "nicht.",
+"start": 73.99,
+"end": 74.29
+}
+]
+},
+{
+"text": "Sie läuft zum ersten Mal weiter.",
+"start": 74.85,
+"end": 76.65,
+"words": [
+{
+"text": "Sie",
+"start": 74.899,
+"end": 74.979
+},
+{
+"text": "läuft",
+"start": 75.059,
+"end": 75.319
+},
+{
+"text": "zum",
+"start": 75.399,
+"end": 75.579
+},
+{
+"text": "ersten",
+"start": 75.639,
+"end": 75.939
+},
+{
+"text": "Mal",
+"start": 76.03,
+"end": 76.219
+},
+{
+"text": "weiter.",
+"start": 76.299,
+"end": 76.65
+}
+]
+},
+{
+"text": "Eins.",
+"start": 77.25,
+"end": 77.71,
+"words": [
+{
+"text": "Eins.",
+"start": 77.299,
+"end": 77.71
+}
+]
+},
+{
+"text": "Zwei.",
+"start": 78.2,
+"end": 78.68,
+"words": [
+{
+"text": "Zwei.",
+"start": 78.279,
+"end": 78.68
+}
+]
+},
+{
+"text": "Drei.",
+"start": 79.2,
+"end": 79.58,
+"words": [
+{
+"text": "Drei.",
+"start": 79.219,
+"end": 79.58
+}
+]
+},
+{
+"text": "Dann ist die Sanduhr leer.",
+"start": 80.24,
+"end": 81.66,
+"words": [
+{
+"text": "Dann",
+"start": 80.24,
+"end": 80.579
+},
+{
+"text": "ist",
+"start": 80.679,
+"end": 80.779
+},
+{
+"text": "die",
+"start": 80.819,
+"end": 80.84
+},
+{
+"text": "Sanduhr",
+"start": 80.939,
+"end": 81.299
+},
+{
+"text": "leer.",
+"start": 81.379,
+"end": 81.66
+}
+]
+},
+{
+"text": "Und jeder Faden hinter dir zittert auf einmal.",
+"start": 82.25,
+"end": 84.99,
+"words": [
+{
+"text": "Und",
+"start": 82.25,
+"end": 82.39
+},
+{
+"text": "jeder",
+"start": 82.449,
+"end": 82.689
+},
+{
+"text": "Faden",
+"start": 82.829,
+"end": 83.09
+},
+{
+"text": "hinter",
+"start": 83.189,
+"end": 83.429
+},
+{
+"text": "dir",
+"start": 83.549,
+"end": 83.969
+},
+{
+"text": "zittert",
+"start": 84.029,
+"end": 84.389
+},
+{
+"text": "auf",
+"start": 84.449,
+"end": 84.549
+},
+{
+"text": "einmal.",
+"start": 84.669,
+"end": 84.99
+}
+]
+},
+{
+"text": "Jetzt weiß sie genau, wo du bist.",
+"start": 85.7,
+"end": 87.55,
+"words": [
+{
+"text": "Jetzt",
+"start": 85.7,
+"end": 86.04
+},
+{
+"text": "weiß",
+"start": 86.079,
+"end": 86.219
+},
+{
+"text": "sie",
+"start": 86.319,
+"end": 86.399
+},
+{
+"text": "genau,",
+"start": 86.519,
+"end": 86.892
+},
+{
+"text": "wo",
+"start": 86.966,
+"end": 86.999
+},
+{
+"text": "du",
+"start": 87.079,
+"end": 87.16
+},
+{
+"text": "bist.",
+"start": 87.306,
+"end": 87.54
+}
+]
+},
+{
+"text": "Du ziehst am Glockenseil.",
+"start": 88.08,
+"end": 89.41,
+"words": [
+{
+"text": "Du",
+"start": 88.08,
+"end": 88.199
+},
+{
+"text": "ziehst",
+"start": 88.279,
+"end": 88.539
+},
+{
+"text": "am",
+"start": 88.579,
+"end": 88.619
+},
+{
+"text": "Glockenseil.",
+"start": 88.739,
+"end": 89.4
+}
+]
+},
+{
+"text": "Ein Schlag.",
+"start": 89.92,
+"end": 90.6,
+"words": [
+{
+"text": "Ein",
+"start": 89.939,
+"end": 90.119
+},
+{
+"text": "Schlag.",
+"start": 90.179,
+"end": 90.6
+}
+]
+},
+{
+"text": "Und jeder Faden im Dorf führt sie zum Turm.",
+"start": 91.04,
+"end": 93.61,
+"words": [
+{
+"text": "Und",
+"start": 91.079,
+"end": 91.159
+},
+{
+"text": "jeder",
+"start": 91.219,
+"end": 91.46
+},
+{
+"text": "Faden",
+"start": 91.559,
+"end": 91.919
+},
+{
+"text": "im",
+"start": 91.94,
+"end": 91.999
+},
+{
+"text": "Dorf",
+"start": 92.079,
+"end": 92.319
+},
+{
+"text": "führt",
+"start": 92.64,
+"end": 92.859
+},
+{
+"text": "sie",
+"start": 92.959,
+"end": 93.059
+},
+{
+"text": "zum",
+"start": 93.079,
+"end": 93.219
+},
+{
+"text": "Turm.",
+"start": 93.299,
+"end": 93.6
+}
+]
+},
+{
+"text": "Sie kommt zurück.",
+"start": 94.21,
+"end": 95.09,
+"words": [
+{
+"text": "Sie",
+"start": 94.259,
+"end": 94.379
+},
+{
+"text": "kommt",
+"start": 94.459,
+"end": 94.619
+},
+{
+"text": "zurück.",
+"start": 94.679,
+"end": 95.09
+}
+]
+},
+{
+"text": "Aber sie greift nicht an.",
+"start": 95.6,
+"end": 96.79,
+"words": [
+{
+"text": "Aber",
+"start": 95.64,
+"end": 95.719
+},
+{
+"text": "sie",
+"start": 95.819,
+"end": 95.92
+},
+{
+"text": "greift",
+"start": 95.999,
+"end": 96.259
+},
+{
+"text": "nicht",
+"start": 96.319,
+"end": 96.539
+},
+{
+"text": "an.",
+"start": 96.68,
+"end": 96.78
+}
+]
+},
+{
+"text": "Sie versperrt das Tor.",
+"start": 97.35,
+"end": 98.53,
+"words": [
+{
+"text": "Sie",
+"start": 97.409,
+"end": 97.489
+},
+{
+"text": "versperrt",
+"start": 97.589,
+"end": 97.969
+},
+{
+"text": "das",
+"start": 98.009,
+"end": 98.209
+},
+{
+"text": "Tor.",
+"start": 98.249,
+"end": 98.53
+}
+]
+},
+{
+"text": "Die Fäden sollten dich nie fangen.",
+"start": 99.13,
+"end": 100.67,
+"words": [
+{
+"text": "Die",
+"start": 99.13,
+"end": 99.259
+},
+{
+"text": "Fäden",
+"start": 99.299,
+"end": 99.599
+},
+{
+"text": "sollten",
+"start": 99.67,
+"end": 99.939
+},
+{
+"text": "dich",
+"start": 99.992,
+"end": 100.079
+},
+{
+"text": "nie",
+"start": 100.259,
+"end": 100.37
+},
+{
+"text": "fangen.",
+"start": 100.459,
+"end": 100.67
+}
+]
+},
+{
+"text": "Sie sollten diese Tür zuhalten.",
+"start": 101.31,
+"end": 103.03,
+"words": [
+{
+"text": "Sie",
+"start": 101.359,
+"end": 101.439
+},
+{
+"text": "sollten",
+"start": 101.53,
+"end": 101.819
+},
+{
+"text": "diese",
+"start": 101.859,
+"end": 102.059
+},
+{
+"text": "Tür",
+"start": 102.17,
+"end": 102.439
+},
+{
+"text": "zuhalten.",
+"start": 102.479,
+"end": 103.03
+}
+]
+},
+{
+"text": "Seit drei Uhr siebzehn.",
+"start": 103.61,
+"end": 104.84,
+"words": [
+{
+"text": "Seit",
+"start": 103.639,
+"end": 103.839
+},
+{
+"text": "drei",
+"start": 103.91,
+"end": 104.01
+},
+{
+"text": "Uhr",
+"start": 104.179,
+"end": 104.35
+},
+{
+"text": "siebzehn.",
+"start": 104.439,
+"end": 104.84
+}
+]
+},
+{
+"text": "Und dein Glockenschlag hat sie zerrissen.",
+"start": 105.34,
+"end": 107.19,
+"words": [
+{
+"text": "Und",
+"start": 105.359,
+"end": 105.439
+},
+{
+"text": "dein",
+"start": 105.48,
+"end": 105.599
+},
+{
+"text": "Glockenschlag",
+"start": 105.679,
+"end": 106.339
+},
+{
+"text": "hat",
+"start": 106.42,
+"end": 106.519
+},
+{
+"text": "sie",
+"start": 106.599,
+"end": 106.68
+},
+{
+"text": "zerrissen.",
+"start": 106.719,
+"end": 107.18
+}
+]
+},
+{
+"text": "Das Labor hat zwanzig Kammern.",
+"start": 107.77,
+"end": 109.56,
+"words": [
+{
+"text": "Das",
+"start": 107.799,
+"end": 107.879
+},
+{
+"text": "Labor",
+"start": 107.999,
+"end": 108.399
+},
+{
+"text": "hat",
+"start": 108.51,
+"end": 108.599
+},
+{
+"text": "zwanzig",
+"start": 108.679,
+"end": 109.119
+},
+{
+"text": "Kammern.",
+"start": 109.219,
+"end": 109.56
+}
+]
+},
+{
+"text": "Auf dieser hier steht:",
+"start": 110.12,
+"end": 111.4,
+"words": [
+{
+"text": "Auf",
+"start": 110.249,
+"end": 110.38
+},
+{
+"text": "dieser",
+"start": 110.382,
+"end": 110.569
+},
+{
+"text": "hier",
+"start": 110.689,
+"end": 111.0
+},
+{
+"text": "steht:",
+"start": 111.1,
+"end": 111.389
+}
+]
+},
+{
+"text": "Null, Null.",
+"start": 111.71,
+"end": 112.35,
+"words": [
+{
+"text": "Null,",
+"start": 111.79,
+"end": 112.109
+},
+{
+"text": "Null.",
+"start": 112.13,
+"end": 112.35
+}
+]
+},
+{
+"text": "Und etwas klopft.",
+"start": 112.92,
+"end": 113.94,
+"words": [
+{
+"text": "Und",
+"start": 113.009,
+"end": 113.109
+},
+{
+"text": "etwas",
+"start": 113.209,
+"end": 113.46
+},
+{
+"text": "klopft.",
+"start": 113.569,
+"end": 113.94
+}
+]
+},
+{
+"text": "Von innen.",
+"start": 114.46,
+"end": 114.98,
+"words": [
+{
+"text": "Von",
+"start": 114.499,
+"end": 114.639
+},
+{
+"text": "innen.",
+"start": 114.719,
+"end": 114.98
+}
+]
+},
+{
+"text": "Wer ist in Kammer Null Null?",
+"start": 115.54,
+"end": 116.94,
+"words": [
+{
+"text": "Wer",
+"start": 115.659,
+"end": 115.739
+},
+{
+"text": "ist",
+"start": 115.799,
+"end": 115.879
+},
+{
+"text": "in",
+"start": 115.959,
+"end": 116.099
+},
+{
+"text": "Kammer",
+"start": 116.186,
+"end": 116.4
+},
+{
+"text": "Null",
+"start": 116.519,
+"end": 116.62
+},
+{
+"text": "Null?",
+"start": 116.72,
+"end": 116.94
+}
+]
+}
+]

@@ -35,3 +35,11 @@ Nur die Technik übernehmen, nie Figuren, Farben oder Stimmung des Referenzvideo
 - Tiefenunschärfe nie in der Kamera, sondern im Nachgang (`unscharf=(Trennabstand, Stärke)`), sonst entsteht ein heller Saum um die Figuren.
 - Kanten, die sich öffnen (Mund), als eigene Schale bauen (`_schale`), nicht aus einer Kugel ausschneiden: Das gibt Treppenstufen.
 - Erst Standbilder, dann Bewegungsentwurf in halber Größe, erst dann voll rendern.
+
+## Stimme und Pausen `[FB 25.12.2026]`
+Feedback: „korrigiere die Stimme, es hört sich zu gequetscht an; an manchen Stellen braucht das Video kurze, mehr Pausen zwischen den Sätzen“. Hat Vorrang vor älteren Pausenregeln.
+- **Zwischen zwei Sätzen immer 0,40–0,75 s Pause**, an Sinnabschnitten 0,55 s oder mehr. Nie unter 0,35 s, nie Überlappung. Länger nur bei einer Bildaktion.
+- **Die Stimme gibt den Takt vor, das Bild folgt.** Zuerst Satzlängen messen, dann Einstellungslängen planen (`scripts/f1_3d_takt.py`). Reicht das Bild nicht: Satz bis 0,45 s über den Schnitt laufen lassen oder eine Einstellung mit stehender Kamera verlängern (`f1_3d_dehnen.py`). Zusatzbilder nur in die ruhigsten Momente legen; Kamerafahrten und schnelle Bewegungen nie dehnen, dünne Fäden reißen sonst in Zwischenbildern.
+- **Aufnahme:** Regieanweisung „entspannte offene Stimme, langsames Tempo, deutliche Aussprache“, jeder Satz als eigener Absatz.
+- **Aufnahme immer prüfen:** Das Modell spricht Sätze manchmal doppelt, und die Wortzeiten des Transkripts können um bis zu 1 s danebenliegen. Sprechblöcke am Pegel messen und je Satz genau eine Fassung wählen.
+- **Mischung:** Stimme im Mittel mindestens 10 dB über Musik und Geräuschen, Begrenzer nimmt der Stimme höchstens 1,5 dB. Kein Übersteuern der Stimme, um lauter zu wirken.
