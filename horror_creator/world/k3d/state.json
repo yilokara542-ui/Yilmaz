@@ -249,10 +249,12 @@
    "sound": "Tickern vieler Beine, ein Seufzen hinter dem Schleier, das Zupfen eines Fadens",
    "taten": [
     "F1: überzieht Fadenau mit Fäden; jede Berührung meldet ihr den Ort",
+    "F1: hat die Bewohner von Fadenau eingesponnen; sie hängen kopfüber über der Dorfstraße",
+    "F1: hält seit 03:17 das Kapellentor mit ihren Fäden zu",
     "F1: zerschlägt einen losen Fensterladen, weil er an einen Faden stößt",
     "F1: folgt dem Glockenschlag auf den Kapellenturm",
     "F1: stellt sich vor das Kapellentor und greift ihn nicht an",
-    "F1: flieht über die Dächer, als das Tor aufschwingt und Kammer 00 dahinter liegt"
+    "F1: weicht zurück, als das Tor aufschwingt und Kammer 00 dahinter liegt, und beobachtet ihn aus dem Dorf"
    ],
    "beziehungen": {
     "hollow_sister": "Die Glocke, die die Witwe anlockt, lähmt die Schwester: Wer läutet, wird eine los und ruft die andere.",
@@ -432,7 +434,8 @@
  "memory": {
   "ereignisse": [
    "F1: Der Glockenschlag zerreißt die Fäden vor dem Kapellentor.",
-   "F1: Hinter dem Tor liegt eine Labortür mit der Nummer 00."
+   "F1: Hinter dem Tor liegt eine Labortür mit der Nummer 00.",
+   "F1: Nach drei Schlägen von innen gleitet die Tür einen Spalt auf."
   ],
   "hinweise_0317": [
    "F1: Die Turmuhr von Fadenau steht auf 03:17.",
@@ -440,9 +443,9 @@
    "F1: Nur in der angehaltenen Zeit bewegt sie sich: drei Sekunden vor."
   ],
   "geheimnisse_offen": [
-   "Wo sind die Bewohner von Fadenau?",
+   "Leben die eingesponnenen Bewohner von Fadenau noch?",
    "Warum steht eine Labortür in einer Kapelle?",
-   "Wer klopft in Kammer 00?",
+   "Wer ist in Kammer 00?",
    "Wovor hat THE WIDOW Angst?"
   ],
   "geheimnisse_geklaert": [],

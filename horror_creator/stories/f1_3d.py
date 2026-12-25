@@ -540,6 +540,9 @@ ACH = ("f1_props", "hero_plain", "horror3d")
 WAAGE = lambda dx, dy=0, w=1090: (lambda t: (567 + dx * (t - .5), 1008 + dy * (t - .5), w))  # noqa: E731  gleiten statt zoomen
 
 
+NAH = "a_uhr c_fenster c_tasse c_wanduhr d_kiste e_nah f_arm u_sand v_beine n_leer m_nah m_seit q_nah r_held t_held".split()   # nahe Bilder in voller Auflösung, Totalen mit etwas kleineren Figuren
+
+
 def shot(i, n, fn, alt=None, voll=False, move=None, stoss=(), amp=9, **k):
     q = "".join(inspect.getsource(x) for x in (neu, *([alt] if alt else [])))
     if voll:
@@ -547,7 +550,7 @@ def shot(i, n, fn, alt=None, voll=False, move=None, stoss=(), amp=9, **k):
     m = move or WAAGE(0)
     if stoss:
         m = T.zittern(m, stoss, amp); m.N = n
-    return dict(id=i, frames=n, setup=fn, move=m, module=ACH, size=(1134, 2016), quality=dict(plate=32, spp=6, figur=1.0), quelle=q, **k)
+    return dict(id=i, frames=n, setup=fn, move=m, module=ACH, size=(1134, 2016), quality=dict(plate=32, spp=6, figur=1.0 if i in NAH else .8), quelle=q, **k)
 
 
 def _farbe(ab=None, bis=None):

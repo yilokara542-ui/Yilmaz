@@ -7,10 +7,10 @@
 "uhr": {"regel": "Alle Uhren zeigen 03:17. Der Sekundenzeiger rückt pro Folge ein Stück vor. Bei 60 beginnt 03:18.", "stand_nach_folge": {"1": 3, "2": 9, "3": 17, "4": 25, "5": 34, "6": 43, "7": 53, "8": 60}},
 "folgen": [
 {"nr": 1, "titel": "THE ESCAPE", "monster": "widow", "item": "hourglass", "ort": "Fadenau",
- "handlung": "Die Witwe überzieht ein leeres Dorf mit Fäden. Er hält sie für eine Falle, hält mit der Sanduhr die Zeit an und lockt sie mit der Glocke weg.",
- "wendung": "Die Fäden sollten nie ihn fangen. Sie hielten die Tür der Kapelle zu, und sein Glockenschlag hat sie zerrissen.",
+ "handlung": "Die Witwe hat ein Dorf mit Fäden überzogen und die Bewohner eingesponnen. Er hält sie für eine Falle, hält mit der Sanduhr die Zeit an und lockt sie mit der Glocke weg.",
+ "wendung": "Die Fäden sollten nie ihn fangen. Sie hielten seit 03:17 die Tür der Kapelle zu, und sein Glockenschlag hat sie zerrissen.",
  "neu_0317": "In der angehaltenen Zeit läuft nur die Turmuhr weiter: drei Sekunden.", "bekannte": [],
- "cliffhanger": "Hinter dem Kapellentor liegt eine Stahltür aus dem Labor: Kammer 00. Es klopft von innen."},
+ "cliffhanger": "Hinter dem Kapellentor liegt eine Stahltür aus dem Labor: Kammer 00. Drei Schläge von innen, dann gleitet die Tür einen Spalt auf."},
 {"nr": 2, "titel": "THE MISSING ROOM", "monster": "hollow_sister", "item": "scanner", "ort": "Kammer 00 unter der Kapelle",
  "handlung": "Hinter der Tür ist niemand. Ein Raum mit einem Bett, zwanzig Aktenfächern und einem leeren einundzwanzigsten. Dann erlischt eine Lampe nach der anderen: Die Schwester betet.",
  "wendung": "Der Scanner misst die Tür: zuletzt geöffnet 03:17, von innen. Als die Schwester vor ihm steht, greift sie nicht an. Sie kniet.",

@@ -1,7 +1,7 @@
 # `[FB]` 3D-HORROR – Stil-System der Monsterwelt (ab 25.12.2026)
 
 Auftrag „MONSTER WORLD – KOMPLETTE ÄNDERUNG DES ANIMATIONSSTILS“ + Referenzvideo. **Gilt ab dem Ende des Roulettes und hat dort Vorrang vor `stil-handcrafted.md`.** Das Roulette bleibt unverändert.
-Umsetzung: `horror_creator/hc/horror3d.py` (Held, Widow3D, Welt, Licht, Kamera), `hc/stil3d_look.py` (Farben), Vorlage `stories/stil3d.py`. **Status: Testsequenz, Freigabe durch den Nutzer steht aus.**
+Umsetzung: `horror_creator/hc/horror3d.py` (Held, Widow3D, Welt, Licht, Kamera), `hc/stil3d_look.py` (Farben), Vorlage `stories/stil3d.py`. Erste ganze Folge: `stories/f1_3d.py` + `scripts/f1_3d_schnitt.py`. **Status: vom Nutzer freigegeben (25.12.2026), gilt für alle Folgen.**
 
 ## Was das Referenzvideo macht (gemessen)
 | Punkt | Referenz | Folge 1 bisher | Regel |
@@ -22,7 +22,16 @@ Nur die Technik übernehmen, nie Figuren, Farben oder Stimmung des Referenzvideo
 - **Bewegung der Monster:** lange still, dann plötzlich, dann wieder still. Der Zuschauer sieht das Monster vor dem Helden.
 - **Ton:** jede Kopfdrehung knackt, jeder Schritt schlägt ein, vor dem Schreck 0,3 s Stille. Zeiten hängen an den Bildnummern der Bewegung.
 
+## `[FB]` Kamera: Zoom nur gezielt (25.12.2026, „nicht zu viel zoomen, passend und gezielt“)
+- **Normalfall:** Kamera steht still oder gleitet seitlich mit (`WAAGE`, `fahrt` mit gleicher Brennweite). Kein automatisches Heranfahren pro Einstellung, `push` nicht mehr benutzen.
+- **Heranfahren höchstens zwei- bis dreimal pro Folge**, nur wenn es etwas erzählt: der Moment, in dem er begreift, und das Finale. Nie zwei Einstellungen hintereinander.
+- Nähe entsteht durch den **Schnitt** (Totale → nah), nicht durch Zoom. Spannung im Zeitstopp durch seitliche Fahrt um das erstarrte Monster.
+- Stöße (`stoss`) nur bei echten Einschlägen.
+
 ## Gelernt
+- Fenster, Kiste und Tür immer mit Luft zum Rand: Vor dem Vollrender je Einstellung sechs Entwurfsbilder über die ganze Länge ansehen (fand angeschnittene Figuren, verdeckte Gesichter, eine Dachkante vor der Kamera).
+- Dampf nie als Geometrie (sieht aus wie Draht), sondern weich im Nachgang (`dampf2d`).
+- Türen, die sich „leicht bewegen“: seitlich gleiten lassen, sonst sieht man von vorn keinen Spalt.
 - Tiefenunschärfe nie in der Kamera, sondern im Nachgang (`unscharf=(Trennabstand, Stärke)`), sonst entsteht ein heller Saum um die Figuren.
 - Kanten, die sich öffnen (Mund), als eigene Schale bauen (`_schale`), nicht aus einer Kugel ausschneiden: Das gibt Treppenstufen.
 - Erst Standbilder, dann Bewegungsentwurf in halber Größe, erst dann voll rendern.

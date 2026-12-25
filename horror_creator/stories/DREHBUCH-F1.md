@@ -31,3 +31,22 @@ Idee in einem Satz: Er flieht vor einer Falle und zerstört dabei das Schloss.
 - Eine einzige durchgehende Aufnahme statt zwei gemischter, ohne Flüsterstellen; jeder Satz auf gleiche Lautstärke gebracht.
 - Szenen folgen der Stimme: Leerlauf am Ende von Szenen ist gekürzt.
 - Neue Einstellung `k_dreht`: Er dreht die Sanduhr sichtbar um. Gesagt wird es dreimal: was sie kann, dass er sie umdreht, dass sie leer ist.
+
+## Fassung 3: Stil 3D-HORROR (aktuell, `stories/f1_3d.py`)
+102,7 s, 43 Einstellungen, eine durchgehende Aufnahme (`assets/k3d_f1/vo4.mp3`). Roulette unverändert. Zoom nur gezielt: Die Kamera steht oder gleitet seitlich, eine lange Fahrt gibt es nur auf Kammer 00.
+
+| Zeit | Einstellungen | Was passiert | Sprecher |
+|---|---|---|---|
+| 0–8 s | Roulette | unverändert: 20 Monster, Stopp K-13, Ausbruch | Zwanzig Monster. Eins kommt heute Nacht frei. Kammer dreizehn. The Widow. |
+| 8–17 s | a_uhr, s_dorf, s_gesicht, b_netze | sie klettert über den Turm (03:17); leere Straße, eingesponnene Bewohner; hinter ihm gehen zwei Augen an | Drei Uhr siebzehn. Sie ist schon da. In Fadenau brennt jedes Licht. Aber niemand ist mehr da. Nur ihre Netze, von Haus zu Haus. |
+| 17–23 s | c_fenster, c_tasse, c_wanduhr | gedeckter Tisch, dampfende Tasse, Wanduhr 03:17; ihr Bein setzt vor dem Fenster auf | Hinter einem Fenster steht eine Tasse Tee. Sie ist noch warm. Und auch hier ist es drei Uhr siebzehn. |
+| 23–32 s | d_kiste, e_sanduhr, e_nah | Gegenstands-Roulette, Stopp Sanduhr | Draußen hängt eine Notfallkiste. Sie gibt dir genau eine Sache. Eine Sanduhr. Drehst du sie um, steht drei Sekunden lang alles still. Aber nur ein einziges Mal. |
+| 32–48 s | f_arm, f_faden, s_dach, s_maske, i_laden, j_weben, s_beide | ein gestreifter Faden meldet ihn; sie zerschlägt einen Fensterladen, der an einen Faden stößt; sie spinnt den Rückweg zu | Dann streifst du einen Faden. … Sie muss dich nicht sehen. Sie fühlt jede Berührung. Ein loser Fensterladen reicht. Und sie spannt schon neue Fäden. Direkt hinter dir. |
+| 48–51 s | k_sprung, k_dreht | sie springt, er dreht die Sanduhr um, die Farbe weicht | Sie springt! Du drehst die Sanduhr um. |
+| 51–64 s | u_sand, v_netze, v_beine, v_faden, l_frei, m_uhr, m_nah | völlige Stille, nur Sand und Herz; sie hängt erstarrt in der Luft; die Turmuhr rückt genau dreimal vor | Alles steht still. Ihre Beine. Ihre Netze. Sogar der Wind. Nur die Turmuhr nicht. Sie läuft zum ersten Mal weiter. Eins. Zwei. Drei. |
+| 64–81 s | n_leer, n_zurueck, o_jagd, p_zug, p_turm, q_tor, q_nah | die Zeit läuft weiter, alle Fäden zittern; Jagd; Glocke lockt sie auf den Turm; sie kommt zurück und stellt sich vor das Tor | Dann ist die Sanduhr leer. … Aber sie greift nicht an. Sie versperrt das Tor. |
+| 81–88 s | r_riss, r_held, m_seit, s_auf | die Fäden reißen, er begreift; auch am Uhrzeiger reißen sie | Die Fäden sollten dich nie fangen. Sie sollten diese Tür zuhalten. Seit drei Uhr siebzehn. Und dein Glockenschlag hat sie zerrissen. |
+| 88–99 s | t_held, t_null | rotes Licht, sie beobachtet ihn von fern; langsame Fahrt auf 00, Stille, drei Schläge, die Tür gleitet einen Spalt auf | Das Labor hat zwanzig Kammern. Auf dieser hier steht: Null, Null. Und etwas klopft. Von innen. |
+| 99–103 s | Schwarz | WER IST IN KAMMER 00? / FORTSETZUNG FOLGT. | Wer ist in Kammer Null Null? |
+
+**Verknüpfung:** 03:17 ist der Moment, seit dem sie die Tür zuhält. Tasse, Wanduhr und Turmuhr stehen in derselben Minute. Nur wenn er die Sanduhr benutzt, läuft die Turmuhr drei Sekunden weiter. Warum, bleibt offen.

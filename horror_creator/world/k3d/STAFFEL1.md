@@ -26,7 +26,7 @@ Monster `widow`, Gegenstand `hourglass`, Ort: Fadenau
 - **Handlung:** Die Witwe überzieht ein leeres Dorf mit Fäden. Er hält sie für eine Falle, hält mit der Sanduhr die Zeit an und lockt sie mit der Glocke weg.
 - **Wendung:** Die Fäden sollten nie ihn fangen. Sie hielten die Tür der Kapelle zu, und sein Glockenschlag hat sie zerrissen.
 - **Neu zu 03:17:** In der angehaltenen Zeit läuft nur die Turmuhr weiter: drei Sekunden.
-- **Cliffhanger:** Hinter dem Kapellentor liegt eine Stahltür aus dem Labor: Kammer 00. Es klopft von innen.
+- **Cliffhanger:** Hinter dem Kapellentor liegt eine Stahltür aus dem Labor: Kammer 00. Drei Schläge von innen, dann gleitet die Tür einen Spalt auf.
 
 ### 2 · THE MISSING ROOM
 

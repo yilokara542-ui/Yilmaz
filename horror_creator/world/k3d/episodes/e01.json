@@ -1,15 +1,17 @@
-{"episode": 1, "series": "k3d", "titel": "THE ESCAPE", "story": "stories/k3d_f1.py", "status": "fertig", "video": "renders/k3d_f1/folge1.mp4",
+{"episode": 1, "series": "k3d", "titel": "THE ESCAPE", "story": "stories/f1_3d.py", "status": "fertig", "video": "renders/f1_3d/folge1.mp4",
 "ausbruch": {"monster": "widow", "gezeigt": "3D-Monster-Roulette: Stopp auf K-13, drei Schläge, Glas bricht"},
 "orte": ["Labor (Kammerhalle)", "Fadenau (Dorfstraße)", "Fadenau (Kapelle)"],
 "monster_ereignisse": [
  {"monster": "widow", "was": "überzieht Fadenau mit Fäden; jede Berührung meldet ihr den Ort", "gezeigt": true},
+ {"monster": "widow", "was": "hat die Bewohner von Fadenau eingesponnen; sie hängen kopfüber über der Dorfstraße", "gezeigt": true},
+ {"monster": "widow", "was": "hält seit 03:17 das Kapellentor mit ihren Fäden zu", "gezeigt": true},
  {"monster": "widow", "was": "zerschlägt einen losen Fensterladen, weil er an einen Faden stößt", "gezeigt": true},
  {"monster": "widow", "was": "folgt dem Glockenschlag auf den Kapellenturm", "gezeigt": true},
  {"monster": "widow", "was": "stellt sich vor das Kapellentor und greift ihn nicht an", "gezeigt": true},
- {"monster": "widow", "was": "flieht über die Dächer, als das Tor aufschwingt und Kammer 00 dahinter liegt", "gezeigt": true}],
+ {"monster": "widow", "was": "weicht zurück, als das Tor aufschwingt und Kammer 00 dahinter liegt, und beobachtet ihn aus dem Dorf", "gezeigt": true}],
 "ende": {"widow": {"status": "frei", "ort": "Fadenau, Dächer um die Kapelle", "aktiv": true}},
 "inventar": {"hourglass": {"status": "verbraucht", "ladungen": 0, "grund": "einmal umgedreht, drei Sekunden"}},
-"ereignisse": ["Der Glockenschlag zerreißt die Fäden vor dem Kapellentor.", "Hinter dem Tor liegt eine Labortür mit der Nummer 00."],
+"ereignisse": ["Der Glockenschlag zerreißt die Fäden vor dem Kapellentor.", "Hinter dem Tor liegt eine Labortür mit der Nummer 00.", "Nach drei Schlägen von innen gleitet die Tür einen Spalt auf."],
 "hinweise_0317": ["Die Turmuhr von Fadenau steht auf 03:17.", "In einer leeren Stube dampft noch der Tee, auch dort ist es 03:17.", "Nur in der angehaltenen Zeit bewegt sie sich: drei Sekunden vor."],
-"geheimnisse": {"offen": ["Wo sind die Bewohner von Fadenau?", "Warum steht eine Labortür in einer Kapelle?", "Wer klopft in Kammer 00?", "Wovor hat THE WIDOW Angst?"], "geklaert": []},
-"cliffhanger": {"text": "Kammer 00. Es klopft von innen.", "fuehrt_zu": "Folge 2 THE MISSING ROOM", "monster": "hollow_sister", "gezeigt": "nicht im Bild (die nächste Auswahl zeigt das Roulette der Folge 2)", "quelle": "draws20.json k3d Folge 2 (echt gezogen)"}}
+"geheimnisse": {"offen": ["Leben die eingesponnenen Bewohner von Fadenau noch?", "Warum steht eine Labortür in einer Kapelle?", "Wer ist in Kammer 00?", "Wovor hat THE WIDOW Angst?"], "geklaert": []},
+"cliffhanger": {"text": "Wer ist in Kammer 00? Drei Schläge von innen, dann gleitet die Tür einen Spalt auf.", "fuehrt_zu": "Folge 2 THE MISSING ROOM", "monster": "hollow_sister", "gezeigt": "nicht im Bild (die nächste Auswahl zeigt das Roulette der Folge 2)", "quelle": "draws20.json k3d Folge 2 (echt gezogen)"}}
