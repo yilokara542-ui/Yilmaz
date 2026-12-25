@@ -36,7 +36,7 @@ SAETZE = [(.09, 1.65, .25), (1.65, 3.83, 2.0), (3.83, 5.17, 4.55), (5.17, 6.37, 
           (15.73, 18.09, at("c_fenster", .15)), (18.09, 19.26, at("c_tasse", .2)), (19.26, 21.70, at("c_wanduhr", .1)), (21.70, 23.73, at("d_kiste", .1)), (23.73, 25.59, at("d_kiste", 2.1)), (25.59, 26.81, fr("d_kiste", T.REEL_STOP) + .08),
           (26.81, 29.99, at("e_sanduhr", .15)), (29.99, 31.77, at("e_nah", .15)), (31.77, 33.61, at("f_arm", .1)), (33.61, 35.92, at("f_faden", .15)), (35.92, 37.02, at("f_faden", 2.25)), (37.02, 38.36, at("s_dach", .15)), (38.36, 40.15, at("s_maske", .03)),
           (40.15, 42.15, at("i_laden", .1)), (42.15, 43.89, at("j_weben", .2)), (43.89, 45.16, at("s_beide", .2)), (45.16, 46.15, at("k_sprung", .1)), (46.15, 47.66, at("k_dreht", .1)), (47.66, 48.82, at("v_netze", .25)), (48.82, 49.70, at("v_beine", .3)),
-          (49.70, 50.60, at("v_faden", .25)), (50.60, 51.72, at("l_frei", .15)), (51.72, 55.27, at("m_uhr", -.3)), (55.27, 56.05, fr("m_nah", ST.TICK[0]) + .04), (56.05, 56.93, fr("m_nah", ST.TICK[1]) + .04), (56.93, 57.72, fr("m_nah", ST.TICK[2]) + .04),
+          (49.70, 50.60, at("v_faden", .25)), (50.60, 51.72, at("l_frei", .15)), (51.72, 55.27, at("m_uhr", -.42)), (55.27, 56.05, fr("m_nah", ST.TICK[0]) + .04), (56.05, 56.93, fr("m_nah", ST.TICK[1]) + .04), (56.93, 57.72, fr("m_nah", ST.TICK[2]) + .04),
           (57.72, 59.21, at("n_leer", .05)), (59.21, 61.85, at("n_zurueck", .25)), (61.85, 63.88, at("o_jagd", .1)), (63.88, 65.33, at("p_zug", .02)), (65.33, 66.22, fr("p_zug", T.ZUG + 5)), (66.22, 68.69, at("p_turm", .1)), (68.69, 69.75, at("q_tor_a", .5)),
           (69.75, 71.09, at("q_nah", .2)), (71.09, 72.68, at("q_tor_b", .15)), (72.68, 74.60, at("r_riss_a", .15)), (74.60, 76.52, at("r_held", .0)), (76.52, 78.06, at("m_seit", .06)), (78.06, 80.37, at("r_riss_b", -.12)), (80.37, 82.34, at("s_auf", .8)),
           (82.34, 83.73, at("t_held", .35)), (83.73, 84.83, at("t_null", .05)), (84.83, 85.99, fr("t_null", 122)), (85.99, 86.87, fr("t_null", 154)), (86.87, 88.66, at("karte", .40))]
@@ -222,7 +222,7 @@ def film():
 
 
 if __name__ == "__main__":
-    os.makedirs(OUT, exist_ok=True); UT = [u for u in F.untertitel() if u[1] < at("karte")]
+    os.makedirs(OUT, exist_ok=True); UT = [(a, b, min(c, TK[0]) if b < TK[0] else c) for a, b, c in F.untertitel() if b < at("karte")]
     json.dump(dict(gesamt=GES / FPS, start={k: round(v / FPS, 3) for k, v in START.items()}, untertitel=UT), open(os.path.join(OUT, "schnitt.json"), "w"), ensure_ascii=False, indent=0)
     print(f"Länge {GES / FPS:.2f} s, {len(CLIPS)} Einstellungen, {len(UT)} Untertitel, längster {max(len(u[0].split()) for u in UT)} Wörter")
     if "--plan" in sys.argv:
@@ -233,7 +233,7 @@ if __name__ == "__main__":
     if "--nur-ton" in sys.argv:
         sys.exit()
     W, H = (540, 960) if draft else (1080, 1920); ziel = os.path.join(OUT, f"folge1{'_entwurf' if draft else ''}.mp4")
-    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
+    enc = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30", "-i", "-", "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "21.5", "-preset", "medium", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", ziel], stdin=subprocess.PIPE)
     for f, x in enumerate(film()):
         x = x.copy(); z = f / FPS

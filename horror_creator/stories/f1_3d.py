@@ -452,8 +452,19 @@ def p_zug(N):
         pass
     cam = c["cam"]; from mathutils import Vector
     cam.location = (x + 1.75, y - 2.35, 1.75); cam.rotation_mode = "QUATERNION"; cam.rotation_quaternion = (Vector((x + .10, y + .1, 1.85)) - cam.location).to_track_quat("-Z", "Y"); cam.data.lens = 27
-    for f, r in ((1, 150), (N, 150)):
-        pass
+    import random
+    from hc import craft as K
+    k = K.Kit("wickel", 3, T.E()); tor = bpy.data.objects["portal"]; bpy.context.view_layer.update(); r = random.Random(4); m = next(o for o in bpy.data.objects if o.name.startswith("pf") and o.data and o.data.materials).data.materials[0]
+    for i in range(14):                                     # Fadenenden laufen um die Torsteine herum, statt stumpf in der Luft zu enden
+        z0, _ = P.PZ + r.uniform(.25, P.PH + .1), r.uniform(0, 1); x0, y0 = P.TX - P.PB - .22, P.PY - .10 - .012 * i; pts = [(x0 + .03, y0, z0)]
+        zs = P.PZ + .17 + .345 * max(0, min(7, round((z0 - P.PZ - .17) / .345)))      # straff: Umriss auf Höhe der nächsten Steinmitte
+        for q in range(45, 151, 15):                        # Strahlen waagerecht auf den Stein, links -> hinten
+            d = Vector((-math.sin(math.radians(q)), -math.cos(math.radians(q)), 0)); ok, ort, _n, _f = tor.ray_cast(Vector((x0, P.PY + .14, zs)) + d * .36, -d, distance=.30)
+            if ok:
+                pts.append((ort.x + d.x * .010, ort.y + d.y * .010, z0))
+        if len(pts) > 2:
+            k.limb(pts, [.011] * (len(pts) - 1) + [.007], m, sides=6, jitter=0)
+    k.build()
     return lampen(c)
 
 
