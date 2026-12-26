@@ -1,0 +1,34 @@
+N: Du stehst an der Kasse.
+N: Mit einer Milch.
+N: Und dann drängelt sich einer vor.
+K: Sorry, Bro.
+K: Ich hab's eilig!
+N: Er hat's eilig.
+N: Mit zweihundert Teilen im Wagen.
+N: Hinter dir stehen inzwischen fünfzehn Leute.
+K: Ach, warte!
+K: Ich hab die Eier vergessen!
+N: Und weg ist er.
+N: Alle warten.
+N: Auf seine Eier.
+M: Ich mach Kasse zwei auf!
+N: Kasse zwei geht auf.
+N: Alle rennen los.
+N: Du auch.
+N: Du bist Erster.
+N: Endlich.
+K: Bro! Ich war vor dir!
+N: Er ist schon wieder vor dir.
+N: Mit Eiern.
+M: Kevin?!
+M: Drängelst du dich schon wieder vor?!
+K: Mama?!
+N: Die Kassiererin ist seine Mama.
+M: Ab nach hinten!
+M: Und die Milch vom jungen Mann zahlst du!
+N: Und so bekommst du deine Milch umsonst.
+N: Kevin stellt sich hinten an.
+N: Ganz hinten.
+N: Und probiert's bei der Oma.
+K: Aua!
+N: Schlechte Idee.

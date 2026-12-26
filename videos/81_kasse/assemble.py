@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Video 81 „Er drängelt vor“: setzt die Dialog-Tonspur aus 4 Stimmen zusammen.
+Quelle: Roh-Takes je Stimme (eine Aufnahme pro Figur, Sätze durch Pausen getrennt) in SRC.
+Ergebnis: assets/voiceover.mp3 + assets/words.json (Satz-Ebene, mit Sprecher) – Aufruf: python3 assemble.py <SRC-Ordner>"""
+import json, os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); SRC = sys.argv[1]
+# Clips: (Sprecher, Datei-Start, Datei-Ende, [(Satz, Start, Ende) in Datei-Zeit])
+CL = {
+ "N1": ("N", 0.00, 4.70, [("Du stehst an der Kasse.", .15, 1.44), ("Mit einer Milch.", 1.68, 2.64), ("Und dann drängelt sich einer vor.", 2.88, 4.70)]),
+ "K1": ("K", 0.08, 1.98, [("Sorry, Bro.", .16, .95), ("Ich hab's eilig!", 1.06, 1.95)]),
+ "N2": ("N", 4.80, 8.05, [("Er hat's eilig.", 4.94, 5.95), ("Mit zweihundert Teilen im Wagen.", 6.06, 8.00)]),
+ "N3": ("N", 8.25, 10.90, [("Hinter dir stehen inzwischen fünfzehn Leute.", 8.39, 10.85)]),
+ "K2": ("K", 2.92, 5.28, [("Ach, warte!", 2.95, 3.92), ("Ich hab die Eier vergessen!", 4.00, 5.26)]),
+ "N4": ("N", 11.05, 14.60, [("Und weg ist er.", 11.30, 12.35), ("Alle warten.", 12.46, 13.35), ("Auf seine Eier.", 13.55, 14.55)]),
+ "M1": ("M", 0.08, 1.70, [("Ich mach Kasse zwei auf!", .16, 1.68)]),
+ "N5": ("N", 14.80, 18.00, [("Kasse zwei geht auf.", 14.95, 16.32), ("Alle rennen los.", 16.44, 17.30), ("Du auch.", 17.45, 17.98)]),
+ "N6": ("N", 18.20, 19.98, [("Du bist Erster.", 18.30, 19.28), ("Endlich.", 19.44, 19.95)]),
+ "K3": ("K", 5.78, 8.00, [("Bro! Ich war vor dir!", 5.85, 7.98)]),
+ "N7": ("N", 20.25, 22.78, [("Er ist schon wieder vor dir.", 20.39, 21.85), ("Mit Eiern.", 21.98, 22.75)]),
+ "M2": ("M", 3.20, 5.80, [("Kevin?!", 3.25, 3.85), ("Drängelst du dich schon wieder vor?!", 4.15, 5.78)]),
+ "K4": ("K", 9.02, 9.68, [("Mama?!", 9.06, 9.66)]),
+ "N8": ("N", 23.05, 24.88, [("Die Kassiererin ist seine Mama.", 23.17, 24.85)]),
+ "M3": ("M", 6.08, 8.95, [("Ab nach hinten!", 6.13, 6.95), ("Und die Milch vom jungen Mann zahlst du!", 7.20, 8.93)]),
+ "N9": ("N", 25.08, 27.42, [("Und so bekommst du deine Milch umsonst.", 25.32, 27.40)]),
+ "N10": ("N", 27.68, 31.62, [("Kevin stellt sich hinten an.", 27.95, 29.10), ("Ganz hinten.", 29.35, 30.06), ("Und probiert's bei der Oma.", 30.33, 31.60)]),
+ "K5": ("K", 10.25, 11.28, [("Aua!", 10.30, 11.26)]),
+ "N11": ("N", 31.88, 33.12, [("Schlechte Idee.", 32.00, 33.08)]),
+}
+ORDER = [("N1", 0), ("K1", .25), ("N2", .3), ("N3", 2.2), ("K2", .6), ("N4", .3), ("M1", 1.6), ("N5", .3), ("N6", 1.2), ("K3", .7),
+         ("N7", .3), ("M2", .5), ("K4", .7), ("N8", .3), ("M3", .6), ("N9", .5), ("N10", .8), ("K5", 1.8), ("N11", .5)]
+FILE = {"N": "N.mp3", "K": "K.mp3", "M": "M.mp3"}
+GAIN = {"N": 1.0, "K": 1.0, "M": 1.0}
+t = 0.0; words = []; parts = []; inputs = []
+for k, (cid, gap) in enumerate(ORDER):
+    spk, a, b, sents = CL[cid]
+    t += gap
+    if gap > 0:
+        parts.append(f"anullsrc=r=44100:cl=mono,atrim=0:{gap:.3f}[g{k}]")
+    inputs += ["-i", os.path.join(SRC, FILE[spk])]
+    ii = len(inputs) // 2 - 1
+    parts.append(f"[{ii}:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=mono,volume={GAIN[spk]},afade=t=in:d=0.015,afade=t=out:st={b - a - .03:.3f}:d=0.03[c{k}]")
+    for txt, s, e in sents:
+        words.append({"t": txt, "s": round(t + s - a, 3), "e": round(t + e - a, 3), "spk": spk, "clip": cid})
+    t += b - a
+labels = "".join((f"[g{k}]" if g > 0 else "") + f"[c{k}]" for k, (c, g) in enumerate(ORDER))
+n = sum(2 if g > 0 else 1 for c, g in ORDER)
+parts.append(f"{labels}concat=n={n}:v=0:a=1[o]")
+subprocess.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(parts), "-map", "[o]", "-c:a", "libmp3lame", "-b:a", "192k",
+                os.path.join(HERE, "assets/voiceover.mp3")], check=True)
+json.dump(words, open(os.path.join(HERE, "assets/words.json"), "w"), ensure_ascii=False, indent=0)
+open(os.path.join(HERE, "script.txt"), "w").write("\n".join(f'{w["spk"]}: {w["t"]}' for w in words) + "\n")
+print(f"Länge Sprache: {t:.2f} s, Sätze: {len(words)}")
