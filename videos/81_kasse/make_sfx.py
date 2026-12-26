@@ -60,6 +60,13 @@ pop(S_ := C["t_free"] + 1.6, 900, .08)
 steps(C["t_oma"] + .2, 12, .2, .12)
 whoosh(C["t_whack"] - .25, .3, .25); thud(C["t_whack"], .7); thud(C["t_whack"] + .85, .5)
 for k in range(3): tone(C["t_whack"] + .8 + k * .3, 2000, 2400, .15, .05, .1)
+# v4: neue Szenen
+beep(C["t_abg"] - .05); tone(C["t_abg"] + .05, 300, 180, .35, .12, .2)                 # Karte abgelehnt
+for k in range(14): tone(C["t_klein"] + .1 + k * .1, 2600 - (k % 3) * 200, 2400, .08, .06, .04)   # Kleingeld
+noise(C["t_vorne"], .2, .05, 3, .3)                                                    # Stempel VON VORNE
+noise(C["t_cp"] + .5, 1.0, .5, 2, .08)                                                 # Gutscheinrolle
+tick(C["t_ts"] + .1, C["t_m1"] - .2, .25)                                              # Oma-Uhr
+rattle(C["t_k1b"] - .6, .7); whoosh(C["t_k1b"] - .5, .35, .2); pop(C["t_k1b"] - .05, 900, .07)
 # Kamera-Zooms/Wackeln/Blitze bewusst OHNE eigene Geräusche (Feedback Video 54)
 out = out/max(1e-6, np.max(np.abs(out)))*.5
 with wave.open(os.path.join(HERE, "assets/sfx_bed.wav"), "wb") as w:

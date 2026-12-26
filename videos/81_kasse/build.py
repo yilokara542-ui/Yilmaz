@@ -1606,8 +1606,12 @@ def runner(fid, x, y, s=.62, mood="smile", red=False):
 # Kettenreaktion: Klo + Handy → 40 Min → Kevin klopft → Lena drängelt → Schlange inkl. Katze → Beine Pudding →
 # Handy ins Klo → Ellbogen drückt Spülung → Tür auf, du fällst raus → alle steigen über dich → 40 Min später: du klopfst.
 WA = json.load(open(os.path.join(HERE, "assets/words.json"), encoding="utf-8"))
-def S(i): return WA[i]["s"]
-def E(i): return WA[i]["e"]
+OLDTXT = ["Du stehst an der Kasse.", "Mit einer Milch.", "Und dann drängelt sich so ein Bastard vor.", "Sorry, Bro.", "Ich hab's eilig!", "Er hat's eilig.", "Mit zweihundert Teilen im Wagen.", "Hinter dir stehen inzwischen fünfzehn Leute.", "Ach, warte!", "Ich hab die Eier vergessen!", "Und weg ist der Wichser.", "Alle warten.", "Auf seine Eier.", "Ich mach Kasse zwei auf!", "Kasse zwei geht auf.", "Alle rennen los.", "Du auch.", "Du bist Erster.", "Endlich.", "Bro! Ich war vor dir!", "Er ist schon wieder vor dir.", "Mit Eiern.", "Kevin?!", "Drängelst du dich schon wieder vor?!", "Mama?!", "Die Kassiererin ist seine Mama.", "Ab nach hinten!", "Und die Milch vom jungen Mann zahlst du!", "Und so bekommst du deine Milch umsonst.", "Kevin stellt sich hinten an.", "Ganz hinten.", "Und probiert's bei der Oma.", "Aua!", "Schlechte Idee, du Wichser."]   # Satz-Reihenfolge von v3 (Szenen-Indizes bleiben gültig, auch wenn neue Sätze dazukommen)
+_IDX = [next(k for k, w in enumerate(WA) if w["t"] == t) for t in OLDTXT]
+def S(i): return WA[_IDX[i]]["s"]
+def E(i): return WA[_IDX[i]]["e"]
+def ST(t): return next(w["s"] for w in WA if w["t"].startswith(t))
+def ET(t): return next(w["e"] for w in WA if w["t"].startswith(t))
 SHIFT_Y = 100
 KEY_POPS.clear()
 LWF = 24; HEADR = 70
@@ -1994,7 +1998,7 @@ SC = (f'<rect x="-60" y="-300" width="1200" height="2400" fill="#D9DEE3"/>'
                   f'<path d="M {420 + (k % 2) * 24 - 46} {752 + k * 64} A 34 34 0 0 1 {420 + (k % 2) * 24 + 22} {752 + k * 64} Z" fill="{_qcols[k % 8]}" stroke="{INK}" stroke-width="4"/>', 0) for k in range(9))
       + counter_box("sc-n", 860, 520, "LEUTE", list(range(1, 16)), 300, INK)
       + "".join(g(f"sc-b{k}", text(660 + (k % 2) * 60, 300 + k * 70, "PIEP!", 40, RED, 900), 0) for k in range(6)))
-scene("sc", t_scan, t_k2 - .2, SC, bg="#D9DEE3")
+scene("sc", t_scan, ST("Dann will") - .1, SC, bg="#D9DEE3")
 for k in range(9):
     pop(f"#sc-p{k}", t_scan + .15 + k * .25, key=True)
 count_up("sc-n", 15, t_scan + .15, min(t_15 + 1.0, t_k2 - .4))
@@ -2021,7 +2025,7 @@ WT = (market_bg(None) + clock2("wtc", 880, 300, 80, 4, 10)
       + bighead("wt0", 180, 900, 1.35, "du", ("angry",), "angry", red=True) + bighead("wt1", 420, 920, 1.2, "p1", ("angry",), "angry", red=True)
       + bighead("wt2", 640, 940, 1.1, "p2", ("angry",), "angry", red=True) + bighead("wt3", 860, 960, 1.0, "p3", ("angry",), "angry", red=True)
       + "".join(thought(f"wt-t{k}", x, 640 + k * 20, f'<ellipse cx="{x}" cy="{634 + k * 20}" rx="26" ry="34" fill="#FFF7E6" stroke="{INK}" stroke-width="5"/>', .6) for k, x in enumerate((210, 450, 670, 880))))
-scene("wt", t_wait, t_m1, WT, bg="#F5F1E8")
+scene("wt", t_wait, ST("Die Oma") - .1, WT, bg="#F5F1E8")
 for k in range(4):
     tw(f'tl.set("#wt{k}-red",{{opacity:1}},{t_wait:.3f});')
     pop(f"#wt-t{k}", S(12) - .1 + k * .12, key=True)
@@ -2109,7 +2113,7 @@ OM = (market_bg(None)
       + f'<line x1="290" y1="{FLOOR}" x2="270" y2="{FLOOR - 160}" stroke="#8A5A3A" stroke-width="10" stroke-linecap="round"/>'
       + g("om-kv", fig("ok2", 1180, FLOOR + 30, .8, "kev", "smug", ("panic",), arms="down", legs="walk", flip=True), 1)
       + boom("om-bm", 520, 520, "BAMM!", 72, RED, -8) + stars("om-st", 120, FLOOR - 150))
-scene("om", t_oma, TOTAL, OM, bg="#F5F1E8")
+scene("om", t_oma, ST("Am nächsten") - .1, OM, bg="#F5F1E8")
 tw(f'tl.to("#om-kv",{{x:-700,duration:{t_probier - t_oma - .3:.2f},ease:"none"}},{t_oma + .2:.3f});')
 run_legs("ok2", t_oma + .2, t_probier - .1, .2)
 tw(f'tl.to("#om-kv",{{x:-760,duration:.35,ease:"power2.out"}},{t_probier + .2:.3f});')
@@ -2123,6 +2127,67 @@ tw(f'tl.to("#om-kv",{{y:-20,rotation:-90,transformOrigin:"50% 100%",duration:.45
 pop("#om-st", t_whack + .7, key=True); tw(f'tl.to("#om-st",{{rotation:360,svgOrigin:"120 {FLOOR - 150}",duration:2.5,ease:"none"}},{t_whack + .7:.3f});')
 face_set("oo", "angry", "smug", t_idee)
 
+
+
+
+# ===== Video 81 v4 (über 1 Minute, mehr Story): Kleingeld, Gutscheine, Testament, Loop-Ende =====
+t_pay = ST("Dann will") - .1; t_abg = ST("Karte abgelehnt"); t_klein = ST("Also zahlt"); t_c87 = ST("Bei Cent"); t_vorne = ST("Von vorne")
+t_cp = ST("Moment, Bro") - .1; t_ts = ST("Die Oma") - .1; t_nx = ST("Am nächsten") - .1; t_k1b = WA[-2]["s"]
+
+# PAY – Kartenterminal „ABGELEHNT“ → Kleingeld, Cent-Zähler bis 87 → „VON VORNE“
+_coins = "".join(f'<circle class="pay-c" cx="{560 + (k % 7) * 52}" cy="{FLOOR - 340 - (k // 7) * 30}" r="22" fill="{YEL if k % 3 else "#C9A227"}" stroke="{INK}" stroke-width="5"/>' for k in range(21))
+PAY = (market_bg(None) + checkout(520, 1060, "pay", "187,40 €") + _coins
+       + g("pay-t", f'<g transform="translate(300,620) rotate(-8)"><rect x="-120" y="-170" width="240" height="340" rx="30" fill="#2B2F36" stroke="{INK}" stroke-width="8"/>'
+                    f'<rect x="-90" y="-140" width="180" height="110" rx="12" fill="#BFE3F5" stroke="{INK}" stroke-width="5"/>'
+                    + g("pay-ok", text(0, -72, "Karte?", 34, INK, 900), 1) + g("pay-no", text(0, -72, "ABGELEHNT", 28, RED, 900), 0)
+                    + "".join(f'<rect x="{-80 + (k % 3) * 60}" y="{-10 + (k // 3) * 50}" width="40" height="34" rx="8" fill="#5B616B"/>' for k in range(9))
+                    + f'<rect id="pay-card" x="-60" y="-300" width="120" height="76" rx="10" fill="#2F7DF6" stroke="{INK}" stroke-width="6"/></g>', 1)
+       + g("pay-x", f'<path d="M 230 520 L 370 660 M 370 520 L 230 660" stroke="{RED}" stroke-width="18" stroke-linecap="round"/>', 0)
+       + counter_box("pay-n", 790, 360, "CENT", [1, 9, 23, 41, 58, 72, 87], 300, INK, 0)
+       + stamp("pay-st", 790, 620, "VON VORNE", 70, -8).replace('fill="none"', 'fill="#ffffff"', 1)
+       + bighead("pay-du", 150, 1080, 1.0, "du", ("angry",), "angry", red=True))
+scene("pay", t_pay, t_cp, PAY, bg="#F5F1E8")
+tw(f'tl.set("#pay-du-red",{{opacity:1}},{t_pay:.3f});')
+tw(f'tl.fromTo("#pay-card",{{y:0}},{{y:120,duration:.4,ease:"power2.in"}},{t_pay + .2:.3f});'); tw(f'tl.to("#pay-card",{{opacity:0,y:-60,duration:.25}},{t_abg - .3:.3f});')
+hide("#pay-ok", t_abg); show("#pay-no", t_abg); pop("#pay-x", t_abg + .1, key=True)
+tw(f'tl.to("#pay-t",{{x:-420,duration:.35,ease:"power2.in"}},{t_klein - .2:.3f});'); hide("#pay-x", t_klein - .2)
+tw(f'tl.from(".pay-c",{{y:-260,opacity:0,duration:.25,stagger:.06,ease:"bounce.out"}},{t_klein:.3f});')
+pop("#pay-n", t_klein + .6, key=True); count_up("pay-n", 7, t_klein + .7, t_c87 + .9)
+pop("#pay-st", t_vorne, key=True); hide("#pay-n-6", t_vorne + .3); show("#pay-n-0", t_vorne + .3)
+tw(f'tl.to("#pay-du",{{x:6,duration:.05,yoyo:true,repeat:11}},{t_vorne:.3f});')
+
+# CP – „Moment, Bro! Ich hab noch Gutscheine!“: Kevin hält Gutscheinrolle hoch, sie rollt bis zum Boden aus
+CP = (market_bg(None) + fig("cpk", 380, FLOOR, 1.0, "kev", "happy", (), arms="up")
+      + g("cp-r", f'<rect x="420" y="{FLOOR - 640}" width="110" height="60" rx="10" fill="#ffffff" stroke="{INK}" stroke-width="6"/>', 1)
+      + g("cp-strip", f'<rect id="cp-s" x="440" y="{FLOOR - 590}" width="70" height="700" fill="#ffffff" stroke="{INK}" stroke-width="5"/>'
+          + "".join(f'<line x1="440" y1="{FLOOR - 560 + k * 70}" x2="510" y2="{FLOOR - 560 + k * 70}" stroke="{INK}" stroke-width="3" stroke-dasharray="8 6"/>' + text(475, FLOOR - 575 + k * 70, "-10%", 18, RED, 900) for k in range(10)), 1)
+      + bighead("cp-du", 830, 760, 1.6, "du", ("angry",), "angry", red=True)
+      + g("cp-w", text(830, 520, "…", 90, INK, 900), 1))
+scene("cp", t_cp, t_k2 - .2, CP, bg="#F5F1E8")
+tw(f'tl.set("#cp-du-red",{{opacity:1}},{t_cp:.3f});')
+tw(f'tl.fromTo("#cp-s",{{scaleY:0,transformOrigin:"50% 0%"}},{{scaleY:1,duration:1.0,ease:"bounce.out"}},{t_cp + .5:.3f});')
+tw(f'tl.fromTo("#cp-strip line,#cp-strip text",{{opacity:0}},{{opacity:1,duration:.1,stagger:.08}},{t_cp + .6:.3f});')
+
+# TS – Oma schreibt ihr Testament (Warten eskaliert)
+TS = (market_bg(None) + fig("tso", 420, FLOOR, 1.0, "oma", "sad", (), arms="both")
+      + f'<g transform="rotate(-6 650 700)"><rect x="520" y="520" width="260" height="340" rx="8" fill="#FFF7E6" stroke="{INK}" stroke-width="7"/>'
+      + text(650, 580, "TESTAMENT", 34, INK, 900) + "".join(f'<path d="M 545 {620 + k * 36} q 30 -10 60 0 t 60 0 t 60 0" stroke="#7A8090" stroke-width="4" fill="none"/>' for k in range(6))
+      + '</g>' + f'<line x1="560" y1="760" x2="640" y2="680" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>'
+      + clock2("tsc", 880, 330, 80, 9, 0) + g("ts-sw", "".join(f'<path d="M {x} {y} q 8 14 0 20 q -8 -6 0 -20 Z" fill="#7CC4FF" stroke="{INK}" stroke-width="3"/>' for x, y in ((330, 480), (510, 470))), 0))
+scene("ts", t_ts, t_m1, TS, bg="#F5F1E8")
+spin_hand("#tsc-m", 880, 330, t_ts, t_m1 - t_ts, 3); pop("#ts-sw", t_ts + .6, key=True)
+
+# NX – Loop: „Am nächsten Tag. Gleiche Kasse. Gleiche Milch.“ → Kevin rollt wieder an: „Sorry, Bro. Ich hab's eilig!“
+NX = (market_bg(None) + checkout(560, 1060, "nx1", "0,99 €") + milk(640, FLOOR - 322, .8)
+      + g("nx-l", f'<rect x="180" y="110" width="720" height="130" rx="26" fill="#ffffff" stroke="{INK}" stroke-width="8"/>' + text(540, 200, "AM NÄCHSTEN TAG", 64, INK, 900), 1)
+      + fig("nxd", 440, FLOOR, .82, "du", "smile", ("shock", "angry"), red=True)
+      + g("nx-kv", cart2("nx-ct", 300, FLOOR, .8, 15) + fig("nxk", 250, FLOOR, .8, "kev", "happy", (), arms="push"), 1)
+      + bubble3("nx-bb", 260, 560, "Sorry, Bro!", 40, COL["kev"]))
+scene("nx", t_nx, TOTAL, NX, bg="#F5F1E8")
+tw(f'tl.set("#nx-kv",{{x:-700}},0);')
+tw(f'tl.to("#nx-kv",{{x:110,duration:.5,ease:"power2.out"}},{t_k1b - .55:.3f});'); tw(f'tl.to("#nxd",{{x:-330,duration:.4,ease:"power2.out"}},{t_k1b - .45:.3f});')
+face_set("nxd", "smile", "shock", t_k1b - .45); face_set("nxd", "shock", "angry", t_k1b + .5); red_on("nxd", t_k1b + .5)
+pop("#nx-bb", t_k1b - .05, key=True)
 
 # ================= KAMERA / EFFEKTE =================
 FX = {"hit": [], "whoosh": [], "riser": []}
@@ -2173,6 +2238,7 @@ punch(S(13) + .2, 1.15, "80% 30%", .9)
 punch(t_slide + .4, 1.25, "45% 65%", .9); shake(t_slide + .45, 8)
 punch(S(26) + .1, 1.2, "80% 55%", .8)
 punch(t_probier + .5, 1.3, "30% 65%", 1.4); shake(t_whack, 18)
+punch(t_abg + .1, 1.2, "28% 40%", .7); shake(t_vorne, 8); punch(t_cp + .3, 1.15, "40% 55%", .8); punch(t_k1b, 1.25, "28% 55%", 1.0)
 json.dump(FX, open(os.path.join(HERE, "assets/fx.json"), "w"))
 
 # ================= UNTERTITEL (Satz für Satz, Farbe je Sprecher) =================

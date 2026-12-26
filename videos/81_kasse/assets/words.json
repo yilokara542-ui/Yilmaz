@@ -56,185 +56,276 @@
 "clip": "N3"
 },
 {
+"t": "Dann will er zahlen.",
+"s": 11.702,
+"e": 12.598,
+"spk": "N",
+"clip": "NA1"
+},
+{
+"t": "Karte abgelehnt.",
+"s": 12.822,
+"e": 13.718,
+"spk": "N",
+"clip": "NA1"
+},
+{
+"t": "Also zahlt er mit Kleingeld.",
+"s": 13.956,
+"e": 15.108,
+"spk": "N",
+"clip": "NA2"
+},
+{
+"t": "Cent für Cent.",
+"s": 15.268,
+"e": 16.164,
+"spk": "N",
+"clip": "NA2"
+},
+{
+"t": "Bei Cent siebenundachtzig verzählt er sich.",
+"s": 16.452,
+"e": 18.236,
+"spk": "N",
+"clip": "NA3"
+},
+{
+"t": "Von vorne.",
+"s": 18.396,
+"e": 18.86,
+"spk": "N",
+"clip": "NA3"
+},
+{
+"t": "Moment, Bro! Ich hab noch Gutscheine!",
+"s": 19.094,
+"e": 21.216,
+"spk": "K",
+"clip": "K6"
+},
+{
 "t": "Ach, warte!",
-"s": 11.698,
-"e": 12.542,
+"s": 21.46,
+"e": 22.303,
 "spk": "K",
 "clip": "K2"
 },
 {
 "t": "Ich hab die Eier vergessen!",
-"s": 12.611,
-"e": 13.707,
+"s": 22.373,
+"e": 23.468,
 "spk": "K",
 "clip": "K2"
 },
 {
 "t": "Und weg ist der Wichser.",
-"s": 13.88,
-"e": 15.144,
+"s": 23.642,
+"e": 24.906,
 "spk": "N",
 "clip": "N4"
 },
 {
 "t": "Alle warten.",
-"s": 15.264,
-"e": 15.944,
+"s": 25.026,
+"e": 25.706,
 "spk": "N",
 "clip": "N4"
 },
 {
 "t": "Auf seine Eier.",
-"s": 16.064,
-"e": 16.984,
+"s": 25.826,
+"e": 26.746,
 "spk": "N",
 "clip": "N4"
 },
 {
+"t": "Die Oma hinter dir schreibt schon ihr Testament.",
+"s": 26.984,
+"e": 28.68,
+"spk": "N",
+"clip": "NB1"
+},
+{
 "t": "Ich mach Kasse zwei auf!",
-"s": 17.644,
-"e": 18.966,
+"s": 29.231,
+"e": 30.553,
 "spk": "M",
 "clip": "M1"
 },
 {
 "t": "Kasse zwei geht auf.",
-"s": 19.203,
-"e": 20.299,
+"s": 30.79,
+"e": 31.886,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Alle rennen los.",
-"s": 20.395,
-"e": 21.083,
+"s": 31.982,
+"e": 32.67,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Du auch.",
-"s": 21.203,
-"e": 21.627,
+"s": 32.79,
+"e": 33.214,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Du bist Erster.",
-"s": 22.123,
-"e": 22.907,
+"s": 33.71,
+"e": 34.494,
 "spk": "N",
 "clip": "N6"
 },
 {
 "t": "Endlich.",
-"s": 23.035,
-"e": 23.443,
+"s": 34.622,
+"e": 35.03,
 "spk": "N",
 "clip": "N6"
 },
 {
 "t": "Bro! Ich war vor dir!",
-"s": 23.778,
-"e": 25.63,
+"s": 35.365,
+"e": 37.217,
 "spk": "K",
 "clip": "K3"
 },
 {
 "t": "Er ist schon wieder vor dir.",
-"s": 25.859,
-"e": 27.027,
+"s": 37.447,
+"e": 38.615,
 "spk": "N",
 "clip": "N7"
 },
 {
 "t": "Mit Eiern.",
-"s": 27.131,
-"e": 27.747,
+"s": 38.719,
+"e": 39.335,
 "spk": "N",
 "clip": "N7"
 },
 {
 "t": "Kevin?!",
-"s": 27.965,
-"e": 28.487,
+"s": 39.552,
+"e": 40.074,
 "spk": "M",
 "clip": "M2"
 },
 {
 "t": "Drängelst du dich schon wieder vor?!",
-"s": 28.748,
-"e": 30.165,
+"s": 40.335,
+"e": 41.752,
 "spk": "M",
 "clip": "M2"
 },
 {
 "t": "Mama?!",
-"s": 30.467,
-"e": 30.989,
+"s": 42.054,
+"e": 42.576,
 "spk": "K",
 "clip": "K4"
 },
 {
 "t": "Die Kassiererin ist seine Mama.",
-"s": 31.202,
-"e": 32.546,
+"s": 42.79,
+"e": 44.134,
 "spk": "N",
 "clip": "N8"
 },
 {
 "t": "Ab nach hinten!",
-"s": 32.814,
-"e": 33.527,
+"s": 44.401,
+"e": 45.114,
 "spk": "M",
 "clip": "M3"
 },
 {
 "t": "Und die Milch vom jungen Mann zahlst du!",
-"s": 33.744,
-"e": 35.249,
+"s": 45.331,
+"e": 46.836,
 "spk": "M",
 "clip": "M3"
 },
 {
 "t": "Und so bekommst du deine Milch umsonst.",
-"s": 35.608,
-"e": 37.272,
+"s": 47.195,
+"e": 48.859,
 "spk": "N",
 "clip": "N9"
 },
 {
 "t": "Kevin stellt sich hinten an.",
-"s": 37.704,
-"e": 38.624,
+"s": 49.291,
+"e": 50.211,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Ganz hinten.",
-"s": 38.824,
-"e": 39.392,
+"s": 50.411,
+"e": 50.979,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Und probiert's bei der Oma.",
-"s": 39.608,
-"e": 40.624,
+"s": 51.195,
+"e": 52.211,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Aua!",
-"s": 41.533,
-"e": 42.368,
+"s": 53.121,
+"e": 53.955,
 "spk": "K",
 "clip": "K5"
 },
 {
 "t": "Schlechte Idee, du Wichser.",
-"s": 42.616,
-"e": 44.136,
+"s": 54.203,
+"e": 55.723,
 "spk": "N",
 "clip": "N11"
+},
+{
+"t": "Am nächsten Tag.",
+"s": 56.303,
+"e": 57.063,
+"spk": "N",
+"clip": "NC1"
+},
+{
+"t": "Gleiche Kasse.",
+"s": 57.295,
+"e": 58.191,
+"spk": "N",
+"clip": "NC1"
+},
+{
+"t": "Gleiche Milch.",
+"s": 58.223,
+"e": 59.063,
+"spk": "N",
+"clip": "NC1"
+},
+{
+"t": "Sorry, Bro.",
+"s": 59.556,
+"e": 60.243,
+"spk": "K",
+"clip": "K1b"
+},
+{
+"t": "Ich hab's eilig!",
+"s": 60.339,
+"e": 61.113,
+"spk": "K",
+"clip": "K1b"
 }
 ]

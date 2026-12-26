@@ -23,13 +23,22 @@ CL = {
  "M3": ("M", 6.08, 8.95, [("Ab nach hinten!", 6.13, 6.95), ("Und die Milch vom jungen Mann zahlst du!", 7.20, 8.93)]),
  "N9": ("N", 25.08, 27.42, [("Und so bekommst du deine Milch umsonst.", 25.32, 27.40)]),
  "N10": ("N", 27.68, 31.62, [("Kevin stellt sich hinten an.", 27.95, 29.10), ("Ganz hinten.", 29.35, 30.06), ("Und probiert's bei der Oma.", 30.33, 31.60)]),
+ "NA1": ("N", 0.10, 2.75, [("Dann will er zahlen.", .20, 1.32), ("Karte abgelehnt.", 1.60, 2.72)], "N3.mp3"),
+ "NA2": ("N", 4.20, 7.08, [("Also zahlt er mit Kleingeld.", 4.28, 5.72), ("Cent für Cent.", 5.92, 7.04)], "N3.mp3"),
+ "NA3": ("N", 7.50, 10.62, [("Bei Cent siebenundachtzig verzählt er sich.", 7.57, 9.80), ("Von vorne.", 10.00, 10.58)], "N3.mp3"),
+ "NB1": ("N", 11.90, 14.12, [("Die Oma hinter dir schreibt schon ihr Testament.", 11.96, 14.08)], "N3.mp3"),
+ "NC1": ("N", 14.55, 18.08, [("Am nächsten Tag.", 14.60, 15.55), ("Gleiche Kasse.", 15.84, 16.96), ("Gleiche Milch.", 17.00, 18.05)], "N3.mp3"),
+ "K6": ("K", 0.10, 2.62, [("Moment, Bro! Ich hab noch Gutscheine!", .16, 2.60)], "K2b.mp3"),
+ "K1b": ("K", 0.08, 1.98, [("Sorry, Bro.", .16, .95), ("Ich hab's eilig!", 1.06, 1.95)]),
  "K5": ("K", 10.25, 11.28, [("Aua!", 10.30, 11.26)]),
  "N11": ("N", 10.50, 12.55, [("Schlechte Idee, du Wichser.", 10.60, 12.50)], "N2.mp3"),
 }
 # Feedback 81: Voiceover zu langsam, Pausen zu lang → Tempo hoch, Pausen deutlich kürzer
 # Feedback 81 v3: ganzes Video schneller → Tempo noch höher, Pausen noch kürzer
-ORDER = [("N1", 0), ("K1", .08), ("N2", .1), ("N3", .8), ("K2", .2), ("N4", .1), ("M1", .55), ("N5", .1), ("N6", .4), ("K3", .25),
-         ("N7", .1), ("M2", .15), ("K4", .25), ("N8", .1), ("M3", .2), ("N9", .15), ("N10", .2), ("K5", .85), ("N11", .15)]
+# Feedback 81 v4: Video muss über 1 Minute sein → mehr Story statt längerer Pausen (Kleingeld, Gutscheine, Testament, Loop-Ende)
+ORDER = [("N1", 0), ("K1", .08), ("N2", .1), ("N3", .8), ("NA1", .15), ("NA2", .15), ("NA3", .2), ("K6", .15), ("K2", .2), ("N4", .1), ("NB1", .15),
+         ("M1", .45), ("N5", .1), ("N6", .4), ("K3", .25), ("N7", .1), ("M2", .15), ("K4", .25), ("N8", .1), ("M3", .2), ("N9", .15), ("N10", .2),
+         ("K5", .85), ("N11", .15), ("NC1", .5), ("K1b", .4)]
 TEMPO = {"N": 1.25, "K": 1.15, "M": 1.15}
 FILE = {"N": "N.mp3", "K": "K.mp3", "M": "M.mp3"}
 GAIN = {"N": 1.0, "K": 1.0, "M": 1.0}

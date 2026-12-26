@@ -6,11 +6,19 @@ K: Ich hab's eilig!
 N: Er hat's eilig.
 N: Mit zweihundert Teilen im Wagen.
 N: Hinter dir stehen inzwischen fünfzehn Leute.
+N: Dann will er zahlen.
+N: Karte abgelehnt.
+N: Also zahlt er mit Kleingeld.
+N: Cent für Cent.
+N: Bei Cent siebenundachtzig verzählt er sich.
+N: Von vorne.
+K: Moment, Bro! Ich hab noch Gutscheine!
 K: Ach, warte!
 K: Ich hab die Eier vergessen!
 N: Und weg ist der Wichser.
 N: Alle warten.
 N: Auf seine Eier.
+N: Die Oma hinter dir schreibt schon ihr Testament.
 M: Ich mach Kasse zwei auf!
 N: Kasse zwei geht auf.
 N: Alle rennen los.
@@ -32,3 +40,8 @@ N: Ganz hinten.
 N: Und probiert's bei der Oma.
 K: Aua!
 N: Schlechte Idee, du Wichser.
+N: Am nächsten Tag.
+N: Gleiche Kasse.
+N: Gleiche Milch.
+K: Sorry, Bro.
+K: Ich hab's eilig!
