@@ -1,239 +1,239 @@
 [
 {
 "t": "Du stehst an der Kasse.",
-"s": 0.13,
-"e": 1.252,
+"s": 0.064,
+"e": 1.088,
 "spk": "N",
 "clip": "N1"
 },
 {
 "t": "Mit einer Milch.",
-"s": 1.461,
-"e": 2.296,
+"s": 1.28,
+"e": 1.96,
 "spk": "N",
 "clip": "N1"
 },
 {
-"t": "Und dann drängelt sich einer vor.",
-"s": 2.504,
-"e": 4.087,
+"t": "Und dann drängelt sich so ein Bastard vor.",
+"s": 2.176,
+"e": 4.096,
 "spk": "N",
 "clip": "N1"
 },
 {
 "t": "Sorry, Bro.",
-"s": 4.28,
-"e": 4.998,
+"s": 4.27,
+"e": 4.957,
 "spk": "K",
 "clip": "K1"
 },
 {
 "t": "Ich hab's eilig!",
-"s": 5.098,
-"e": 5.907,
+"s": 5.052,
+"e": 5.826,
 "spk": "K",
 "clip": "K1"
 },
 {
 "t": "Er hat's eilig.",
-"s": 6.206,
-"e": 7.084,
+"s": 6.064,
+"e": 6.872,
 "spk": "N",
 "clip": "N2"
 },
 {
 "t": "Mit zweihundert Teilen im Wagen.",
-"s": 7.18,
-"e": 8.867,
+"s": 6.96,
+"e": 8.512,
 "spk": "N",
 "clip": "N2"
 },
 {
 "t": "Hinter dir stehen inzwischen fünfzehn Leute.",
-"s": 10.232,
-"e": 12.371,
+"s": 9.464,
+"e": 11.432,
 "spk": "N",
 "clip": "N3"
 },
 {
 "t": "Ach, warte!",
-"s": 12.742,
-"e": 13.624,
+"s": 11.698,
+"e": 12.542,
 "spk": "K",
 "clip": "K2"
 },
 {
 "t": "Ich hab die Eier vergessen!",
-"s": 13.696,
-"e": 14.842,
+"s": 12.611,
+"e": 13.707,
 "spk": "K",
 "clip": "K2"
 },
 {
-"t": "Und weg ist er.",
-"s": 15.228,
-"e": 16.141,
+"t": "Und weg ist der Wichser.",
+"s": 13.88,
+"e": 15.144,
 "spk": "N",
 "clip": "N4"
 },
 {
 "t": "Alle warten.",
-"s": 16.236,
-"e": 17.01,
+"s": 15.264,
+"e": 15.944,
 "spk": "N",
 "clip": "N4"
 },
 {
 "t": "Auf seine Eier.",
-"s": 17.184,
-"e": 18.054,
+"s": 16.064,
+"e": 16.984,
 "spk": "N",
 "clip": "N4"
 },
 {
 "t": "Ich mach Kasse zwei auf!",
-"s": 18.97,
-"e": 20.352,
+"s": 17.644,
+"e": 18.966,
 "spk": "M",
 "clip": "M1"
 },
 {
 "t": "Kasse zwei geht auf.",
-"s": 20.65,
-"e": 21.842,
+"s": 19.203,
+"e": 20.299,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Alle rennen los.",
-"s": 21.946,
-"e": 22.694,
+"s": 20.395,
+"e": 21.083,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Du auch.",
-"s": 22.824,
-"e": 23.285,
+"s": 21.203,
+"e": 21.627,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Du bist Erster.",
-"s": 23.989,
-"e": 24.842,
+"s": 22.123,
+"e": 22.907,
 "spk": "N",
 "clip": "N6"
 },
 {
 "t": "Endlich.",
-"s": 24.981,
-"e": 25.424,
+"s": 23.035,
+"e": 23.443,
 "spk": "N",
 "clip": "N6"
 },
 {
 "t": "Bro! Ich war vor dir!",
-"s": 25.914,
-"e": 27.85,
+"s": 23.778,
+"e": 25.63,
 "spk": "K",
 "clip": "K3"
 },
 {
 "t": "Er ist schon wieder vor dir.",
-"s": 28.14,
-"e": 29.41,
+"s": 25.859,
+"e": 27.027,
 "spk": "N",
 "clip": "N7"
 },
 {
 "t": "Mit Eiern.",
-"s": 29.523,
-"e": 30.192,
+"s": 27.131,
+"e": 27.747,
 "spk": "N",
 "clip": "N7"
 },
 {
 "t": "Kevin?!",
-"s": 30.514,
-"e": 31.059,
+"s": 27.965,
+"e": 28.487,
 "spk": "M",
 "clip": "M2"
 },
 {
 "t": "Drängelst du dich schon wieder vor?!",
-"s": 31.332,
-"e": 32.814,
+"s": 28.748,
+"e": 30.165,
 "spk": "M",
 "clip": "M2"
 },
 {
 "t": "Mama?!",
-"s": 33.218,
-"e": 33.764,
+"s": 30.467,
+"e": 30.989,
 "spk": "K",
 "clip": "K4"
 },
 {
 "t": "Die Kassiererin ist seine Mama.",
-"s": 34.036,
-"e": 35.497,
+"s": 31.202,
+"e": 32.546,
 "spk": "N",
 "clip": "N8"
 },
 {
 "t": "Ab nach hinten!",
-"s": 35.869,
-"e": 36.614,
+"s": 32.814,
+"e": 33.527,
 "spk": "M",
 "clip": "M3"
 },
 {
 "t": "Und die Milch vom jungen Mann zahlst du!",
-"s": 36.842,
-"e": 38.414,
+"s": 33.744,
+"e": 35.249,
 "spk": "M",
 "clip": "M3"
 },
 {
 "t": "Und so bekommst du deine Milch umsonst.",
-"s": 38.891,
-"e": 40.7,
+"s": 35.608,
+"e": 37.272,
 "spk": "N",
 "clip": "N9"
 },
 {
 "t": "Kevin stellt sich hinten an.",
-"s": 41.252,
-"e": 42.252,
+"s": 37.704,
+"e": 38.624,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Ganz hinten.",
-"s": 42.469,
-"e": 43.087,
+"s": 38.824,
+"e": 39.392,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Und probiert's bei der Oma.",
-"s": 43.322,
-"e": 44.426,
+"s": 39.608,
+"e": 40.624,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Aua!",
-"s": 45.589,
-"e": 46.462,
+"s": 41.533,
+"e": 42.368,
 "spk": "K",
 "clip": "K5"
 },
 {
-"t": "Schlechte Idee.",
-"s": 46.834,
-"e": 47.773,
+"t": "Schlechte Idee, du Wichser.",
+"s": 42.616,
+"e": 44.136,
 "spk": "N",
 "clip": "N11"
 }

@@ -40,7 +40,7 @@ _st.stick = stick
 
 W = json.load(open(os.path.join(HERE, "assets/words.json"), encoding="utf-8"))
 VO_END = W[-1]["e"]
-TOTAL = round(VO_END + 2.6, 2)   # Video 80: 2,6 s Nachlauf für die Schluss-Pointe   # kurzer Nachlauf, mind. 62 s (Leitfaden 6/10)
+TOTAL = round(VO_END + 1.8, 2)   # Video 80: 2,6 s Nachlauf für die Schluss-Pointe   # kurzer Nachlauf, mind. 62 s (Leitfaden 6/10)
 T = []
 SCENES = []
 
@@ -1996,10 +1996,10 @@ SC = (f'<rect x="-60" y="-300" width="1200" height="2400" fill="#D9DEE3"/>'
       + "".join(g(f"sc-b{k}", text(660 + (k % 2) * 60, 300 + k * 70, "PIEP!", 40, RED, 900), 0) for k in range(6)))
 scene("sc", t_scan, t_k2 - .2, SC, bg="#D9DEE3")
 for k in range(9):
-    pop(f"#sc-p{k}", t_scan + .2 + k * .35, key=True)
-count_up("sc-n", 15, t_scan + .2, t_15 + 1.8)
+    pop(f"#sc-p{k}", t_scan + .15 + k * .25, key=True)
+count_up("sc-n", 15, t_scan + .15, min(t_15 + 1.0, t_k2 - .4))
 for k in range(6):
-    tw(f'tl.fromTo("#sc-b{k}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.15,yoyo:true,repeat:1}},{t_scan + .1 + k * .55:.3f});')
+    tw(f'tl.fromTo("#sc-b{k}",{{opacity:0,y:20}},{{opacity:1,y:0,duration:.15,yoyo:true,repeat:1}},{t_scan + .1 + k * .4:.3f});')
 
 # EG – Kevin: „Ach warte! Eier vergessen!“ (Gedankenblase Eier) → rennt weg (Staubwolke)
 EG = (market_bg("KASSE 1") + checkout(560, 1060, "eg1", "187,40 €")
@@ -2181,7 +2181,7 @@ subs = []
 for k, w in enumerate(WA):
     nxt = WA[k + 1]["s"] if k + 1 < len(WA) else TOTAL
     end = nxt if (nxt - w["e"] < .6 or k + 1 == len(WA)) else w["e"] + .3
-    subs.append(f'<div id="sub{k}" class="clip sub" style="color:{SUBCOL[w["spk"]]}" data-start="{w["s"]:.3f}" data-duration="{end - w["s"]:.3f}" data-track-index="9">{html.escape(w["t"])}</div>')
+    subs.append(f'<div id="sub{k}" class="clip sub" style="color:{SUBCOL[w["spk"]]}" data-start="{w["s"]:.3f}" data-duration="{end - w["s"]:.3f}" data-track-index="9">{html.escape(re.sub(r"\b(B)astard", r"\1*stard", re.sub(r"\b(W)ichser", r"\1*chser", w["t"])))}</div>')
 
 # ================= HTML =================
 scene_html = []

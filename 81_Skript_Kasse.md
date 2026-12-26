@@ -1,6 +1,6 @@
 # Video 81: „Er drängelt vor“ (Format S „Strichmännchen-Story“, Aufbau/Animation nach Referenz „Fahr rechts rüber“)
 
-**Länge:** 50,4 s (nach Feedback: Stimmen schneller, Pausen kürzer) · ohne Musik, nur Story-Geräusche · Bild 100 px tiefer · Untertitel Satz für Satz, Farbe je Sprecher · Coverbild `videos/81_Kasse_Cover.png`
+**Länge:** 45,9 s (nach Feedback: schneller, Beleidigungen B*stard/W*chser) · ohne Musik, nur Story-Geräusche · Bild 100 px tiefer · Untertitel Satz für Satz, Farbe je Sprecher · Coverbild `videos/81_Kasse_Cover.png`
 **Stimmen (Bibliothek, eleven_v4, je 1 Take):** Erzähler = Rob (`5euSC8RarC3AHrZ242sr`) · Kevin (Drängler, wiederkehrende Figur aus Video 80) = Kiez King Kaan (`aTaj6nXgCGGQxP6HgAWP`) · Mama Gabi (Kassiererin) = Lola (`KzAyD2tTf9r77ytc2bYC`) · Du sagst nichts (nur Mimik)
 **Figuren:** Du = blaue Kappe, roter Wut-Kopf wie in der Referenz · Kevin = rotes Stirnband + Stoppeln · Mama Gabi = Dutt, rote Brille, rote Schürze mit Namensschild · Oma = weiße Löckchen, Brille, lila Handtasche, Stock · 4 Leute in der Schlange (grüne Mütze, blond, Schnurrbart, roter Zopf)
 
@@ -26,11 +26,11 @@ Du mit einer Milch an der Kasse → Kevin drängelt sich mit vollem Wagen vor (�
 | 51,2 s | **Schlange seitlich:** Kevin läuft nach hinten, drängelt bei der Oma → Handtasche → „BAMM!“, Kevin fliegt, liegt mit Sternchen | Schritte, BAMM |
 
 ## Text
-- **Erzähler:** Du stehst an der Kasse. Mit einer Milch. Und dann drängelt sich einer vor.
+- **Erzähler:** Du stehst an der Kasse. Mit einer Milch. Und dann drängelt sich so ein Bastard vor.
 - **Kevin:** Sorry, Bro. Ich hab's eilig!
 - **Erzähler:** Er hat's eilig. Mit zweihundert Teilen im Wagen. / Hinter dir stehen inzwischen fünfzehn Leute.
 - **Kevin:** Ach, warte! Ich hab die Eier vergessen!
-- **Erzähler:** Und weg ist er. Alle warten. Auf seine Eier.
+- **Erzähler:** Und weg ist der Wichser. Alle warten. Auf seine Eier.
 - **Mama:** Ich mach Kasse zwei auf!
 - **Erzähler:** Kasse zwei geht auf. Alle rennen los. Du auch. / Du bist Erster. Endlich.
 - **Kevin:** Bro! Ich war vor dir!
@@ -41,7 +41,7 @@ Du mit einer Milch an der Kasse → Kevin drängelt sich mit vollem Wagen vor (�
 - **Mama:** Ab nach hinten! Und die Milch vom jungen Mann zahlst du!
 - **Erzähler:** Und so bekommst du deine Milch umsonst. / Kevin stellt sich hinten an. Ganz hinten. Und probiert's bei der Oma.
 - **Kevin:** Aua!
-- **Erzähler:** Schlechte Idee.
+- **Erzähler:** Schlechte Idee, du Wichser.
 
 ## Caption
 Wenn sich einer an der Kasse vordrängelt … und dann DAS passiert 😭🛒 Markier den Kevin aus deinem Supermarkt 👇 #supermarkt #kasse #vordrängeln #comedy #animation #relatable #fyp

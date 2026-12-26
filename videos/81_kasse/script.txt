@@ -1,6 +1,6 @@
 N: Du stehst an der Kasse.
 N: Mit einer Milch.
-N: Und dann drängelt sich einer vor.
+N: Und dann drängelt sich so ein Bastard vor.
 K: Sorry, Bro.
 K: Ich hab's eilig!
 N: Er hat's eilig.
@@ -8,7 +8,7 @@ N: Mit zweihundert Teilen im Wagen.
 N: Hinter dir stehen inzwischen fünfzehn Leute.
 K: Ach, warte!
 K: Ich hab die Eier vergessen!
-N: Und weg ist er.
+N: Und weg ist der Wichser.
 N: Alle warten.
 N: Auf seine Eier.
 M: Ich mach Kasse zwei auf!
@@ -31,4 +31,4 @@ N: Kevin stellt sich hinten an.
 N: Ganz hinten.
 N: Und probiert's bei der Oma.
 K: Aua!
-N: Schlechte Idee.
+N: Schlechte Idee, du Wichser.
