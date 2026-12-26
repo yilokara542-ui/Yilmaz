@@ -157,13 +157,14 @@
   },
   "renders": {
     "latest": {
-      "id": "3de65936-cf98-419e-9d9b-5bedb7b3979d",
-      "completedAt": 1798311401104,
+      "id": "4119ae6f-7dcb-493f-b7f4-22b26f682a41",
+      "completedAt": 1798312280292,
       "output": "/home/user/Yilmaz/videos/83_klopfen/render.mp4",
       "status": "completed",
-      "revision": "82df6bb5-3d9f-4c45-887a-dcf82dd50c9a"
+      "revision": "9251cff8-06b3-429c-965a-ce2725e4b84f"
     },
     "retainedRevisions": [
+      "9251cff8-06b3-429c-965a-ce2725e4b84f",
       "82df6bb5-3d9f-4c45-887a-dcf82dd50c9a"
     ]
   },

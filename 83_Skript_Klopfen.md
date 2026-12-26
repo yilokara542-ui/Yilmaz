@@ -1,6 +1,6 @@
 # Video 83: „Wenn dein Nachbar nachts gegen die Wand klopft“ (Look wie Referenz „Fahr rechts rüber“)
 
-**Länge:** 64,4 s · 34 Bilder · **Stimme:** Rob (`5euSC8RarC3AHrZ242sr`, eleven_v4, 1 Take, Tempo 1,12) · keine Musik, nur Geräusche
+**Länge:** 64,9 s · 34 Bilder · **Stimme:** Rob (`5euSC8RarC3AHrZ242sr`, eleven_v4, 1 Take, Tempo 1,12) · keine Musik, nur Geräusche
 **Humor-Prinzip der Referenz:** Der Erzähler deutet Ärger freundlich um, das Bild zeigt die Wahrheit (Klopfen = Mitklatschen, Polizei = Discolicht, Bußgeld = Gage).
 
 ## Voiceover
