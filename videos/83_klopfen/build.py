@@ -217,7 +217,7 @@ back = P("M 0 -452 L 0 -236", sw=26) + arm("d19-aL", -1, *ARM["hip"]) + arm("d19
 sc("raus", a, b, o + T(G("d19", back), 540, 1990, 1.7), 1.0, 1.12, "50% 35%"); tw("#d19", {"y": 0}, a, .4, {"y": 160}, "back.out(1.5)")
 for k in range(3): show(f"#f19{(5, 10, 14)[k]}", a + .4 + k * .2); q("click", a + .4 + k * .2)
 # 20-22 Fassade: Lichter an, Zähler, winken
-a, z, b = s("Das ganze Haus") - L, s("24 Fenster") - L, s("Mit der Faust") - L
+a, z, b = s("Das ganze Haus") - L, e("Das ganze Haus") - .85, s("Mit der Faust") - L
 cnt = G("c20", T(R(-190, -130, 380, 260, W_, 8, 11) + "".join(G(f"c20-{k}", TX(0, 36, v, 170, RED), 1 if k == 0 else 0) for k, v in enumerate((3, 8, 15, 20, 24))) + TX(0, 102, "FENSTER", 54), 540, 760, 1.15, -3), 0)
 sc("haus", a, b, facade("f20") + cnt + G("w20", bubble(540, 560, "HUHU!", 130), 0), 1.0, 1.06)
 od = list(range(24)); random.Random(2).shuffle(od)
