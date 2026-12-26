@@ -1,0 +1,226 @@
+[
+{
+"t": "Du gehst nur kurz aufs Klo.",
+"s": 0.15,
+"e": 1.88,
+"spk": "N",
+"clip": "N1"
+},
+{
+"t": "Mit Handy.",
+"s": 2.08,
+"e": 2.88,
+"spk": "N",
+"clip": "N1"
+},
+{
+"t": "Was soll schon passieren?",
+"s": 3.04,
+"e": 4.3,
+"spk": "N",
+"clip": "N1"
+},
+{
+"t": "Aus zwei Minuten werden vierzig.",
+"s": 4.88,
+"e": 6.69,
+"spk": "N",
+"clip": "N2"
+},
+{
+"t": "Und deine Beine schlafen längst.",
+"s": 7.09,
+"e": 8.69,
+"spk": "N",
+"clip": "N2"
+},
+{
+"t": "Ey! Bist du da drin eingezogen oder was?!",
+"s": 9.83,
+"e": 12.47,
+"spk": "K",
+"clip": "K1"
+},
+{
+"t": "Gleich!",
+"s": 12.85,
+"e": 13.82,
+"spk": "D",
+"clip": "D1"
+},
+{
+"t": "Sagst du.",
+"s": 14.26,
+"e": 14.85,
+"spk": "N",
+"clip": "N3"
+},
+{
+"t": "Und scrollst weiter.",
+"s": 15.25,
+"e": 16.32,
+"spk": "N",
+"clip": "N3"
+},
+{
+"t": "Ich muss nur kurz mein Make-up machen.",
+"s": 17.3,
+"e": 18.98,
+"spk": "L",
+"clip": "L1"
+},
+{
+"t": "Zwei Minuten!",
+"s": 19.14,
+"e": 19.9,
+"spk": "L",
+"clip": "L1"
+},
+{
+"t": "Zwei Minuten?",
+"s": 20.27,
+"e": 21.27,
+"spk": "K",
+"clip": "K2"
+},
+{
+"t": "Das hat der auch gesagt!",
+"s": 21.47,
+"e": 22.83,
+"spk": "K",
+"clip": "K2"
+},
+{
+"t": "Draußen wird die Schlange länger.",
+"s": 23.28,
+"e": 24.9,
+"spk": "N",
+"clip": "N4"
+},
+{
+"t": "Sogar die Katze stellt sich an.",
+"s": 25.22,
+"e": 26.74,
+"spk": "N",
+"clip": "N4"
+},
+{
+"t": "Okay. Jetzt aber wirklich.",
+"s": 27.84,
+"e": 29.68,
+"spk": "N",
+"clip": "N5"
+},
+{
+"t": "Du stehst auf.",
+"s": 30.0,
+"e": 30.83,
+"spk": "N",
+"clip": "N5"
+},
+{
+"t": "Problem: Deine Beine sind Pudding.",
+"s": 31.34,
+"e": 33.85,
+"spk": "N",
+"clip": "N6"
+},
+{
+"t": "Das Handy fliegt.",
+"s": 34.72,
+"e": 35.83,
+"spk": "N",
+"clip": "N7"
+},
+{
+"t": "In Zeitlupe.",
+"s": 36.03,
+"e": 37.11,
+"spk": "N",
+"clip": "N7"
+},
+{
+"t": "Direkt ins Klo.",
+"s": 37.31,
+"e": 38.77,
+"spk": "N",
+"clip": "N7"
+},
+{
+"t": "Nein, nein, nein, nein!",
+"s": 39.64,
+"e": 40.96,
+"spk": "D",
+"clip": "D2"
+},
+{
+"t": "Du greifst rein.",
+"s": 41.37,
+"e": 42.49,
+"spk": "N",
+"clip": "N8"
+},
+{
+"t": "Und drückst dabei mit dem Ellbogen die Spülung.",
+"s": 42.57,
+"e": 44.73,
+"spk": "N",
+"clip": "N8"
+},
+{
+"t": "Endlich!",
+"s": 46.09,
+"e": 46.85,
+"spk": "K",
+"clip": "K3"
+},
+{
+"t": "Die Tür geht auf.",
+"s": 47.39,
+"e": 48.59,
+"spk": "N",
+"clip": "N9"
+},
+{
+"t": "Und du fällst direkt auf die Fliesen.",
+"s": 48.67,
+"e": 50.54,
+"spk": "N",
+"clip": "N9"
+},
+{
+"t": "Alle drei steigen über dich drüber.",
+"s": 51.18,
+"e": 53.14,
+"spk": "N",
+"clip": "N10"
+},
+{
+"t": "Und knallen die Tür zu.",
+"s": 53.26,
+"e": 54.6,
+"spk": "N",
+"clip": "N10"
+},
+{
+"t": "Sorry, Schatz!",
+"s": 54.75,
+"e": 55.75,
+"spk": "L",
+"clip": "L2"
+},
+{
+"t": "Vierzig Minuten später.",
+"s": 57.01,
+"e": 58.57,
+"spk": "N",
+"clip": "N11"
+},
+{
+"t": "Ey! Seid ihr da drin eingezogen oder was?!",
+"s": 59.4,
+"e": 62.75,
+"spk": "D",
+"clip": "D3"
+}
+]
