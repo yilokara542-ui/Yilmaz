@@ -1,0 +1,320 @@
+[
+{
+"t": "Wenn dein Nachbar nachts um drei",
+"s": 0,
+"e": 1.556,
+"i": 0
+},
+{
+"t": "gegen die Wand klopft,",
+"s": 1.556,
+"e": 2.626,
+"i": 0
+},
+{
+"t": "dann freu dich.",
+"s": 2.626,
+"e": 3.356,
+"i": 0
+},
+{
+"t": "Der klatscht mit.",
+"s": 3.506,
+"e": 4.298,
+"i": 1
+},
+{
+"t": "Der Bastard hat sogar Rhythmus.",
+"s": 4.448,
+"e": 5.878,
+"i": 2
+},
+{
+"t": "Dem gefällt deine Musik.",
+"s": 6.028,
+"e": 7.197,
+"i": 3
+},
+{
+"t": "Er hört sie nur nicht gut genug.",
+"s": 7.347,
+"e": 8.621,
+"i": 4
+},
+{
+"t": "Also mach lauter.",
+"s": 8.771,
+"e": 9.684,
+"i": 5
+},
+{
+"t": "40.",
+"s": 9.834,
+"e": 10.473,
+"i": 6
+},
+{
+"t": "60.",
+"s": 10.623,
+"e": 11.345,
+"i": 7
+},
+{
+"t": "80.",
+"s": 11.495,
+"e": 12.121,
+"i": 8
+},
+{
+"t": "Jetzt klopft auch noch",
+"s": 12.341,
+"e": 13.371,
+"i": 9
+},
+{
+"t": "die Oma von unten.",
+"s": 13.371,
+"e": 14.215,
+"i": 9
+},
+{
+"t": "Mit dem Besen.",
+"s": 14.365,
+"e": 15.178,
+"i": 10
+},
+{
+"t": "Die macht den Bass.",
+"s": 15.328,
+"e": 16.191,
+"i": 11
+},
+{
+"t": "Ihr seid jetzt offiziell eine Band.",
+"s": 16.341,
+"e": 18.173,
+"i": 12
+},
+{
+"t": "Oh,",
+"s": 18.473,
+"e": 18.846,
+"i": 13
+},
+{
+"t": "es klingelt.",
+"s": 18.926,
+"e": 19.511,
+"i": 14
+},
+{
+"t": "Dein Nachbar steht vor der Tür.",
+"s": 19.811,
+"e": 21.033,
+"i": 15
+},
+{
+"t": "Im Schlafanzug.",
+"s": 21.183,
+"e": 22.262,
+"i": 16
+},
+{
+"t": "Der wollte so schnell zu dir,",
+"s": 22.412,
+"e": 23.621,
+"i": 17
+},
+{
+"t": "der hat sich nicht mal umgezogen.",
+"s": 23.621,
+"e": 24.996,
+"i": 17
+},
+{
+"t": "Jetzt schreit er irgendwas.",
+"s": 25.146,
+"e": 26.368,
+"i": 18
+},
+{
+"t": "Du hörst ihn nicht,",
+"s": 26.518,
+"e": 27.339,
+"i": 19
+},
+{
+"t": "die Musik ist zu laut.",
+"s": 27.339,
+"e": 28.289,
+"i": 19
+},
+{
+"t": "Aber er wünscht sich",
+"s": 28.439,
+"e": 29.368,
+"i": 20
+},
+{
+"t": "bestimmt ein Lied.",
+"s": 29.368,
+"e": 30.204,
+"i": 20
+},
+{
+"t": "Also dreh auf 100.",
+"s": 30.354,
+"e": 31.639,
+"i": 21
+},
+{
+"t": "Guck mal aus dem Fenster.",
+"s": 31.939,
+"e": 32.926,
+"i": 22
+},
+{
+"t": "Das ganze Haus gegenüber ist wach.",
+"s": 33.076,
+"e": 34.798,
+"i": 23
+},
+{
+"t": "24 Fenster.",
+"s": 34.948,
+"e": 36.319,
+"i": 24
+},
+{
+"t": "Und alle winken dir.",
+"s": 36.469,
+"e": 37.611,
+"i": 25
+},
+{
+"t": "Mit der Faust.",
+"s": 37.761,
+"e": 38.53,
+"i": 26
+},
+{
+"t": "So nette Nachbarn",
+"s": 38.68,
+"e": 39.513,
+"i": 27
+},
+{
+"t": "hat nicht jeder.",
+"s": 39.513,
+"e": 40.297,
+"i": 27
+},
+{
+"t": "Und dann kommt sogar die Polizei.",
+"s": 40.597,
+"e": 42.122,
+"i": 28
+},
+{
+"t": "Die bringen ihr eigenes",
+"s": 42.272,
+"e": 43.25,
+"i": 29
+},
+{
+"t": "Discolicht mit.",
+"s": 43.25,
+"e": 43.888,
+"i": 29
+},
+{
+"t": "Zwei Mann in Uniform.",
+"s": 44.038,
+"e": 45.361,
+"i": 30
+},
+{
+"t": "Die machen bei dir die Tür.",
+"s": 45.511,
+"e": 46.535,
+"i": 31
+},
+{
+"t": "Und deine Box",
+"s": 46.685,
+"e": 47.313,
+"i": 32
+},
+{
+"t": "nehmen sie auch mit.",
+"s": 47.313,
+"e": 48.279,
+"i": 32
+},
+{
+"t": "Die wollen zu Hause weiterhören.",
+"s": 48.429,
+"e": 49.674,
+"i": 33
+},
+{
+"t": "Dafür kriegst du einen Zettel.",
+"s": 49.824,
+"e": 51.007,
+"i": 34
+},
+{
+"t": "Da steht 500 Euro drauf.",
+"s": 51.157,
+"e": 52.877,
+"i": 35
+},
+{
+"t": "Das ist deine Gage.",
+"s": 53.027,
+"e": 53.917,
+"i": 36
+},
+{
+"t": "Dann ist es still.",
+"s": 54.217,
+"e": 55.216,
+"i": 37
+},
+{
+"t": "7 Uhr morgens.",
+"s": 55.966,
+"e": 57.006,
+"i": 38
+},
+{
+"t": "Du schläfst",
+"s": 57.256,
+"e": 57.787,
+"i": 39
+},
+{
+"t": "endlich ein.",
+"s": 57.847,
+"e": 58.634,
+"i": 40
+},
+{
+"t": "Und hör mal.",
+"s": 59.334,
+"e": 59.842,
+"i": 41
+},
+{
+"t": "Er klopft schon wieder.",
+"s": 60.142,
+"e": 61.28,
+"i": 42
+},
+{
+"t": "Der Wichser will eine Zugabe.",
+"s": 61.58,
+"e": 63.122,
+"i": 43
+}
+]

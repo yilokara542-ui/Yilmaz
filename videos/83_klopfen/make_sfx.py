@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Video 83: Geräusche genau auf den Bild-Ereignissen (aus cues.json). Keine Hintergrundmusik."""
+import json, wave, os
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); C = json.load(open(os.path.join(HERE, "assets/cues.json")))
+SR = 44100; T = C["TOTAL"]; n = int(SR * T); rng = np.random.default_rng(3); out = np.zeros(n)
+def add(t0, s):
+    i0 = int(t0*SR); i1 = min(n, i0+len(s))
+    if 0 <= i0 < n: out[i0:i1] += s[:i1-i0]
+def lp(x, k): return np.convolve(x, np.ones(k)/k, mode="same")
+def env(L, a, d): x = np.arange(L)/SR; return np.minimum(1, x/max(a, 1e-4))*np.exp(-x/d)
+def tone(t0, f0, f1, dur, g, dec=.1):
+    L = int(dur*SR); f = np.linspace(f0, f1, L); add(t0, g*np.sin(2*np.pi*np.cumsum(f)/SR)*env(L, .003, dec))
+def noise(t0, dur, dec, k, g): L = int(dur*SR); add(t0, g*env(L, .002, dec)*lp(rng.standard_normal(L), k))
+def pop(t0, f=900, g=.08): tone(t0, f, f*1.4, .08, g, .03)
+def whoosh(t0, dur=.35, g=.18): L = int(dur*SR); x = np.arange(L)/L; add(t0, g*np.sin(np.pi*x)**2*lp(rng.standard_normal(L), 10))
+def splash(t0):
+    noise(t0, .5, .18, 3, .5); tone(t0, 600, 200, .25, .15, .08)
+    for k in range(5): tone(t0+.05+k*.05, 1400-k*150, 900, .06, .06, .03)
+def tap(t0): noise(t0, .05, .01, 2, .35); tone(t0, 220, 160, .08, .2, .03)
+def sting(t0, g=.35):
+    L = int(1.2*SR); x = np.arange(L)/SR
+    add(t0, g*(np.sin(2*np.pi*55*x) + .5*np.sin(2*np.pi*82*x))*np.exp(-x*2.5)); noise(t0, .2, .05, 4, g*.6)
+# Video 81: Geräusche nur bei Ereignissen (Story-Sounddesign), keine Musik
+def knock(t0, n=3, g=.55):
+    for k in range(n): noise(t0 + k * .22, .07, .02, 2, g); tone(t0 + k * .22, 140, 90, .12, g * .7, .04)
+def tick(t0, t1, step=.09):
+    t = t0
+    while t < t1: tone(t, 2400, 2200, .02, .05, .01); t += step
+def meow(t0): tone(t0, 600, 1100, .25, .12, .2); tone(t0 + .22, 1100, 520, .35, .12, .2)
+def boing(t0, dur=1.6):
+    L = int(dur * SR); x = np.arange(L) / SR; f = 220 + 120 * np.sin(2 * np.pi * 7 * x)
+    add(t0, .14 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-x * 1.2))
+def plopp(t0): tone(t0, 260, 900, .09, .35, .05); splash(t0 + .06)
+def flush(t0): noise(t0, 1.6, .8, 6, .45); noise(t0 + .2, 1.2, .5, 2, .15); tone(t0 + 1.0, 300, 120, .5, .08, .2)
+def thud(t0, g=.6): tone(t0, 90, 50, .35, g, .12); noise(t0, .15, .05, 6, g * .6)
+def creak(t0): tone(t0, 180, 320, .4, .07, .3)
+def steps(t0, n=4, step=.18, g=.18):
+    for k in range(n): tap(t0 + k * step) if g >= .3 else (noise(t0 + k * step, .05, .015, 3, g), tone(t0 + k * step, 180, 140, .06, g * .6, .02))
+def beep(t0): tone(t0, 1800, 1800, .09, .12, .05)
+def ding(t0): tone(t0, 1320, 1320, .6, .14, .35); tone(t0 + .12, 990, 990, .7, .12, .4)
+def rattle(t0, dur): noise(t0, dur, dur, 2, .06)
+def coins(t0):
+    for k in range(3): tone(t0 + k * .09, 2600 - k * 200, 2400, .12, .08, .06)
+def engine(t0, dur, g=.07, f=70):
+    L = int(dur * SR); x = np.arange(L) / SR
+    add(t0, g * np.sin(2 * np.pi * (f + 8 * np.sin(2 * np.pi * 3 * x)) * x) * np.minimum(1, x / .2) * np.minimum(1, (dur - x) / .3 + .01))
+def door(t0): thud(t0, .35); noise(t0 + .02, .08, .03, 3, .12)
+def ring(t0, n=2):
+    for k in range(n): tone(t0 + k * .5, 1400, 1400, .3, .08, .25); tone(t0 + k * .5 + .02, 1800, 1800, .28, .05, .25)
+def boing2(t0): tone(t0, 300, 900, .25, .12, .2)
+def knock1(t, g=.5): noise(t, .08, .022, 2, g); tone(t, 150, 90, .14, g * .8, .045)
+def bell(t):
+    for k, f in ((0, 784), (.38, 622)):
+        for m, a in ((1, .2), (2, .07), (3.01, .04)): tone(t + k, f * m, f * m, .9, a, .32)
+def siren(t, d):
+    L = int(d * SR); x = np.arange(L) / SR; f = np.where((x * 1.7) % 1 < .5, 440, 587); s_ = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    add(t, .11 * (s_ + .3 * np.sign(s_)) * np.minimum(1, x / .15) * np.clip((d - x) / .9, 0, 1))
+def grumble(t, d):
+    L = int(d * SR); x = np.arange(L) / SR; f = 130 + 45 * np.sin(2 * np.pi * 3.1 * x) + 25 * np.sin(2 * np.pi * 7.3 * x); ph = 2 * np.pi * np.cumsum(f) / SR
+    add(t, lp(np.sign(np.sin(ph)), 40) * .2 * (.5 + .5 * np.abs(np.sin(2 * np.pi * 4.2 * x))) * np.minimum(1, x / .05) * np.minimum(1, (d - x) / .1))
+def cricket(t):
+    for r in range(2):
+        for k in range(4): tone(t + r * .5 + k * .05, 4300, 4300, .035, .06, .02)
+def bird(t):
+    for k in range(4): tone(t + k * .17, 2600 + 300 * (k % 2), 3500, .11, .07, .05)
+for c in C["q"]:
+    t, k, g = c["t"], c["n"], c.get("g")
+    if k == "knock": knock1(t, g or .5)
+    elif k == "thud": thud(t, g or .5)
+    elif k == "boom": sting(t, .28)
+    elif k == "pop": pop(t, 900, .09)
+    elif k == "ding": ding(t)
+    elif k == "tick": tone(t, 2000, 1800, .03, .09, .012)
+    elif k == "click": tap(t) if not g else noise(t, .03, .008, 2, .16)
+    elif k == "dingdong": bell(t)
+    elif k == "door": creak(t); thud(t + .25, .3)
+    elif k == "step": steps(t, 1, .1, .2)
+    elif k == "coins": coins(t)
+    elif k == "whoosh": whoosh(t)
+    elif k == "siren": siren(t, c["d"])
+    elif k == "grumble": grumble(t, c["d"])
+    elif k == "cricket": cricket(t)
+    elif k == "bird": bird(t)
+    else: raise SystemExit("unbekannt: " + k)
+for i, a, b in json.load(open(os.path.join(HERE, "assets/scenes.json")))[1:]: whoosh(max(0, a - .08), .18, .07)
+out = np.tanh(out * 1.1); out = (out / max(1e-6, np.abs(out).max()) * .85 * 32767).astype(np.int16)
+w = wave.open(os.path.join(HERE, "assets/sfx_bed.wav"), "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(out.tobytes()); w.close(); print("ok", T)
