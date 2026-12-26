@@ -1,0 +1,240 @@
+[
+{
+"t": "Wo zum Teufel ist mein Auto?!",
+"s": 0.03,
+"e": 1.876,
+"spk": "B",
+"clip": "B1"
+},
+{
+"t": "Ich wollte eigentlich nur kurz zum Supermarkt.",
+"s": 2.106,
+"e": 4.243,
+"spk": "N",
+"clip": "N1a"
+},
+{
+"t": "Aber irgendwie habe ich aus Versehen das Auto meines Nachbarn geklaut.",
+"s": 4.373,
+"e": 7.501,
+"spk": "N",
+"clip": "N1b"
+},
+{
+"t": "Das Problem war nur: Mein Nachbar hatte exakt dasselbe Auto wie ich.",
+"s": 7.831,
+"e": 11.193,
+"spk": "N",
+"clip": "N2a"
+},
+{
+"t": "Gleiche Farbe, gleiches Modell, sogar fast dasselbe Kennzeichen.",
+"s": 11.323,
+"e": 14.526,
+"spk": "N",
+"clip": "N2b"
+},
+{
+"t": "Moment mal …",
+"s": 15.156,
+"e": 16.335,
+"spk": "B",
+"clip": "B2"
+},
+{
+"t": "Nach ungefähr fünf Minuten bemerkte ich, dass irgendetwas nicht stimmte.",
+"s": 16.765,
+"e": 20.252,
+"spk": "N",
+"clip": "N3a"
+},
+{
+"t": "Mein Nachbar hatte nämlich einen ziemlich ungewöhnlichen Geschmack.",
+"s": 20.382,
+"e": 23.369,
+"spk": "N",
+"clip": "N3b"
+},
+{
+"t": "Ein Plüsch-Dino mit Sonnenbrille.",
+"s": 23.599,
+"e": 25.16,
+"spk": "N",
+"clip": "N3c"
+},
+{
+"t": "Ein Kinderfußball.",
+"s": 25.34,
+"e": 26.31,
+"spk": "N",
+"clip": "N3d"
+},
+{
+"t": "Und eine Sammlung Spielzeugfiguren.",
+"s": 26.49,
+"e": 28.152,
+"spk": "N",
+"clip": "N3e"
+},
+{
+"t": "Und auf dem Armaturenbrett: ein Foto von meinem Nachbarn.",
+"s": 28.382,
+"e": 31.177,
+"spk": "N",
+"clip": "N3f"
+},
+{
+"t": "Oh nein.",
+"s": 31.757,
+"e": 32.651,
+"spk": "D",
+"clip": "D1"
+},
+{
+"t": "Zu Hause startete mein Nachbar währenddessen die größte Suchaktion aller Zeiten.",
+"s": 33.081,
+"e": 36.859,
+"spk": "N",
+"clip": "N4"
+},
+{
+"t": "Mein Auto ist weg!",
+"s": 37.089,
+"e": 38.25,
+"spk": "B",
+"clip": "B3"
+},
+{
+"t": "Hast du nicht gestern gesagt, dass du es verkaufen willst?",
+"s": 38.53,
+"e": 41.286,
+"spk": "F",
+"clip": "F1"
+},
+{
+"t": "JA, ABER NICHT HEUTE!",
+"s": 41.516,
+"e": 43.057,
+"spk": "B",
+"clip": "B4"
+},
+{
+"t": "Ich glaube, ich habe es gerade wegfahren sehen.",
+"s": 43.437,
+"e": 46.423,
+"spk": "H",
+"clip": "H1"
+},
+{
+"t": "Spätestens jetzt war klar: Das ist nicht mein Auto.",
+"s": 46.853,
+"e": 49.882,
+"spk": "N",
+"clip": "N5"
+},
+{
+"t": "Okay. Erst zurückbringen.",
+"s": 50.112,
+"e": 51.727,
+"spk": "D",
+"clip": "D2a"
+},
+{
+"t": "Aber vielleicht kann ich vorher noch schnell einkaufen.",
+"s": 51.857,
+"e": 54.047,
+"spk": "D",
+"clip": "D2b"
+},
+{
+"t": "Und weil ich offensichtlich nicht die besten Entscheidungen meines Lebens getroffen habe, beschloss ich, erst noch schnell einkaufen zu gehen.",
+"s": 54.277,
+"e": 59.713,
+"spk": "N",
+"clip": "N6"
+},
+{
+"t": "PAPA! DU HAST UNSEREN DINOSAURIER GEFUNDEN!",
+"s": 60.243,
+"e": 63.573,
+"spk": "C",
+"clip": "C1"
+},
+{
+"t": "Das ist unser Auto!",
+"s": 63.803,
+"e": 65.553,
+"spk": "V",
+"clip": "V1"
+},
+{
+"t": "Mein Nachbar hatte inzwischen seine ganze Familie mobilisiert.",
+"s": 66.033,
+"e": 68.87,
+"spk": "N",
+"clip": "N7"
+},
+{
+"t": "Endlich. Jetzt bringe ich das Auto zurück und niemand wird es merken.",
+"s": 69.15,
+"e": 72.574,
+"spk": "D",
+"clip": "D3"
+},
+{
+"t": "Da ist der Wichser!",
+"s": 73.054,
+"e": 74.076,
+"spk": "B",
+"clip": "B5"
+},
+{
+"t": "Ich kann das erklären!",
+"s": 74.306,
+"e": 75.104,
+"spk": "D",
+"clip": "D4"
+},
+{
+"t": "DU HAST MEIN AUTO!",
+"s": 75.284,
+"e": 76.63,
+"spk": "B",
+"clip": "B6"
+},
+{
+"t": "Ich dachte, es wäre meins!",
+"s": 76.81,
+"e": 77.93,
+"spk": "D",
+"clip": "D5"
+},
+{
+"t": "UND WARUM HAST DU DANN MEINEN DINOSAURIER MITGENOMMEN?!",
+"s": 78.11,
+"e": 80.641,
+"spk": "B",
+"clip": "B7"
+},
+{
+"t": "Der sah irgendwie aus wie meiner.",
+"s": 81.421,
+"e": 82.898,
+"spk": "D",
+"clip": "D6"
+},
+{
+"t": "Und dann wurde mir klar, dass ich nicht nur das falsche Auto genommen hatte …",
+"s": 83.478,
+"e": 86.581,
+"spk": "N",
+"clip": "N8"
+},
+{
+"t": "Ich hatte sogar mein eigenes Auto die ganze Zeit direkt vor der Nase.",
+"s": 86.811,
+"e": 90.331,
+"spk": "N",
+"clip": "N9"
+}
+]
