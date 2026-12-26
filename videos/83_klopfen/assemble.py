@@ -1,35 +1,28 @@
 #!/usr/bin/env python3
-"""Video 83: Erzähler-Take an Sprechpausen schneiden, Pausen kürzen, Tempo leicht anheben -> voiceover.mp3 + words.json"""
-import json, os, re, subprocess
-H = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.join(H, "../../audio/83_Klopfen_N.mp3"); TEMPO = 1.12
-out = subprocess.run(["ffmpeg", "-i", SRC, "-af", "silencedetect=n=-36dB:d=0.13", "-f", "null", "-"], capture_output=True, text=True).stderr
-ss = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", out)]; se = [0.0] + [float(x) for x in re.findall(r"silence_end: ([\d.]+)", out)]
-seg = list(zip(se, ss))
-TX = ["Wenn dein Nachbar nachts um drei|gegen die Wand klopft,|dann freu dich.", "Der klatscht mit.", "Der Bastard hat sogar Rhythmus.", "Dem gefällt deine Musik.",
- "Er hört sie nur nicht gut genug.", "Also mach lauter.", "40.", "60.", "80.", "Jetzt klopft auch noch|die Oma von unten.", "Mit dem Besen.", "Die macht den Bass.",
- "Ihr seid jetzt offiziell eine Band.", "Oh,", "es klingelt.", "Dein Nachbar steht vor der Tür.", "Im Schlafanzug.", "Der wollte so schnell zu dir,|der hat sich nicht mal umgezogen.",
- "Jetzt schreit er irgendwas.", "Du hörst ihn nicht,|die Musik ist zu laut.", "Aber er wünscht sich|bestimmt ein Lied.", "Also dreh auf 100.", "Guck mal aus dem Fenster.",
- "Das ganze Haus gegenüber ist wach.", "24 Fenster.", "Und alle winken dir.", "Mit der Faust.", "So nette Bastarde|hat nicht jeder.", "Und dann kommt sogar die Polizei.",
- "Die bringen ihr eigenes|Discolicht mit.", "Zwei Mann in Uniform.", "Die machen bei dir die Tür.", "Und deine Box|nehmen sie auch mit.", "Die wollen zu Hause weiterhören.",
- "Dafür kriegst du einen Zettel.", "Da stehen 500 Euro drauf.", "Das ist deine Gage.", "Dann ist es still.", "7 Uhr morgens.", "Du schläfst", "endlich ein.", "Und hör mal.",
- "Er klopft schon wieder.", "Der Wichser will eine Zugabe."]
-TX[35] = "Da steht 500 Euro drauf."
-GAP = {9: .22, 13: .3, 14: .08, 15: .3, 22: .3, 28: .3, 37: .55, 38: .75, 39: .25, 40: .06, 41: .7, 42: .3, 43: .3}   # Pause VOR Satz i
-# v2 (Feedback): Satz 27 neu eingesprochen mit „Bastarde“ -> Quelle N2, eigene Grenzen
-SRC2 = os.path.join(H, "../../audio/83_Klopfen_N2.mp3"); NEW = {27: (2.61, 4.54)}
-assert len(seg) == len(TX), (len(seg), len(TX))
-f = []; t = 0; W = []; lab = ""
-for i, (a, b) in enumerate(seg):
-    if i:
-        gp = GAP.get(i, .15); f.append(f"anullsrc=r=44100:cl=mono,atrim=0:{gp}[g{i}]"); lab += f"[g{i}]"; t += gp
-    if i == 0: a = .0
-    a, b = NEW.get(i, (a, b)); src = 1 if i in NEW else 0
-    a2, b2 = max(0, a - .03), b + .05; d = (b2 - a2) / TEMPO
-    f.append(f"[{src}:a]atrim={a2}:{b2},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=mono,atempo={TEMPO}[s{i}]"); lab += f"[s{i}]"
-    ph = TX[i].split("|"); n = sum(len(p) for p in ph); x = t
-    for p in ph:
-        e = x + d * len(p) / n; W.append(dict(t=p, s=round(x, 3), e=round(e, 3), i=i)); x = e
+"""Video 83 v3 (ohne Füllwörter): Take N3 an festen Satzgrenzen schneiden, Pausen ~0,1 s, Tempo 1,2 -> voiceover.mp3 + words.json"""
+import json, os, subprocess
+H = os.path.dirname(os.path.abspath(__file__)); A = os.path.join(H, "../../audio/"); TEMPO = 1.25
+# (Quelle, Start, Ende, Text mit | = Untertitel-Umbruch, Pause davor)
+N, D = 0, 1
+CL = [(N, .09, 2.55, "Dein Nachbar klopft nachts um drei|gegen die Wand?", 0), (N, 2.77, 3.48, "Freu dich.", .1), (N, 3.69, 4.78, "Der klatscht mit.", .1), (N, 4.90, 6.39, "Der Bastard hat Rhythmus.", .12),
+ (N, 6.82, 8.10, "Dem gefällt deine Musik.", .12), (N, 8.38, 9.41, "Er hört sie nur schlecht.", .1), (N, 9.57, 10.22, "Mach lauter.", .1), (N, 10.52, 11.12, "40.", .1), (N, 11.29, 11.95, "60.", .1), (N, 12.21, 12.87, "80.", .1),
+ (N, 13.38, 14.90, "Oma klopft von unten.", .15), (N, 15.18, 16.08, "Mit dem Besen.", .08), (N, 16.38, 17.27, "Die macht den Bass.", .1), (N, 17.69, 19.27, "Der Hund von nebenan jault.", .12), (D, None, None, "Der singt Background.", .1),
+ (N, 19.57, 21.43, "Das Baby von oben weint.", .12), (N, 21.63, 22.54, "Vor Rührung.", .15), (N, 22.93, 23.58, "Glückwunsch,", .15), (N, 23.78, 24.73, "ihr seid eine Band.", .08), (N, 25.14, 25.83, "Es klingelt.", .3),
+ (N, 26.17, 27.61, "Dein Nachbar steht vor der Tür.", .25), (N, 27.88, 29.12, "Im Schlafanzug.", .1), (N, 29.15, 31.65, "Keine Zeit zum Umziehen,|so sehr freut er sich.", .08), (N, 32.01, 33.19, "Er schreit irgendwas.", .1),
+ (N, 33.47, 35.39, "Du hörst nichts,|die Musik ist zu laut.", .15), (N, 35.71, 37.08, "Bestimmt ein Liedwunsch.", .1), (N, 37.27, 38.11, "Dreh auf 100.", .1), (N, 38.50, 39.53, "Guck aus dem Fenster.", .25), (N, 39.87, 41.96, "Das ganze Haus gegenüber ist wach.", .1),
+ (N, 42.24, 43.87, "24 Fenster.", .1), (N, 44.15, 45.08, "Alle winken dir.", .1), (N, 45.32, 46.18, "Mit der Faust.", .1), (N, 46.49, 48.35, "So nette Bastarde|hat nicht jeder.", .1), (N, 48.74, 50.06, "Eier fliegen ans Fenster.", .15), (N, 50.36, 51.43, "Das Catering ist da.", .12),
+ (N, 51.77, 52.79, "Der Vermieter ruft an.", .15), (N, 53.07, 54.11, "14 Mal.", .1), (N, 54.42, 55.25, "Der will dich buchen.", .1), (N, 55.61, 57.50, "Der Hausmeister|dreht dir den Strom ab.", .15), (N, 57.80, 58.98, "Er will es unplugged.", .15), (N, 59.22, 60.89, "Pech.|Deine Box hat Akku.", .12),
+ (N, 61.29, 62.31, "Die Polizei kommt.", .15), (N, 62.62, 64.52, "Die bringen ihr eigenes|Discolicht mit.", .1), (N, 64.83, 66.29, "Zwei Mann in Uniform.", .1), (N, 66.60, 67.71, "Die machen bei dir die Tür.", .1), (N, 68.06, 69.24, "Deine Box nehmen sie mit.", .12), (N, 69.47, 70.84, "Die wollen zu Hause weiterhören.", .1),
+ (N, 71.21, 72.20, "Du kriegst einen Zettel.", .12), (N, 72.52, 73.72, "500 Euro.", .1), (N, 73.98, 74.68, "Deine Gage.", .12), (N, 75.04, 75.52, "Stille.", .5), (N, 75.88, 76.94, "7 Uhr morgens.", .6), (N, 77.27, 78.00, "Du schläfst ein.", .12), (N, 78.39, 79.38, "Er klopft wieder.", .45), (N, 79.73, 81.56, "Der Wichser will eine Zugabe.", .25)]
+CL[14] = (D, 2.09, 3.27, *CL[14][3:])
+f, W, lab, t = [], [], "", 0
+for i, (src, a, b, tx, gp) in enumerate(CL):
+    if gp: f.append(f"anullsrc=r=44100:cl=mono,atrim=0:{gp}[g{i}]"); lab += f"[g{i}]"; t += gp
+    a = max(0, a - .03); b += .05; d = (b - a) / TEMPO
+    f.append(f"[{src}:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aformat=sample_rates=44100:channel_layouts=mono,atempo={TEMPO}[s{i}]"); lab += f"[s{i}]"
+    ph = tx.split("|"); n = sum(map(len, ph)); x = t
+    for p in ph: e = x + d * len(p) / n; W.append(dict(t=p, s=round(x, 3), e=round(e, 3), i=i)); x = e
     t += d
-f.append(f"{lab}concat=n={len(seg) * 2 - 1}:v=0:a=1[o]")
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", SRC, "-i", SRC2, "-filter_complex", ";".join(f), "-map", "[o]", "-b:a", "192k", os.path.join(H, "assets/voiceover.mp3")], check=True)
+f.append(f"{lab}concat=n={lab.count('[')}:v=0:a=1[o]")
+subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", A + "83_Klopfen_N3.mp3", "-i", A + "83_Klopfen_N4.mp3", "-filter_complex", ";".join(f), "-map", "[o]", "-b:a", "192k", os.path.join(H, "assets/voiceover.mp3")], check=True)
 json.dump(W, open(os.path.join(H, "assets/words.json"), "w"), ensure_ascii=False, indent=0); print(len(W), round(t, 2))

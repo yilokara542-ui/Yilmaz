@@ -64,6 +64,15 @@ def cricket(t):
         for k in range(4): tone(t + r * .5 + k * .05, 4300, 4300, .035, .06, .02)
 def bird(t):
     for k in range(4): tone(t + k * .17, 2600 + 300 * (k % 2), 3500, .11, .07, .05)
+def howl(t):
+    L = int(1.0 * SR); x = np.arange(L) / SR; f = 420 + 330 * np.minimum(1, x / .3) - 200 * np.clip((x - .6) / .4, 0, 1) + 8 * np.sin(2 * np.pi * 6 * x); ph = 2 * np.pi * np.cumsum(f) / SR
+    add(t, .13 * (np.sin(ph) + .3 * np.sin(2 * ph)) * np.minimum(1, x / .1) * np.clip((1 - x) / .25, 0, 1))
+def cry(t):
+    for r in range(3):
+        L = int(.42 * SR); x = np.arange(L) / SR; f = 520 + 160 * np.sin(np.pi * x / .42) + 18 * np.sin(2 * np.pi * 9 * x); ph = 2 * np.pi * np.cumsum(f) / SR
+        add(t + r * .52, .08 * (np.sin(ph) + .5 * np.sin(2 * ph) + .3 * np.sin(3 * ph)) * np.sin(np.pi * x / .42) ** .6)
+def strum(t):
+    for k, f in enumerate((196, 247, 294, 392)): tone(t + k * .02, f, f, .5, .08, .18)
 for c in C["q"]:
     t, k, g = c["t"], c["n"], c.get("g")
     if k == "knock": knock1(t, g or .5)
@@ -82,6 +91,12 @@ for c in C["q"]:
     elif k == "grumble": grumble(t, c["d"])
     elif k == "cricket": cricket(t)
     elif k == "bird": bird(t)
+    elif k == "howl": howl(t)
+    elif k == "cry": cry(t)
+    elif k == "strum": strum(t)
+    elif k == "splat": noise(t, .16, .05, 5, .7); tone(t, 300, 120, .1, .2, .04)
+    elif k == "ring": [tone(t + j * .045, 1350 if j % 2 else 1050, 1350 if j % 2 else 1050, .045, .07, .05) for j in range(12)]
+    elif k == "down": tone(t, 400, 50, .6, .16, .3)
     else: raise SystemExit("unbekannt: " + k)
 for i, a, b in json.load(open(os.path.join(HERE, "assets/scenes.json")))[1:]: whoosh(max(0, a - .08), .18, .07)
 out = np.tanh(out * 1.1); out = (out / max(1e-6, np.abs(out).max()) * .85 * 32767).astype(np.int16)

@@ -30,6 +30,7 @@ def face(m):
     elif m == "touched": b = arcs + blush + P("M -26 20 Q 0 44 26 20", sw=9) + "".join(P(f"M {x} 6 q 11 18 0 26 q -11 -8 0 -26 Z", "#6FB8FF", 3, "#3B86D8") for x in (-40, 40))
     elif m == "cool": b = R(-54, -24, 48, 30, K, 7) + R(6, -24, 48, 30, K, 7) + P("M -8 -14 H 8", sw=8) + P("M -46 -15 l 14 0 M 14 -15 l 14 0", sw=5, st="#6B7280") + P("M -20 32 Q 6 42 24 26", sw=9)
     elif m == "coolflat": b = R(-54, -24, 48, 30, K, 7) + R(6, -24, 48, 30, K, 7) + P("M -8 -14 H 8", sw=8) + P("M -16 34 H 18", sw=9)
+    elif m == "smug": b = P("M -44 -20 H -12 M 12 -20 H 44", sw=9) + e(-6, 8) + P("M -22 30 Q 8 42 28 20", sw=9)
     elif m == "flat": b = e() + P("M -18 30 H 18", sw=9)
     elif m == "sleep": b = P("M -42 -8 Q -28 6 -14 -8 M 14 -8 Q 28 6 42 -8", sw=9) + E(0, 32, 11, 9, K)
     elif m == "shock": b = C(-27, -8, 21, W_, 6) + C(27, -8, 21, W_, 6) + C(-27, -8, 7, K) + C(27, -8, 7, K) + E(0, 38, 13, 17, K)
@@ -41,6 +42,7 @@ HAIR = {
  "nb": P("M -82 -8 L -90 -52 L -66 -92 L -16 -108 L 40 -102 L 84 -66 L 88 -16 L 70 -30 L 58 -48 L 14 -56 L -20 -46 L -54 -50 L -68 -28 Z", "#3A261C", 9),
  "oma": C(0, -98, 34, "#D8DCE4", 9) + P("M -84 4 Q -96 -84 0 -88 Q 96 -84 84 4 Q 62 -44 0 -46 Q -62 -44 -84 4 Z", "#D8DCE4", 9) + C(-28, -8, 24, "none", 6, "#7A4FB5") + C(28, -8, 24, "none", 6, "#7A4FB5") + P("M -5 -10 H 5", sw=6, st="#7A4FB5"),
  "cop": P("M -84 -34 Q -88 -98 0 -108 Q 88 -98 84 -34 Z", "#1E4FA8", 9) + P("M -86 -30 Q 0 -54 86 -30 Q 70 -10 0 -16 Q -70 -10 -86 -30 Z", K, 6) + C(0, -70, 14, YEL, 5),
+ "hm": P("M -84 -30 Q -80 -100 0 -104 Q 80 -100 84 -30 Z", "#7A828F", 9) + P("M -20 -34 H 112 Q 116 -14 92 -14 H -10 Z", "#5B6270", 8) + P("M -44 34 q 22 -20 44 0 q 22 -20 44 0 q -4 20 -44 12 q -40 8 -44 -12 Z", "#6B4F3A", 6),
  "cap": P("M -80 -28 Q -72 -112 20 -120 Q 92 -126 112 -40 L 84 -52 Q 74 -78 60 -84 L 82 -24 Q 0 -52 -80 -28 Z", "#6E8FE0", 9) + C(112, -32, 18, W_, 7),
 }
 def shirt(k):
@@ -48,6 +50,7 @@ def shirt(k):
     if k == "pj":
         return P(b, "#BFD4F7", 9) + "".join(P(f"M {x} -418 L {x * .95} -238", sw=7, st="#7F9FE0") for x in (-42, -21, 21, 42)) + "".join(C(0, y, 6, W_, 4) for y in (-380, -330, -280)) + P("M -28 -426 L 0 -394 L 28 -426", W_, 7) + P(b, "none", 9)
     if k == "cop": return P(b, "#2459B8", 9) + P("M -30 -428 L 0 -388 L 30 -428", "#9CC1F5", 7) + P("M 0 -388 l -9 22 l 9 60 l 9 -60 Z", K, 4) + P("M 26 -374 l 18 0 l 0 14 l -9 10 l -9 -10 Z", YEL, 4) + R(-60, -254, 120, 22, K, 4)
+    if k == "hm": return P(b, "#4E7D8B", 9) + P("M -40 -426 V -330 H 40 V -426", sw=7) + R(-36, -320, 72, 66, "#5F93A3", 6, 6) + R(-60, -254, 120, 20, K, 4)
     if k == "oma": return P("M -30 -428 L 30 -428 L 62 -408 L 92 -170 L -92 -170 L -62 -408 Z", "#E58BB8", 9) + "".join(C(x, y, 8, "#FFE3F0") for x, y in ((-30, -370), (26, -340), (-44, -290), (10, -275), (50, -240), (-20, -215), (-62, -200), (46, -195)))
     return ""
 def limb(d, w): return P(d, sw=w)
@@ -63,8 +66,8 @@ def arm(i, side, a1, a2, col=None, tool="", L=98):
 ARM = {"down": (14, 4), "hip": (52, -46), "up": (118, 168), "wide": (84, 96), "knock": (62, 150), "wave": (112, 168), "hold": (40, 112), "shrug": (40, 120), "point": (90, 90), "cross": (24, -70), "fist": (128, 172)}
 def fig(i, x, y, s=1, moods=("smile",), hair="", top="", L="down", Rr="down", legs="stand", tl="", tr="", flip=False, head_ex="", shadow=True):
     """Figur: Füße bei (x,y), Höhe ca. 610*s. Gruppen: i (Körper), i-aL/-aR, i-h (Kopf), i-f-<mood>"""
-    col = {"pj": "#BFD4F7", "cop": "#2459B8", "oma": "#E58BB8"}.get(top)
-    lc = {"pj": "#BFD4F7", "cop": "#1B2B4D"}.get(top)
+    col = {"pj": "#BFD4F7", "cop": "#2459B8", "oma": "#E58BB8", "hm": "#4E7D8B"}.get(top)
+    lc = {"pj": "#BFD4F7", "cop": "#1B2B4D", "hm": "#4E7D8B"}.get(top)
     kx = {"stand": (34, 26), "wide": (70, 40), "walk": (74, 10)}[legs]
     lg = "".join((P(f"M {a * 8} -236 L {a * kx[1]} -120 L {a * kx[0]} -10", sw=24) + (P(f"M {a * 8} -236 L {a * kx[1]} -120 L {a * kx[0]} -34", sw=36) + P(f"M {a * 8} -236 L {a * kx[1]} -120 L {a * kx[0]} -36", sw=20, st=lc) if lc else "") + P(f"M {a * kx[0]} -8 h {a * 26}", sw=22, st="#C58AE0" if top == "pj" else K)) for a in (-1, 1))
     heads = "".join(G(f"{i}-f-{m}", face(m), 1 if k == 0 else 0) for k, m in enumerate(moods))
@@ -78,7 +81,7 @@ def impact(x, y, r=90, f=YEL, n=9):
     p = " ".join(f"{(r if k % 2 == 0 else r * .48) * math.cos(math.pi * k / n):.1f},{(r if k % 2 == 0 else r * .48) * math.sin(math.pi * k / n):.1f}" for k in range(2 * n))
     return f'<g transform="translate({x},{y}) rotate(8)"><polygon points="{p}" fill="{f}" stroke="{K}" stroke-width="8" stroke-linejoin="round"/><polygon points="{p}" fill="#FFF3C4" transform="scale(.55)"/></g>'
 def label(x, y, t, s=60, f=YEL, c=K, rot=-3, pad=34):
-    w = len(t) * s * .62 + 2 * pad; h = s * 1.55
+    w = len(t) * s * .69 + 2 * pad; h = s * 1.55
     return T(R(-w / 2, -h / 2, w, h, f, 6, 8) + TX(0, s * .35, t, s, c), x, y, 1, rot)
 def bubble(x, y, t, s=60, tail=0, ex=0, c=K):
     w = len(t) * s * .58 + 80 + ex; h = s * 1.9
