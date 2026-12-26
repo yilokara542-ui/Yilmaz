@@ -192,177 +192,183 @@
 "i": 28
 },
 {
-"t": "Alle winken dir.",
+"t": "24 Fenster.",
 "s": 33.772,
-"e": 34.58,
+"e": 35.14,
 "i": 29
 },
 {
-"t": "Mit der Faust.",
-"s": 34.68,
-"e": 35.432,
+"t": "Alle winken dir.",
+"s": 35.24,
+"e": 36.048,
 "i": 30
 },
 {
+"t": "Mit der Faust.",
+"s": 36.148,
+"e": 36.9,
+"i": 31
+},
+{
 "t": "So nette Bastarde",
-"s": 35.532,
-"e": 36.332,
-"i": 31
-},
-{
-"t": "hat nicht jeder.",
-"s": 36.332,
-"e": 37.084,
-"i": 31
-},
-{
-"t": "Eier fliegen ans Fenster.",
-"s": 37.234,
-"e": 38.354,
+"s": 37.0,
+"e": 37.8,
 "i": 32
 },
 {
-"t": "Das Catering ist da.",
-"s": 38.474,
-"e": 39.394,
+"t": "hat nicht jeder.",
+"s": 37.8,
+"e": 38.552,
+"i": 32
+},
+{
+"t": "Eier fliegen ans Fenster.",
+"s": 38.702,
+"e": 39.822,
 "i": 33
 },
 {
-"t": "Der Vermieter ruft an.",
-"s": 39.544,
-"e": 40.424,
+"t": "Das Catering ist da.",
+"s": 39.942,
+"e": 40.862,
 "i": 34
 },
 {
-"t": "14 Mal.",
-"s": 40.524,
-"e": 41.42,
+"t": "Der Vermieter ruft an.",
+"s": 41.012,
+"e": 41.892,
 "i": 35
 },
 {
-"t": "Der will dich buchen.",
-"s": 41.52,
-"e": 42.248,
+"t": "14 Mal.",
+"s": 41.992,
+"e": 42.888,
 "i": 36
 },
 {
+"t": "Der will dich buchen.",
+"s": 42.988,
+"e": 43.716,
+"i": 37
+},
+{
 "t": "Der Hausmeister",
-"s": 42.398,
-"e": 43.02,
-"i": 37
-},
-{
-"t": "dreht dir den Strom ab.",
-"s": 43.02,
-"e": 43.974,
-"i": 37
-},
-{
-"t": "Er will es unplugged.",
-"s": 44.124,
-"e": 45.132,
+"s": 43.866,
+"e": 44.488,
 "i": 38
 },
 {
+"t": "dreht dir den Strom ab.",
+"s": 44.488,
+"e": 45.442,
+"i": 38
+},
+{
+"t": "Er will es unplugged.",
+"s": 45.592,
+"e": 46.6,
+"i": 39
+},
+{
 "t": "Pech.",
-"s": 45.252,
-"e": 45.544,
-"i": 39
-},
-{
-"t": "Deine Box hat Akku.",
-"s": 45.544,
-"e": 46.652,
-"i": 39
-},
-{
-"t": "Die Polizei kommt.",
-"s": 46.802,
-"e": 47.682,
+"s": 46.72,
+"e": 47.012,
 "i": 40
 },
 {
+"t": "Deine Box hat Akku.",
+"s": 47.012,
+"e": 48.12,
+"i": 40
+},
+{
+"t": "Dann kommt sogar die Polizei.",
+"s": 48.27,
+"e": 49.583,
+"i": 41
+},
+{
 "t": "Die bringen ihr eigenes",
-"s": 47.782,
-"e": 48.741,
-"i": 41
-},
-{
-"t": "Discolicht mit.",
-"s": 48.741,
-"e": 49.366,
-"i": 41
-},
-{
-"t": "Zwei Mann in Uniform.",
-"s": 49.466,
-"e": 50.698,
+"s": 49.683,
+"e": 50.642,
 "i": 42
 },
 {
-"t": "Die machen bei dir die Tür.",
-"s": 50.798,
-"e": 51.75,
+"t": "Discolicht mit.",
+"s": 50.642,
+"e": 51.267,
+"i": 42
+},
+{
+"t": "Zwei Mann in Uniform.",
+"s": 51.367,
+"e": 52.599,
 "i": 43
 },
 {
-"t": "Deine Box nehmen sie mit.",
-"s": 51.87,
-"e": 52.878,
+"t": "Die machen bei dir die Tür.",
+"s": 52.699,
+"e": 53.651,
 "i": 44
 },
 {
-"t": "Die wollen zu Hause weiterhören.",
-"s": 52.978,
-"e": 54.138,
+"t": "Deine Box nehmen sie mit.",
+"s": 53.771,
+"e": 54.779,
 "i": 45
 },
 {
-"t": "Du kriegst einen Zettel.",
-"s": 54.258,
-"e": 55.114,
+"t": "Die wollen zu Hause weiterhören.",
+"s": 54.879,
+"e": 56.039,
 "i": 46
 },
 {
-"t": "500 Euro.",
-"s": 55.214,
-"e": 56.238,
+"t": "Du kriegst einen Zettel.",
+"s": 56.159,
+"e": 57.015,
 "i": 47
 },
 {
-"t": "Deine Gage.",
-"s": 56.358,
-"e": 56.982,
+"t": "500 Euro.",
+"s": 57.115,
+"e": 58.139,
 "i": 48
 },
 {
-"t": "Stille.",
-"s": 57.482,
-"e": 57.93,
+"t": "Deine Gage.",
+"s": 58.259,
+"e": 58.883,
 "i": 49
 },
 {
-"t": "7 Uhr morgens.",
-"s": 58.53,
-"e": 59.442,
+"t": "Stille.",
+"s": 59.383,
+"e": 59.831,
 "i": 50
 },
 {
-"t": "Du schläfst ein.",
-"s": 59.562,
-"e": 60.21,
+"t": "7 Uhr morgens.",
+"s": 60.431,
+"e": 61.343,
 "i": 51
 },
 {
-"t": "Er klopft wieder.",
-"s": 60.66,
-"e": 61.516,
+"t": "Du schläfst ein.",
+"s": 61.463,
+"e": 62.111,
 "i": 52
 },
 {
-"t": "Der Wichser will eine Zugabe.",
-"s": 61.766,
-"e": 63.294,
+"t": "Er klopft wieder.",
+"s": 62.561,
+"e": 63.417,
 "i": 53
+},
+{
+"t": "Der Wichser will eine Zugabe.",
+"s": 63.667,
+"e": 65.195,
+"i": 54
 }
 ]

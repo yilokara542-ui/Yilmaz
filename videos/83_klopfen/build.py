@@ -217,7 +217,7 @@ back = P("M 0 -452 L 0 -236", sw=26) + arm("d19-aL", -1, *ARM["hip"]) + arm("d19
 sc("raus", a, b, o + T(G("d19", back), 540, 1990, 1.7), 1.0, 1.12, "50% 35%"); tw("#d19", {"y": 0}, a, .4, {"y": 160}, "back.out(1.5)")
 for k in range(3): show(f"#f19{(5, 10, 14)[k]}", a + .4 + k * .2); q("click", a + .4 + k * .2)
 # 20-22 Fassade: Lichter an, Zähler, winken
-a, z, b = s("Das ganze Haus") - L, e("Das ganze Haus") - .85, s("Mit der Faust") - L
+a, z, b = s("Das ganze Haus") - L, s("24 Fenster") - L, s("Mit der Faust") - L
 cnt = G("c20", T(R(-190, -130, 380, 260, W_, 8, 11) + "".join(G(f"c20-{k}", TX(0, 36, v, 170, RED), 1 if k == 0 else 0) for k, v in enumerate((3, 8, 15, 20, 24))) + TX(0, 102, "FENSTER", 54), 540, 760, 1.15, -3), 0)
 sc("haus", a, b, facade("f20") + cnt + G("w20", bubble(540, 560, "HUHU!", 130), 0), 1.0, 1.06)
 od = list(range(24)); random.Random(2).shuffle(od)
@@ -252,7 +252,7 @@ sc("verm", a, b, rays("#E4E0FA", "#CFC8F3") + G("hy", T(han, 540, 760, 1.0)) + G
 loop("#hy", {"rotation": 3, "svgOrigin": "540 760"}, a, b, .06, "none"); tw("#hy", {"rotation": -3, "svgOrigin": "540 760"}, a); loop("#wv", {"opacity": .15}, a, b, .12, "none"); q("ring", a + .05); q("ring", z + .1); pop("#c14", z, 850, 330)
 for k in range(1, 4): t = z + .1 + k * .14; hide(f"#vn{k - 1}", t); show(f"#vn{k}", t); q("tick", t)
 pop("#lv", z2 + .1, 540, 1010)
-a, m, z, z2, z3, b = s("Der Hausmeister") - L, s("dreht dir"), s("Er will es") - L, s("Pech") - L, s("Deine Box hat") - L, s("Die Polizei") - L
+a, m, z, z2, z3, b = s("Der Hausmeister") - L, s("dreht dir"), s("Er will es") - L, s("Pech") - L, s("Deine Box hat") - L, s("Dann kommt") - L
 kelb = R(-200, -200, 1480, 1500, grad("kel", (0, "#B7BFCC"), (1, "#8D96A8"))) + "".join(R(-120 + (r_ % 2) * 80 + c_ * 160, r_ * 84 - 60, 150, 74, "#A5AEBE", 4) for r_ in range(16) for c_ in range(9)) + floor(1240, "#7C8494", "#5D6474") + P("M 720 -60 V 330 M 800 -60 V 330", sw=22) + R(560, 330, 400, 640, grad("sik", (0, "#EEF1F6"), (1, "#C6CDD9")), 12, 11) + label(760, 400, "STROM", 60, YEL, rot=0, pad=24) + "".join(R(600 + k * 84, 500, 60, 130, "#23262F", 6, 7) + R(612 + k * 84, 520, 36, 46, "#E3E7EF", 4, 5) for k in range(4)) + R(690, 700, 140, 210, "#23262F", 12, 9) + C(620, 930, 12, "#6BE585", 4)
 hebel = G("hbl", P("M 760 805 V 690", sw=40) + P("M 760 805 V 690", sw=22, st=RED) + C(760, 684, 34, RED, 9))
 hm = lambda i, x, y, s_: fig(i, x, y, s_, ("cool",), "hm", "hm", "hip", "wave")
@@ -274,7 +274,7 @@ def van(pid):
     wh = lambda x, k: T(G(f"{pid}-w{k}", C(0, 0, 62, "#1B1D24", 9) + C(0, 0, 32, "#D9DEE8", 6) + "".join(P(f"M 0 0 L {28 * math.cos(a_):.1f} {28 * math.sin(a_):.1f}", sw=6) for a_ in (0, 1.257, 2.513, 3.77, 5.027))), x, -62)
     return E(0, 2, 400, 24, "#000", ex='opacity=".3"') + P("M -370 -80 V -330 Q -360 -390 -300 -394 H 130 Q 180 -392 220 -340 L 290 -240 L 350 -220 Q 376 -210 376 -170 V -80 Z", grad("van", (0, "#F4F7FC"), (1, "#C6CFDF")), 11) + P("M -366 -210 H 374 V -130 H -368 Z", "#1E5FD0", 7) + P("M -366 -130 H 374 V -110 H -368 Z", "#D9E84A", 5) + P("M 60 -350 H 130 Q 160 -350 190 -310 L 240 -240 H 60 Z", "#BFE3F5", 8) + R(-320, -350, 160, 110, "#BFE3F5", 10, 8) + R(-140, -350, 170, 110, "#BFE3F5", 10, 8) + TX(-100, -150, "POLIZEI", 70, W_) + R(336, -200, 38, 34, "#FFF3B0", 6, 6) + R(-90, -424, 150, 32, "#23262F", 8, 7) + G(pid + "-la", R(-84, -446, 62, 36, "#3D8BFF", 10, 7)) + G(pid + "-lb", R(-8, -446, 62, 36, "#3D8BFF", 10, 7)) + wh(-230, 1) + wh(230, 2)
 def blue(pid, x, y, r): return G(pid + "-ga", C(x - 60, y, r, rad("blg", (0, "#4FA0FF", .85), (1, "#4FA0FF", 0)))) + G(pid + "-gb", C(x + 60, y, r, rad("blg", (0, "#4FA0FF", .85), (1, "#4FA0FF", 0))), 0)
-a, z, b = s("Die Polizei") - L, s("Die bringen") - L, s("Zwei Mann") - L
+a, z, b = s("Dann kommt") - L, s("Die bringen") - L, s("Zwei Mann") - L
 sc("pol", a, z, nstreet("s25") + G("v25", T(van("v25"), 540, 1300, 1.12) + blue("v25", 525, 810, 300)), 1.0, 1.06)
 tw("#v25", {"x": 0}, a, .5, {"x": -1200}, "power2.out"); [tw(f"#v25-w{k}", {"rotation": 900, "svgOrigin": "0 0"}, a, .8) for k in (1, 2)]; q("siren", a, d=b - a)
 def blink(p, a, b): loop(f"#{p}-ga", {"opacity": 0}, a, b, .16, "none"); loop(f"#{p}-gb", {"opacity": 1}, a, b, .16, "none")
