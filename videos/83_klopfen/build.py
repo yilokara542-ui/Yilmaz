@@ -325,7 +325,7 @@ def bedcl(): # Kopf auf Kissen, Blick zur Kamera
     o += T(G("d36-h", G("d36-f-sleep", face("sleep")) + G("d36-f-shock", face("shock"), 0)), 540, 985, 1.75) + P("M -80 1150 Q 540 1050 1160 1150 V 2100 H -80 Z", grad("blk", (0, "#7FA3E8"), (1, "#5B7DC4")), 12) + P("M -80 1200 Q 540 1100 1160 1200", sw=40, st="#EAF0FF") + P("M -80 1222 Q 540 1122 1160 1222 M 200 1300 Q 260 1600 180 1900 M 860 1290 Q 800 1600 900 1900", sw=7)
     return o + "".join(G(f"z36{k}", TX(690 + k * 70, 860 - k * 85, "z", 90 + k * 26, "#6E8FE0", out=14, oc=W_), 0) for k in range(3))
 sc("schlaf", a, b, bedcl() + G("cr36", P("M 1140 420 L 1010 470 L 1050 540 L 940 600 L 990 650", sw=10) + impact(1010, 560, 120), 0) + G("l36", label(540, 230, "KLOPF KLOPF", 112, YEL), 0), 1.0, 1.1, "50% 52%")
-for k in range(3): pop(f"#z36{k}", a + .3 + k * .28, 690 + k * 70, 860 - k * 85, None); hide(f"#z36{k}", m1 + .1)
+for k in range(3): pop(f"#z36{k}", a + .1 + k * .14, 690 + k * 70, 860 - k * 85, None); hide(f"#z36{k}", max(m1 + .1, a + .34 + k * .14))
 loop("#d36-h", {"y": -5}, a, m1, .5); face_to("d36", "sleep", "shock", m1 + .12); q("click", m1 + .12); pop("#l36", m2 + .1, 540, 230, None)
 for k in range(5): t = m2 + .1 + k * .24; show("#cr36", t); hide("#cr36", t + .13); q("knock", t, g=.6); shake("schlaf", t, 9, 2); tw("#pic", {"rotation": 0, "svgOrigin": "825 330"}, t, .2, {"rotation": 7 * (-1) ** k, "svgOrigin": "825 330"})
 # 38 Schluss = Hook-Bild (Loop)
