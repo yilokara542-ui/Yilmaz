@@ -1951,11 +1951,11 @@ def run_legs(fid, t0, t1, per=.16):
 
 
 # ================= SZENEN =================
-t_vor = S(2); t_k1 = S(3); t_eil = S(5); t_200 = S(6); t_scan = S(7) - 2.4; t_15 = S(7)
+t_vor = S(2); t_k1 = S(3); t_eil = S(5); t_200 = S(6); t_scan = E(6) + .05; t_15 = S(7)
 t_k2 = S(8); t_weg = S(10); t_wait = S(11) - .1; t_m1 = S(13) - .3; t_kasse2 = S(14); t_run = S(15) - .15
 t_first = S(17) - .4; t_endl = S(18); t_slide = S(19) - .5; t_mit = S(21); t_mama = S(22) - .2; t_kmama = S(24) - .15
 t_rev = S(25) - .15; t_back = S(26) - .2; t_milch = S(27); t_free = S(28) - .25; t_oma = S(29) - .25; t_ganz = S(30); t_probier = S(31)
-t_whack = S(31) + 1.9; t_aua = S(32); t_idee = S(33)
+t_whack = S(32) - .35; t_aua = S(32); t_idee = S(33)
 
 # H – Hook: Frame 0 = Titel „ER DRÄNGELT VOR!!“ + Du mit Milch an der Kasse, Kevin rast schon mit vollem Wagen ins Bild
 H = (market_bg(None) + checkout(560, 1060, "h1", "0,99 €") + milk(640, FLOOR - 322, .8)

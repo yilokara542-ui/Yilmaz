@@ -1,239 +1,239 @@
 [
 {
 "t": "Du stehst an der Kasse.",
-"s": 0.15,
-"e": 1.44,
+"s": 0.13,
+"e": 1.252,
 "spk": "N",
 "clip": "N1"
 },
 {
 "t": "Mit einer Milch.",
-"s": 1.68,
-"e": 2.64,
+"s": 1.461,
+"e": 2.296,
 "spk": "N",
 "clip": "N1"
 },
 {
 "t": "Und dann drängelt sich einer vor.",
-"s": 2.88,
-"e": 4.7,
+"s": 2.504,
+"e": 4.087,
 "spk": "N",
 "clip": "N1"
 },
 {
 "t": "Sorry, Bro.",
-"s": 5.03,
-"e": 5.82,
+"s": 4.28,
+"e": 4.998,
 "spk": "K",
 "clip": "K1"
 },
 {
 "t": "Ich hab's eilig!",
-"s": 5.93,
-"e": 6.82,
+"s": 5.098,
+"e": 5.907,
 "spk": "K",
 "clip": "K1"
 },
 {
 "t": "Er hat's eilig.",
-"s": 7.29,
-"e": 8.3,
+"s": 6.206,
+"e": 7.084,
 "spk": "N",
 "clip": "N2"
 },
 {
 "t": "Mit zweihundert Teilen im Wagen.",
-"s": 8.41,
-"e": 10.35,
+"s": 7.18,
+"e": 8.867,
 "spk": "N",
 "clip": "N2"
 },
 {
 "t": "Hinter dir stehen inzwischen fünfzehn Leute.",
-"s": 12.74,
-"e": 15.2,
+"s": 10.232,
+"e": 12.371,
 "spk": "N",
 "clip": "N3"
 },
 {
 "t": "Ach, warte!",
-"s": 15.88,
-"e": 16.85,
+"s": 12.742,
+"e": 13.624,
 "spk": "K",
 "clip": "K2"
 },
 {
 "t": "Ich hab die Eier vergessen!",
-"s": 16.93,
-"e": 18.19,
+"s": 13.696,
+"e": 14.842,
 "spk": "K",
 "clip": "K2"
 },
 {
 "t": "Und weg ist er.",
-"s": 18.76,
-"e": 19.81,
+"s": 15.228,
+"e": 16.141,
 "spk": "N",
 "clip": "N4"
 },
 {
 "t": "Alle warten.",
-"s": 19.92,
-"e": 20.81,
+"s": 16.236,
+"e": 17.01,
 "spk": "N",
 "clip": "N4"
 },
 {
 "t": "Auf seine Eier.",
-"s": 21.01,
-"e": 22.01,
+"s": 17.184,
+"e": 18.054,
 "spk": "N",
 "clip": "N4"
 },
 {
 "t": "Ich mach Kasse zwei auf!",
-"s": 23.74,
-"e": 25.26,
+"s": 18.97,
+"e": 20.352,
 "spk": "M",
 "clip": "M1"
 },
 {
 "t": "Kasse zwei geht auf.",
-"s": 25.73,
-"e": 27.1,
+"s": 20.65,
+"e": 21.842,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Alle rennen los.",
-"s": 27.22,
-"e": 28.08,
+"s": 21.946,
+"e": 22.694,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Du auch.",
-"s": 28.23,
-"e": 28.76,
+"s": 22.824,
+"e": 23.285,
 "spk": "N",
 "clip": "N5"
 },
 {
 "t": "Du bist Erster.",
-"s": 30.08,
-"e": 31.06,
+"s": 23.989,
+"e": 24.842,
 "spk": "N",
 "clip": "N6"
 },
 {
 "t": "Endlich.",
-"s": 31.22,
-"e": 31.73,
+"s": 24.981,
+"e": 25.424,
 "spk": "N",
 "clip": "N6"
 },
 {
 "t": "Bro! Ich war vor dir!",
-"s": 32.53,
-"e": 34.66,
+"s": 25.914,
+"e": 27.85,
 "spk": "K",
 "clip": "K3"
 },
 {
 "t": "Er ist schon wieder vor dir.",
-"s": 35.12,
-"e": 36.58,
+"s": 28.14,
+"e": 29.41,
 "spk": "N",
 "clip": "N7"
 },
 {
 "t": "Mit Eiern.",
-"s": 36.71,
-"e": 37.48,
+"s": 29.523,
+"e": 30.192,
 "spk": "N",
 "clip": "N7"
 },
 {
 "t": "Kevin?!",
-"s": 38.06,
-"e": 38.66,
+"s": 30.514,
+"e": 31.059,
 "spk": "M",
 "clip": "M2"
 },
 {
 "t": "Drängelst du dich schon wieder vor?!",
-"s": 38.96,
-"e": 40.59,
+"s": 31.332,
+"e": 32.814,
 "spk": "M",
 "clip": "M2"
 },
 {
 "t": "Mama?!",
-"s": 41.35,
-"e": 41.95,
+"s": 33.218,
+"e": 33.764,
 "spk": "K",
 "clip": "K4"
 },
 {
 "t": "Die Kassiererin ist seine Mama.",
-"s": 42.39,
-"e": 44.07,
+"s": 34.036,
+"e": 35.497,
 "spk": "N",
 "clip": "N8"
 },
 {
 "t": "Ab nach hinten!",
-"s": 44.75,
-"e": 45.57,
+"s": 35.869,
+"e": 36.614,
 "spk": "M",
 "clip": "M3"
 },
 {
 "t": "Und die Milch vom jungen Mann zahlst du!",
-"s": 45.82,
-"e": 47.55,
+"s": 36.842,
+"e": 38.414,
 "spk": "M",
 "clip": "M3"
 },
 {
 "t": "Und so bekommst du deine Milch umsonst.",
-"s": 48.31,
-"e": 50.39,
+"s": 38.891,
+"e": 40.7,
 "spk": "N",
 "clip": "N9"
 },
 {
 "t": "Kevin stellt sich hinten an.",
-"s": 51.48,
-"e": 52.63,
+"s": 41.252,
+"e": 42.252,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Ganz hinten.",
-"s": 52.88,
-"e": 53.59,
+"s": 42.469,
+"e": 43.087,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Und probiert's bei der Oma.",
-"s": 53.86,
-"e": 55.13,
+"s": 43.322,
+"e": 44.426,
 "spk": "N",
 "clip": "N10"
 },
 {
 "t": "Aua!",
-"s": 57.0,
-"e": 57.96,
+"s": 45.589,
+"e": 46.462,
 "spk": "K",
 "clip": "K5"
 },
 {
 "t": "Schlechte Idee.",
-"s": 58.6,
-"e": 59.68,
+"s": 46.834,
+"e": 47.773,
 "spk": "N",
 "clip": "N11"
 }

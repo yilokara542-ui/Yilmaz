@@ -26,8 +26,10 @@ CL = {
  "K5": ("K", 10.25, 11.28, [("Aua!", 10.30, 11.26)]),
  "N11": ("N", 31.88, 33.12, [("Schlechte Idee.", 32.00, 33.08)]),
 }
-ORDER = [("N1", 0), ("K1", .25), ("N2", .3), ("N3", 2.2), ("K2", .6), ("N4", .3), ("M1", 1.6), ("N5", .3), ("N6", 1.2), ("K3", .7),
-         ("N7", .3), ("M2", .5), ("K4", .7), ("N8", .3), ("M3", .6), ("N9", .5), ("N10", .8), ("K5", 1.8), ("N11", .5)]
+# Feedback 81: Voiceover zu langsam, Pausen zu lang → Tempo hoch, Pausen deutlich kürzer
+ORDER = [("N1", 0), ("K1", .12), ("N2", .15), ("N3", 1.2), ("K2", .3), ("N4", .15), ("M1", .8), ("N5", .15), ("N6", .6), ("K3", .4),
+         ("N7", .15), ("M2", .25), ("K4", .35), ("N8", .15), ("M3", .3), ("N9", .25), ("N10", .3), ("K5", 1.1), ("N11", .25)]
+TEMPO = {"N": 1.15, "K": 1.1, "M": 1.1}
 FILE = {"N": "N.mp3", "K": "K.mp3", "M": "M.mp3"}
 GAIN = {"N": 1.0, "K": 1.0, "M": 1.0}
 t = 0.0; words = []; parts = []; inputs = []
@@ -38,10 +40,10 @@ for k, (cid, gap) in enumerate(ORDER):
         parts.append(f"anullsrc=r=44100:cl=mono,atrim=0:{gap:.3f}[g{k}]")
     inputs += ["-i", os.path.join(SRC, FILE[spk])]
     ii = len(inputs) // 2 - 1
-    parts.append(f"[{ii}:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=mono,volume={GAIN[spk]},afade=t=in:d=0.015,afade=t=out:st={b - a - .03:.3f}:d=0.03[c{k}]")
+    parts.append(f"[{ii}:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,aresample=44100,aformat=channel_layouts=mono,volume={GAIN[spk]},atempo={TEMPO[spk]},afade=t=in:d=0.015,afade=t=out:st={(b - a) / TEMPO[spk] - .03:.3f}:d=0.03[c{k}]")
     for txt, s, e in sents:
-        words.append({"t": txt, "s": round(t + s - a, 3), "e": round(t + e - a, 3), "spk": spk, "clip": cid})
-    t += b - a
+        words.append({"t": txt, "s": round(t + (s - a) / TEMPO[spk], 3), "e": round(t + (e - a) / TEMPO[spk], 3), "spk": spk, "clip": cid})
+    t += (b - a) / TEMPO[spk]
 labels = "".join((f"[g{k}]" if g > 0 else "") + f"[c{k}]" for k, (c, g) in enumerate(ORDER))
 n = sum(2 if g > 0 else 1 for c, g in ORDER)
 parts.append(f"{labels}concat=n={n}:v=0:a=1[o]")

@@ -1,6 +1,6 @@
 # Video 81: „Er drängelt vor“ (Format S „Strichmännchen-Story“, Aufbau/Animation nach Referenz „Fahr rechts rüber“)
 
-**Länge:** 62,3 s · ohne Musik, nur Story-Geräusche · Bild 100 px tiefer · Untertitel Satz für Satz, Farbe je Sprecher · Coverbild `videos/81_Kasse_Cover.png`
+**Länge:** 50,4 s (nach Feedback: Stimmen schneller, Pausen kürzer) · ohne Musik, nur Story-Geräusche · Bild 100 px tiefer · Untertitel Satz für Satz, Farbe je Sprecher · Coverbild `videos/81_Kasse_Cover.png`
 **Stimmen (Bibliothek, eleven_v4, je 1 Take):** Erzähler = Rob (`5euSC8RarC3AHrZ242sr`) · Kevin (Drängler, wiederkehrende Figur aus Video 80) = Kiez King Kaan (`aTaj6nXgCGGQxP6HgAWP`) · Mama Gabi (Kassiererin) = Lola (`KzAyD2tTf9r77ytc2bYC`) · Du sagst nichts (nur Mimik)
 **Figuren:** Du = blaue Kappe, roter Wut-Kopf wie in der Referenz · Kevin = rotes Stirnband + Stoppeln · Mama Gabi = Dutt, rote Brille, rote Schürze mit Namensschild · Oma = weiße Löckchen, Brille, lila Handtasche, Stock · 4 Leute in der Schlange (grüne Mütze, blond, Schnurrbart, roter Zopf)
 
