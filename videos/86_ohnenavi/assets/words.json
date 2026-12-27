@@ -1,0 +1,380 @@
+[
+{
+"t": "Dein Vater kennt den Weg,",
+"s": 0,
+"e": 1.292,
+"i": 0
+},
+{
+"t": "ohne Navi.",
+"s": 1.292,
+"e": 1.808,
+"i": 0
+},
+{
+"t": "Freu dich.",
+"s": 1.928,
+"e": 2.462,
+"i": 1
+},
+{
+"t": "Ihr wollt nach Köln.",
+"s": 2.582,
+"e": 3.44,
+"i": 2
+},
+{
+"t": "2 Stunden, sagt er.",
+"s": 3.54,
+"e": 4.64,
+"i": 3
+},
+{
+"t": "Das Navi sagt links.",
+"s": 4.79,
+"e": 5.923,
+"i": 4
+},
+{
+"t": "Papa fährt rechts.",
+"s": 6.023,
+"e": 6.973,
+"i": 5
+},
+{
+"t": "Der Satellit",
+"s": 7.073,
+"e": 7.677,
+"i": 6
+},
+{
+"t": "hat keine Ahnung.",
+"s": 7.677,
+"e": 8.532,
+"i": 6
+},
+{
+"t": "Mama will jemanden fragen.",
+"s": 8.652,
+"e": 9.902,
+"i": 7
+},
+{
+"t": "Papa macht das Radio lauter.",
+"s": 10.002,
+"e": 11.227,
+"i": 8
+},
+{
+"t": "Er kennt eine Abkürzung.",
+"s": 11.347,
+"e": 12.372,
+"i": 9
+},
+{
+"t": "Ein Feldweg.",
+"s": 12.472,
+"e": 13.138,
+"i": 10
+},
+{
+"t": "Der Bastard von Traktor",
+"s": 13.258,
+"e": 14.429,
+"i": 11
+},
+{
+"t": "überholt euch.",
+"s": 14.429,
+"e": 15.142,
+"i": 11
+},
+{
+"t": "Kreisverkehr,",
+"s": 15.292,
+"e": 16.158,
+"i": 12
+},
+{
+"t": "Runde 9.",
+"s": 16.158,
+"e": 16.692,
+"i": 12
+},
+{
+"t": "Die Kuh winkt.",
+"s": 16.792,
+"e": 17.533,
+"i": 13
+},
+{
+"t": "Die Tankanzeige blinkt.",
+"s": 17.653,
+"e": 18.787,
+"i": 14
+},
+{
+"t": "Papa nennt das Deko.",
+"s": 18.887,
+"e": 20.02,
+"i": 15
+},
+{
+"t": "Du musst aufs Klo.",
+"s": 20.14,
+"e": 20.982,
+"i": 16
+},
+{
+"t": "Nächste Raststätte:",
+"s": 21.082,
+"e": 22.339,
+"i": 17
+},
+{
+"t": "900 Kilometer.",
+"s": 22.339,
+"e": 23.265,
+"i": 17
+},
+{
+"t": "Die Straße hört auf.",
+"s": 23.415,
+"e": 24.49,
+"i": 18
+},
+{
+"t": "Papa nicht.",
+"s": 24.64,
+"e": 25.265,
+"i": 19
+},
+{
+"t": "Ihr fahrt durch die Wüste.",
+"s": 25.415,
+"e": 26.565,
+"i": 20
+},
+{
+"t": "Ein Kamel",
+"s": 26.665,
+"e": 27.088,
+"i": 21
+},
+{
+"t": "schüttelt den Kopf.",
+"s": 27.088,
+"e": 27.982,
+"i": 21
+},
+{
+"t": "Papa liest die Sonne.",
+"s": 28.102,
+"e": 29.135,
+"i": 22
+},
+{
+"t": "Es ist Nacht.",
+"s": 29.385,
+"e": 30.06,
+"i": 23
+},
+{
+"t": "Ihr fahrt durch den Dschungel.",
+"s": 30.21,
+"e": 31.252,
+"i": 24
+},
+{
+"t": "Ein Affe sitzt vorne.",
+"s": 31.352,
+"e": 32.41,
+"i": 25
+},
+{
+"t": "Das Meer kommt.",
+"s": 32.53,
+"e": 33.413,
+"i": 26
+},
+{
+"t": "Papa kennt eine Brücke.",
+"s": 33.513,
+"e": 34.547,
+"i": 27
+},
+{
+"t": "Die gibt es nicht.",
+"s": 34.747,
+"e": 35.447,
+"i": 28
+},
+{
+"t": "Ein Wal bringt euch rüber.",
+"s": 35.597,
+"e": 36.788,
+"i": 29
+},
+{
+"t": "Am Südpol",
+"s": 36.908,
+"e": 37.4,
+"i": 30
+},
+{
+"t": "steht ein Pinguin.",
+"s": 37.4,
+"e": 38.383,
+"i": 30
+},
+{
+"t": "Der Wichser",
+"s": 38.483,
+"e": 39.044,
+"i": 31
+},
+{
+"t": "lacht euch aus.",
+"s": 39.044,
+"e": 39.808,
+"i": 31
+},
+{
+"t": "Papa sagt:",
+"s": 39.958,
+"e": 40.505,
+"i": 32
+},
+{
+"t": "Köln hat sich verändert.",
+"s": 40.505,
+"e": 41.817,
+"i": 32
+},
+{
+"t": "Mama sagt kein Wort.",
+"s": 41.937,
+"e": 43.162,
+"i": 33
+},
+{
+"t": "Gefährlicher",
+"s": 43.262,
+"e": 43.862,
+"i": 34
+},
+{
+"t": "als der Eissturm.",
+"s": 43.862,
+"e": 44.712,
+"i": 34
+},
+{
+"t": "Das Auto hebt ab.",
+"s": 44.832,
+"e": 45.765,
+"i": 35
+},
+{
+"t": "Ihr parkt auf dem Mond.",
+"s": 45.865,
+"e": 46.923,
+"i": 36
+},
+{
+"t": "Fast da, sagt Papa.",
+"s": 47.023,
+"e": 48.307,
+"i": 37
+},
+{
+"t": "Ein Alien hat ein Navi.",
+"s": 48.457,
+"e": 49.707,
+"i": 38
+},
+{
+"t": "Papa fragt nicht.",
+"s": 49.857,
+"e": 50.673,
+"i": 39
+},
+{
+"t": "3 Wochen später.",
+"s": 50.873,
+"e": 51.807,
+"i": 40
+},
+{
+"t": "Köln.",
+"s": 51.957,
+"e": 52.332,
+"i": 41
+},
+{
+"t": "Siehst du, sagt er.",
+"s": 52.482,
+"e": 53.557,
+"i": 42
+},
+{
+"t": "Ohne Navi.",
+"s": 53.657,
+"e": 54.273,
+"i": 43
+},
+{
+"t": "Omas Geburtstag",
+"s": 54.523,
+"e": 55.317,
+"i": 44
+},
+{
+"t": "war im Mai.",
+"s": 55.317,
+"e": 55.898,
+"i": 44
+},
+{
+"t": "20 Jahre später.",
+"s": 56.198,
+"e": 57.323,
+"i": 45
+},
+{
+"t": "Du sitzt am Steuer.",
+"s": 57.443,
+"e": 58.343,
+"i": 46
+},
+{
+"t": "Dein Kind",
+"s": 58.463,
+"e": 58.895,
+"i": 47
+},
+{
+"t": "holt das Navi raus.",
+"s": 58.895,
+"e": 59.805,
+"i": 47
+},
+{
+"t": "Der Bastard von Navi",
+"s": 59.955,
+"e": 60.912,
+"i": 48
+},
+{
+"t": "fliegt aus dem Fenster.",
+"s": 60.912,
+"e": 62.013,
+"i": 48
+},
+{
+"t": "Du kennst den Weg.",
+"s": 62.413,
+"e": 63.288,
+"i": 49
+}
+]
