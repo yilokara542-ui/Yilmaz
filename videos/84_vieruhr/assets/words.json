@@ -1,0 +1,368 @@
+[
+{
+"t": "Du kommst erst um 4 Uhr",
+"s": 0,
+"e": 1.082,
+"i": 0
+},
+{
+"t": "nach Hause?",
+"s": 1.082,
+"e": 1.6,
+"i": 0
+},
+{
+"t": "Freu dich.",
+"s": 1.7,
+"e": 2.317,
+"i": 1
+},
+{
+"t": "Alle Lichter sind aus.",
+"s": 2.437,
+"e": 3.462,
+"i": 2
+},
+{
+"t": "Romantisch.",
+"s": 3.562,
+"e": 4.462,
+"i": 3
+},
+{
+"t": "Du schleichst die Treppe hoch.",
+"s": 4.582,
+"e": 5.89,
+"i": 4
+},
+{
+"t": "Stufe 1 knarzt.",
+"s": 6.01,
+"e": 7.335,
+"i": 5
+},
+{
+"t": "Stufe 2 knarzt.",
+"s": 7.435,
+"e": 8.627,
+"i": 6
+},
+{
+"t": "Stufe 3 schreit.",
+"s": 8.777,
+"e": 10.035,
+"i": 7
+},
+{
+"t": "Der Schlüssel findet",
+"s": 10.285,
+"e": 11.128,
+"i": 8
+},
+{
+"t": "das Loch nicht.",
+"s": 11.128,
+"e": 11.76,
+"i": 8
+},
+{
+"t": "Der ist schüchtern.",
+"s": 11.86,
+"e": 12.643,
+"i": 9
+},
+{
+"t": "Die Tür quietscht.",
+"s": 12.763,
+"e": 13.772,
+"i": 10
+},
+{
+"t": "Sie singt für dich.",
+"s": 13.872,
+"e": 14.73,
+"i": 11
+},
+{
+"t": "Der Hund bellt.",
+"s": 14.85,
+"e": 15.667,
+"i": 12
+},
+{
+"t": "Der kleine Bastard",
+"s": 15.767,
+"e": 16.574,
+"i": 13
+},
+{
+"t": "kündigt dich an.",
+"s": 16.574,
+"e": 17.292,
+"i": 13
+},
+{
+"t": "Du trittst auf",
+"s": 17.412,
+"e": 18.04,
+"i": 14
+},
+{
+"t": "einen Spielstein.",
+"s": 18.04,
+"e": 18.803,
+"i": 14
+},
+{
+"t": "Gratis Fußmassage.",
+"s": 19.003,
+"e": 20.128,
+"i": 15
+},
+{
+"t": "Das Licht geht an.",
+"s": 20.528,
+"e": 21.395,
+"i": 16
+},
+{
+"t": "Dein großer Auftritt.",
+"s": 21.545,
+"e": 22.812,
+"i": 17
+},
+{
+"t": "Mama sitzt auf dem Sofa.",
+"s": 22.962,
+"e": 24.22,
+"i": 18
+},
+{
+"t": "Seit 11 Uhr.",
+"s": 24.32,
+"e": 25.337,
+"i": 19
+},
+{
+"t": "So treue Fans",
+"s": 25.437,
+"e": 26.075,
+"i": 20
+},
+{
+"t": "hat nicht jeder.",
+"s": 26.075,
+"e": 26.862,
+"i": 20
+},
+{
+"t": "40 verpasste Anrufe.",
+"s": 26.982,
+"e": 28.498,
+"i": 21
+},
+{
+"t": "Sie vermisst deine Stimme.",
+"s": 28.598,
+"e": 29.682,
+"i": 22
+},
+{
+"t": "Sie sagt deinen vollen Namen.",
+"s": 29.802,
+"e": 31.135,
+"i": 23
+},
+{
+"t": "Ganz feierlich.",
+"s": 31.235,
+"e": 32.06,
+"i": 24
+},
+{
+"t": "Papa kommt dazu.",
+"s": 32.21,
+"e": 33.035,
+"i": 25
+},
+{
+"t": "In Unterhose.",
+"s": 33.135,
+"e": 33.993,
+"i": 26
+},
+{
+"t": "Extra schick gemacht.",
+"s": 34.093,
+"e": 35.093,
+"i": 27
+},
+{
+"t": "Sein Hausschuh fliegt.",
+"s": 35.213,
+"e": 36.272,
+"i": 28
+},
+{
+"t": "Lieferservice.",
+"s": 36.372,
+"e": 37.088,
+"i": 29
+},
+{
+"t": "Dein großer Bruder",
+"s": 37.208,
+"e": 38.193,
+"i": 30
+},
+{
+"t": "filmt alles.",
+"s": 38.193,
+"e": 38.85,
+"i": 30
+},
+{
+"t": "Der Wichser",
+"s": 38.95,
+"e": 39.402,
+"i": 31
+},
+{
+"t": "macht dich berühmt.",
+"s": 39.402,
+"e": 40.183,
+"i": 31
+},
+{
+"t": "Mama riecht an dir.",
+"s": 40.303,
+"e": 41.345,
+"i": 32
+},
+{
+"t": "Duftnote Döner.",
+"s": 41.445,
+"e": 42.587,
+"i": 33
+},
+{
+"t": "Du sagst,",
+"s": 42.707,
+"e": 43.092,
+"i": 34
+},
+{
+"t": "du warst bei Kevin.",
+"s": 43.092,
+"e": 43.907,
+"i": 34
+},
+{
+"t": "Kevins Mutter",
+"s": 44.107,
+"e": 44.722,
+"i": 35
+},
+{
+"t": "ist am Telefon.",
+"s": 44.722,
+"e": 45.432,
+"i": 35
+},
+{
+"t": "Gruppenanruf.",
+"s": 45.532,
+"e": 46.365,
+"i": 36
+},
+{
+"t": "Dein Handy ist weg.",
+"s": 46.485,
+"e": 47.352,
+"i": 37
+},
+{
+"t": "Es braucht Schlaf.",
+"s": 47.452,
+"e": 48.402,
+"i": 38
+},
+{
+"t": "4 Wochen Hausarrest.",
+"s": 48.522,
+"e": 49.763,
+"i": 39
+},
+{
+"t": "Urlaub mit Vollpension.",
+"s": 49.863,
+"e": 51.013,
+"i": 40
+},
+{
+"t": "Endlich Bett.",
+"s": 51.163,
+"e": 52.03,
+"i": 41
+},
+{
+"t": "6 Uhr.",
+"s": 52.53,
+"e": 53.13,
+"i": 42
+},
+{
+"t": "Mama saugt Staub.",
+"s": 53.23,
+"e": 54.338,
+"i": 43
+},
+{
+"t": "Neben deinem Kopf.",
+"s": 54.418,
+"e": 55.318,
+"i": 44
+},
+{
+"t": "Dein persönlicher Weckdienst.",
+"s": 55.438,
+"e": 56.738,
+"i": 45
+},
+{
+"t": "Eine Woche später.",
+"s": 57.138,
+"e": 58.072,
+"i": 46
+},
+{
+"t": "4 Uhr nachts.",
+"s": 58.172,
+"e": 59.088,
+"i": 47
+},
+{
+"t": "Es klingelt.",
+"s": 59.388,
+"e": 59.98,
+"i": 48
+},
+{
+"t": "Papa steht vor der Tür.",
+"s": 60.38,
+"e": 61.363,
+"i": 49
+},
+{
+"t": "Der Bastard hat seinen",
+"s": 61.563,
+"e": 62.401,
+"i": 50
+},
+{
+"t": "Schlüssel vergessen.",
+"s": 62.401,
+"e": 63.163,
+"i": 50
+}
+]
