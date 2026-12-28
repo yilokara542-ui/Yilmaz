@@ -146,13 +146,15 @@
   },
   "renders": {
     "latest": {
-      "id": "36de9b3e-c679-45ed-ae06-51d0f9524f3b",
-      "completedAt": 1798395599066,
+      "id": "261d8693-db02-48eb-af9a-075f434d3074",
+      "completedAt": 1798474172216,
       "output": "/home/user/Yilmaz/videos/86_ohnenavi/render.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "82adce9d-7f68-4121-9b68-70bf3ed36d66"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "82adce9d-7f68-4121-9b68-70bf3ed36d66"
+    ]
   },
   "pendingArtifactCleanup": []
 }
