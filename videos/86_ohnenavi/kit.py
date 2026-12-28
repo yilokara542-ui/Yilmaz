@@ -239,7 +239,7 @@ def praxis(fenster="", tuer=True, plakat=True):
     if plakat: o += R(70, 330, 210, 270, W_, 4, 8) + TX(175, 392, "HUSTEN?", 42, RED) + C(175, 470, 46, "#FFE3C2", 7) + P("M 150 462 h 14 M 186 462 h 14 M 164 488 q 12 -12 24 0", sw=6) + TX(175, 572, "PECH.", 44)
     return o + fenster
 # ---------- Video 86: Autos, Tiere, Landschaften ----------
-def auto_v(i, fahrer, beif="", hinten="", col=("#F0665C", "#C93E3A"), kz="PA PA 1"):
+def auto_v(i, fahrer, beif="", hinten="", col=("#F0665C", "#C93E3A"), kz="BA BA 1"):
     """Familienauto von vorn, (0,0) = Boden Mitte, Breite 900, Höhe 900. fahrer/beif/hinten = fertige fig()-Stücke in Autokoordinaten"""
     g_ = grad("av" + col[0][1:], (0, col[0]), (1, col[1])); sch = "-272,-866 272,-866 350,-486 -350,-486"
     o = E(0, 6, 470, 34, "#000", ex='opacity=".28"') + "".join(R(x, -130, 116, 134, "#1B1D24", 22, 10) for x in (-410, 294)) + P("M -440 -480 L -330 -880 Q -318 -924 -266 -926 H 266 Q 318 -924 330 -880 L 440 -480 Z", g_, 13)
