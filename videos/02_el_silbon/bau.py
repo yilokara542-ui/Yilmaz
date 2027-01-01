@@ -113,11 +113,12 @@ class Mund:
         s.o.data.vertices.foreach_set('co', v); s.o.data.update()
 class Auge:
     def __init__(s, kopf, ort, r, haut, dreh=0, flach=.55, iris='#5b3212', weiss='#fff8ee', lid=True):
-        s.g = leer('auge', kopf, ort, (0, 0, dreh)); s.g.scale = (r, r * flach, r); kugel('weiss', 1, mat('augweiss' + weiss, weiss, schatten=False), s.g, linie=.0, n=24); kugel('augrand', 1.045, MAT['tinte'], s.g, ort=(0, .22, 0), linie=0, n=24); s.b = leer('blick', s.g)
-        kugel('iris', (.50, .13, .50), mat('iris' + iris, iris, schatten=False), s.b, (0, -.90, 0), linie=0, n=20); kugel('pupille', (.32, .075, .32), mat('pupille', '#08060c', schatten=False), s.b, (0, -.985, 0), linie=0, n=16); kugel('glanz', (.11, .05, .11), mat('glanz', '#ffffff', 'glueh', 1.), s.b, (.17, -1.03, .17), linie=0, n=10)
+        s.lid = lid; s.g = leer('auge', kopf, ort, (0, 0, dreh)); s.g.scale = (r, r * flach, r); kugel('weiss', 1, mat('augweiss' + weiss, weiss, schatten=False), s.g, linie=.0, n=24); kugel('augrand', 1.045, MAT['tinte'], s.g, ort=(0, .22, 0), linie=0, n=24); s.b = leer('blick', s.g)
+        kugel('iris', (.50, .13, .50), mat('iris' + iris, iris, schatten=False), s.b, (0, -.90, 0), linie=0, n=20); kugel('pupille', (.32, .075, .32), mat('pupille', '#08060c', schatten=False), s.b, (0, -.985, 0), linie=0, n=16); s.gl = kugel('glanz', (.11, .05, .11), mat('glanz', '#ffffff', 'glueh', 1.), s.b, (.17, -1.03, .17), linie=0, n=10)
         s.l = s.u = None
         if lid:
             s.l = leer('lidoben', s.g); kugel('lo', 1.10, haut, s.l, von=0, linie=0, n=28); drehform('wimper', [(1.08, -.02), (1.19, -.035), (1.19, .055), (1.08, .05)], MAT['tinte'], s.l, n=36, linie=0); s.u = leer('lidunten', s.g); kugel('lu', 1.08, haut, s.u, bis=0, linie=0, n=28)
     def setze(s, auf=.25, x=0., z=0., schief=0., unten=-62):      # auf: 1 weit offen, .25 gelangweilt, -1 zu
         if s.l: w = -58 + (auf + 1) * 58; s.l.rotation_euler = (-w * RAD, schief * RAD, 0); s.u.rotation_euler = (-(unten if auf > -.6 else -52) * RAD, 0, 0)
+        s.gl.hide_render = s.lid and auf < .03; GLOB['zu'] = GLOB.get('zu', False) or s.gl.hide_render
         s.b.rotation_euler = (z * 26 * RAD, 0, x * 30 * RAD)

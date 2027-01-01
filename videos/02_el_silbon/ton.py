@@ -61,6 +61,7 @@ for i, sp, p, ende, w in Z:
     n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n)
     t += p; d = len(x) / SR; g = 1.
     if i == 's1': g = .8
+    if i == 'n4': g = 1.6
     if i == 's8': x = hp(x, 350); g = .55
     if i == 's11': x = tp(hp(x, 300), 3000); g = .8
     if i == 's15': x = tp(x, 900); g = 1.1

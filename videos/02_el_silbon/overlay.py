@@ -10,7 +10,7 @@ for z in P['zeilen']:
     for i, (w, t) in enumerate(ws):
         L = sum(len(a) + 1 for a, _ in akt) + len(w)
         schluss = w[-1] in '.!?:,'
-        if akt and (len(akt) >= (4 if schluss else 3) or L > (21 if schluss else 17) or akt[-1][0][-1] in '.!?:'): ab(t)
+        if akt and (len(akt) >= (4 if schluss else 3) or L > (18 if schluss else 17) or akt[-1][0][-1] in '.!?:'): ab(t)
         akt.append((w, t))
     ab(z['e'] + .12)
 g = [(a, min(b, g[i + 1][0]) if i + 1 < len(g) else min(b, P['ende'] - .05), c, d) for i, (a, b, c, d) in enumerate(g)]

@@ -116,7 +116,7 @@ def e26(t):
     n = W('o12', 3); u = k(t, n - .25, n + .2); otto(t, lau=-.2, blick=(0, 0), auf=.12 - .9 * blinz(t, .3), braue=(10, 2), hl=mix((.24, -.36, .68), (.27, -.50, .80), u), hr=mix((-.24, -.36, .68), (-.27, -.50, .80), u), fr=(.5, .3, None), fl=(.5, .3, None), dr=(.3, -.2, -1), dl=(-.3, -.2, -1)); sackhaltung(t, 1.96 + .25 * u, kopf=(6, 0, 6 * u), auf=.75 + .2 * u, braue=10 - 26 * u, blick=(-.3, -.7), mund=(.3, .12, .9 - 1.5 * u, 0)); ranzen(mix(R0, (0, -.48, .46), u), 0, raus(t, n + .15, n + .45), 1); return (.06, -2.65, 1.40), (.06, 0, 1.46), 44, 0
 def e27(t):
     d = E['stumm']; r = E['rein']; u = k(t, r - .12, r + .58) ** 1.3; otto(t, lau=-.1 + .8 * k(t, d, d + .3), kopf=(6, 0, 0), blick=(0, -.2), hl=(.27, -.50, .80), fl=(.5, .3, None), dl=(-.3, -.2, -1), hr=mix((-.27, -.50, .80), (-.33, -.50, 1.06), k(t, d - .5, d - .2)), fr=(.75, .2, None), dr=(-.1, -.3, 1)); in_hand(O.fern, 0, (0, -.02, -.06), (-20, 0, 12))
-    w = 1 - u; v = min(1, u * 1.9); c = mix((0, 1.40), (0, -.50), v); silb(t, ort=c, z=.90 * u + .75 * sin(pi * min(1, u * 1.05)) ** 1.0 * (u < .95), gross=max(.02, 1 - .98 * u), lehne=50 - 42 * v, roll=9 * sin(t * 45) * u, kopf=(4, 5 * sin(t * 30), 0), auf=1, braue=-22, brh=1, blick=(0, -.8), mund=(.2 + .9 * lippe('silbon', t), .10, -.9, 0), hr=(-.55, -.7, 1.75 + .1 * sin(t * 23)), hl=(.55, -.7, 1.75 - .1 * sin(t * 23)), fr=(0, 1, None), fl=(0, 1, None), dr=(-.2, -.6, 1), dl=(.2, -.6, 1), sack=False); weg(SACK); ranzen((0, -.48, .46 + .03 * feder(t, r + .6, .3)), 0, 1 - k(t, r + .58, r + .70), 1 + .10 * feder(t, r + .6, .35), .0, 0); return (.0, -2.75, 1.48), (0, 0, 1.50), 43, .03 * abs(feder(t, r + .6, .3)) + .01 * (r < t < r + .6)
+    w = 1 - u; v = min(1, u * 1.9); c = mix((0, 1.40), (0, -.50), v); silb(t, ort=c, z=.90 * u + .75 * sin(pi * min(1, u * 1.05)) ** 1.0 * (u < .95), gross=max(.02, 1 - .98 * u), lehne=50 - 42 * v, roll=9 * sin(t * 45) * u, kopf=(4, 5 * sin(t * 30), 0), auf=1, braue=-22, brh=1, blick=(0, -.8), mund=(.2 + .9 * lippe('silbon', t), .10, -.9, 0), hr=(-.55, -.7, 1.75 + .1 * sin(t * 23)), hl=(.55, -.7, 1.75 - .1 * sin(t * 23)), fr=(0, 1, None), fl=(0, 1, None), dr=(-.2, -.6, 1), dl=(.2, -.6, 1), sack=False); weg(SACK); ranzen((0, -.48, .46 + .03 * feder(t, r + .6, .3)), 0, 1 if t < r + .60 else 0, 1 + .10 * feder(t, r + .6, .35), .0, 0); return (.0, -2.75, 1.48), (0, 0, 1.50), 43, .03 * abs(feder(t, r + .6, .3)) + .01 * (r < t < r + .6)
 def e28(t): r = E['rein'] + .62; otto(t, lau=.8, kopf=(4, 0, 0), hl=(.17, -.56, 1.02 + .05 * abs(sin(t * 9))), hr=(-.27, -.50, .80), dl=(-.3, -.6, -1), fl=(.1, .4, None)); ranzen((0, -.48, .46), 0, 0, 1 + .05 * sin(t * 30), max(0, sin(t * 12))); weg(M.w); return (.05, -2.2, 1.20), (0, 0, 1.24), 42, 0
 def schul(t, dreh=-28, **q):
     wa = q.pop('wackel', 0); l = lippe('otto', t); d = dict(ort=(SX - .42, .1), dreh=dreh, sitz=0, auf=.2 - blinz(t), mund=(l, .07, -.1, .6 if l < .1 else 0), kopf=(0, 0, 14), hr=(-.16, -.20, .66), fr=(.6, .3, None), atmen=sin(t * 2), ranzen='ruecken'); d.update(q); O.pose(**d); r = d['dreh'] * RAD; h = d.get('huep', 0); ranzen((d['ort'][0] - sin(r) * .30, d['ort'][1] + cos(r) * .30, .47 + h + .006 * sin(t * 31) * (1 + .6 * wa)), d['dreh'] + 180, 0, .92, GL[0])
@@ -151,8 +151,14 @@ def stelle(t):
 if __name__ == '__main__':
     art, ziel = ARG[:2]; os.makedirs(ziel, exist_ok=True)
     if art == 'plan': json.dump([(round(s[0], 3), s[1]) for s in T_], open(D + '/bau/schnitte.json', 'w')); sys.exit()
+    if art == 'lider':
+        L_ = []
+        for i in range(int(ARG[2]), int(ARG[3])):
+            GLOB['zu'] = False; stelle(i / FPS); r = E['rein']
+            if GLOB['zu'] or r + .55 < i / FPS < r + .8: L_.append(i)
+        print('LIDER', *L_); sys.exit()
     if art == 'bilder': S.render.resolution_x, S.render.resolution_y = 396, 704; S.eevee.taa_render_samples = 5; S.eevee.shadow_cascade_size = '1024'; B = [float(x) for x in ARG[2].split(',')]
-    else: S.render.resolution_x, S.render.resolution_y = 810, 1440; S.eevee.taa_render_samples = 6; S.eevee.shadow_cascade_size = '1024'; B = [f / FPS for f in range(int(ARG[2]), int(ARG[3]))]
+    else: S.render.resolution_x, S.render.resolution_y = 810, 1440; S.eevee.taa_render_samples = 6; S.eevee.shadow_cascade_size = '1024'; B = [f / FPS for f in (range(int(ARG[2]), int(ARG[3])) if len(ARG) > 3 else map(int, ARG[2].split(',')))]
     for t in B:
         n = '%05d.png' % round(t * FPS)
         if art == 'film' and os.path.exists(f'{ziel}/{n}'): continue
