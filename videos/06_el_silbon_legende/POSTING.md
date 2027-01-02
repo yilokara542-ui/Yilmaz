@@ -1,11 +1,11 @@
 # Posting-Paket: Die Legende von El Silbón
 
-**Beschreibung:** Klingt sein Pfeifen ganz weit weg, steht er direkt neben dir. Die alte Legende von El Silbón, und Otto kann mal wieder nicht die Klappe halten. 🔥
+**Beschreibung:** El Silbón hat immer bekommen, was er wollte. Bis er Otto getroffen hat. 🔥
 
 **Hashtags:** #elsilbon #legende #gruselgeschichte #urbanlegend #ottogegenmonster
 
-**Erster Kommentar (anpinnen):** Hättet ihr das Haus betreten? 👀
+**Erster Kommentar (anpinnen):** Gegen welches Monster soll Otto als Nächstes antreten? 👀
 
-**Titelbild:** Sekunde 94 (das Gesicht direkt vor der Kamera) oder Sekunde 69 (der Hut über dem alten Haus)
+**Titelbild:** Sekunde 97 (das Gesicht direkt vor der Kamera) oder Sekunde 69 (der Hut über dem alten Haus)
 
 **Beim Hochladen:** Stimmen und Musik sind KI-erzeugt, deshalb den Schalter „KI-generierter Inhalt“ einschalten.

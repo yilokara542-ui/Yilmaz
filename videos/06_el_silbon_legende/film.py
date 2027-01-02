@@ -192,21 +192,30 @@ def gesicht(t):
     a, p = E['beug'], E['stumm']; v = k(t, a + .05, a + 1.05); winkel(t, (OT[0], mix(MT[1], OT[1] + 1.92, v)), 1, dreh=-2, huefte=mix(1.06, .60, v), knie=.2 + .8 * v, lehne=mix(52, 78, v), hals=mix(30, 6, v), kopf=(mix(26, 0, v), 0, 30 * v), pfeif=1. if t > p else 0, hr=mix((-.55, -.95, .75), (-.52, -1.45, .05), v), hl=mix((.55, -.95, .75), (.52, -1.45, .05), v)); otto(t, ort=OT, dreh=172, kopf=(mix(-26, -4, v), 0, 0), lehne=-12 * v, auf=1, brh=1, braue=(-14, 14), lau=-.9, hr=(-.40, .20, .60 + .012 * sin(t * 44)), fr=(.9, .1, None), hl=(.22, -.24, .84 + .012 * sin(t * 41)), fl=(.5, .3, None), fest=True)
 def s_beug(t, u):
     """Wirbel für Wirbel kommt es herunter, bis die Gesichter sich fast berühren. Es spitzt die Lippen und pfeift. Man hört nichts, aber die Flamme legt sich."""
-    gesicht(t); fackel(t); in_haenden(t); w = k(t, E['stumm'], E['aus']); return B('otto', az=66, daz=10, el=2, fov=34, oben=.19, unten=.27, seite=.09, ab=dict(otto=.62), extra=((OT[0], OT[1] + 1.25, 1.5), (OT[0], OT[1] + 1.2, .8)), vorn=('silbon',), nah=True, zoom=.10, zeit=(.5, 1), fackel=1 - .7 * w, hell=flack(t) * (.95 - .25 * w))
-def s_dunkel(t, u):
-    """Die Fackel ist aus. Nur zwei Augen. Dann sind auch die weg."""
-    if t < E['zu']: gesicht(t); fackel(t); in_haenden(t)
-    else: weg(O.w, M.w)
-    return B('otto', az=76, daz=-3, el=2, fov=34, oben=.19, unten=.27, seite=.09, ab=dict(otto=.62), extra=((OT[0], OT[1] + 1.25, 1.5), (OT[0], OT[1] + 1.2, .8)), vorn=('silbon',), nah=True, zeit=(0, .3), fackel=0, licht='dunkel', licht_b='dunkel_b', hell=.45, hell_b=.5)
+    gesicht(t); fackel(t); in_haenden(t); w = k(t, E['stumm'], E['nein']); return B('otto', az=66, daz=10, el=2, fov=34, oben=.19, unten=.27, seite=.09, ab=dict(otto=.62), extra=((OT[0], OT[1] + 1.25, 1.5), (OT[0], OT[1] + 1.2, .8)), vorn=('silbon',), nah=True, zoom=.10, zeit=(.5, 1), fackel=1 - .7 * w, hell=flack(t) * (.95 - .25 * w))
+NO, NM = (.62, -1.95), (-1.02, -1.30)                              # Otto und das Monster, wenn es kippt
+def schimpft(t, **q):
+    """Otto mit dem Hut des Vaters, in Vaterpose: Brust raus, Arm in der Hüfte, der andere zeigt zur Tür."""
+    z = k(t, W('o11', 4) - .10, W('o11', 4) + .12); st = k(t, W('o11', 6) - .16, W('o11', 6)) * (1 - k(t, W('o11', 6), W('o11', 6) + .10)); n = k(t, E['nein'] - .02, E['nein'] + .14)
+    otto(t, **{**dict(ort=NO, dreh=-38, lehne=10 * n - 4 * z, kopf=(-14, 0, -18), auf=.30 - blinz(t, .3), braue=(20, -14), lau=-.5, hr=mix((-.25, -.02, .56), (-.44, -.34, 1.06 + .04 * sin(t * 12)), n * (1 - z)), fr=(.5, .2, None) if z > .5 else (.05, .5, None), hl=mix((.46, -.16, .80), (.62, .04, 1.00 + .05 * sin(t * 12)), z), fl=(.9, .1, None), huep=.07 * st, fest=True), **q}); fackel(t, 1); in_haenden(t)
+def s_nein(t, u):
+    """NEIN! Das Gesicht schnellt zurück. Mit jedem Wort wird das Monster kleiner."""
+    a = E['nein']; r = ueber(t, a + .20, a + .38, 1.3); s = k(t, W('o11', 1), W('o11', 6) + .2); d = blickwinkel(NM, NO); winkel(t, NM, mix(1, .30, s), dreh=d, lehne=mix(mix(70, 30, r), 58, s), hals=mix(mix(8, 34, r), 4, s), kopf=(mix(mix(4, 4, r), -16, s), knack(t, a + .22, 0, 14, -8, 4), 0), auf=mix(1., 1.45, r), brh=.9 * r, braue=mix(14, -16, r), mund=(.07 + .05 * r, .07, -.8 * r, 0), hr=mix(mix((-.5, -1.0, .6), (-.66, -.30, 1.7), r), (-.20, -.66, .84), s), hl=mix(mix((.5, -1.0, .6), (.66, -.30, 1.7), r), (.20, -.66, .84), s), starr=.3); schimpft(t); return B(*ALLE, az=-4, daz=8, el=3, fov=38, oben=.16, unten=.26, ab=dict(otto=.28, silbon=.30), zeit=(.1, 1), hell=flack(t) * 1.05)
+def s_klein(t, u):
+    """An Otto vorbei: Da hockt es, der Hut sinkt ihm ins Gesicht. So hat seit dem Vater niemand mit ihm geredet."""
+    h = k(t, W('n23', 4) + .2, W('n23', 4) + .9); winkel(t, NM, .22, dreh=blickwinkel(NM, NO), lehne=56, hals=4, kopf=(mix(-20, 24, h), mix(4, -10, h), 0), auf=mix(1.3, .75, h), brh=.8, braue=-18, mund=(.05, .07, -1., 0), hr=(-.16, -.66, .84), hl=(.16, -.66, .84), starr=.4); schimpft(99, ort=(1.75, -1.6), lehne=-8)
+    return B('silbon', az=24, daz=-7, el=9, fov=34, oben=.20, unten=.28, seite=.12, ab=dict(silbon=.62), nah=True, zoom=.06, hell=flack(t))
+def s_raus(t, u):
+    """Es schleicht zur Tür hinaus und zieht sie ganz leise hinter sich zu. Otto schaut ihm zufrieden nach."""
+    a, z = E['raus'], E['zu']; g = min(1, max(0, (t - a) / (z - .15 - a))); tuerblatt_(-104 * (1 - k(t, z, z + .36))); p = mix((.72, -.95), (1.30, -.30), min(1, g * 2)) if g < .5 else mix((1.30, -.30), (1.36, 1.6), g * 2 - 1); b = spricht('otto', t)
+    silb(t, ort=p, dreh=mix(145, 178, k(g, .35, .6)), gross=.86, huefte=.74, knie=.7, lehne=40, hals=8, kopf=(26, 0, 0), auf=.7, gehen=(2.7 * g, .22, .08), hr=(-.3, -.30, .45), hl=(.3, -.30, .45), starr=.2); otto(t, ort=(.02, -1.35), dreh=50, kopf=(-6, 0, 22), auf=.14 - blinz(t, .3), braue=(14, -6), lau=1., hl=(.42, -.20, .84), fl=(.9, .1, None), hr=mix((-.25, -.02, .56), (-.34, -.50, 1.10 + .05 * sin(t * 13)), b), fr=(.05, .5, None), fest=True); fackel(t, 1); in_haenden(t)
+    return B('otto', az=20, daz=-7, el=5, fov=40, oben=.20, unten=.26, seite=.10, ab=dict(otto=.12), extra=((1.72, -.1, 1.9),), vorn=('silbon',), zeit=(0, 1), hell=flack(t))
 # ------------------------------------------------------------------ 6. Der Morgen und der Zuschauer
-def reste(t):
-    CAPLOS.location = (1.55, -.55, .03); CAPLOS.rotation_euler = (4 * RAD, -8 * RAD, 34 * RAD); FACKEL.location = (2.15, -.35, .05); FACKEL.rotation_euler = (90 * RAD, 0, 50 * RAD)
-def s_morgen(t, u):
-    """Vor der Tür des alten Hauses liegen eine schwarze Cap und ein verkohlter Ast."""
-    reste(t); return C((3.0 - .7 * u, -5.6 + .4 * u, 1.75 - .2 * u), (1.70, .2, .75), 36, fackel=0, weg=('mondscheibe',))
 def s_du(t, u):
-    """Weit hinten geht jemand über die Ebene davon. Sein Sack ist voller geworden."""
-    s = 1.0 * (t - E['du']); reste(t); silb(t, ort=(-9.0 - .5 * s, 9 + .6 * s), dreh=140, gross=1.6, huefte=1.26, lehne=18, hals=12, gehen=(s / 1.5, .26, .10), hr=(-.5, -.15, .55), hl=(.5, -.15, .55)); return C((2.3 - .15 * u, -4.4, 1.15), (-8.6, 9, 2.1), 40, fackel=0, weg=('mondscheibe',))
+    """Morgen. Otto steht mit dem Hut des Vaters vor dem Haus und kaut. Weit hinten trottet das Monster mit hängendem Kopf davon."""
+    s = 1.0 * (t - E['du']); silb(t, ort=(-9.0 - .5 * s, 9 + .6 * s), dreh=140, gross=1.6, huefte=1.1, lehne=34, hals=6, kopf=(24, 0, 0), gehen=(s / 1.5, .26, .10), hr=(-.3, -.30, .35), hl=(.3, -.30, .35))
+    m = .5 + .5 * sin(t * 4.2); otto(t, ort=(.42, -2.0), dreh=-10, kopf=(-4, 3 * sin(t * 2), -30), auf=.12 - blinz(t, .3), braue=(12, -4), lau=1., mund=(kauen(t), .07, .6, 0), hl=(.26, -.34, .64), fl=(.5, .3, None), hr=mix((-.20, -.34, .76), (-.10, -.34, 1.08), m), fr=(.4, .4, None), fest=True); in_hand(O.chips, O, 1, (0, -.03, -.08)); in_haenden(t)
+    return C((2.3 - .15 * u, -5.6, 1.15), (-2.85, 3.2, 1.55), 41, fackel=0, weg=('mondscheibe',))
 def s_schluss(t, u):
     """Wieder Nacht. Das Lager ist leer, das Pfeifen klingt ganz weit weg. Dann schiebt sich sein Gesicht von der Seite vor den Zuschauer."""
     a = E['rein']; v = k(t, a, a + 1.1)
@@ -214,5 +223,5 @@ def s_schluss(t, u):
     return C((.25, -8.3, 1.75), (.35, -1, 1.55), 38, feuer=.0 if t > a else .0, licht='grusel', hell=1.0)
 SZ = [(0, 'hook', 'altstube', s_hook), (E['bild2'], 'bild2', 'altstube', s_bild2), (E['alt'], 'rancho', 'rancho', s_rancho), (E['sohn'], 'sohn', 'rancho', s_sohn), (E['tisch'], 'tisch', 'stube', s_tisch), (E['leer'], 'leer', 'stube', s_leer_), (E['haende'], 'haende', 'stube', s_haende), (E['otto1'], 'pizza', 'llanos', s_pizza), (E['wut'], 'wut', 'stube', s_wut), (E['hut'], 'hut', 'stube', s_hut), (E['familie'], 'familie', 'stube', s_familie), (E['fluch'], 'fluch', 'fluch', s_fluch), (E['last'], 'last', 'fluch', s_last), (E['immer'], 'immer', 'fluch', s_immer), (E['otto2'], 'heckle', 'llanos', s_heckle), (E['grat'], 'grat', 'grat', s_grat), (E['hain'], 'hain', 'hain', s_hain), (E['name'], 'pfeifer', 'hain', s_pfeifer),
       (E['lager'], 'fern', 'llanos', s_fern), (E['leer2'], 'horizont', 'llanos', s_weg), (E['nah'], 'nah', 'llanos', s_nah), (E['ruf'], 'ruf', 'llanos', s_ruf), (E['starrt'], 'starrt', 'llanos', s_starrt), (E['geht'], 'geht', 'llanos', s_geht), (E['ab'], 'sack', 'llanos', s_sack), (E['schaedel'], 'schaedel', 'llanos', s_schaedel), (E['papa'], 'papa', 'llanos', s_papa), (E['auf'], 'auf', 'llanos', s_auf), (E['los'], 'los', 'llanos', s_los), (E['lauf'], 'lauf', 'hain', s_lauf), (E['haus'], 'haus', 'ruine', s_haus),
-      (E['tuer'], 'tuer', 'altstube', s_tuer), (E['lausch'], 'lausch', 'altstube', s_lausch), (E['denkste'], 'denkste', 'altstube', s_denkste), (E['stille'], 'stille', 'altstube', s_stille), (E['hand'] - .05, 'hand', 'altstube', s_hand), (E['merkt'], 'merkt', 'altstube', s_merkt), (E['dreh'], 'dreh', 'altstube', s_dreh), (E['beug'], 'beug', 'altstube', s_beug), (E['aus'], 'dunkel', 'altstube', s_dunkel), (E['morgen'], 'morgen', 'hausmorgen', s_morgen), (E['du'], 'du', 'hausmorgen', s_du), (E['nacht'], 'schluss', 'llanos', s_schluss)]
+      (E['tuer'], 'tuer', 'altstube', s_tuer), (E['lausch'], 'lausch', 'altstube', s_lausch), (E['denkste'], 'denkste', 'altstube', s_denkste), (E['stille'], 'stille', 'altstube', s_stille), (E['hand'] - .05, 'hand', 'altstube', s_hand), (E['merkt'], 'merkt', 'altstube', s_merkt), (E['dreh'], 'dreh', 'altstube', s_dreh), (E['beug'], 'beug', 'altstube', s_beug), (E['nein'], 'nein', 'altstube', s_nein), (E['klein'], 'klein', 'altstube', s_klein), (E['raus'], 'raus', 'altstube', s_raus), (E['du'], 'du', 'hausmorgen', s_du), (E['nacht'], 'schluss', 'llanos', s_schluss)]
 los(SZ)

@@ -74,3 +74,8 @@
 - Regel: Bildgrößen-Mischung, Dreiviertelansicht, Blick über die Schulter, Detailbilder, Tiefenunschärfe, Dunst (dauerhaft). Ersetzt: fast nur Totalen, Nahaufnahmen nur als Ausnahme
 - O-Ton: „Der Humor darf den Horror niemals zerstören.“ → Sprüche kurz, danach sofort wieder Bedrohung (dauerhaft)
 - Referenzen noch einmal geschickt (zwei Videos von @levrai_nox, dieselben wie vorher): Prinzip übernehmen, nie Figuren, Handlung oder Sätze
+
+## 2027-01-02 – Folge 06 „Die Legende“, Feedback nach der ersten Fassung (gilt für alle Videos)
+- O-Ton: „Otto verliert nie gegen einen Monster“ / „seine freche Art lässt ihn immer siegen“
+- Regel: Otto gewinnt jede Folge, und zwar durch seinen frechsten Spruch. `SIEG` im Drehbuch ist Pflicht (dauerhaft). Ersetzt: offenes Ende, bei dem nur Ottos Cap übrig bleibt
+- Lob: „die Story ist gut, Otto provoziert alle mit seinen frechen Sprüchen“ → Aufbau, Legende und Provokationen so beibehalten (dauerhaft)

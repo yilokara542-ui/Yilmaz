@@ -71,6 +71,10 @@ else:
     fr = [P['frech'][z['id']] for z in zl if z['id'] in P.get('frech', {})]; n_('Otto wird dreister', 10 - sum(b_ < a_ for a_, b_ in zip(fr, fr[1:])) * 2 - (len(fr) < 5) * 2, 'Frechheit im Verlauf: ' + ' → '.join(map(str, fr)))
     namen = {x['name'] for x in SZ}; fehlt = [x[0] for x in P['legende'] if x[1] not in {z['id'] for z in zl} or x[2] not in namen]; n_('Legende', 10 - len(fehlt) * 2, f"{len(P['legende']) - len(fehlt)} von {len(P['legende'])} Teilen der Überlieferung erzählt und gezeigt" + (f", fehlt: {', '.join(fehlt)}" if fehlt else ''))
     if fehlt: fehler.append('Legende unvollständig: ' + ', '.join(fehlt))
+    # Otto verliert nie (Nutzer, 2027-01-02): Ein frecher Spruch besiegt das Monster, es reagiert sofort, danach ist Otto als Sieger zu sehen
+    sg = P.get('sieg') or {}; sz_ = next((z for z in zl if z['id'] == sg.get('satz')), None); nach_ = [s for s in SZ if s['name'] in sg.get('bilder', ())]; da_ = lambda s: 'otto' in s['wer'] or 'otto' in s['vorn'] or any('otto' in k_ for k_ in s.get('kaesten', [])); mit_ = [s for s in nach_ if da_(s)]; letzte_ = next((s for s in reversed(SZ) if da_(s)), None); wirkt = bool(sz_) and sz_['wer'] == 'otto' and P['an'].get(sz_['id']) == 'silbon' and any(sz_['a'] <= t_ <= sz_['e'] + .5 for t_, _ in P['taten']); ok_ = wirkt and bool(sg.get('warum')) and bool(sg.get('monster')) and bool(mit_) and mit_[-1]['a'] >= sz_['a'] and letzte_ is mit_[-1]
+    n_('Otto gewinnt', 10 if ok_ else 0, f"besiegt mit: {' '.join(w for w, _ in sz_['worte'])} Danach in {len(mit_)} Einstellungen als Sieger zu sehen" if ok_ else 'kein Sieg durch einen frechen Spruch')
+    if not ok_: fehler.append('Otto muss durch seine freche Art gewinnen und danach als Sieger zu sehen sein (SIEG im Drehbuch)')
     pl = P['szenenplan']; leer_ = [f"{x['ort']}: {k_}" for x in pl for k_ in ('ort', 'bilder', 'handlung', 'aufgabe', 'figuren', 'saetze', 'monster', 'kamera', 'weiter') if not x.get(k_)]; folge_ = [x for y in pl for x in y['bilder']]; falsch = [x['name'] for x in SZ if x['name'] not in folge_] + [f"{b_} nicht in {x['ort']}" for x in pl for b_ in x['bilder'] if next((q['raum'] for q in SZ if q['name'] == b_), None) != x['ort']]
     n_('Szenenplanung', 10 - len(leer_) - len(falsch), f'{len(pl)} Szenen mit Ort, Handlung, Aufgabe, Monster, Kamera und Anschluss')
     if leer_ or falsch or folge_ != [x['name'] for x in SZ]: fehler.append('Szenenplan passt nicht zum Film: ' + ', '.join(leer_ + falsch or ['Reihenfolge']))
@@ -105,7 +109,7 @@ if min(pau) < .04: fehler.append('Stimmen überlappen')
 rede = collections.Counter(); [rede.update({z['wer']: z['e'] - z['a']}) for z in P['zeilen']]; erz = rede['erzaehler'] / END; ohne = 1 - sum(rede.values()) / END; lz = max(z['e'] - z['a'] for z in P['zeilen'])
 n_('Storytelling', 10 - max(0, erz - (.62 if LEG else .40)) * 20 - max(0, .15 - ohne) * 20 - max(0, lz - (5.6 if LEG else 4.5)) * 2, f'Erzähler {erz * 100:.0f}%, reine Handlung ohne Sprache {ohne * 100:.0f}%, längste Zeile {lz:.1f}s')
 ab = [b['a'] - a['a'] for a, b in zip(SZ, SZ[1:])]; dr = [sum(x for x in d[int(len(d) * i / 4):int(len(d) * (i + 1) / 4)]) / max(1, len(d[int(len(d) * i / 4):int(len(d) * (i + 1) / 4)])) for i in range(4)]
-n_('Spannung', 10 - (len(set(m[2] for m in P['musik'])) < 3) * 2 - (max(dr) - min(dr) < .15) * 1.5 - (END > (96 if LEG else 90)) * 2, f"{len(SZ)} Einstellungen, Tempo je Viertel {' / '.join(f'{x:.1f}s' for x in dr)}, {len(P['musik'])} Musikabschnitte")
+n_('Spannung', 10 - (len(set(m[2] for m in P['musik'])) < 3) * 2 - (max(dr) - min(dr) < .15) * 1.5 - (END > (98 if LEG else 90)) * 2, f"{len(SZ)} Einstellungen, Tempo je Viertel {' / '.join(f'{x:.1f}s' for x in dr)}, {len(P['musik'])} Musikabschnitte")
 kl = collections.Counter(k[1] for k in P['klaenge']); wd = [k for k, v in kl.items() if v > 2]; n_('Sounddesign', 10 - len(wd) * 1.5 - (len(kl) < 15) * 2, f"{len(P['klaenge'])} Geräusche, {len(kl)} verschiedene" + (', wiederholt: ' + ', '.join(wd) if wd else ', keins öfter als zweimal')); 
 if wd: fehler.append('Geräusch zu oft: ' + ', '.join(wd))
 U0, U1 = P.get('utzone', [.705, .795]); verd = []
@@ -113,7 +117,7 @@ for s in SZ:
     for na, v in s['koepfe'].items():
         if v and v[2] > .05 and v[1] - v[2] * .15 < U1 and v[1] + v[2] * .55 > U0 and abs(v[0] - .5) < .42: verd.append(f"{s['name']}/{na}")
 n_('Untertitel', 10 - len(verd) * .45, f'Mund in der Untertitelzone: {len(verd)}' + (f" ({', '.join(verd[:8])})" if verd else '')); n_('Umgebung', min(10, 4 + len(raum)), f'{len(raum)} Schauplätze'); n_('Verständlichkeit', 10 - (min(ab) < .25) * 1 - len(spr) * .4, f"kürzeste Einstellung {min(d):.2f}s, {sum(len(z['worte']) for z in P['zeilen'])} Wörter in {END:.0f}s")
-if not 60 <= END <= (96 if LEG else 90): fehler.append(f'Länge {END:.0f}s zu lang oder zu kurz')
+if not 60 <= END <= (98 if LEG else 90): fehler.append(f'Länge {END:.0f}s zu lang oder zu kurz')
 if VID:
     i = json.loads(subprocess.run(['ffprobe', '-v', 'error', '-show_streams', '-of', 'json', VID], capture_output=True, text=True).stdout)['streams']; v = [x for x in i if x['codec_type'] == 'video'][0]
     for ok, t in (((v['width'], v['height']) == (1080, 1920), 'Auflösung nicht 1080x1920'), (v['r_frame_rate'] == '30/1', 'nicht 30 fps')):

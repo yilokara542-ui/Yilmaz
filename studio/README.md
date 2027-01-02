@@ -32,3 +32,6 @@ Ablauf und Regeln stehen im Skill `.claude/skills/monster-regeln/SKILL.md`. Pyth
 - **Welt:** `kulissen.py` mit Llanos, Rancho/Ruine, Stube/Altstube, Fluchbaum, Grat, Palmenhain, Gras, Palmen, Feuer, Fackel. `regie.py` lädt nur die Orte aus `ORTE`, dazu Dunst (`DUNST`, `bau.dunst`), Tiefenunschärfe (`scharf=`), Lichtstimmungen.
 - **Figuren:** `Mensch(...)` als Baukasten für Menschen der Vergangenheit, dazu Sack, Schädel, Cap, Strohhut, Fackel als Gegenstände.
 - **Ton:** `K.fern` (klingt weit weg), `K.schleife` (Atmosphäre), `K.grillen`; `wortzeiten.py` berechnet Wortzeiten ohne Anbieterdaten.
+
+## Update 4.1: Otto verliert nie
+- `SIEG` im Drehbuch (Satz, warum, Reaktion des Monsters, Bilder). `qualitaet.py` prüft „Otto gewinnt“: frecher Spruch an das Monster, sofortige Reaktion, Otto danach als Sieger im letzten Bild, in dem er vorkommt.

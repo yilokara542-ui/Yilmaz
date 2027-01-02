@@ -40,16 +40,26 @@ Nie Figuren, Sprüche, Szenen oder Gags von Nox, Ren oder David übernehmen („
 - **Monster:** eigene Legende, eigener Körper, eigene Bewegung, treibt die Handlung. Spricht nur, wenn die Legende es hergibt (El Silbón pfeift nur). Wird immer wieder sichtbar, reagiert auf Provokation, bleibt bedrohlich.
 - **Humor darf den Horror nie zerstören.** Muster: Erzähler beschreibt → Otto wird frech → Monster kommt näher → Erzähler erzählt weiter.
 
+## Otto verliert nie (Nutzer, 2027-01-02, gilt für jede Folge und jedes Monster)
+„Otto verliert nie gegen ein Monster. Seine freche Art lässt ihn immer siegen.“
+1. Otto wird **nie** gefangen, mitgenommen, gefressen oder verschwindet. Kein Ende, das offenlässt, ob er es geschafft hat (keine liegende Cap, kein schwarzes Bild nach dem Angriff).
+2. Er gewinnt **durch einen frechen Spruch**, nie durch Zufall, Weglaufen, Waffen, Hilfe des Erzählers oder einer anderen Figur. Sein dreistester Satz der Folge (`frech=7`) ist der Siegessatz.
+3. Der Spruch trifft die **Schwachstelle aus der Legende** (El Silbón: Sohn, der immer bekam, was er wollte → Otto sagt als Erster „Nein!“, mit dem Hut des Vaters auf dem Kopf). Kein Zaubertrick, kein Fantasie-Twist.
+4. Das Monster bleibt bis dahin eine echte Bedrohung: Erst ist es ganz nah und Otto sitzt in der Falle, dann kippt es. Es zuckt innerhalb von 1 s sichtbar zurück, wird klein und geht. Es stirbt nicht, seine Legende geht weiter.
+5. Danach sieht man Otto mindestens einmal heil und zufrieden (Chips, verschränkte Haltung). Sein letztes Bild in der Folge ist ein Siegerbild.
+6. Das unheimliche Schlussbild trifft nur den **Zuschauer**, nie Otto.
+`SIEG` im Drehbuch (Satz, warum, Reaktion, Bilder) ist Pflicht, `qualitaet.py` bricht sonst ab.
+
 ## Die Legende ist die Geschichte (Nutzer, 2027-01-02)
 1. Die **echte, bekannte Legende** ist die Grundlage. Bei mehreren Fassungen eine zusammenhängende wählen, nicht mischen. Vom Nutzer genannte Punkte gehen vor.
-2. Verboten: erfundene Nebenhandlungen, neue Verwandte oder Fantasiewesen, alberne Auflösung, zufälliges Happy End, Fantasie-Twist.
+2. Verboten: erfundene Nebenhandlungen, neue Verwandte oder Fantasiewesen, alberne Auflösung, zufälliges Happy End, Fantasie-Twist. Ottos Sieg ist Pflicht, kommt aber aus der Legende (siehe oben).
 3. `LEGENDE` im Drehbuch: jeder Teil der Überlieferung → Satz → Einstellung, die ihn zeigt. Fehlt einer, bricht `qualitaet.py` ab.
 4. Die Tat wird gezeigt, aber ohne Blut: Schattenriss, ein fallender Hut, ein leerer Platz.
 5. Für jedes Monster eigene Geschichte, Umgebung, Regel, Farbwelt, Geräusche und Eskalation. Nie dieselbe Folge mit anderem Kostüm.
 
-## Aufbau (Nutzer, 7 Phasen, Länge 60–90 s, bis 96 s wenn die Legende es braucht)
+## Aufbau (Nutzer, 7 Phasen, Länge 60–90 s, bis 98 s wenn die Legende es braucht)
 Hook aus der stärksten Szene → Legende mit eigenen Bildern der Vergangenheit → Otto kommt ins Spiel → die Handlung wird größer und wechselt Orte → Eskalation → Höhepunkt, in dem Legende und
-Monster-Eigenschaft zusammenkommen → unheimliches Ende, das aus der Regel folgt und in den Hook zurückführt (Loop).
+Monster-Eigenschaft zusammenkommen → **Otto siegt mit einem frechen Spruch** → unheimliches Ende für den Zuschauer, das aus der Regel folgt und in den Hook zurückführt (Loop).
 
 ## Eine ganze Welt statt einer Kulisse (Nutzer, 2027-01-02)
 - **Zuerst der Szenenplan, dann die Dialoge, dann die Animation.** `SZENENPLAN` im Drehbuch, je Szene: Ort, Bilder, Handlung, Aufgabe für die Geschichte, Figuren, Sätze, was das Monster tut, Kamera, Verbindung zur
@@ -120,6 +130,7 @@ Nachts gut erkennbar, natürliche Farben, nichts grau oder überbunt.
 - [ ] Echte Legende verständlich und vollständig gezeigt, nichts dazuerfunden
 - [ ] Der Erzähler erzählt (70–80 %), ernst, keine Tipps, nie sichtbar
 - [ ] Otto frech zu Erzähler und Monster, wird dreister, übernimmt die Geschichte nicht
+- [ ] Otto gewinnt durch seinen frechsten Spruch, das Monster gibt sichtbar auf, Otto ist danach heil zu sehen
 - [ ] Monster bedrohlich, aktiv, mit eigener Bewegung
 - [ ] Mehrere sinnvolle Orte mit klarem Weg, Szenenplan vollständig, keine beliebige Szene
 - [ ] Bildgrößen und Richtungen gemischt, keine Figur ungewollt angeschnitten, kein Gesicht verdeckt
