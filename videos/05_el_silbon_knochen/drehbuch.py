@@ -12,9 +12,9 @@ Z = [
  ('n3', 'erzaehler', 'erz_a', .75, 'Pfeift er LAUT, ist er weit weg. Pfeift er LEISE, ist er ganz NAH.'),
  ('n4', 'erzaehler', 'erz_a', .55, 'Otto. Es wird LEISER.'),
  ('o4', 'otto', 'otto_a', .08, 'Klar. Der hat SCHISS vor mir.'),
- ('s2', 'silbon', 'sil_a', 1.05, 'Schöne KNOCHEN.', dict(tempo=1.1)),
+ ('s2', 'silbon', 'sil_b', 1.05, 'Schöne KNOCHEN.', dict(dauer=1.604, tiefe=.5, g=1.15)),
  ('o5', 'otto', 'otto_a', .16, 'Finger WEG! Die sind ANGEWACHSEN!', AN),
- ('s3', 'silbon', 'sil_a', .35, 'NOCH.', dict(tempo=1.)),
+ ('s3', 'silbon', 'sil_b', .35, 'NOCH.', dict(dauer=.946, tiefe=1.)),
  ('n6', 'erzaehler', 'erz_a', .25, 'LAUF, Otto!'),
  ('o6', 'otto', 'otto_a', 3.60, 'Wie macht der DAS?!'),
  ('n7', 'erzaehler', 'erz_a', .45, 'Guck jetzt nicht nach OBEN.'),
@@ -32,7 +32,7 @@ Z = [
  ('s7', 'silbon', 'sil_a', .30, 'SCHLUSS!', dict(tempo=1.05)),
  ('s8', 'silbon', 'sil_a', 1.00, 'Zweihundertfünf. Und DU.', dict(tempo=1.45)),
  ('s9', 'silbon', 'sil_a', 1.65, 'ZWEIHUNDERTSECHS.', dict(tempo=1.15)),
- ('s10', 'silbon', 'sil_a', 2.30, 'PAPA?', dict(tempo=1.05)),
+ ('s10', 'silbon', 'sil_b', 2.30, 'PAPA?', dict(dauer=.693, tiefe=0)),
  ('v1', 'vater', 'vat_a', .22, 'Zwanzig JAHRE im SACK?!'),
  ('s11', 'silbon', 'sil_a', .06, 'Ich kann das ERKLÄREN!'),
  ('v2', 'vater', 'vat_a', .06, 'Ab nach HAUSE!'),
@@ -41,7 +41,7 @@ Z = [
  ('n11', 'erzaehler', 'erz_a', .55, 'Und Otto schlief friedlich EIN.'),
  ('n12', 'erzaehler', 'erz_a', .60, 'Otto. Ist das die KEULE?'),
  ('o13', 'otto', 'otto_a', .15, 'Ich hatte HUNGER.'),
- ('s12', 'silbon', 'sil_a', 1.40, 'Einer FEHLT.', dict(nr=-1, tempo=1.05)),
+ ('s12', 'silbon', 'sil_b', 1.40, 'Einer FEHLT.', dict(dauer=1.449, tiefe=1.)),
 ]
 def ereignisse(T, W, K):
     E = {}; S = []; a = lambda z: T[z]['a']; e = lambda z: T[z]['e']
@@ -62,7 +62,7 @@ def ereignisse(T, W, K):
     E['kipp'] = e('o9') + .22; ton(E['kipp'] + .12, 'Sack ausgeschüttet', d('knochen_auskippen', 0, 1.5, .7)); ton(a('s4') - .05, 'zählt auf Fliesen', K.ticken(3, .5, .45)); E['nein'] = W('s5', 2) - .03; ton(E['nein'], 'Knochen weggefegt', d('knochen_auskippen', .9, 2., .6)); ton(E['nein'] + .05, 'Faust auf Boden', K.wumm(.6, 110, 40, .9)); E['neu'] = E['nein'] + .62; ton(E['neu'] + .05, 'hastig sortiert', K.ticken(8, .09, .4)); E['wut'] = a('n10') - .06; ton(E['wut'] + .1, 'Knurren', K.tp(d('gebruell', .3, 1.9, .6), 420), 1.2); ton(E['wut'] + .3, 'Geschirr zittert', K.ticken(14, .06, .18)); E['pack'] = a('s7') - .05; ton(E['pack'], 'er schießt vor', w(.25, 200, 3000, .9)); ton(E['pack'] + .2, 'gegen den Kühlschrank', K.wumm(.6, 140, 50, .9)); ton(e('s7') + .1, 'zählt rasend', K.ticken(12, .07, .4)); E['und'] = W('s8', 1) - .05; E['griff'] = e('s8') + .15; ton(E['griff'] + .05, 'Kühlschrank auf', d('kuehlschrank', .7, 2., .35)); E['keule'] = E['griff'] + .85; ton(E['keule'], 'Keule klatscht in die Kralle', K.plumps(.7)); ton(E['keule'] + .25, 'Kopf kippt ratlos', K.klick(480, .06, .35)); E['leg'] = e('s9') + .05; ton(E['leg'] + .1, 'legt sie dazu', K.klick(320, .08, .4)); E['bau'] = E['leg'] + .35; ton(E['bau'], 'Knochen setzen sich zusammen', d('knochen_bauen', 0, 2.4, .7)); ton(E['bau'] + 1.55, 'Papa steht', K.wumm(.5, 130, 55, .7)); E['ohr'] = a('v2') - .05; ton(W('v2', 2), 'am Ohr gepackt', K.reiss(.2)); E['zieh'] = e('v2') - .15; ton(E['zieh'], 'Monster stolpert mit', d('monsterlauf', .2, 1.3, .45)); E['dreh'] = a('v3') - .32
     # 5 Bett
     E['kind'] = a('n11') - .22; E['biss'] = e('n11') + .18; ton(E['biss'], 'Schmatzen', K.knister(.28)); ton(E['biss'] + .32, 'noch ein Bissen', K.plumps(.18)); E['finster'] = e('o13') + .16; ton(E['finster'] + .28, 'Licht aus', K.klick(700, .05, .4)); E['lampe'] = E['finster'] + .30; ton(E['finster'] + .45, 'Pfiff unterm Bett', K.hall(K.pfiff(5, .13, .45), .15), .06); E['augen'] = E['finster'] + .95
-    G = 'musik_grusel'; X = 'musik_spannung'; C = 'musik_schleichen'; M = [(0, E['schau'], G, .8, 2, .05, .05), (E['hoch'], E['schief'], G, 1., 12, .2, .03), (E['aus'], E['weg'] + .1, X, 1., 8, .1, .05), (a('o3') - .05, E['naht'], C, .8, 0, .05, .03), (E['naht'] + .1, E['j4'] - .05, G, 1., 20, .3, .03), (a('n4') + .1, e('o4'), C, .7, 19, .1, .05), (E['zu'] + .2, E['los'], G, .9, 30, .1, .05), (E['los'], E['mitte'] - .1, 'musik_jagd', 1.1, 0, .03, .04), (a('n7') - .1, E['oben'] - .1, X, 1., 6.5, .2, .02), (E['oben'] + .4, E['grins'], G, .9, 33, .2, .03), (E['schleif'] + .3, E['innen'], C, .7, 32, .2, .1), (E['innen'], E['kipp'], X, .7, 2.5, .2, .1), (a('s4'), E['nein'], C, .9, 45, .05, .02), (E['neu'], E['wut'], 'musik_jagd', .9, 6, .05, .03), (E['wut'], E['pack'], X, 1.1, 9, .1, .02), (E['pack'] + .3, E['leg'], G, 1.1, 24, .1, .1), (E['bau'], a('s10') - .15, X, .9, 7, .2, .05), (a('v1'), E['kind'], 'musik_jagd', .8, 9.6, .05, .1), (E['kind'] + .1, E['finster'] + .28, C, .6, 50, .2, .02), (E['lampe'] + .2, e('s12') + .4, G, 1., 2, .3, .05)]
+    G = 'musik_grusel'; X = 'musik_spannung'; C = 'musik_schleichen'; M = [(0, E['schau'], G, .8, 2, .05, .05), (E['hoch'], E['schief'], G, 1., 12, .2, .03), (E['aus'], E['weg'] + .1, X, 1., 8, .1, .05), (a('o3') - .05, E['naht'], C, .8, 0, .05, .03), (E['naht'] + .1, E['j4'] - .05, G, 1., 20, .3, .03), (a('n4') + .1, e('o4'), C, .7, 19, .1, .05), (e('s2') - .1, E['los'], G, .9, 30, .2, .05), (E['los'], E['mitte'] - .1, 'musik_jagd', 1.1, 0, .03, .04), (a('n7') - .1, E['oben'] - .1, X, 1., 6.5, .2, .02), (E['oben'] + .4, E['grins'], G, .9, 33, .2, .03), (E['schleif'] + .3, E['innen'], C, .7, 32, .2, .1), (E['innen'], E['kipp'], X, .7, 2.5, .2, .1), (a('s4'), E['nein'], C, .9, 45, .05, .02), (E['neu'], E['wut'], 'musik_jagd', .9, 6, .05, .03), (E['wut'], E['pack'], X, 1.1, 9, .1, .02), (E['pack'] + .3, E['leg'], G, 1.1, 24, .1, .1), (E['bau'], a('s10') - .15, X, .9, 7, .2, .05), (a('v1'), E['kind'], 'musik_jagd', .8, 9.6, .05, .1), (E['kind'] + .1, E['finster'] + .28, C, .6, 50, .2, .02), (E['lampe'] + .2, e('s12') + .4, G, 1., 2, .3, .05)]
     return E, S, M
 def taten(T, E):
     """Eigene Handlungen des Monsters, die die Lage verändern. qualitaet.py prüft Zahl und Abstand."""

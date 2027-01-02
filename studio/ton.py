@@ -8,6 +8,7 @@ def tiefer(x, h, fest=1.0):
 def _f(x, h): X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); return np.fft.irfft(X * h(f), len(x))
 def tp(x, fc): return _f(x, lambda f: 1 / (1 + (f / fc) ** 4))
 def hp(x, fc): return _f(x, lambda f: (f / fc) ** 4 / (1 + (f / fc) ** 4))
+def glaetten(x, n): c = np.cumsum(np.concatenate([np.zeros(n // 2 + 1), x, np.zeros(n - n // 2 - 1)])); y = np.zeros(len(x)); m = c[n:] - c[:-n]; y[:len(m)] = m[:len(x)]; return y / n      # schneller gleitender Mittelwert
 def norm(x, z=.14): k = x[np.abs(x) > .02]; return x * z / (np.sqrt((k ** 2).mean()) + 1e-9) if len(k) else x
 def hk(d, a=.01, r=.1): n = int(round(d * SR)); e = np.ones(n); i, o = int(a * SR), int(r * SR); e[:i] = np.linspace(0, 1, i); e[-o:] *= np.linspace(1, 0, o) ** 2; return e
 TONL = [523, 587, 659, 698, 784, 880, 988]
@@ -72,7 +73,8 @@ def straffen(x, w, a, lang=.20, kurz=.13):
     return x, [[q_, s_ - sum(min(m, max(0, int((s_ - a) * SR) - p_)) for p_, m in raus_) / SR] for q_, s_ in w]
 for i, wer, q, pause, *r in D.Z:
     o = r[-1] if isinstance(r[-1], dict) else {}
-    w, ende, vor, nach = finde(q, r[0], o.get('nr', 0)) if isinstance(r[0], str) else (r[1], r[0], 0, 1e9); a, ende, ok1, ok2 = stille(Q[q], w[0][1], ende, vor, nach); kanten.append((i, ok1 and ok2)); x, w = straffen(Q[q][int(a * SR):int(ende * SR)].copy(), w, a); x = norm(x); f = o.get('tempo', D.TEMPO[wer]); x = norm(tiefer(x, D.TIEFE.get(wer, 0), f), .145); n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); st = T_[o['ueber']]['a'] + pause if (o.get('ueber') and (T_ := {z['id']: z for z in zeilen})) else t + pause; d = len(x) / SR
+    w, ende, vor, nach = finde(q, r[0], o.get('nr', 0)) if isinstance(r[0], str) else (r[1], r[0], 0, 1e9); a, ende, ok1, ok2 = stille(Q[q], w[0][1], ende, vor, nach); kanten.append((i, ok1 and ok2)); x, w = straffen(Q[q][int(a * SR):int(ende * SR)].copy(), w, a); x = norm(x); f = o.get('tempo', D.TEMPO[wer]); f = len(x) / SR / o['dauer'] if 'dauer' in o else f; x = norm(tiefer(x, o.get('tiefe', D.TIEFE.get(wer, 0)), f), .145); x = norm(x + 1.1 * hp(x, 2200), .165) if o.get('fluester') else x;      # fluester: Zischlaute anheben, damit Geflüstertes verständlich bleibt
+    n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); st = T_[o['ueber']]['a'] + pause if (o.get('ueber') and (T_ := {z['id']: z for z in zeilen})) else t + pause; d = len(x) / SR
     while len(w) > 1 and w[0][1] < a: w[0][1] = a
     if o.get('fern'): x = hp(x, 300)
     if o.get('dumpf'): x = tp(x, 900)
@@ -85,7 +87,8 @@ def rein(ziel, s, x, g=1.): k = int(max(0, s) * SR); x = x[:max(0, len(ziel) - k
 for s, name, x, g in klang: rein(fx, s, x, g)
 for a, b, stueck, g, ab, ein, aus in musik:                     # Abschnitte mit eigener Musik, hart oder weich gewechselt
     x = lade(f'{ST}/klang/{stueck}.mp3')[int(ab * SR):]; n = int((b - a) * SR); x = np.resize(x, n); x = x / (np.sqrt((x ** 2).mean()) + 1e-9) * .1 * g; i, o = max(1, int(ein * SR)), max(1, int(aus * SR)); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o); rein(mu, a, x)
-spricht = np.clip(np.convolve(np.abs(spr) > .01, np.ones(int(.25 * SR)) / int(.25 * SR), 'same') * 1.5, 0, 1); mu *= 1 - .58 * spricht; fx *= 1 - .45 * spricht; ti = np.arange(len(fx)) / SR
+leise_ = np.ones(N + SR); [leise_.__setitem__(slice(int((z['a'] - .1) * SR), int((z['e'] + .1) * SR)), .45) for z, q in zip(zeilen, D.Z) if isinstance(q[-1], dict) and q[-1].get('fluester')]; leise_ = glaetten(leise_ - 1, 2205) + 1; mu *= leise_; fx *= leise_
+spricht = np.clip(glaetten((np.abs(spr) > .01).astype(float), int(.25 * SR)) * 1.5, 0, 1); mu *= 1 - .58 * spricht; fx *= 1 - .45 * spricht; ti = np.arange(len(fx)) / SR
 luft = tp(rng.normal(0, 1, len(fx)), 300) * .016 * np.interp(ti, *zip(*D.LUFT(E))); mix = (spr * 1.15 + fx * .5 + mu + luft)[:N]; mix = np.where(np.abs(mix) < .7, mix, np.sign(mix) * (.7 + .28 * np.tanh((np.abs(mix) - .7) / .28))); sf.write(B + '/roh.wav', mix, SR)      # nur Spitzen werden weich begrenzt, sonst keine Kompression
 m = json.loads(subprocess.run(['ffmpeg', '-hide_banner', '-i', B + '/roh.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('[Parsed_loudnorm')[-1].split(']', 1)[1]); gain = -14 - float(m['input_i'])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', B + '/roh.wav', '-af', f'volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=60:level=disabled,aresample=48000', '-ac', '2', B + '/ton.wav'], check=True)
