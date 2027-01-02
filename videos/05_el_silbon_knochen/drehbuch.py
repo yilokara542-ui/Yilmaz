@@ -1,6 +1,6 @@
 """Otto gegen El Silbón: Einer fehlt. Das Monster zählt jede Nacht seine Knochen, ihm fehlt genau einer, und Otto hat welche.
 Z = (Kürzel, Sprecher, Aufnahme, Pause davor, Text, Optionen). an='silbon' = Otto redet mit dem Monster. Lange Pausen davor sind reine Monsterhandlung."""
-TIEFE = dict(silbon=2.); TEMPO = dict(otto=1.17, erzaehler=1.2, silbon=1.22, vater=1.12); NACHLAUF = .45
+TIEFE = dict(silbon=2.); TEMPO = dict(otto=1.17, erzaehler=1.2, silbon=1.22, vater=1.12); NACHLAUF = .45; SCHLANK = ('silbon',)      # tiefe Stimme: Bass etwas zurück, damit sie auch am Handylautsprecher trägt
 AN = dict(an='silbon')
 Z = [
  ('s1', 'silbon', 'sil_a', .45, 'Zweihundertfünf. Einer FEHLT.', dict(tempo=1.38)),
