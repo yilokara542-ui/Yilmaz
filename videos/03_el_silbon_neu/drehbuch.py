@@ -70,4 +70,4 @@ def LUFT(E): return [(0, 1), (E['mond'] - .05, 1), (E['mond'], 0), (E['null'] + 
 def anzeige(T, W, E):
     """Texttafeln und Lautstärke-Balken: Zustände der Geschichte sind auch ohne Ton lesbar."""
     a = lambda z: T[z]['a']; z, f, r, h, n = W('o6', 0), W('o7', 0), W('o8', 1), W('o9', 3), W('n3', 7)
-    return dict(titel=[(0, E['stehen'] - 1.5, 'EL SILBÓN', ''), (W('n2', 2), W('n2', 4) - .05, 'EL SILBÓN', '')], pegel=[(5, a('o6') - .2, z, 5), (20, z, f, 5), (50, f, r, 20), (5, r, h, 50), (100, h, a('o10') - .2, 5), (0, n, a('o11') + .9, 100)], stumm=(E['stumm'] - .1, E['rein'] + .7))
+    return dict(titel=[(0, E['stehen'] - 1.5, 'EL SILBÓN', ''), (W('n2', 2), W('n2', 4) - .05, 'EL SILBÓN', '')], pegel=[(5, a('o6') - .2, z, 5), (20, z, f, 5), (50, f, r, 20), (5, r, h, 50), (100, h, a('o10') - .2, 5), (0, a('o11') - .2, a('o11') + .9, 100)], stumm=(E['stumm'] - .1, E['rein'] + .7))

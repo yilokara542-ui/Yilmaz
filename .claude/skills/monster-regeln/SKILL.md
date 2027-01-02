@@ -44,6 +44,8 @@ logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig 
 - **Nie wieder nur frontal.** Je Folge alle nutzen: Totale, Halbnah, Nah, Detail, Über-die-Schulter, Profil, Untersicht (Bedrohung), Aufsicht (Verletzlichkeit).
 - Messwerte: keine Blickrichtung über 35 % der Zeit, kein Schnitt ohne neuen Blick, mindestens 60 % bewegte Kamera, jede Bewegung mit Grund.
 - Jeder Raum wird aus mehreren Richtungen gezeigt. Wände sind einseitig (`wandloch`, `flaeche`), die Kamera darf also außerhalb stehen.
+- Kein leeres oder stehendes Bild über 0,5 s, auch nicht am Schluss: In der Schleife kommt Otto sofort ins Bild.
+- Anzeigen (Lautstärke, STUMM) nie über ein Gesicht legen. Nach dem Schnitt Kontaktbogen ansehen, nur betroffene Einstellungen neu rendern.
 - Nie exakt von der Seite filmen: Kamera 20–30° nach vorn, Köpfe 25–35° zur Kamera drehen, sonst sieht man keine Gesichter.
 - Hochformat ist schmal: Zwei Figuren nebeneinander brauchen 5–7 m Abstand bei 42°.
 
