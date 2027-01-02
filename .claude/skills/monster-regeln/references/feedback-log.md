@@ -1,5 +1,19 @@
 # Feedback-Log – neueste Einträge oben
 
+## 2027-01-02 – Korrektur: Erzähler nie sichtbar (gilt für alle Videos)
+- O-Ton: „Der Erzähler ist eine Stimme, keine Figur.“ / „der Erzähler als Person existiert nicht“
+- Anlass: Ich hatte ihn als Figur gebaut. Das war falsch, die Figur ist gelöscht.
+- Regel: keine Figur, kein Avatar, keine Silhouette, kein Gegenstand, der ihn darstellt (dauerhaft, absolute Regel)
+
+## 2027-01-02 – Update 2.0 nach Folge 1 neu (gilt für alle Videos)
+- O-Ton: „Der Junge und der Erzähler sollten künftig fast wie zwei Charaktere in einer Comedy-Serie funktionieren.“
+- Regel: mindestens 8 direkte Wortwechsel, Otto widerspricht und unterbricht (dauerhaft). Ersetzt: Erzähler höchstens 20 %
+- O-Ton: „immer noch zu viele zu nahe Kameraeinstellungen“ / „Kopf und Füße im Bild“
+- Regel: Standard ist die ganze Figur, Kamera rechnet den Abstand selbst, Nahaufnahmen höchstens 15 % (dauerhaft). Ersetzt: halbnah als Standard
+- O-Ton: „Wörter abgeschnitten“. Gemessen: 14 von 43 Zeilen verloren 40–240 ms, weil Schnittzeiten von Hand gesetzt waren
+- Regel: nur in echter Stille schneiden, Audio bestimmt die Länge (dauerhaft)
+- O-Ton: „Keine hektischen zufälligen Kamerabewegungen.“ → langsame Fahrten, Einstellungen 2–4 s (dauerhaft)
+
 ## 2027-01-01 – Master-Prompt nach Folge 1 (gilt für alle Videos)
 - O-Ton: „Mein bisheriges Video verwendet zu häufig dieselbe frontale Kameraperspektive.“ Gemessen: 98 % frontal
 - Regel: alle Kameraarten nutzen, keine Blickrichtung über 35 % (dauerhaft)

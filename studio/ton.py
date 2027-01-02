@@ -35,9 +35,42 @@ class K:                                                        # berechnete Ger
     def schritt(f=180, g=.3): ti = np.arange(int(.12 * SR)) / SR; return (np.sin(2 * np.pi * f * ti * np.exp(-ti * 6)) + tp(rng.normal(0, 1, len(ti)), 1500) * .6) * np.exp(-ti * 45) * g
     def datei(n, a=0, b=None, g=.3): x = lade(f'{ST}/klang/{n}.mp3'); x = x[int(a * SR):int(b * SR) if b else None].copy(); x /= np.abs(x).max() + 1e-9; m = min(len(x) // 3, int(.04 * SR)); x[-m:] *= np.linspace(1, 0, m); return x * g
     tp, hp = staticmethod(tp), staticmethod(hp)
-Q = {q: lade(f'{F}/audio/{q}.mp3') for q in {z[2] for z in D.Z}}; zeilen, stuecke, t = [], [], 0
-for i, wer, q, pause, ende, w, *opt in D.Z:
-    o = opt[0] if opt else {}; a = max(0, w[0][1] - .03); x = norm(Q[q][int(a * SR):int(ende * SR)].copy()); f = o.get('tempo', D.TEMPO[wer]); x = norm(tiefer(x, D.TIEFE.get(wer, 0), f), .145); n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); st = T_[o['ueber']]['a'] + pause if (o.get('ueber') and (T_ := {z['id']: z for z in zeilen})) else t + pause; d = len(x) / SR
+# ------------------------------------------------------------------ Sprache: Die Aufnahme bestimmt die Länge, nie umgekehrt
+Q = {q: lade(f'{F}/audio/{q}.mp3') for q in {z[2] for z in D.Z}}; zeilen, stuecke, t = [], [], 0; WZ = {}
+glatt = lambda w: ''.join(c for c in w.casefold() if c.isalnum())
+def pegel(x, a, b): y = x[max(0, int(a * SR)):max(0, int(b * SR))]; return np.sqrt((y ** 2).mean()) if len(y) else 0.
+def finde(q, text):
+    """Sucht die Zeile Wort für Wort in der Aufnahme (audio/QUELLE.json aus zeiten.py)."""
+    if q not in WZ: WZ[q] = json.load(open(f'{F}/audio/{q}.json'))
+    w = WZ[q]; g = [glatt(x) for x in text.split() if glatt(x)]; h = [glatt(x[0]) for x in w]
+    genau = lambda i: -sum(x.strip('.,!?…') == w[i + k][0].strip('.,!?…') for k, x in enumerate([x for x in text.split() if glatt(x)]))
+    for i in sorted((i for i in range(len(h) - len(g) + 1) if h[i:i + len(g)] == g), key=genau):
+        return [[x, w[i + k][1]] for k, x in enumerate([x for x in text.split() if glatt(x)])], w[i + len(g) - 1][2], (w[i - 1][2] if i else 0), (w[i + len(g)][1] if i + len(g) < len(w) else 1e9)
+    sys.exit(f'FEHLER  Zeile nicht in {q}.json gefunden: {text}')
+def stille(x, a, b, vor, nach):
+    """Schiebt beide Schnittkanten nach außen, bis die Stimme wirklich verklungen ist (60 ms Ruhe), höchstens bis zum Nachbarwort."""
+    L = len(x) / SR; nach = min(nach, L); m = np.sqrt(np.percentile(x[int(a * SR):int(b * SR)] ** 2, 92)); g = m * .035; ruhe = lambda u, v: pegel(x, u, v) < g
+    while a > vor + .03 and not ruhe(a - .06, a): a -= .01
+    while b < nach - .03 and not ruhe(b, min(L, b + .06)): b += .01
+    a, b = max(0, a - .05), min(L, b + .07); return a, b, pegel(x, a, a + .02) < m * .12, pegel(x, b - .02, b) < m * .12
+kanten = []
+def straffen(x, w, a, lang=.20, kurz=.13):
+    """Kürzt nur echte Stille innerhalb einer Zeile (Atempausen über `lang` auf `kurz`), nie ein Wort. Wortzeiten wandern mit."""
+    n = int(.01 * SR); r = np.sqrt(np.convolve(x ** 2, np.ones(n) / n, 'same')); still = r < np.sqrt(np.percentile(x ** 2, 92)) * .05; k = 0; raus_ = []
+    while k < len(x):
+        if still[k]:
+            j = k
+            while j < len(x) and still[j]: j += 1
+            if j - k > lang * SR and k > 0 and j < len(x): m = (j - k - int(kurz * SR)); raus_.append((k + int(kurz * SR / 2), m))
+            k = j
+        else: k += 1
+    for p_, m in raus_[::-1]:
+        f = int(.006 * SR); y = x[:p_].copy(); z_ = x[p_ + m:].copy(); y[-f:] *= np.linspace(1, 0, f); z_[:f] *= np.linspace(0, 1, f); x = np.concatenate([y, z_])
+    return x, [[q_, s_ - sum(min(m, max(0, int((s_ - a) * SR) - p_)) for p_, m in raus_) / SR] for q_, s_ in w]
+for i, wer, q, pause, *r in D.Z:
+    o = r[-1] if isinstance(r[-1], dict) else {}
+    w, ende, vor, nach = finde(q, r[0]) if isinstance(r[0], str) else (r[1], r[0], 0, 1e9); a, ende, ok1, ok2 = stille(Q[q], w[0][1], ende, vor, nach); kanten.append((i, ok1 and ok2)); x, w = straffen(Q[q][int(a * SR):int(ende * SR)].copy(), w, a); x = norm(x); f = o.get('tempo', D.TEMPO[wer]); x = norm(tiefer(x, D.TIEFE.get(wer, 0), f), .145); n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); st = T_[o['ueber']]['a'] + pause if (o.get('ueber') and (T_ := {z['id']: z for z in zeilen})) else t + pause; d = len(x) / SR
+    while len(w) > 1 and w[0][1] < a: w[0][1] = a
     if o.get('fern'): x = hp(x, 300)
     if o.get('dumpf'): x = tp(x, 900)
     if o.get('weg'): x = x * np.linspace(1.1, .12, len(x)) ** 1.1
@@ -49,9 +82,15 @@ def rein(ziel, s, x, g=1.): k = int(max(0, s) * SR); x = x[:max(0, len(ziel) - k
 for s, name, x, g in klang: rein(fx, s, x, g)
 for a, b, stueck, g, ab, ein, aus in musik:                     # Abschnitte mit eigener Musik, hart oder weich gewechselt
     x = lade(f'{ST}/klang/{stueck}.mp3')[int(ab * SR):]; n = int((b - a) * SR); x = np.resize(x, n); x = x / (np.sqrt((x ** 2).mean()) + 1e-9) * .1 * g; i, o = max(1, int(ein * SR)), max(1, int(aus * SR)); x[:i] *= np.linspace(0, 1, i); x[-o:] *= np.linspace(1, 0, o); rein(mu, a, x)
-spricht = np.convolve(np.abs(spr) > .01, np.ones(int(.25 * SR)) / int(.25 * SR), 'same'); mu *= 1 - .52 * np.clip(spricht * 1.5, 0, 1); ti = np.arange(len(fx)) / SR
-luft = tp(rng.normal(0, 1, len(fx)), 300) * .016 * np.interp(ti, *zip(*D.LUFT(E))); mix = np.tanh((spr * 1.15 + fx * .5 + mu + luft)[:N] * 1.5) / 1.1; sf.write(B + '/roh.wav', mix, SR)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', B + '/roh.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000', '-ac', '2', B + '/ton.wav'], check=True)
-json.dump(dict(fps=FPS, ende=ENDE, zeilen=zeilen, ereignis=E, klaenge=[[round(s, 2), n] for s, n, _, _ in klang], musik=[[a, b, s] for a, b, s, *_ in musik], anzeige=D.anzeige(T, lambda z, i: T[z]['worte'][i][1], E) if hasattr(D, 'anzeige') else {}), open(B + '/zeitplan.json', 'w'), ensure_ascii=False)
+spricht = np.clip(np.convolve(np.abs(spr) > .01, np.ones(int(.25 * SR)) / int(.25 * SR), 'same') * 1.5, 0, 1); mu *= 1 - .58 * spricht; fx *= 1 - .45 * spricht; ti = np.arange(len(fx)) / SR
+luft = tp(rng.normal(0, 1, len(fx)), 300) * .016 * np.interp(ti, *zip(*D.LUFT(E))); mix = (spr * 1.15 + fx * .5 + mu + luft)[:N]; mix = np.where(np.abs(mix) < .7, mix, np.sign(mix) * (.7 + .28 * np.tanh((np.abs(mix) - .7) / .28))); sf.write(B + '/roh.wav', mix, SR)      # nur Spitzen werden weich begrenzt, sonst keine Kompression
+m = json.loads(subprocess.run(['ffmpeg', '-hide_banner', '-i', B + '/roh.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('[Parsed_loudnorm')[-1].split(']', 1)[1]); gain = -14 - float(m['input_i'])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', B + '/roh.wav', '-af', f'volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=60:level=disabled,aresample=48000', '-ac', '2', B + '/ton.wav'], check=True)
+json.dump(dict(fps=FPS, ende=ENDE, zeilen=zeilen, ereignis=E, klaenge=[[round(s, 2), n] for s, n, _, _ in klang], musik=[[a, b, s] for a, b, s, *_ in musik], kanten=[i for i, ok in kanten if not ok], anzeige=D.anzeige(T, lambda z, i: T[z]['worte'][i][1], E) if hasattr(D, 'anzeige') else {}), open(B + '/zeitplan.json', 'w'), ensure_ascii=False)
 open(B + '/ablauf.txt', 'w').write('\n'.join(f"{z['a']:6.2f}-{z['e']:6.2f} {z['id']:4} {z['wer']:10} {' '.join(w for w, _ in z['worte'])}" for z in zeilen) + '\n' + '\n'.join(f'{v:6.2f} {k}' for k, v in sorted(E.items(), key=lambda q: q[1])))
 print('Länge', ENDE, 'Wörter', sum(len(z['worte']) for z in zeilen))
+for i, ok in kanten:
+    if not ok: print('FEHLER  Wort angeschnitten:', i)
+for p, q in zip(zeilen, zeilen[1:]):
+    if q['a'] < p['e'] + .04: print('FEHLER  Stimmen überlappen:', p['id'], q['id'])
+    if q['a'] - p['e'] > 2.2: print('Hinweis lange Sprechpause', round(q['a'] - p['e'], 1), 's nach', p['id'])
