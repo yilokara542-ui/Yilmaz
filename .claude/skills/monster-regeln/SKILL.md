@@ -50,6 +50,7 @@ logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig 
 - **Standard ist weit:** ganze Figuren mit Kopf, Händen und Füßen, sichtbarer Raum, Abstand zu allen Rändern. Zwei Figuren passen beide ganz ins Bild.
 - Nie von Hand schätzen: `B('otto', 'silbon', az=…, el=…)` rechnet den Abstand aus den Umrissen aller Figuren über die ganze Einstellung. Ränder: oben 15 %, unten 26 % (Untertitel), Seiten 7,5 %.
   Allein im Bild: `oben=.28, seite=.16`. Möbel vor der Kamera verschwinden automatisch, im Zimmer bleibt die Kamera unter der Decke.
+- **Reaktionsbild auf der Pointe** (von den Referenzen gelernt): 3–5-mal je Video kurz auf Otto schneiden, genau wenn er begreift, grinst oder sich empört (`reaktion(...)` in `film.py`).
 - Nahaufnahmen (`nah=True`) nur gezielt für Überraschung, Angst, Sarkasmus oder Enthüllung, höchstens 15 % der Zeit, Gesicht nie angeschnitten.
 - Ruhig und filmisch: langsame Fahrt (`daz` 5–10°) oder Mitgehen (`anker`), keine hektischen Zooms, kein Wackeln ohne Aufprall. Einstellungen 2–4 s.
 - Abwechslung über die Seite (`az` −38 bis +64) und Höhe (`el` 1 bis 12), keine Blickrichtung über 35 % der Zeit, jeder Raum aus mehreren Richtungen.

@@ -1,5 +1,9 @@
 # Feedback-Log – neueste Einträge oben
 
+## 2027-01-02 – Referenzvideos noch einmal geschickt (3 × @levrai_nox)
+- Dieselben Dateien wie am Anfang. Gezielt auf Kamera und Dialog ausgewertet: überwiegend weite Bilder, kurzer Schnitt auf das Gesicht genau bei der Pointe, unsichtbarer Erzähler wird unterbrochen
+- Regel: 3–5 Reaktionsbilder je Video (dauerhaft). Nicht übernehmen: mitten im Wort abgeschnittener Erzähler, der Nutzer will kein angeschnittenes Wort
+
 ## 2027-01-02 – Korrektur: Erzähler nie sichtbar (gilt für alle Videos)
 - O-Ton: „Der Erzähler ist eine Stimme, keine Figur.“ / „der Erzähler als Person existiert nicht“
 - Anlass: Ich hatte ihn als Figur gebaut. Das war falsch, die Figur ist gelöscht.
