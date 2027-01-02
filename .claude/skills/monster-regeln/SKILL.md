@@ -54,11 +54,11 @@ logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig 
 - Nahaufnahmen (`nah=True`) nur gezielt für Überraschung, Angst, Sarkasmus oder Enthüllung, höchstens 15 % der Zeit, Gesicht nie angeschnitten.
 - Ruhig und filmisch: langsame Fahrt (`daz` 5–10°) oder Mitgehen (`anker`), keine hektischen Zooms, kein Wackeln ohne Aufprall. Einstellungen 2–4 s.
 - Abwechslung über die Seite (`az` −38 bis +64) und Höhe (`el` 1 bis 12), keine Blickrichtung über 35 % der Zeit, jeder Raum aus mehreren Richtungen.
-- Kein leeres oder stehendes Bild über 0,5 s, auch nicht am Schluss. Anzeigen nie über ein Gesicht legen.
+- Kein leeres oder stehendes Bild über 0,5 s, auch nicht am Schluss. Anzeigen nie über ein Gesicht legen. Hat die Einstellung eine Anzeige oben (Lautstärke, Stumm), `oben=.32` setzen, damit auch gehaltene Gegenstände frei bleiben.
 
 ## Figuren spielen (Nutzer)
 - Niemand steht nur da und spricht. Gehen, rennen, schleichen, zeigen, greifen, werfen, springen, sich verstecken, erschrecken, anstoßen.
-- Beim Reden spielt der Körper mit: `betonung()` legt Kopf, Brauen und Hand auf die betonten Wörter. Bei Gefahr ändert sich die Haltung sichtbar. Figuren schauen sich wirklich an (`zu()`).
+- Beim Reden spielt der Körper mit: `betonung()` legt Kopf, Brauen und Hand auf die betonten Wörter. Bei Gefahr ändert sich die Haltung sichtbar. Figuren schauen sich wirklich an (`zu()`). Nie ein einzelner ausgestreckter Finger: Bei der Comic-Hand liest er sich als Mittelfinger. Stattdessen flache Hand oder ganzer Arm.
 - Schritte mit `gehen=(Strecke, Weite, Hub)`, damit Füße nicht rutschen. `leben()` verhindert Stillstand. Kein Stillstand über 0,9 s, keine Sprünge.
 - Türen, Schränke, Betten und Gegenstände werden wirklich benutzt. Aussehen der Figuren bleibt immer gleich.
 

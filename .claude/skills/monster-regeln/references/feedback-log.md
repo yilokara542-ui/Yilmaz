@@ -43,3 +43,7 @@
 - O-Ton: „Benutze ElevenLabs nicht für die Animation“
 - Regel: Bild und Animation nur mit Blender, ElevenLabs nur für Ton (dauerhaft)
 - Eigene Prüfung: Noten verdeckten das wegfliegende Monster → Effekte nie vor der Hauptbewegung (dauerhaft)
+
+## 2027-01-02 – Eigene Endkontrolle „El Silbón Duo“ (gilt für alle Videos)
+- „Psst“-Zeigefinger sah im fertigen Bild wie ein Mittelfinger aus → keine einzelnen Finger, flache Hand neben dem Mund (dauerhaft)
+- Lautstärke-Anzeige verdeckte das Mikrofon → bei Anzeigen oben `oben=.32` (dauerhaft)
