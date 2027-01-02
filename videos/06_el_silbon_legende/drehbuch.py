@@ -60,8 +60,8 @@ def ereignisse(T, W, K):
     def ton(t, n, x, g=1.): S.append((t, n, x, g))
     w = K.wusch; d = K.datei; P = K.pfiff; F = K.fern
     # Hook: fern klingendes Pfeifen, er steht direkt hinter ihm
-    ton(.0, 'Pfeifen klingt fern, Hook', F(P(7, .13, .7)), .24); E['bild2'] = a('n1') - .06; ton(E['bild2'] + .05, 'Gelenk knackt', d('genick', .05, .6, .30)); E['alt'] = a('n2') - .55; ton(E['alt'] - .25, 'Übergang in die Vergangenheit', w(.9, 1400, 110, .7))
-    ton(0, 'Lagerfeuer Hook', K.schleife('lagerfeuer', E['alt'] + .1, .22, .05, .3))
+    ton(.0, 'Pfeifen klingt fern, Hook', (lambda y: y * __import__('numpy').interp(__import__('numpy').arange(len(y)) / 44100, [0, .42, .58, 2.55, 2.8], [1, 1, .28, .28, .8]))(F(P(7, .13, .7))), .28); E['bild2'] = a('n1') - .06; ton(E['bild2'] + .05, 'Gelenk knackt', d('genick', .05, .6, .30)); E['alt'] = a('n2') - .55; ton(E['alt'] - .25, 'Übergang in die Vergangenheit', w(.9, 1400, 110, .7))
+    ton(0, 'Lagerfeuer Hook', K.schleife('lagerfeuer', E['alt'] + .1, .13, .05, .3))
     # Vergangenheit
     E['sohn'] = W('n2', 9) - .30; E['teller'] = W('n2', 13) + .10; ton(E['teller'], 'Teller fliegt', w(.25, 500, 2200, .5)); ton(E['teller'] + .42, 'Teller zerbricht', K.ticken(5, .06, .5)); ton(E['alt'] + .2, 'Abendwind', K.schleife('steppenwind', 5.2, .22, .8, .8))
     E['tisch'] = a('n3') - .20; E['faust'] = W('n3', 4) + .10; ton(E['faust'], 'Faust auf den Tisch', K.wumm(.45, 130, 55, .8)); E['leer'] = W('n3', 5) - .15; E['haende'] = W('n3', 10) - .10; ton(E['leer'] + .15, 'Schritte in die Stube', d('dielen', .1, 1.6, .30)); E['otto1'] = a('o2') - .16
