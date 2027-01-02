@@ -61,3 +61,16 @@
 - O-Ton: „Die Dialoge sind die Würze der Geschichte, nicht die gesamte Geschichte.“
 - Regel: 5 bis 12 Wortwechsel mit dem Erzähler, mindestens 25 % reine Handlung (dauerhaft). Ersetzt: mindestens 8 Wortwechsel, Otto höchstens 8 s ohne Satz
 - Regel: Sechs-Phasen-Aufbau und 12 Prüffragen vor jedem Render (dauerhaft)
+
+## 2027-01-02 – Folge 05 „Einer fehlt“, drei Nachrichten: Master-Prompt Legende, Master Update Horror Storytelling, Ergänzung Inszenierung (gilt für alle Videos)
+- O-Ton: „Die Geschichte darf nicht zu einer beliebigen Fantasiegeschichte werden.“ / „Keine erfundenen Nebenhandlungen wie ein plötzlich auftauchender Vater“
+- Regel: echte Legende als Grundlage, `LEGENDE`-Liste, keine Zusatzfiguren (dauerhaft). Ersetzt: „Held dreht die Regel um“, Pointe als Gag
+- O-Ton: „Der Erzähler ist NICHT Ottos Freund.“ / „ungefähr 70–80 % Erzähler, 20–30 % Otto“
+- Regel: ernster Erzähler ohne Tipps, höchstens 1–2 trockene Antworten (dauerhaft). Ersetzt: Comedy-Duo, 5–12 Wortwechsel, Erzähler höchstens 40 %, Pausen ab 25 %
+- O-Ton: „Otto wird im Verlauf der Episode immer frecher.“ → `frech=` steigt, `qualitaet.py` prüft es (dauerhaft)
+- O-Ton: „Meine Geschichten dürfen nicht nur an einem Ort stattfinden.“ / „Jeder Ortswechsel muss einen Sinn haben.“
+- Regel: `SZENENPLAN` vor der Animation, mindestens 6 Orte mit nachvollziehbarem Weg (dauerhaft)
+- O-Ton: „Die Animation meiner bisherigen Videos gefällt mir deutlich weniger als die der Referenz.“ / „nicht ständig dieselbe frontale Ansicht“
+- Regel: Bildgrößen-Mischung, Dreiviertelansicht, Blick über die Schulter, Detailbilder, Tiefenunschärfe, Dunst (dauerhaft). Ersetzt: fast nur Totalen, Nahaufnahmen nur als Ausnahme
+- O-Ton: „Der Humor darf den Horror niemals zerstören.“ → Sprüche kurz, danach sofort wieder Bedrohung (dauerhaft)
+- Referenzen noch einmal geschickt (zwei Videos von @levrai_nox, dieselben wie vorher): Prinzip übernehmen, nie Figuren, Handlung oder Sätze

@@ -106,3 +106,15 @@ Aufrufe bringt, zeigt erst der Test.
 | 2026-12-24 | 79 | 415100 | 36600 | 410 | 2181 | 5239 | Chucky Cheese picked the Wrong Kid |
 | 2026-12-25 | 74 | 348300 | 22000 | 282 | 881 | 2986 | Santa Pickrd the Wrong House… |
 | 2027-01-01 | 60 | 148000 | 20100 | 278 | 1196 | 2340 | Mothman Picked the wrong house |
+
+## Inszenierung der Referenzvideos des Nutzers (@levrai_nox, 2027-01-02, Bild für Bild)
+| | Messer-Einbrecher | Fenster gegenüber | Park |
+|---|---|---|---|
+| Länge, Schnitte | 79,5 s, 28 | 81,7 s, 28 | 96,8 s, 33 |
+- **Wer spricht, ist ab den Knien zu sehen**, Dreiviertelansicht, Kopf rund ein Viertel der Bildhöhe, die Kamera schiebt langsam heran.
+- **Blick über die Schulter** ist Standard, wenn zwei sich gegenüberstehen: großer Hinterkopf vorn, Gegner hinten.
+- **Hinter der Figur passiert schon etwas** (Monster im Fenster), bevor sie es merkt.
+- **Detailbilder von 1,5–2 s** erzählen mit: Plakate, Keksteller, Augen im dunklen Schrank, Hand auf der Sessellehne.
+- Totalen nur für neue Orte und körperliche Handlung. Orte hängen sichtbar zusammen.
+- **Sparsames Schauspiel:** eine klare Geste, dann halten. Augenlider, Blick und Brauen tragen den Witz.
+- Kalte Räume gegen warmes Licht, Hintergrund leicht unscharf, Lichtkegel, Dunst.

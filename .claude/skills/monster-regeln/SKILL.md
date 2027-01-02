@@ -1,6 +1,6 @@
 ---
 name: monster-regeln
-description: Alle Regeln für die TikTok-Videos des Nutzers im Format „Otto gegen Monster“ (faceless 3D-Cartoon-Horror-Comedy auf Deutsch, ein unbeeindruckter Junge im Gangster-Look trifft eine bekannte Gruselfigur und dreht deren eigene Regel um). Immer zuerst lesen, wenn es um ein Video, Thema, Skript, Hook, eine Stimme, Untertitel, Blender-Szene oder einen Render mit Otto, Monstern, Urban Legends, Creepypasta oder Horror-Comedy geht. Ebenso immer verwenden, wenn der Nutzer Feedback zu so einem Video gibt („zu langsam“, „mach das immer so“, „gefällt mir“), damit es hier als Regel gespeichert wird.
+description: Alle Regeln für die TikTok-Videos des Nutzers im Format „Otto gegen Monster“ (faceless 3D-Cartoon-Horror-Comedy auf Deutsch, ein unbeeindruckter Junge im Gangster-Look trifft eine bekannte Gruselfigur und stört den ernsten Erzähler einer echten Legende und provoziert das Monster). Immer zuerst lesen, wenn es um ein Video, Thema, Skript, Hook, eine Stimme, Untertitel, Blender-Szene oder einen Render mit Otto, Monstern, Urban Legends, Creepypasta oder Horror-Comedy geht. Ebenso immer verwenden, wenn der Nutzer Feedback zu so einem Video gibt („zu langsam“, „mach das immer so“, „gefällt mir“), damit es hier als Regel gespeichert wird.
 ---
 
 # Otto gegen Monster – Video-Regeln
@@ -24,52 +24,61 @@ Das Format „Dein Hund will …“ hat eigene Regeln (Skill `tiktok-video-regel
 | Otto, Held | schwarze Cap verkehrt herum, rote Haare, Goldkette mit „O“, schwarz-goldene Jacke, Brauen-Cut, Pflaster, Ohrring, lila Ranzen | Tibble Tink `pL8iBarQSJexWe9hSHht` |
 | Erzähler | **nie sichtbar**, nur Stimme | Helmut `JiW03c2Gt43XNUQAumRP` |
 | El Silbón (neu ab Folge 05) | viel zu lange Glieder und Krallen, glühende Punkte in leeren Augenhöhlen, Grinsen von Ohr zu Ohr, zerfetzter Hut und Poncho, Knochenkette, Knochensack | Haunting-Hector `DUAKkudcC2PI6KEqJ60K`, 2 Halbtöne tiefer |
-| Papa (Skelett) | klein, weißer Schnurrbart, Strohhut, ein Bein ist eine Hähnchenkeule | Axel Jones `GVG6vCY93b4R39IDNNer` |
+| Menschen der Legende (Folge 06) | Sohn mit Hut und Poncho wie später El Silbón, Vater mit Strohhut, Großvater mit Stab, Mutter mit Tuch | sprechen nicht, der Erzähler erzählt |
+| Papa (Skelett, nur Folge 05) | klein, weißer Schnurrbart, Strohhut, ein Bein ist eine Hähnchenkeule | Axel Jones `GVG6vCY93b4R39IDNNer` |
 | Lehrerin | grauer Dutt, rote Brille, Zeigestock | Elinor `gDQfVolj9RbmXgumLcOq` |
 
 Nie Figuren, Sprüche, Szenen oder Gags von Nox, Ren oder David übernehmen („Be like Ren“, „Mach das Fenster zu“, Kuschelhase, Papiertüte).
 
-## Idee (V)
-1. **Weltbekanntes Monster** aus Urban Legend oder Creepypasta. 2. **Eine Regel in einem Satz.** 3. **Der Held nutzt genau diese Regel gegen das
-Monster.** 4. **Die Pointe ist ein Bild**, das man ohne Ton versteht und Freunden schickt. 5. **Zwei Steigerungen derselben Mechanik**, die Wendung folgt
-logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig die ganze Folge bauen, ohne Rückfragen.
+## Drei Rollen, nie vermischen (Nutzer, 2027-01-02, wichtigste Regel; ersetzt das Comedy-Duo)
+„Der Erzähler erzählt die Legende. Otto kommentiert sie frech und provoziert das Monster. Das Monster ist die unheimliche Bedrohung.“
+- **Erzähler (70–80 % der Sprechzeit):** ruhig, ernst, souverän, wie jemand, der eine alte Legende erzählt. Mehrere zusammenhängende Sätze am Stück, Herkunft, Regel und
+  Geschehen in der Gegenwart. Er ist **nicht Ottos Freund**: keine Tipps, keine Warnungen („Lauf!“, „Guck nicht hoch“), keine Anrede, kein Geplänkel. Höchstens 1–2 sehr kurze,
+  trockene Antworten je Folge („Nein.“). Auf Ottos Angst antwortet er nicht.
+- **Otto (20–30 %):** immer gleich frech, in jeder Folge neue Sprüche passend zur Legende. Stört den Erzähler 1–2-mal, provoziert das Monster mindestens 3-mal und wird dabei **immer dreister**
+  (`frech=1…7` im Drehbuch, darf nie sinken). Erst bei unmittelbarer Gefahr kurz unsicher, aber nie ganz ohne Spruch. Nicht jede Szene braucht einen Witz. Kein Spruch mitten in der schlimmsten Stelle.
+- **Monster:** eigene Legende, eigener Körper, eigene Bewegung, treibt die Handlung. Spricht nur, wenn die Legende es hergibt (El Silbón pfeift nur). Wird immer wieder sichtbar, reagiert auf Provokation, bleibt bedrohlich.
+- **Humor darf den Horror nie zerstören.** Muster: Erzähler beschreibt → Otto wird frech → Monster kommt näher → Erzähler erzählt weiter.
 
-## Das Monster trägt die Geschichte (Nutzer, 2027-01-02, wichtigste Regel)
-„Die Dialoge sind die Würze der Geschichte, nicht die gesamte Geschichte.“ Steht das Monster nur da, ist die Folge nicht fertig.
-- **Steckbrief vor dem Skript, für jedes Monster neu:** Ziel (was will es von Otto?), Persönlichkeit, Regel, 2–3 Fähigkeiten, eigene Bewegungsart, Schwachstelle.
-  Die Besonderheit aus der Legende bestimmt die Handlung (El Silbón: laut = fern, leise = nah, zählt Knochen, verzählt = von vorn). Nie dieselbe Handlung wiederholen.
-- **Mindestens 12 eigene Taten**, die die Lage ändern, höchstens 7 s Abstand: verschwinden, woanders auftauchen, Licht löschen, Weg versperren, packen, zu einer Entscheidung zwingen.
-  Liste `taten()` im Drehbuch. Mindestens 55 % der Zeit im Bild, sonst durch Pfeifen, Licht, Schatten oder Reaktion spürbar (`spuk()`).
-- **Wirklich gruselig im Cartoon-Stil:** bedrohliche Silhouette, falsche Proportionen, verstörende Haltung. Verboten: niedliche Gesichter, Schnurrbart, Kulleraugen, Standardgang.
-  Bewegung: völlig starr (`starr=1`), ruckartige Kopfdrehungen mit Knacken (`knack()`), zu langsam oder plötzlich da. Es rennt nie, es ist schon da.
-- **Otto provoziert auch das Monster direkt** (mindestens 5-mal, `an='silbon'`), und es antwortet sichtbar. Seine Frechheit geht nach hinten los. Wird es ernst, hat er echte Angst.
-- **Während geredet wird, geht die Handlung weiter:** höchstens 7 s Gespräch ohne neue Monsterhandlung. Der Zuschauer sieht die Gefahr vor Otto.
-- **Aufbau:** 0–3 s Hook mit Monster → 3–15 s Monster und Regel zeigen → 15–30 s erste Konfrontation → 30–50 s Eskalation mit Fähigkeiten → 50–70 s Höhepunkt, aktiver Kampf
-  → 70–90 s Wendung und passendes Ende. Zeiten flexibel.
-- **12 Fragen vor jedem Render:** wichtige Rolle? bedrohlich? eigene Aktionen? Handlung entwickelt sich? klare Konfrontation? frech zum Erzähler? frech zum Monster? reagiert es?
-  genug Spannung? Humor und Horror ausgewogen? zu lange Dialoge? ohne Ton verständlich? `qualitaet.py` misst die zählbaren davon und bricht sonst ab.
+## Die Legende ist die Geschichte (Nutzer, 2027-01-02)
+1. Die **echte, bekannte Legende** ist die Grundlage. Bei mehreren Fassungen eine zusammenhängende wählen, nicht mischen. Vom Nutzer genannte Punkte gehen vor.
+2. Verboten: erfundene Nebenhandlungen, neue Verwandte oder Fantasiewesen, alberne Auflösung, zufälliges Happy End, Fantasie-Twist.
+3. `LEGENDE` im Drehbuch: jeder Teil der Überlieferung → Satz → Einstellung, die ihn zeigt. Fehlt einer, bricht `qualitaet.py` ab.
+4. Die Tat wird gezeigt, aber ohne Blut: Schattenriss, ein fallender Hut, ein leerer Platz.
+5. Für jedes Monster eigene Geschichte, Umgebung, Regel, Farbwelt, Geräusche und Eskalation. Nie dieselbe Folge mit anderem Kostüm.
 
-## Erzählen durch Handlung (Nutzer, 2027-01-01, Master-Prompt)
-- **Zeigen statt erzählen.** Zu jedem Satz gehört eine sichtbare Handlung. Test: Ist die Geschichte ohne Ton verständlich?
-- **Hook in 1–3 s:** sofort eine laufende Handlung, die zum gesprochenen Satz passt, keine Begrüßung, keine Erklärung. Beide Figuren im ersten Bild.
-- Jede Szene bringt etwas Neues: Problem, Reaktion, Entscheidung, Folge, Überraschung oder Information. Nie dieselbe Situation wiederholen.
-- Spannung in Stufen: Entdeckung → etwas stimmt nicht → Gefahr sichtbar → Lösungsversuch → macht es schlimmer → Wendung → Höhepunkt → Auflösung.
-  Reihenfolge von Folge zu Folge ändern. Mindestens einmal gerät der Held wirklich in Not (Flucht, Versteck), sonst fehlt die Spannung.
-- **Otto und der Erzähler sind ein Comedy-Duo.** Der Erzähler erzählt, baut Spannung auf, weiß mehr als Otto, ist eitel und schnell beleidigt.
-  Otto lässt sich nichts gefallen: Er unterbricht, widerspricht, kommentiert, gibt Widerworte, nutzt den Erzähler sogar aus („Dann erzähl, dass er stolpert!“).
-- 5 bis 12 direkte Wortwechsel je Video (ersetzt: mindestens 8), rund 150 Wörter statt 190. Jeder Wortwechsel bringt Handlung, Humor oder Spannung, nie ein Witz im Stillstand.
-- Nur Otto redet mit dem Erzähler. Er schaut dabei nach schräg oben neben die Kamera (`stimme(dreh, az)`), rollt die Augen, verschränkt die Arme, zuckt die Schultern.
-- Humor ja, aber er darf die Spannung nicht zerstören. Dialoge kurz, beide Figuren zeigen, Reaktion zeigen, Blickwinkel wechseln.
-- Erzähler höchstens 40 % der Zeit, kein Monolog über 4,5 s, mindestens 25 % reine Handlung ohne Sprache. Nichts nur wegen der Länge.
+## Aufbau (Nutzer, 7 Phasen, Länge 60–90 s, bis 96 s wenn die Legende es braucht)
+Hook aus der stärksten Szene → Legende mit eigenen Bildern der Vergangenheit → Otto kommt ins Spiel → die Handlung wird größer und wechselt Orte → Eskalation → Höhepunkt, in dem Legende und
+Monster-Eigenschaft zusammenkommen → unheimliches Ende, das aus der Regel folgt und in den Hook zurückführt (Loop).
 
-## Kamera (Nutzer, 2.0)
-- **Standard ist weit:** ganze Figuren mit Kopf, Händen und Füßen, sichtbarer Raum, Abstand zu allen Rändern. Zwei Figuren passen beide ganz ins Bild.
+## Eine ganze Welt statt einer Kulisse (Nutzer, 2027-01-02)
+- **Zuerst der Szenenplan, dann die Dialoge, dann die Animation.** `SZENENPLAN` im Drehbuch, je Szene: Ort, Bilder, Handlung, Aufgabe für die Geschichte, Figuren, Sätze, was das Monster tut, Kamera, Verbindung zur
+  nächsten Szene. `qualitaet.py` prüft Vollständigkeit und Reihenfolge gegen den Film.
+- **Mindestens 6 Orte, keiner über 40 %.** Jeder neue Ort zeigt etwas Neues oder ermöglicht eine Handlung. Der Weg muss klar sein (Lagerfeuer → Weg → Wasser → altes Haus → Stube).
+  Stark: Ein Ort der Legende taucht in der Gegenwart verfallen wieder auf, in derselben Einstellung.
+- Orte passen zur Legende (Land, Zeit, Bauweise), keine zufälligen modernen Zimmer. Verschiedene Tageszeiten. Vergangenheit und Gegenwart haben eigene Farben (Glutrot gegen Nachtblau).
+- Tiefe durch Dunst (`DUNST` in `regie.py`), viel Gras, Bäume und Himmel, keine leeren Flächen.
+- **Während jemand spricht, passiert etwas im Bild:** Jemand geht, findet, hebt auf, das Monster erscheint im Hintergrund. Gegenstände aus der Legende werden benutzt (Strohhut des Vaters, Schädel, Fackel).
+- Test: Ist die Geschichte ohne Ton verständlich?
+
+## Monster inszenieren (Nutzer)
+- Mindestens 12 eigene Taten (`taten()`), höchstens 7 s Abstand, mindestens 55 % der Zeit im Bild, sonst spürbar (`spuk()`).
+- Wirklich gruselig im Cartoon-Stil: falsche Proportionen, völlig starr (`starr=1`), ruckartige Kopfdrehung (`knack()`), zu langsam oder plötzlich da. Es rennt nie, es ist schon da.
+  Verboten: niedliche Gesichter, Kulleraugen, Standardgang. Der Zuschauer sieht die Gefahr vor Otto.
+- Die Besonderheit (Pfeifen) ist ein bewusstes Motiv mit Bedeutung, nie ein zufälliger Effekt. El Silbón: klingt nah und laut = weit weg, klingt fern und leise = ganz nah, lautlos = direkt vor dir.
+
+## Hook und Stimmen-Regeln
+- Hook in 1–3 s: laufende Handlung, Monster und Otto im ersten Bild, offene Frage, keine Begrüßung. Nie einen alten Einstieg wiederverwenden.
+- Rund 200 Wörter. Mindestens 20 % reine Handlung ohne Sprache. Einzelner Satz höchstens 5,6 s.
+
+## Kamera wie in einer Serie (Nutzer, 2027-01-02, an seinen Referenzvideos gemessen)
+- **Mischung je Folge:** Totale 50–60 % (Orte und Handlung, ganze Figuren), halbnah ab den Knien 20–30 % (`ab={Figur: .25–.45}`, wer spricht), über die Schulter 10–20 % (`vorn=`), Detail 3–10 % (`nah=True`: Schädel, Hände, Gesichter).
+- Dreiviertelansicht ist Standard, frontal ist die Ausnahme: keine 30°-Richtung über 35 % der Zeit. Zeigen, was Otto sieht, nicht nur Ottos Gesicht.
+- Halbnah den Hintergrund leicht unscharf (`scharf=Punkt`), langsam heranschieben (`zoom=.05`). Einstellungen 1–4 s, im Schnitt 2,2 s.
 - Nie von Hand schätzen: `B('otto', 'silbon', az=…, el=…)` rechnet den Abstand aus den Umrissen aller Figuren über die ganze Einstellung. Ränder: oben 15 %, unten 26 % (Untertitel), Seiten 7,5 %.
   Allein im Bild: `oben=.28, seite=.16`. Möbel vor der Kamera verschwinden automatisch, im Zimmer bleibt die Kamera unter der Decke.
-- **Reaktionsbild auf der Pointe** (von den Referenzen gelernt): 3–5-mal je Video kurz auf Otto schneiden, genau wenn er begreift, grinst oder sich empört (`reaktion(...)` in `film.py`).
-- Nahaufnahmen (`nah=True`) nur gezielt für Überraschung, Angst, Sarkasmus oder Enthüllung, höchstens 15 % der Zeit, Gesicht nie angeschnitten.
 - Ruhig und filmisch: langsame Fahrt (`daz` 5–10°) oder Mitgehen (`anker`), keine hektischen Zooms, kein Wackeln ohne Aufprall. Einstellungen 2–4 s.
-- Abwechslung über die Seite (`az` −38 bis +64) und Höhe (`el` 1 bis 12), keine Blickrichtung über 35 % der Zeit, jeder Raum aus mehreren Richtungen.
+- Höhe wechseln (`el` −5 bis 13), jeder Ort aus mehreren Richtungen. Nichts (Fackel, Hut, Haare) verdeckt ein Gesicht, auf das es ankommt.
 - Kein leeres oder stehendes Bild über 0,5 s, auch nicht am Schluss. Anzeigen nie über ein Gesicht legen. Hat die Einstellung eine Anzeige oben (Lautstärke, Stumm), `oben=.32` setzen, damit auch gehaltene Gegenstände frei bleiben.
 
 ## Figuren spielen (Nutzer)
@@ -78,10 +87,10 @@ logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig 
 - Schritte mit `gehen=(Strecke, Weite, Hub)`, damit Füße nicht rutschen. `leben()` verhindert Stillstand. Kein Stillstand über 0,9 s, keine Sprünge.
 - Türen, Schränke, Betten und Gegenstände werden wirklich benutzt. Aussehen der Figuren bleibt immer gleich.
 
-## Orte (Nutzer)
-- Mindestens **6 Schauplätze**, keiner über 45 % der Zeit, logisch verbunden (Flur → Küche → Wohnzimmer). Geht jemand hinaus, wechselt der Ort.
-- Fertig gebaut in `studio/kulissen.py`: Flur, Küche, Wohnzimmer, Kinderzimmer, Hausfassade mit Garten und Dorf, Mond, Klassenzimmer, Himmel. Neue Orte je Thema ergänzen.
-- Nachtlicht `licht='grusel'` für Monsterszenen, trotzdem gut erkennbar, natürliche Farben, glaubwürdige Schatten, nichts grau oder überbunt.
+## Fertige Orte in `studio/kulissen.py`
+Legende: `llanos` (Ebene mit Lagerfeuer), `rancho` und `ruine` (Lehmhaus früher und heute), `stube` und `altstube`, `fluch` (kahler Baum), `grat` (Mond), `hain` (Palmen am Wasser), `morgen`, `hausmorgen`.
+Älter: Flur, Küche, Wohnzimmer, Kinderzimmer, Dorf, Mond, Klassenzimmer, Himmel, im Sack. Eine Folge lädt nur ihre Orte (`os.environ['ORTE']`). Menschen der Vergangenheit: `Mensch(...)` in `figuren.py`, frei einstellbar.
+Nachts gut erkennbar, natürliche Farben, nichts grau oder überbunt.
 
 ## Ton und Untertitel (Nutzer)
 - **Kein Wort wird je angeschnitten, keine Stimmen überlappen.** Die Aufnahme bestimmt die Szenenlänge, nie umgekehrt. `ton.py` sucht echte Stille vor und nach jeder Zeile,
@@ -98,23 +107,25 @@ logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig 
 
 ## Ablauf: aus einem Thema wird ein Video
 1. Diese Datei und `references/feedback-log.md` lesen, bei Bedarf `references/analyse.md` und `references/schwaechen.md`.
-2. Drei Ideen prüfen, die stärkste nehmen. Szenenplan schreiben: je Szene Handlung, Ort, Figuren, Kamera, Geräusch, was ist neu?
-3. Ordner der letzten Folge kopieren (`videos/05_el_silbon_knochen/`; fehlt er, liegt alles im Plugin unter `system/otto/`).
+2. Legende recherchieren, eine Fassung festlegen (`LEGENDE`), Szenenplan schreiben (`SZENENPLAN`), erst danach die Sätze.
+3. Ordner der letzten Folge kopieren (`videos/06_el_silbon_legende/`; fehlt er, liegt alles im Plugin unter `system/otto/`).
    `drehbuch.py` = Zeilen, Ereignisse, Geräusche, Musik. `film.py` = Einstellungen `s_…` und Liste `SZ`.
-4. Stimmen über ElevenLabs, je Sprecher ein Aufruf mit `[long pause]`. Status-Ergebnis speichern, dann `python studio/zeiten.py STATUS.json FOLGE/audio NAMEN`.
+4. Stimmen über ElevenLabs, je Sprecher ein Aufruf mit `[long pause]`. Status-Ergebnis speichern, dann `python studio/zeiten.py STATUS.json FOLGE/audio NAMEN`. Fehlen dort Wortzeiten: `studio/wortzeiten.py`.
 5. `python studio/ton.py FOLGE` → `bash studio/pruefen.sh FOLGE` (misst Regie, Bewegung, Ton) → `bash studio/stills.sh FOLGE ZIEL "0.12 0.5 0.88"` ansehen.
    **Erst rendern, wenn keine FEHLER mehr da sind** und die Bilder wirklich gut aussehen. Die Noten messen Handwerk, nicht ob es lustig ist.
 6. `bash studio/rendern.sh FOLGE` (rund 75 min, fortsetzbar) → `python studio/overlay.py FOLGE` → `bash studio/schnitt.sh FOLGE Name.mp4` →
    `python studio/qualitaet.py FOLGE FOLGE/Name.mp4`. Fertiges Video selbst in Einzelbildern ansehen, Posting-Text mitliefern.
 
-## Checkliste vor Abgabe
-- [ ] Erstes Bild zeigt beide Figuren in Bewegung, Geschichte ohne Ton verständlich, alle 2 s neue Information
-- [ ] `qualitaet.py` ohne FEHLER, mindestens 6 Orte, alle Kameraarten benutzt, kein Stillstand
-- [ ] Erzähler nirgends zu sehen, das Monster handelt in jeder Phase, kein Wort angeschnitten (Ton mit Spracherkennung gegenprüfen)
-- [ ] Alle Figuren ganz im Bild, Nahaufnahmen unter 15 %
-- [ ] Held ist ein Junge im Gangster-Look, Erzähler männlich, alles in Blender animiert
-- [ ] Musik wechselt, kein Geräusch öfter als zweimal, Untertitel verdecken keinen Mund
-- [ ] 1080×1920 echt, 30 fps, 60–90 s, Loop passt, Frage am Ende
+## Prüfung vor dem Render (Nutzer) und Checkliste vor Abgabe
+- [ ] Echte Legende verständlich und vollständig gezeigt, nichts dazuerfunden
+- [ ] Der Erzähler erzählt (70–80 %), ernst, keine Tipps, nie sichtbar
+- [ ] Otto frech zu Erzähler und Monster, wird dreister, übernimmt die Geschichte nicht
+- [ ] Monster bedrohlich, aktiv, mit eigener Bewegung
+- [ ] Mehrere sinnvolle Orte mit klarem Weg, Szenenplan vollständig, keine beliebige Szene
+- [ ] Bildgrößen und Richtungen gemischt, keine Figur ungewollt angeschnitten, kein Gesicht verdeckt
+- [ ] Bleibt trotz Humor düster, Ende folgt aus der Legende, Loop passt
+- [ ] `qualitaet.py` ohne FEHLER, Ton mit Spracherkennung gegengehört, kein Geräusch öfter als zweimal
+- [ ] 1080×1920 echt, 30 fps, fertiges Video selbst in Einzelbildern angesehen, am Ende mit den Referenzen verglichen
 
 ## Feedback
 Bei jedem Feedback, auch beiläufigem und auch Lob, ohne extra Aufforderung:

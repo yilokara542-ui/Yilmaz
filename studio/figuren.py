@@ -156,3 +156,58 @@ def gang(ph, weite=.26, hub=.12, breite=.10, wipp=.03):
     for i, x in enumerate((-1, 1)):
         p = ph + i * math.pi; F.append((x * breite, -weite * math.sin(p), hub * max(0, math.cos(p)))); W.append(-34 * max(0, math.cos(p + .7)) * (hub > .05) + 18 * max(0, math.sin(p)) * (math.cos(p) > 0))
     return dict(beine=F, fuss=W, huep=wipp * abs(math.cos(ph)), schwung=math.sin(ph))
+class Mensch:
+    """Menschen aus der Vergangenheit einer Legende: Sohn, Vater, Großvater, Mutter. Alles über Farben und Schalter, damit jede Folge eigene Leute bekommt."""
+    def __init__(s, name, haut='#c98d62', hemd='#e3d5b5', hose='#4a3a32', poncho=None, haar='#17111a', lang=False, hut=None, krone=.30, bart=None, rock=None, tuch=None, stab=False, schlank=1., gross=1., streng=8):
+        f = lambda c, **q: mat('m' + c + str(q.get('f2', '')), c, **q); s.w = leer(name); s.gross = gross; H = f(haut); HA = mat('mh' + haar, haar, schatten=False); HE = f(hemd); s.streng = streng; b = schlank
+        s.rumpf = leer('mrumpf', s.w, (0, 0, .84)); drehform('mhemd', [(.02, -.10), (.165 * b, -.10), (.17 * b, .02), (.155 * b, .16), (.19 * b, .36), (.165 * b, .47), (.07, .545), (.02, .55)], HE, s.rumpf, flach=.74); drehform('mbinde', [(.158 * b, -.01), (.182 * b, -.01), (.176 * b, .065), (.150 * b, .065)], f('#8c2a2c'), s.rumpf, flach=.76, linie=.006); rohr('mhals', [(0, 0, .48), (0, -.01, .62)], .058, H, s.rumpf, ordnung=2, linie=.006)
+        if poncho:
+            o = drehform('mponcho', [(.02, .55), (.09, .56), (.20, .50), (.29, .34), (.34, .10), (.37, -.10), (.355, -.11), (.02, .0)], f(poncho[0], muster='z', f2=poncho[1], sk=1.3), s.rumpf, flach=.74, n=48)
+        if rock: drehform('mrock', [(.02, .05), (.16, .05), (.22, -.15), (.30, -.55), (.35, -.82), (.33, -.83), (.02, -.6)], f(rock), s.rumpf, flach=.85)
+        K = s.kopf = leer('mkopf', s.rumpf, (0, -.01, .80)); s.ab = A = (.185, .18, .225); kugel('mschaedel', A, H, K, n=36); HD = f('#b87a52'); [kugel('mohr', (.032, .028, .05), H, K, (x * .185, .02, -.01), linie=.006) for x in (-1, 1)]; kugel('mnase', (.030, .045, .042), H, K, (0, -.185, -.035), linie=.006)
+        s.augen = [Auge(K, (x * .070, -.140, .032), .050, HD, dreh=x * 20, iris='#2b1a12') for x in (-1, 1)]; s.braue = []; BT = mat('mb' + (bart[1] if bart else haar), bart[1] if bart else haar, schatten=False)
+        for x in (-1, 1): q = leer('mbraue', K, (x * .074, -.172, .098)); s.braue.append(q); rohr('mbr', [(-.048, .012, 0), (0, -.008, .008), (.048, .012, 0)], .013, BT, q, radien=[.6, 1.1, .6], linie=.003)
+        s.mund = Mund(K, A, (0, -.115), [MAT['tinte'], MAT['zahn'], MAT['rachen'], MAT['zunge']], rand=.010)
+        if bart and bart[0] == 'schnurr': [rohr('mbart', [(x * .004, -.196, -.070), (x * .055, -.196, -.072), (x * .105, -.160, -.110)], .020, BT, K, radien=[1, 1.1, .2], linie=.005) for x in (-1, 1)]
+        if bart and bart[0] == 'voll':
+            for i in range(9): w = (-64 + i * 16) * RAD; rohr('mvoll', [(math.sin(w) * .165, -math.cos(w) * .155, -.10), (math.sin(w) * .165, -math.cos(w) * .185, -.20), (math.sin(w) * .07, -math.cos(w) * .16, -.40 + .05 * abs(i - 4) * .5)], .040, BT, K, radien=[1, 1, .2], linie=.005)
+            [rohr('mbart', [(x * .004, -.196, -.070), (x * .060, -.200, -.075), (x * .115, -.160, -.15)], .024, BT, K, radien=[1, 1.1, .2], linie=.005) for x in (-1, 1)]
+        if tuch: kugel('mtuch', (.222, .205, .262), f(tuch), K, (0, .085, .020), n=32); drehform('mschal', [(.10, .56), (.20, .50), (.26, .34), (.25, .22), (.23, .22), (.10, .50)], f(tuch), s.rumpf, flach=.82)
+        else:
+            kugel('mhaar', (.200, .195, .235), HA, K, (0, .022, .018), von=14, n=32); kugel('mhaar2', (.190, .150, .20), HA, K, (0, .065, -.02), n=28)
+            if lang:
+                for i in range(11): w = (-4 + i * 18.8) * RAD; x, y = math.cos(w), math.sin(w); rohr('mstr', [(x * .17, y * .15 + .02, .10), (x * .205, y * .18 + .03, -.10), (x * .20, y * .17 + .03, -.34 - .05 * math.sin(i * 2.7))], .030, HA, K, radien=[1, .9, .1], linie=0)
+                for x in (-.07, .035): rohr('mpony', [(x, -.150, .19), (x * 1.6, -.215, .07), (x * 1.5, -.200, -.05)], .012, HA, K, radien=[1, .9, .1], linie=0)
+        s.hut = None
+        if hut: s.hut = h = leer('mhut', K, (0, .015, .135), (-8, 0, 0)); hutform(h, f(hut[0]), f(hut[1]), krone)
+        s.arm = [[rohr('marm', [(0, 0, 0)] * 3, .050, HE, s.w, radien=[1.15, 1., .9], aufl=8)] for _ in '12']; s.hand = [Hand(s.w, .062, H, -x) for x in (-1, 1)]; HO = f(hose); s.bein = [rohr('mbein', [(0, 0, 0)] * 3, .072, HO, s.w, radien=[1.15, 1, .8], aufl=8) for _ in '12']; s.fuss = [kugel('mfuss', (.062, .135, .048), f('#3a2a22'), s.w, linie=.008) for _ in '12']
+        s.stab = None
+        if stab: s.stab = leer('mstab', s.w); rohr('stabh', [(0, 0, 0), (.02, 0, .6), (-.01, 0, 1.2), (.05, 0, 1.62)], .024, mat('stabholz', '#5b3b26'), s.stab, radien=[.8, 1, 1, 1.3]); kugel('stabk', .050, mat('stabholz', ''), s.stab, (.06, 0, 1.64))
+    def pose(s, ort=(0, 0), dreh=0., z=0., lehne=0., kopf=(0, 0, 0), auf=.35, blick=(0, 0), braue=None, brh=0., mund=(0, .06, 0, 0), hr=None, hl=None, fr=(.3, .5, None), fl=(.3, .5, None), dr=None, dl=None, beine=None, fuss=(0, 0), huep=0., huefte=.84, sitz=0., twist=0., hut=True, stab=None, kipp=0., roll=0., gross=None, rr=0., rl=0.):
+        s.w.location = (*ort, z); s.w.rotation_euler = (kipp * RAD, roll * RAD, dreh * RAD); s.w.scale = (gross or s.gross,) * 3; hz = mix1(huefte, .56, sitz) + huep; s.rumpf.location = (0, 0, hz); s.rumpf.rotation_euler = (lehne * RAD, 0, twist * RAD); s.kopf.rotation_euler = [q * RAD for q in kopf]; braue = s.streng if braue is None else braue
+        for a, x in zip(s.augen, (-1, 1)): a.setze(auf, *blick, schief=x * -4)
+        for b, x in zip(s.braue, (-1, 1)): b.location.z = .098 + brh * .03; b.rotation_euler = (0, -x * braue * RAD, x * 18 * RAD)
+        s.mund.setze(mund[0] * .15, mund[1], mund[2] * .035, mund[3] * .015)
+        if s.hut: [setattr(q, 'hide_render', not hut) for q in s.hut.children_recursive]
+        M = Matrix.Translation((0, 0, hz)) @ Euler((lehne * RAD, 0, twist * RAD)).to_matrix().to_4x4()
+        for i, x in enumerate((-1, 1)):
+            S = M @ V((x * .19, 0, .43)); h = (hr, hl)[i]; h = V(h) if h is not None else S + V((x * .07, -.06, -.50)); E = ik(S, h, .27, .27, (x * .8, .5, -.5)); rohr_setze(s.arm[i][0], (S, E + (E - (S + h) / 2) * .4, h)); d = (dr, dl)[i]; s.hand[i].richte(h, V(d).normalized() if d else (h - E).normalized(), (rr, rl)[i] * RAD); s.hand[i].pose(*(fr, fl)[i])
+            B = M @ V((x * .095, 0, -.06)); F = V(beine[i]) if beine else V((x * .12, -.42 * sitz, 0)); q = F + V((0, .03, .08)); kn = ik(B, q, .40, .40, (x * (.1 + .25 * sitz), -1, .1 + .6 * sitz)); rohr_setze(s.bein[i], (B, kn + (kn - (B + q) / 2) * .4, q)); s.fuss[i].location = F + V((0, -.05, .045)); s.fuss[i].rotation_euler = (fuss[i] * RAD, 0, x * 10 * RAD)
+        if s.stab: p = stab or ((-.42, -.16, 0), (0, 0)); s.stab.location = p[0]; s.stab.rotation_euler = (p[1][0] * RAD, p[1][1] * RAD, 0)
+def mix1(a, b, u): return a + (b - a) * u
+def hutform(h, ma, band, hoch=.30):
+    o = drehform('mkrempe', [(.15, .02), (.30, -.01), (.40, .01), (.405, .025), (.30, .015), (.15, .045)], ma, h, n=48)
+    for v in o.data.vertices: w = math.atan2(v.co.y, v.co.x); v.co.z += .05 * abs(math.cos(w)) * max(0, math.hypot(v.co.x, v.co.y) - .2) / .2
+    drehform('mkrone', [(.190, .01), (.180, .09), (.145, hoch * .75), (.08, hoch), (.02, hoch)], ma, h); drehform('mband', [(.184, .03), (.197, .03), (.190, .075), (.178, .075)], band, h, linie=.004)
+def totenkopf(name='totenkopf', g=1.):
+    s = leer(name); i = leer('ti', s); i.scale = (g,) * 3; K = mat('knochen', '#ece2c4'); DK = mat('dunkel', '#0b0810', schatten=False); kugel('is', (.17, .18, .17), K, i, n=28); kugel('ij', (.105, .11, .085), K, i, (0, -.05, -.14), n=20); [kugel('ih', (.050, .03, .056), DK, i, (q * .068, -.158, .005), linie=0, n=14) for q in (-1, 1)]; kugel('in', (.018, .014, .030), DK, i, (0, -.180, -.060), linie=0, n=10); [rohr('iz', [(x, -.155, -.135), (x, -.150, -.185)], .004, DK, i, ordnung=2, linie=0) for x in (-.05, -.025, 0, .025, .05)]; return s
+def buendel():
+    """Der Knochensack als eigener Gegenstand (Boden = Ursprung)."""
+    w = leer('buendel'); S = leer('bs', w, (0, 0, .46)); SA = mat('sack', '#7d6244'); KN = mat('knochen', '#ece2c4'); kugel('beutel', (.33, .29, .42), SA, S, (0, 0, -.06)); drehform('hals_s', [(.15, .26), (.07, .34), (.15, .43), (.11, .435), (.02, .39)], SA, S); drehform('strick', [(.07, .322), (.092, .33), (.092, .352), (.07, .36)], KN, S, linie=.004); quader('flicken', (.17, .02, .15), mat('flicken', '#4b3826'), S, (-.05, -.275, -.04), rot=(0, 12, 0), rund=.008, linie=.005)
+    for a, b in (((.05, 0, .34), (.15, 0, .62)), ((.0, .05, .34), (-.05, .10, .68)), ((.08, -.03, .32), (.27, -.05, .50))): rohr('knochen1', [a, mix3(a, b, .5), b], .022, KN, S, linie=.007); [kugel('kn', .034, KN, S, V(b) + V(d), linie=.007, n=14) for d in ((-.024, 0, .01), (.026, 0, -.01))]
+    return w
+def muetze():
+    """Ottos Cap als loser Gegenstand, gleiches Aussehen wie auf seinem Kopf."""
+    w = leer('muetze'); c = leer('mc', w); CAP = mat('cap', '#191922', schatten=False); G = mat('gold', '#f5b81f'); kugel('kappe', (.338, .318, .30), CAP, c, von=10, n=40); drehform('band', [(.318, .045), (.332, .045), (.329, .09), (.314, .09)], CAP, c, flach=.94, linie=.006, n=40); kugel('knopf', (.03, .03, .018), G, c, (0, 0, .300), linie=.005); kugel('schirm', (.235, .26, .03), CAP, c, (0, -.35, .07), rot=(10, 0, 0)); kugel('schirmgold', (.240, .265, .012), G, c, (0, -.353, .056), rot=(10, 0, 0), linie=0); return w
+def strohhut():
+    w = leer('strohhut'); hutform(leer('sh', w), mat('m#c99a45', '#c99a45'), mat('m#6b1620', '#6b1620'), .24); return w

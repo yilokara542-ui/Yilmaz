@@ -12,7 +12,8 @@ def gruppe(G_):
     sh, li, ri = N.new('ShaderNodeRGB'), N.new('ShaderNodeRGB'), N.new('ShaderNodeRGB'); GLOB.update({'schatten' + G_: sh.outputs[0], 'licht' + G_: li.outputs[0], 'rand' + G_: ri.outputs[0]})
     m = N.new('ShaderNodeMixRGB'); L.new(c.outputs[0], m.inputs[0]); L.new(sh.outputs[0], m.inputs[1]); L.new(li.outputs[0], m.inputs[2]); x = N.new('ShaderNodeMixRGB'); x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1; L.new(i.outputs[0], x.inputs[1]); L.new(m.outputs[0], x.inputs[2])
     w = N.new('ShaderNodeLayerWeight'); w.inputs[0].default_value = .32; gt = N.new('ShaderNodeMath'); gt.operation = 'GREATER_THAN'; gt.inputs[1].default_value = .62; L.new(w.outputs[1], gt.inputs[0]); nz = N.new('ShaderNodeNewGeometry'); sp = N.new('ShaderNodeSeparateXYZ'); L.new(nz.outputs['Normal'], sp.inputs[0]); up = N.new('ShaderNodeMath'); up.operation = 'GREATER_THAN'; up.inputs[1].default_value = .05; L.new(sp.outputs[2], up.inputs[0]); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L.new(gt.outputs[0], mu.inputs[0]); L.new(up.outputs[0], mu.inputs[1])
-    a = N.new('ShaderNodeMixRGB'); a.blend_type = 'ADD'; L.new(mu.outputs[0], a.inputs[0]); L.new(x.outputs[0], a.inputs[1]); L.new(ri.outputs[0], a.inputs[2]); e = N.new('ShaderNodeEmission'); L.new(a.outputs[0], e.inputs[0]); L.new(e.outputs[0], o.inputs[0])
+    a = N.new('ShaderNodeMixRGB'); a.blend_type = 'ADD'; L.new(mu.outputs[0], a.inputs[0]); L.new(x.outputs[0], a.inputs[1]); L.new(ri.outputs[0], a.inputs[2]); cd = N.new('ShaderNodeCameraData'); du = N.new('ShaderNodeMapRange'); L.new(cd.outputs['View Distance'], du.inputs[0]); du.inputs[1].default_value = 9; du.inputs[2].default_value = 75; du.inputs[4].default_value = 0; dm = N.new('ShaderNodeMixRGB'); L.new(du.outputs[0], dm.inputs[0]); L.new(a.outputs[0], dm.inputs[1]); df = N.new('ShaderNodeRGB'); L.new(df.outputs[0], dm.inputs[2]); GLOB['dunst' + G_] = (du, df.outputs[0])      # Dunst: Fernes verblasst zur Himmelsfarbe
+    e = N.new('ShaderNodeEmission'); L.new(dm.outputs[0], e.inputs[0]); L.new(e.outputs[0], o.inputs[0])
 def neu():
     bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'BLENDER_EEVEE'; e = s.eevee; e.taa_render_samples = 12; e.use_bloom = True; e.bloom_threshold = 1.05; e.bloom_intensity = .045; e.bloom_radius = 5.5; e.use_soft_shadows = False; e.shadow_cascade_size = '2048'; e.use_gtao = False
     s.view_settings.view_transform = 'Standard'; s.render.film_transparent = False; s.render.image_settings.file_format = 'PNG'; s.render.image_settings.compression = 25; s.render.use_persistent_data = True
@@ -23,6 +24,8 @@ def neu():
 def licht(s, l, r, g='AB'):
     for G_ in g:
         for k, v in zip(('schatten', 'licht', 'rand'), (s, l, r)): GLOB[k + G_].default_value = (*v, 1)
+def dunst(farbe=None, staerke=0., ab=9., bis=75.):
+    for G_ in 'AB': du, df = GLOB['dunst' + G_]; du.inputs[1].default_value = ab; du.inputs[2].default_value = bis; du.inputs[4].default_value = staerke; df.default_value = (*lin(farbe), 1) if farbe else (0, 0, 0, 1)
 def mat(name, farbe=None, art='ton', staerke=1., muster=None, f2=None, sk=4., schatten=True, innen=False):
     name += '' if GLOB['grp'] == 'A' else '#B'
     if name in MAT: return MAT[name]

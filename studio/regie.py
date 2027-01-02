@@ -28,7 +28,14 @@ cf = samml('Figuren'); O, M, L, G = Otto(), Silbon(), Lehrerin(), Gerippe(); KN 
 SACK = leer('offensack'); SACK.scale = (1.15,) * 3; drehform('os', [(.30, -.02), (.34, .0), (.36, .25), (.33, .55), (.20, .74), (.18, .72), (.30, .54), (.33, .25)], mat('sack', '#8a6a44'), SACK); drehform('or', [(.285, -.03), (.35, -.03), (.35, .02), (.285, .02)], mat('knochen', '#ece2c4'), SACK, linie=.007)
 GLOB['grp'] = 'B'; LATTE = [quader('latte', (.16, .05, .85), mat('zaun', '#cdbfae'), None, rund=.02, linie=.012) for _ in range(8)]; GLOB['grp'] = 'A'
 CHIPS = [kugel('flieg', (.045, .012, .036), mat('chipgold', '#f2b03c'), None, linie=.006, n=10) for _ in range(9)]
-SETS = dict(zimmer=wohnzimmer(), dorf=dorf(), mond=mond(), schule=schule(), himmel=wolken(), flur=flur(), kueche=kueche(), kind=kinderzimmer(), imsack=imsack()); GLOB['col'] = S.collection
+BAU = dict(zimmer=wohnzimmer, dorf=dorf, mond=mond, schule=schule, himmel=wolken, flur=flur, kueche=kueche, kind=kinderzimmer, imsack=imsack, llanos=llanos, rancho=rancho, stube=stube, fluch=fluchort, grat=grat, hain=hain, ruine=ruine, altstube=altstube)
+ORTE = os.environ.get('ORTE', 'zimmer dorf mond schule himmel flur kueche kind imsack').split()      # eine Folge baut nur die Orte, die sie braucht (os.environ['ORTE'] vor dem Import)
+if 'rancho' in ORTE:                                               # Menschen und Gegenstände der Legende
+    SOHN = Mensch('Sohn', hemd='#d8c9a8', poncho=('#33202c', '#6e2430'), hose='#2c2230', lang=True, hut=('#4a382e', '#6b1620'), krone=.34, schlank=.9, gross=1.0, streng=16); PAPA = Mensch('Papa', hemd='#efe4c8', hose='#8a6a48', hut=('#c99a45', '#6b1620'), krone=.24, bart=('schnurr', '#4a342a'), haar='#3a2822', schlank=1.05, gross=1.06, streng=-10)
+    OPA = Mensch('Opa', haut='#b87f58', hemd='#b9a98c', poncho=('#55504a', '#7a6a50'), hose='#3b332e', hut=('#6a5a48', '#2b2420'), bart=('voll', '#d8d2c8'), haar='#d8d2c8', stab=True, gross=1.06, streng=22); MUTTER = Mensch('Mutter', hemd='#8a4a4a', rock='#5a3248', tuch='#3f3a5a', haar='#241a1c', gross=.98, streng=-14); BUENDEL, SCHAEDEL, CAPLOS, STROH, FACKEL = buendel(), totenkopf(), muetze(), strohhut(), fackel()
+GLOB['col'] = S.collection; SETS = {n: BAU[n]() for n in ORTE}; GLOB['col'] = S.collection
+if 'llanos' in SETS: SETS['morgen'] = SETS['llanos']
+if 'ruine' in SETS: SETS['hausmorgen'] = SETS['ruine']
 su = bpy.data.lights.new('s', 'SUN'); su.angle = 0; su.shadow_cascade_count = 2; su.shadow_cascade_max_distance = 60; SO = obj('s', su, linie=0); cam = bpy.data.cameras.new('c'); CO = obj('c', cam, linie=0); S.camera = CO; cam.sensor_fit = 'VERTICAL'; cam.clip_end = 400; cam.clip_start = .04
 def noten(t, t0, t1, start, richt, gr, takt=.16, tempo=1.6, leb=1.3, wob=.12):
     for i, n in enumerate(NOT):
@@ -73,6 +80,11 @@ def otto(t, **q):
     d.update(q)
     if weit is not None: d['auf'] = mix(weit, -1, b)
     mitreden(d, betonung('otto', t), .07); leben(d, t, 1.); O.pose(**d)
+def mensch(t, f, ph=0., **q):
+    """Mensch aus der Vergangenheit: atmet, blinzelt, geht mit gehen=(Strecke, Weite, Hub)."""
+    g = q.pop('gehen', None); d = dict(ort=(0, 0), auf=.45 - 1.4 * blinz(t, ph), kopf=(0, 2 * sin(t * 1.1 + ph), 0))
+    if g: s, we, hub = g[:3]; r = gang(s / (we * 4) * 2 * pi, we, hub, .11, .03); sw = r['schwung']; d.update(beine=r['beine'], fuss=r['fuss'], huep=r['huep'], hr=(-.27, -.10 + .20 * sw, .80), hl=(.27, -.10 - .20 * sw, .80))
+    d.update(q); leben(d, t, .9, ph); f.pose(**d)
 def stimme(dreh, az, seite=12, gr=68):
     """Kopfhaltung, wenn Otto mit dem unsichtbaren Erzähler redet: Die Stimme kommt immer von schräg oben neben der Kamera."""
     w = (az + seite - dreh + 180) % 360 - 180; return (-13, 0, max(-gr, min(gr, w)))
@@ -100,11 +112,12 @@ def ranzen(ort, dreh=0, auf=0., gr=1., glut=0., kipp=0.):
 def in_hand(o, fig, i, vor=(0, 0, 0), rot=(0, 0, 0)):
     bpy.context.view_layer.update(); o.location = fig.hand[i].g.matrix_world @ V(vor); o.rotation_euler = [r * RAD for r in rot]
 def blickwinkel(von, nach): return math.degrees(math.atan2(nach[0] - von[0], -(nach[1] - von[1])))     # dreh, damit eine Figur nach `nach` schaut
-LICHT = dict(grusel=((.16, .17, .43), (.74, .77, 1.0), (.03, .05, .12)), finster=((.07, .08, .22), (.20, .24, .46), (.12, .20, .40)), sack=((.44, .30, .30), (1.08, .90, .70), (.16, .10, .05)), nacht_innen=((.40, .38, .72), (1.10, 1.02, .92), (.06, .08, .18)), draussen=((.34, .38, .74), (.98, 1.0, 1.14), (.08, .11, .20)), garten=((.24, .29, .58), (.62, .70, .96), (.05, .07, .14)), mond=((.28, .28, .44), (1.12, 1.08, 1.0), (.06, .07, .12)), tag=((.66, .60, .74), (1.08, 1.05, 1.0), (.06, .06, .06)))
-RAUM = dict(imsack=('sack', 'garten', ('#0b0705', '#0b0705', 0), ('imsack',)), zimmer=('nacht_innen', 'garten', ('#33457f', '#0b1030', .9), ('zimmer', 'dorf')), dorf=('draussen', 'garten', ('#40529a', '#0c1234', 1.), ('dorf', 'zimmer')), flur=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('flur',)), kueche=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('kueche',)), kind=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('kind',)), mond=('mond', 'mond', ('#05060f', '#020208', 1.), ('mond',)), schule=('tag', 'tag', ('#bfe6ff', '#7fc4f4', 0.), ('schule',)), himmel=('tag', 'tag', ('#bfe8ff', '#3f9fe8', 0.), ('himmel',)))
-VERST = []; AKT = [None]; letzte, PARK = [None], [M.w, L.w, O.w, O.fern, O.mik, O.chips, O.chip, SACK, O.ranzen, G.w, *KN, KE, DECKE_, *NOT, *RAUCH, *LATTE, *CHIPS]
+LICHT = dict(grusel=((.16, .17, .43), (.74, .77, 1.0), (.03, .05, .12)), fackel=((.15, .15, .36), (1.02, .84, .64), (.05, .07, .16)), altstube_b=((.13, .14, .28), (.46, .44, .52), (0, 0, 0)), lager=((.17, .16, .42), (1.06, .86, .64), (.06, .09, .20)), steppe=((.12, .16, .32), (.50, .60, .84), (0, 0, 0)), dunkel_b=((.05, .07, .17), (.17, .21, .38), (0, 0, 0)), dunkel=((.07, .08, .20), (.24, .28, .50), (.05, .08, .18)), maerchen=((.36, .17, .24), (1.10, .80, .54), (.20, .08, .03)), maerchen_b=((.30, .13, .19), (.96, .60, .40), (0, 0, 0)), stube_b=((.40, .19, .17), (.92, .62, .42), (.03, .01, .0)), riss=((.030, .010, .028), (.055, .018, .036), (.42, .10, .03)), rot=((.62, .12, .06), (1.35, .36, .14), (0, 0, 0)), fluchnacht=((.30, .13, .22), (1.02, .66, .50), (.18, .05, .04)), fluch_b=((.22, .08, .14), (.74, .36, .32), (0, 0, 0)), morgen=((.50, .46, .62), (1.02, .92, .84), (.08, .05, .04)), morgen_b=((.42, .42, .56), (.90, .82, .78), (0, 0, 0)), finster=((.07, .08, .22), (.20, .24, .46), (.12, .20, .40)), sack=((.44, .30, .30), (1.08, .90, .70), (.16, .10, .05)), nacht_innen=((.40, .38, .72), (1.10, 1.02, .92), (.06, .08, .18)), draussen=((.34, .38, .74), (.98, 1.0, 1.14), (.08, .11, .20)), garten=((.24, .29, .58), (.62, .70, .96), (.05, .07, .14)), mond=((.28, .28, .44), (1.12, 1.08, 1.0), (.06, .07, .12)), tag=((.66, .60, .74), (1.08, 1.05, 1.0), (.06, .06, .06)))
+RAUM = dict(ruine=('grusel', 'steppe', ('#31497c', '#0a1030', 1.), ('ruine', 'hausmorgen')), hausmorgen=('morgen', 'morgen_b', ('#f0b98e', '#7f8fb8', 0.), ('ruine', 'hausmorgen')), altstube=('fackel', 'altstube_b', ('#0c1228', '#0c1228', 0), ('altstube',)), llanos=('lager', 'steppe', ('#31497c', '#0a1030', 1.), ('llanos', 'morgen')), morgen=('morgen', 'morgen_b', ('#f0b98e', '#7f8fb8', 0.), ('llanos', 'morgen')), rancho=('maerchen', 'maerchen_b', ('#ff9a52', '#4a1f4a', .3), ('rancho',)), stube=('maerchen', 'stube_b', ('#1c0f2a', '#1c0f2a', 0), ('stube',)), fluch=('fluchnacht', 'fluch_b', ('#b8402f', '#2a0e26', .6), ('fluch',)), grat=('riss', 'fluch_b', ('#8a3a3a', '#1e0c28', .7), ('grat',)), hain=('grusel', 'steppe', ('#31497c', '#0a1030', 1.), ('hain',)), imsack=('sack', 'garten', ('#0b0705', '#0b0705', 0), ('imsack',)), zimmer=('nacht_innen', 'garten', ('#33457f', '#0b1030', .9), ('zimmer', 'dorf')), dorf=('draussen', 'garten', ('#40529a', '#0c1234', 1.), ('dorf', 'zimmer')), flur=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('flur',)), kueche=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('kueche',)), kind=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('kind',)), mond=('mond', 'mond', ('#05060f', '#020208', 1.), ('mond',)), schule=('tag', 'tag', ('#bfe6ff', '#7fc4f4', 0.), ('schule',)), himmel=('tag', 'tag', ('#bfe8ff', '#3f9fe8', 0.), ('himmel',)))
+DUNST = dict(llanos=('#4a68a4', .62, 9, 60), hain=('#4a68a4', .55, 15, 55), ruine=('#4a68a4', .60, 9, 55), morgen=('#efc0a0', .70, 8, 60), hausmorgen=('#efc0a0', .70, 8, 60), rancho=('#ff9f5c', .55, 10, 70), fluch=('#a8402f', .55, 9, 60), grat=('#8a3a3a', .5, 9, 60))      # Farbe, Stärke, ab Meter, bis Meter
+VERST = []; AKT = [None]; letzte, PARK = [None], [M.w, L.w, O.w, O.fern, O.mik, O.chips, O.chip, SACK, O.ranzen, G.w, *KN, KE, DECKE_, *NOT, *RAUCH, *LATTE, *CHIPS, *([SOHN.w, PAPA.w, OPA.w, MUTTER.w, BUENDEL, SCHAEDEL, CAPLOS, STROH, FACKEL] if 'rancho' in ORTE else [])]
 # ------------------------------------------------------------------ Bildausschnitt: Die Kamera rechnet ihren Abstand selbst aus
-FIG = dict(otto=(O, O.k), silbon=(M, M.kopf), lehrerin=(L, L.kopf), vater=(G, G.kopf)); _PK = {}
+FIG = dict(otto=(O, O.k), silbon=(M, M.kopf), lehrerin=(L, L.kopf), vater=(G, G.kopf), **(dict(sohn=(SOHN, SOHN.kopf), papa=(PAPA, PAPA.kopf), opa=(OPA, OPA.kopf), mutter=(MUTTER, MUTTER.kopf)) if 'rancho' in ORTE else {})); _PK = {}
 RICHT = [V((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))) for a in [i * pi / 4 for i in range(8)] for b in (-.8, 0, .8)] + [V((0, 0, 1)), V((0, 0, -1))]
 def umriss(name, ab=None):
     """Außenpunkte einer Figur (Hut, Hände, Füße) im Raum. ab = nur Punkte über dieser Höhe in Metern."""
@@ -129,10 +142,14 @@ def passe(pkt, az, el, f):
     X, Y, Z_ = [p.dot(re) for p in pkt], [p.dot(ho) for p in pkt], [p.dot(v) for p in pkt]; s = tx * (1 - 2 * f['seite']); o, n = ty * (1 - 2 * f['oben']), ty * (1 - 2 * f['unten'])
     R_, L_ = max(x - s * z for x, z in zip(X, Z_)), min(x + s * z for x, z in zip(X, Z_)); H_, T_ = max(y - o * z for y, z in zip(Y, Z_)), min(y + n * z for y, z in zip(Y, Z_)); D = max((R_ - L_) / (2 * s), (H_ - T_) / (o + n)); cx = ((R_ - s * D) + (L_ + s * D)) / 2; cy = T_ + n * D if (H_ - T_) / (o + n) < D else ((H_ - o * D) + (T_ + n * D)) / 2
     return re * cx + ho * cy - v * D, v, D
-RAHMEN, IMWEG, DECKE = {}, {}, dict(imsack=2.9, flur=2.62, kueche=2.72, kind=2.72, zimmer=3.5)
+RAHMEN, IMWEG, DECKE = {}, {}, dict(imsack=2.9, flur=2.62, kueche=2.72, kind=2.72, zimmer=3.5, stube=2.55, altstube=2.55)
 def grund():
-    weg(*PARK); O.fern.scale = O.chips.scale = O.w.scale = (1,) * 3; O.chips.rotation_euler = (0, 0, 0); GLOB['bett'].location = (-.95, -.85, 0); GLOB['bett'].rotation_euler = (0, 0, 0); GLOB['ktuer'].rotation_euler = (0, 0, 0); GLOB['ztuer'].rotation_euler = (0, 0, 90 * RAD); SACK.rotation_euler = (0, 0, 0); SACK.scale = (1.15,) * 3; GLOB['klampe'].rotation_euler = (0, 0, 0); [setattr(x, 'rotation_euler', (0, 0, 0)) for x in (*GLOB['flurtueren'], *KN, KE)]; [setattr(x, 'scale', (1, 1, 1)) for x in (*KN, KE, *GLOB['flurlampen'], *GLOB['laternen'])]
-    for x, y in zip(LATTE, range(8)): x.location = (-.54 + y * .155, 4.6, .42); x.rotation_euler = (0, 0, 0)
+    weg(*PARK); O.fern.scale = O.chips.scale = O.w.scale = (1,) * 3; O.chips.rotation_euler = (0, 0, 0); SACK.rotation_euler = (0, 0, 0); SACK.scale = (1.15,) * 3; [setattr(x, 'rotation_euler', (0, 0, 0)) for x in (*GLOB.get('flurtueren', ()), *KN, KE)]; [setattr(x, 'scale', (1, 1, 1)) for x in (*KN, KE, *GLOB.get('flurlampen', ()), *GLOB.get('laternen', ()))]
+    for n_, w_ in (('bett', 0), ('ktuer', 0), ('ztuer', 90), ('klampe', 0)):
+        if n_ in GLOB: GLOB[n_].rotation_euler = (0, 0, w_ * RAD)
+    if 'bett' in GLOB: GLOB['bett'].location = (-.95, -.85, 0)
+    for x in ([BUENDEL, SCHAEDEL, CAPLOS, STROH] if 'rancho' in ORTE else []): x.rotation_euler = (0, 0, 0); x.scale = (1,) * 3
+    for x, y in zip(LATTE, range(8)): x.location = (-.54 + y * .155, 4.6, .42 if 'dorf' in SETS else -60); x.rotation_euler = (0, 0, 0)
 def rechne(i, raum, fn, a, b, f):
     if i in RAHMEN: return RAHMEN[i]
     pk, n = [], 18
@@ -148,7 +165,7 @@ def rechne(i, raum, fn, a, b, f):
         K_.append((c + m - v * D * f['zoom'] * (1 - h), v, D))
     RAHMEN[i] = K_; c, v, D = K_[1]; nah_ = min((p - c).dot(v) for p in pk) + 0.; IMWEG[i] = []
     for o in SETS[raum].objects:                                   # Möbel und Bilder zwischen Kamera und Figuren ausblenden (Böden, Decken und einseitige Wände bleiben)
-        if o.type not in ('MESH', 'CURVE', 'FONT') or not o.data.materials or o.data.materials[0].use_backface_culling: continue
+        if o.type not in ('MESH', 'CURVE', 'FONT') or not o.data.materials or o.data.materials[0].use_backface_culling or (o.parent and o.parent.name.startswith(('feuer', 'fackel'))): continue
         e = [o.matrix_world @ V(x) - f.get('_a', r['anker']) for x in o.bound_box]; mi = sum(e, V((0, 0, 0))) / 8
         if max(x.z for x in e) > .25 and max(max(x[j] for x in e) - min(x[j] for x in e) for j in (0, 1)) < 4 and (mi - m - c).dot(v) < nah_ - .05: IMWEG[i].append(o)
     return K_
@@ -158,17 +175,21 @@ def stelle(SZ, t):
     if 'rahmen' in r:
         K_ = rechne(i, raum, fn, a, b, r['rahmen']); grund(); r = fn(t, u); h = k(u, -.15, 1.15); h = (h - k(0, -.15, 1.15)) / (k(1, -.15, 1.15) - k(0, -.15, 1.15)); (c0, v0, D0), (c1, v1, D1) = (K_[0], K_[1]) if h < .5 else (K_[1], K_[2]); h = h * 2 % 1 if h < 1 else 1; c = c0.lerp(c1, h) + r['anker']; r['cam'] = c; r['ziel'] = c + v0.lerp(v1, h).normalized() * mix(D0, D1, h)
     AKT[0] = r; p, z = V(r['cam']), V(r['ziel']); li, lb, hi, sets = RAUM[raum]; h = r.get('hell', 1)
+    feuer(t, r.get('feuer', 1.), r.get('fackel', 1.)); dunst(*(r.get('dunst') or DUNST.get(raum, (None, 0))))
+    if 'scharf' in r: cam.dof.use_dof = True; cam.dof.focus_distance = (V(r['scharf']) - p).length; cam.dof.aperture_fstop = r.get('blende', 1.8)
+    else: cam.dof.use_dof = False
     for c, q in SETS.items(): q.hide_render = c not in sets
     for o in VERST: o.hide_render = False
     VERST.clear()
     if 'rahmen' in r: [setattr(x, 'hide_render', True) for x in IMWEG[i]]; VERST.extend(IMWEG[i])
     for o in bpy.data.objects:                                     # Requisiten, die nur in dieser Einstellung im Weg stehen
         if r.get('weg') and o.name.split('.')[0] in r['weg']: q = [o, *o.children_recursive]; [setattr(x, 'hide_render', True) for x in q]; VERST.extend(q)
-    l = LICHT[r.get('licht', li)]; licht([x * h for x in l[0]], [x * h for x in l[1]], l[2], 'A'); l = LICHT[lb if raum != 'dorf' else 'draussen' if r.get('nahlicht') else lb]; licht(*l, 'B'); himmel(*hi)
+    l = LICHT[r.get('licht', li)]; licht([x * h for x in l[0]], [x * h for x in l[1]], l[2], 'A'); l = LICHT[r.get('licht_b') or (lb if raum != 'dorf' else 'draussen' if r.get('nahlicht') else lb)]; hb = r.get('hell_b', 1); licht([x * hb for x in l[0]], [x * hb for x in l[1]], l[2], 'B'); himmel(*(r.get('himmel') or hi))
     az = math.atan2(z.x - p.x, z.y - p.y); w = r.get('sonne', -38); SO.rotation_euler = Euler((46 * RAD, 0, 0)).to_matrix().to_euler(); SO.rotation_euler = (46 * RAD, 0, -az + w * RAD); su.energy = 3.2
     if letzte[0] != i: d = (p - z).length; q = r.get('linie') or min(1.3, max(.5, d / 3.2)); [setattr(m, 'thickness', g * q) for o, m, g in TINTE]; letzte[0] = i
     w = r.get('wackel', 0); s = V((sin(t * 61) + sin(t * 37), cos(t * 53), sin(t * 47) + cos(t * 71))) * w * .5; p, z = p + s, z + s * 1.1; CO.location = p; CO.rotation_euler = (z - p).to_track_quat('-Z', 'Y').to_euler(); CO.rotation_euler.rotate_axis('Z', r.get('kippung', 0) * RAD); cam.angle = r.get('fov', 42) * RAD
     for x in NOT: x.rotation_euler.z = -az
+    for x in GLOB.get('flammen', ()): x[0].rotation_euler.z = -az
     return n
 def los(SZ):
     art, ziel = ARG[:2]; os.makedirs(ziel, exist_ok=True); S.eevee.shadow_cascade_size = '1024'

@@ -146,3 +146,126 @@ def kinderzimmer():
     P = leer('zposter', None, (-.2, -.02, 2.2), (0, -3, 0)); quader('pp', (.7, .012, .9), mat('papier', '#f0c531'), P, rund=0, linie=.008); schrift('KEIN', .17, mat('schwarz', '#15121c', schatten=False), P, (0, -.012, .28)); schrift('BOCK', .2, mat('papierrot', '#d4322c'), P, (0, -.012, .08)); kugel('pk', (.16, .01, .14), mat('schwarz', ''), P, (0, -.008, -.2), linie=0)
     quader('schrank', (.95, .6, 2.3), mat('schrank', '#8c5630'), None, (-2.0, -2.9, 1.15), rund=.02, rot=(0, 0, 90)); [quader('sf', (.04, .42, 2.0), mat('schrank2', '#a06a3c'), None, (-1.68, -2.9 + d, 1.15), rund=.02, linie=.006) for d in (-.23, .23)]; kugel('ball', .17, mat('ball', '#f08a24'), None, (1.4, -3.3, .17)); quader('klotz', (.16, .16, .16), mat('klotz', '#3b82b5'), None, (1.0, -3.0, .08), rund=.015, rot=(0, 0, 25)); quader('klotz', (.16, .16, .16), mat('klotz2', '#e8c04a'), None, (1.15, -2.8, .08), rund=.015, rot=(0, 0, 60))
     N = leer('zlampe', None, (.75, -.35, 0)); quader('nt', (.5, .42, .55), HZ, N, (0, 0, .28), rund=.02); drehform('nl', [(.02, .55), (.07, .55), (.02, .6), (.02, .75)], mat('gold', '#f5b81f'), N, n=16); drehform('ns', [(.15, .74), (.165, .74), (.09, .96), (.08, .96)], mat('schirmglut', '#ffc35a', 'glueh', 1.25), N, n=24, linie=.008); punkt((.75, -.9, 1.1), '#ffb257', 20); return c
+# ------------------------------------------------------------------ Legenden-Welt: Llanos bei Nacht, Rancho, Stube, Fluchbaum, Grat, Palmenhain (Folge 06)
+def grasfeld(cx, cy, b, n, h, ma, zf=None, frei=None):
+    """Ein Büschelfeld als ein Objekt. frei(x, y) = True hält Stellen offen (Weg, Lager)."""
+    vs, fs = [], []
+    for _ in range(n):
+        x, y = cx + random.uniform(-b, b) / 2, cy + random.uniform(-b, b) / 2
+        if frei and frei(x, y): continue
+        z = zf(x, y) if zf else 0
+        for k in range(6): w = random.uniform(0, 6.28); l = h * random.uniform(.55, 1.15); d = random.uniform(.1, .45) * l; br = .035 + .02 * h; i = len(vs); ex, ey = math.cos(w), math.sin(w); ox, oy = x + ex * .06, y + ey * .06; vs += [(ox - ey * br, oy + ex * br, z), (ox + ey * br, oy - ex * br, z), (ox + ex * d, oy + ey * d, z + l)]; fs.append((i, i + 1, i + 2))
+    return obj('gras', netz('gras', vs, fs, [ma], glatt=False), None, linie=0) if fs else None
+def scheibe(ort, r, farbe, staerke=1.12, krater=True):
+    m = leer('mondscheibe', None, ort); kugel('ms', r, mat('mond' + farbe, farbe, 'glueh', staerke), m, linie=0, n=56)
+    if krater: [kugel('mk', (q * r, q * r * .30, q * r), mat('mkr' + farbe, farbe, 'glueh', staerke * .88), m, V((x, -math.sqrt(max(.05, 1 - x * x - z * z)), z)) * r, linie=0, n=24, rot=[w / RAD for w in V((x, -math.sqrt(max(.05, 1 - x * x - z * z)), z)).to_track_quat('-Y', 'Z').to_euler()]) for x, z, q in ((-.3, .27, .17), (.27, -.2, .22), (.19, .48, .11), (-.4, -.35, .12))]
+    return m
+def palme(x, y, h=3.4, s=1., neig=.3, farbe='#2d5a45'):
+    g = leer('palme', None, (x, y, 0)); g.rotation_euler = (0, 0, random.uniform(0, 6.28)); rohr('pstamm', [(0, 0, 0), (neig * .3, 0, h * .4), (neig, 0, h * .8), (neig * 1.2, 0, h)], .10 * s, mat('pstamm', '#5a4436'), g, radien=[1.4, 1, .85, .9], linie=.02); vs, fs = [], []; T = V((neig * 1.2, 0, h))
+    for k in range(13):
+        w = k * 2.4; st = .55 - .9 * (k / 13); L = s * random.uniform(1.0, 1.35); e = V((math.cos(w), math.sin(w), 0)); q = V((-e.y, e.x, 0)); i = len(vs)
+        for j in range(7): u = j / 6; p = T + e * L * u + V((0, 0, L * (st * u - .95 * u * u))); b = .17 * s * math.sin(math.pi * min(1, .12 + u * .88)) ** .7 * (1 - .5 * u); vs += [tuple(p - q * b - V((0, 0, .06 * s))), tuple(p + V((0, 0, .02))), tuple(p + q * b - V((0, 0, .06 * s)))]
+        for j in range(6): a = i + j * 3; fs += [(a, a + 1, a + 4, a + 3), (a + 1, a + 2, a + 5, a + 4)]
+    obj('pblatt', netz('pblatt', vs, fs, [mat('pb' + farbe, farbe)], glatt=False), g, linie=.016); return g
+def ast(p, d, l, r, n, ma, g):
+    """Kahler Baum: Ast mit Verzweigungen."""
+    q = p + d * l * .5 + V((random.uniform(-.1, .1), 0, .04)) * l; e = p + d * l; rohr('ast', [p, q, e], r, ma, g, radien=[1, .82, .62], linie=.016, aufl=5)
+    if n:
+        for k in range(2 + (n > 2)): a = (k - .5 * (1 + (n > 2))) * random.uniform(.75, 1.05); dd = V((d.x * math.cos(a) + d.z * math.sin(a), d.y + random.uniform(-.35, .35), d.z * math.cos(a) - d.x * math.sin(a) + .10)).normalized(); ast(e, dd, l * random.uniform(.62, .8), r * .60, n - 1, ma, g)
+def flamme(ort, s=1., e=None, licht=30, n='feuer'):
+    g = leer(n, e, ort); g.scale = (s,) * 3; F = []
+    for k, (r, h, f, st) in enumerate(((.20, .62, '#ff6a1f', 1.15), (.155, .50, '#ffab2e', 1.35), (.10, .33, '#fff0a8', 1.6))):
+        for j, (x, y, q) in enumerate(((0, 0, 1), (.13, .02, .62), (-.13, -.01, .70))): F.append(drehform('fl', [(.02, 0), (r * .8, .05 * h), (r, .22 * h), (r * .62, .58 * h), (.02, h)], mat('flamme%d' % k, f, 'glueh', st), g, (x, y - .11 * k, 0), n=14, linie=0)); F[-1]['q'] = q
+    L = punkt((0, -.15, .55), '#ff9a4a', licht, e=g); L['e'] = licht; GLOB.setdefault('flammen', []).append((g, F, L, s)); return g
+def feuer(t, st=1., fk=1.):
+    """Alle Feuer flackern lassen. st = Größe des Lagerfeuers (0 = aus)."""
+    for i, (g, F, L, s) in enumerate(GLOB.get('flammen', [])):
+        q = st if g.name.startswith('feuer') else fk if g.name.startswith('fackelflamme') else 1.
+        for k, o in enumerate(F): w = t * 9 + k * 1.9 + i; o.scale = (o['q'] * (1 + .10 * math.sin(w * 1.3)), o['q'], o['q'] * (1 + .20 * math.sin(w) + .12 * math.sin(w * 2.3))); o.rotation_euler = (0, .10 * math.sin(w * .7), 0); o.hide_render = q < .03
+        g.scale = (s * max(.02, q) ** .6,) * 3; L.data.energy = L['e'] * q * (1 + .12 * math.sin(t * 13) + .08 * math.sin(t * 21)) 
+def llanos():
+    """Nächtliche Ebene: Lagerfeuer mit Baumstamm, Weg zum Horizont, Zaun mit Lücke, großer Baum, Palmen. Kamera darf rundherum."""
+    c = samml('Llanos'); random.seed(6); weg_x = lambda y: -.35 + .9 * math.sin(y * .16) * min(1, max(0, y) / 6)
+    HZ = mat('stammholz', '#5d4030'); ST = mat('stein', '#77737f')
+    for k in range(9): w = k * .698; kugel('fstein', (.11, .09, .075), ST, None, (.42 * math.cos(w), -1.2 + .40 * math.sin(w), .04), rot=(0, 0, k * 40), n=14)
+    for w in (20, 80, 140): a = w * RAD; rohr('scheit', [(-.33 * math.cos(a), -1.2 - .33 * math.sin(a), .05), (.33 * math.cos(a), -1.2 + .33 * math.sin(a), .12)], .05, HZ, None, ordnung=2)
+    kugel('asche', (.34, .32, .05), mat('asche', '#2b2630'), None, (0, -1.2, .0), linie=0, n=24); GLOB['lager'] = flamme((0, -1.2, .06), 1.05, licht=46); g = leer('sitzstamm', None, (1.38, -.80, .23), (0, 0, 78)); rohr('stammq', [(-.62, 0, 0), (.62, 0, 0)], .23, HZ, g, ordnung=2, linie=.014); [drehform('schnitt', [(.02, 0), (.20, 0), (.20, .01), (.02, .012)], mat('schnitt', '#c99b66'), g, (x * .625, 0, 0), rot=(0, x * 90, 0), n=24, linie=0) for x in (-1, 1)]
+    GLOB['grp'] = 'B'; quader('boden', (260, 260, .1), mat('steppe', '#4a6a4b'), None, (0, 40, -.07), rund=0, linie=0); vs, fs = [], []; n = 40
+    for k in range(n + 1): y = -1 + k * 1.6; b = .85; vs += [(weg_x(y) - b, y, -.005), (weg_x(y) + b, y, -.005)]
+    obj('weg', netz('weg', vs, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(n)], [mat('erdweg', '#9a866a')]), None, linie=0); drehform('lagerplatz', [(.02, -.002), (2.5, -.002), (2.5, -.001), (.02, .0)], mat('erdplatz', '#8c775c'), None, (.3, -1.1, 0), n=40, linie=0)
+    G = mat('grashalm', '#5f8a52'); G2 = mat('grashalm2', '#3f6a4a'); frei = lambda x, y: abs(x - weg_x(y)) < 1.0 and y > -1 or math.hypot(x - .3, y + 1.1) < 2.6
+    for i in range(-7, 8):
+        for j in range(-6, 10):
+            x, y = i * 3.2, j * 3.2; r = math.hypot(x, y + 1.1)
+            if r < 24: grasfeld(x, y, 3.3, 34 if r < 12 else 18, .42 if r < 7 else .62, G if (i + j) % 2 else G2, frei=frei)
+    for j in range(5): grasfeld(-16 + 8 * j, 34, 9, 130, .9, G2, frei=frei)
+    grasfeld(.3, -1.1, 6.4, 46, .17, G, frei=lambda x, y: math.hypot(x - .3, y + 1.1) < 1.9)
+    Z = mat('pfosten', '#7a6350')
+    for x in (-7.4, -5.6, -3.8, -2.0, 1.5, 3.3, 5.1, 6.9): quader('zpf', (.13, .12, 1.15), Z, None, (x, 5.6 + .1 * math.sin(x), .55), rot=(0, 3 * math.sin(x * 3), 0), rund=.02, linie=.012)
+    for a, b in ((-7.5, -1.95), (1.45, 7.0)): [rohr('draht', [(a, 5.6, z), ((a + b) / 2, 5.6, z - .05), (b, 5.6, z)], .022, Z, None, linie=.008) for z in (.45, .88)]
+    BA = mat('baumstamm', '#4f3a33'); LA = mat('laub', '#2f5b41'); T = leer('grosserbaum', None, (-4.3, 9.0, 0)); rohr('bst', [(0, 0, -.1), (.15, 0, 1.2), (-.1, 0, 2.6)], .42, BA, T, radien=[1.5, .9, .8], linie=.03)
+    for dx, dz, r in ((-2.2, 1.9, .6), (-.7, 2.5, .6), (1.0, 2.5, .6), (2.4, 1.7, .55)): rohr('bas', [(-.1, 0, 2.4), (dx * .5, 0, 2.5 + dz * .5), (dx, 0, 2.5 + dz)], .18, BA, T, radien=[1.2, .8, .5], linie=.02); kugel('blatt', (1.5, 1.3, .62), LA, T, (dx, 0, 2.7 + dz), linie=.04, n=26)
+    for x, y, h in ((6.5, 15, 4.4), (8.2, 17, 3.6), (-10, 19, 4.6), (12, 26, 5), (-13.5, 27, 4.4), (4.2, 30, 4.4), (-7, -16, 4.2), (9, -18, 4.6)): palme(x, y, h, 1.35)
+    for x, y, a, b in ((0, 120, 90, 2.6), (-60, 110, 40, 5), (55, 115, 46, 4.4), (0, -120, 120, 4), (-120, 0, 30, 5), (120, 0, 30, 5)): kugel('ferne', (a, 12, b), mat('ferne', '#35554e'), None, (x, y, -.4), linie=.05, n=36)
+    GLOB['mondl'] = scheibe((17, 128, 40), 9.5, '#fff0c2'); GLOB['grp'] = 'A'; return c
+def rancho(alt=False):
+    """Vergangenheit, Abendrot: Lehmhaus mit Palmdach, davor der Stuhl des Sohnes. alt=True: dasselbe Haus heute, verfallen, mit Grabkreuz."""
+    c = samml('Ruine' if alt else 'Rancho'); random.seed(8); GLOB['grp'] = 'B'; quader('rb', (240, 240, .1), mat('rerde', '#a9713f'), None, (0, 40, -.06), rund=0, linie=0); L = mat('lehm', '#d09a63'); HZ = mat('rholz', '#6b4329'); D = mat('palmdach', '#8a6a3c'); g = leer('hutte', None, (1.7, 2.6, 0), (0, 0, -8)); quader('hw', (4.6, 3.0, 2.3), L, g, (0, 0, 1.15), rund=.06, linie=.02); form('hdach', [(-3.0, 2.05), (0, 3.9), (3.0, 2.05), (2.75, 1.95), (0, 3.55), (-2.75, 1.95)], 4.2, D, g, (0, -.3, 0), linie=.025); form('hgiebel', [(-2.3, 2.2), (0, 3.6), (2.3, 2.2)], 2.9, L, g, linie=0)
+    for i in range(23):
+        if alt and i in (4, 5, 6, 11, 15, 16, 20): continue
+        x = -2.9 + i * .264; z = 3.9 - abs(x) * .615; rohr('hhalm', [(x, -2.42, z), (x + .02, -2.52, z - .22), (x - .03, -2.46, z - .46)], .07, D, g, radien=[1, .9, .2], linie=.008)
+    quader('htuer', (.95, .1, 1.85), mat('rtuer', '#3b2018'), g, (.55, -1.52, .92), rund=.02, linie=.015); quader('hfen', (.8, .1, .7), mat('rfensteralt', '#0d0a18', 'glueh', 1.) if alt else mat('rfenster', '#ffb84d', 'glueh', 1.35), g, (-1.2, -1.53, 1.35), rund=0, linie=0); [quader('hfr', q, HZ, g, o, rund=.01) for q, o in (((.95, .14, .09), (-1.2, -1.54, 1.72)), ((.95, .14, .09), (-1.2, -1.54, .98)), ((.07, .14, .75), (-1.2, -1.54, 1.35)))]; [rohr('hpf', [(x, -2.25, 0), (x, -2.25, 2.1)], .07, HZ, g, ordnung=2, linie=.012) for x in (-2.5, 2.5)]
+    if alt:
+        [quader('hbrett', (1.15, .05, .16), HZ, g, (-1.2, -1.60, z), rot=(0, w, 0), rund=.01) for z, w in ((1.55, 14), (1.20, -11))]; quader('hriss', (.9, .04, 1.9), mat('rtuernacht', '#07050f', 'glueh', 1.), g, (.55, -1.58, .95), rund=0, linie=0); form('dloch', [(-1.9, 2.75), (-1.3, 3.12), (-.9, 2.95), (-1.1, 2.62), (-1.6, 2.50)], .05, mat('rtuernacht', ''), g, (0, -2.46, 0), linie=.012)
+        k = leer('kreuz', None, (-1.35, -.75, 0), (0, 7, 14)); quader('kr1', (.10, .09, 1.25), HZ, k, (0, 0, .6), rund=.015); quader('kr2', (.66, .08, .10), HZ, k, (0, 0, .88), rund=.015); kugel('grab', (.34, .75, .13), mat('graberde', '#6a4a33'), None, (-1.2, -1.45, 0), n=24); [kugel('grabst', (.10, .09, .08), mat('stein', '#77737f'), None, (-1.2 + .42 * math.cos(w * .8), -1.45 + .85 * math.sin(w * .8), .03), n=12) for w in range(8)]
+        q = leer('altzaun', None, (3.9, -.4, 0)); [quader('az', (.11, .10, 1.0), HZ, q, (x, 0, .45), rot=(w, w * .6, 0), rund=.015) for x, w in ((0, 9), (.9, -14), (1.8, 5))]; rohr('ad', [(0, 0, .75), (.9, 0, .55), (1.8, 0, .70)], .02, HZ, q, linie=.006); grasfeld(1.9, .2, 3.0, 26, .6, mat('grashalm', '#5f8a52'), frei=lambda x, y: 1.2 < x < 3.0 and y < .8); grasfeld(-3.2, .6, 3.2, 30, .7, mat('grashalm2', '#3f6a4a'))
+    for x, y, h in ((-5.5, 8, 4.6), (-7, 9.5, 3.8), (7.5, 9, 4.8), (-12, 22, 5), (12, 24, 5.4)): palme(x, y, h, 1.4, farbe='#5a5a36')
+    GR = mat('grashalm', '#5f8a52') if alt else mat('dgras', '#b98a45')
+    for i in range(-6, 7):
+        for j in range(-1, 6):
+            x, y = i * 3.2, 3 + j * 3.2
+            if not (-1.6 < x < 5.4 and y < 6): grasfeld(x, y, 3.2, 20, .5, GR)
+    grasfeld(0, -2, 7, 26, .15, GR); [kugel('rhuegel', (a, 14, b), mat('rhuegel', '#8a4a3a'), None, (x, y, -.5), linie=.06, n=36) for x, y, a, b in ((-40, 100, 50, 7), (35, 110, 60, 9))]; scheibe((-16, 120, 30), 10, '#fff0c2') if alt else scheibe((-16, 120, 15), 15, '#ffb057', 1.2, False); GLOB['grp'] = 'A'
+    if alt: return c
+    HA = mat('stuhlholz', '#7c4a2a'); g = GLOB['stuhl'] = leer('stuhl', None, (0, 0, 0)); quader('ssitz', (.62, .56, .07), HA, g, (0, 0, .44), rund=.02); [quader('sb', (.07, .07, .44), HA, g, (x, y, .22), rund=.01) for x in (-.26, .26) for y in (-.23, .23)]; [quader('sl', (.07, .07, 1.0), HA, g, (x, .25, .92), rund=.015) for x in (-.26, .26)]; [quader('sq', (.50, .04, .10), HA, g, (0, .25, z), rund=.01) for z in (.72, .98, 1.26)]; [quader('sarml', (.07, .5, .06), HA, g, (x, 0, .72), rund=.015) for x in (-.30, .30)]; return c
+def stube(alt=False):
+    """Vergangenheit, innen: karge Lehmstube mit Tisch, Herdglut, Tür in die Nacht. Wände in Lichtgruppe B, damit davor Schattenrisse möglich sind."""
+    c = samml('Altstube' if alt else 'Stube'); GLOB['grp'] = 'B'; W = 2.7; WX = mat('lehmx', '#c98a52', muster='z', f2='#bd7e48', sk=.5, schatten=False, innen=True); BD = mat('lehmboden', '#8a5534'); quader('stb', (16, 14, .1), BD, None, (0, -4, -.055), rund=0, linie=0); wandloch('stw', (-W, 0, 0), (2 * W, 0, 0), 2.7, WX, [(3.55, 4.55, 0, 2.05)]); wandloch('stv', (W, -4.2, 0), (-2 * W, 0, 0), 2.7, WX); wandloch('str', (W, 0, 0), (0, -4.2, 0), 2.7, WX); wandloch('stl', (-W, -4.2, 0), (0, 4.2, 0), 2.7, WX); flaeche('std', (-9, 0, 2.7), (22, 0, 0), (0, -18, 0), mat('lehmdecke', '#6b4028', schatten=False, innen=True))
+    if alt: WX = None
+    quader('nacht', (1.6, .05, 2.4), mat('tuernacht', '#1c0f2a', 'glueh', 1.), None, (1.35, .9, 1.1), rund=0, linie=0); GLOB['grp'] = 'A'; HZ = mat('stubenholz', '#6a3f26'); tuerrahmen((1.35, -.02, 0), 0, 1.0, 2.05, HZ); [rohr('balken', [(x, .0, 2.62), (x, -4.2, 2.62)], .08, HZ, None, ordnung=2) for x in (-1.9, 0, 1.9)]
+    if alt:                                                        # heute: Tür in der Angel, umgekippter Tisch, Spinnweben, Dreck
+        T = GLOB['altblatt'] = leer('altblatt', None, (.86, -.04, 0)); quader('abl', (.97, .06, 1.98), HZ, T, (.49, 0, 1.0), rund=.012); [quader('abq', (.85, .09, .11), HZ, T, (.49, -.01, z), rund=.01) for z in (.4, 1.55)]; kugel('abk', .04, mat('eisen', '#2b2f3f'), T, (.88, -.07, 1.0), n=12)
+        g = leer('alttisch', None, (2.15, -2.0, .0), (0, -62, -24)); quader('et2', (1.4, .8, .08), HZ, g, (-.1, 0, .62), rund=.02); [quader('eb2', (.09, .09, .62), HZ, g, (x, y, .30), rund=.015) for x in (-.65, .45) for y in (-.3, .3)]; W2 = mat('webe', '#c9cfe6', schatten=False); random.seed(2)
+        for X, Y, Z, sx in ((-2.66, -.05, 2.66, 1), (2.66, -.05, 2.66, -1)):
+            P_ = [V((X + sx * .95 * math.cos(w), Y - .02, Z - .95 * math.sin(w))) for w in (.05, .45, .85, 1.2, 1.5)]; [rohr('faden', [(X, Y, Z), p], .006, W2, None, ordnung=2, linie=0) for p in P_]; [rohr('faden', [V((X, Y, Z)).lerp(p, q) for p in P_], .005, W2, None, linie=0) for q in (.4, .68, .92)]
+        [kugel('schutt', (r, r * .8, r * .5), mat('lehmbr', '#a06c42'), None, (x, y, .02), n=10) for x, y, r in ((-2.2, -.4, .16), (-1.9, -.3, .10), (2.2, -2.4, .14), (-2.3, -3.0, .12), (1.9, -3.1, .08))]; quader('herdk', (.5, 1.1, .7), mat('herd', '#7d4c33'), None, (-2.44, -2.6, .35), rund=.05); return c
+    g = GLOB['tisch2'] = leer('esstisch', None, (-.85, -1.75, 0)); quader('et', (1.5, .8, .08), HZ, g, (0, 0, .76), rund=.02); [quader('eb', (.09, .09, .72), HZ, g, (x, y, .36), rund=.015) for x in (-.65, .65) for y in (-.3, .3)]; drehform('teller', [(.02, .80), (.13, .80), (.20, .835), (.19, .845), (.12, .815), (.02, .815)], mat('ton', '#b5683f'), g, (0, -.08, 0), n=28); rohr('kerze', [(.48, .1, .80), (.48, .1, .98)], .035, mat('wachs', '#f0e2b8'), g, ordnung=2); GLOB['kerze'] = flamme((.48, .05, .97), .30, g, 14, 'kerzenlicht'); q = leer('hocker', None, (-.85, -.95, 0)); quader('hs', (.55, .45, .07), HZ, q, (0, 0, .44), rund=.02); [quader('hb', (.06, .06, .42), HZ, q, (x, y, .21), rund=.01) for x in (-.2, .2) for y in (-.16, .16)]; [quader('hl', (.06, .05, .95), HZ, q, (x, .22, .9), rund=.01) for x in (-.23, .23)]; quader('hq', (.46, .04, .12), HZ, q, (0, .22, 1.25), rund=.01)
+    punkt((-2.2, -1.5, .8), '#ff7a3a', 26); K = mat('herd', '#7d4c33'); quader('herdk', (.5, 1.1, .7), K, None, (-2.44, -2.6, .35), rund=.05); quader('glut2', (.06, .6, .32), mat('herdglut', '#ff7a2a', 'glueh', 1.5), None, (-2.19, -2.6, .34), rund=.03, linie=0); rohr('topf', [(-2.42, -2.6, .72), (-2.42, -2.6, .95)], .19, mat('eisen', '#2b2f3f'), None, ordnung=2); return c
+def fluchort():
+    """Vergangenheit, Nacht des Fluchs: kahler Baum, Fackeln, roter Himmel."""
+    c = samml('Fluchort'); random.seed(21); GLOB['grp'] = 'B'; quader('fb', (240, 240, .1), mat('fluchboden', '#7a4034'), None, (0, 40, -.06), rund=0, linie=0); DG = mat('dornen', '#6a3530')
+    for i in range(-6, 7):
+        for j in range(0, 6): grasfeld(i * 3.2, 4.4 + j * 3.2, 3.2, 15, .55, DG)
+    grasfeld(0, -1, 9, 22, .15, DG); [kugel('fh', (a, 14, b), mat('fhuegel', '#4a1f2c'), None, (x, y, -.5), linie=.06, n=36) for x, y, a, b in ((-45, 100, 55, 10), (40, 110, 60, 7))]; scheibe((-13, 120, 32), 11, '#ff8a5a', 1.1); GLOB['grp'] = 'A'; g = leer('kahl', None, (.9, 2.5, 0)); BM = mat('kahlholz', '#3a2528'); rohr('kstamm', [(0, 0, -.1), (-.12, 0, .8), (.10, 0, 1.7)], .30, BM, g, radien=[1.6, .95, .8], linie=.02)
+    for d in ((-.8, 0, .6), (.15, 0, 1), (.85, 0, .55)): ast(V((.08, 0, 1.6)), V(d).normalized(), 1.15, .17, 3, BM, g)
+    for x, y in ((-2.5, .9), (3.0, .6)): rohr('fpf', [(x, y, 0), (x + .03, y, 1.5)], .045, mat('stammholz', '#5d4030'), None, ordnung=2); flamme((x + .03, y, 1.48), .75, None, 22, 'fackel')
+    [kugel('fels', (r, r * .8, r * .6), mat('fels', '#5b4248'), None, (x, y, .05), n=16) for x, y, r in ((-3.4, 2.4, .6), (3.9, 2.2, .8), (-1.9, 3.3, .35))]; return c
+def grat():
+    """Schattenspiel: Hügelkamm vor riesigem Mond."""
+    c = samml('Grat'); random.seed(3); GLOB['grp'] = 'B'; zf = lambda x, y: -(x * x / 260 + y * y / 46); kugel('kamm', (70, 12, 9.4), mat('kamm', '#2a1830'), None, (0, 0, -9.4), linie=0, n=72); DG = mat('kammgras', '#2a1830', schatten=False)
+    for i in range(-6, 7): grasfeld(i * 2.2, .9, 2.2, 15, .38, DG, zf=zf)
+    for x, y, h in ((-5.2, 1.6, 4.2), (6.0, 2.0, 5.0), (7.2, 2.6, 3.8)): palme(x, y, h, 1.3, farbe='#2a1830')
+    scheibe((1.5, 90, 20), 26, '#ffd79a', 1.1); GLOB['grp'] = 'A'; return c
+def hain():
+    """Palmenhain am flachen Wasser: Der Maßstab für die übermenschliche Größe."""
+    c = samml('Hain'); random.seed(14); GLOB['grp'] = 'B'; quader('hb', (240, 240, .1), mat('sumpf', '#3c5f58'), None, (0, 40, -.09), rund=0, linie=0); W_ = mat('wasser', '#4d7f9a'); drehform('tuempel', [(.02, 0), (1, 0), (1, .001), (.02, .001)], W_, None, (0, -1.2, -.03), n=48, linie=0).scale = (4.2, 1.9, 1); [drehform('glanzl', [(.02, 0), (1, 0), (1, .001), (.02, .001)], mat('wglanz', '#a9d2dc', 'glueh', .9), None, (x, y, -.02), n=24, linie=0).__setattr__('scale', (a, .035, 1)) for x, y, a in ((-1.2, -1.6, .8), (1.3, -.9, .9), (.4, -2.1, .6), (-2.2, -.8, .5))]
+    for x, y, h in ((-2.7, 1.5, 3.5), (-4.4, 3.2, 3.9), (2.6, 1.9, 3.7), (4.3, 2.8, 3.3), (5.9, 5, 4), (-6.4, 6, 4), (-1.0, 8, 3.7), (2.4, 9.5, 3.9), (-9, 12, 4.4), (8.5, 12, 4.4)): palme(x, y, h, 1.25)
+    G = mat('schilf', '#4f7d58')
+    for i in range(-5, 6):
+        for j in range(0, 5): grasfeld(i * 3.2, 2.2 + j * 3.2, 3.2, 26, .75, G, frei=lambda x, y: abs(x) < 1.3 and y < 3)
+    [kugel('ferne', (a, 12, b), mat('ferne', '#35554e'), None, (x, y, -.4), linie=.05, n=36) for x, y, a, b in ((0, 120, 90, 2.6), (-60, 110, 40, 5), (55, 115, 46, 4.4))]; scheibe((-15, 128, 46), 11, '#fff0c2'); GLOB['grp'] = 'A'; return c
+def ruine(): return rancho(True)
+def altstube(): return stube(True)
+def fackel():
+    """Brennender Ast vom Lagerfeuer, Griff = Ursprung."""
+    w = leer('fackelhand'); rohr('fst', [(0, 0, -.16), (.01, 0, .12), (-.005, 0, .44)], .026, mat('stammholz', '#5d4030'), w, radien=[.8, 1, 1.25], linie=.006); flamme((0, 0, .42), .42, w, 26, 'fackelflamme'); return w

@@ -25,3 +25,10 @@ Ablauf und Regeln stehen im Skill `.claude/skills/monster-regeln/SKILL.md`. Pyth
 - `kulissen.py`: Innenraum des Knochensacks, Lampen und Laternen einzeln abschaltbar, Türen im Flur öffnen sich.
 - Drehbuch: `taten()`, `spuk()`, `an='silbon'`, `ABSICHT` (gewollte Starre und Sprünge), `nr` für mehrfach gesprochene Zeilen.
 - `qualitaet.py`: neue Noten Monster, Konfrontation, Gespräch mit Handlung; bricht ab, wenn das Monster nur Dekoration ist.
+
+## Update 4.0: Legende, Reise und Serien-Inszenierung (Folge 06)
+- **Story vor Animation:** `drehbuch.py` hat `LEGENDE` (Überlieferung → Satz → Einstellung) und `SZENENPLAN` (Ort, Handlung, Aufgabe, Figuren, Sätze, Monster, Kamera, Anschluss). `ROLLEN = 'legende'` schaltet den neuen Prüfmaßstab ein.
+- **Rollen:** `qualitaet.py` misst Sprechanteile, findet Tipps oder Anreden des Erzählers, prüft steigende Frechheit (`frech=`), Legende, Szenenplan, Bildgrößen und Zahl der Orte. Alte Folgen werden weiter nach altem Maßstab geprüft.
+- **Welt:** `kulissen.py` mit Llanos, Rancho/Ruine, Stube/Altstube, Fluchbaum, Grat, Palmenhain, Gras, Palmen, Feuer, Fackel. `regie.py` lädt nur die Orte aus `ORTE`, dazu Dunst (`DUNST`, `bau.dunst`), Tiefenunschärfe (`scharf=`), Lichtstimmungen.
+- **Figuren:** `Mensch(...)` als Baukasten für Menschen der Vergangenheit, dazu Sack, Schädel, Cap, Strohhut, Fackel als Gegenstände.
+- **Ton:** `K.fern` (klingt weit weg), `K.schleife` (Atmosphäre), `K.grillen`; `wortzeiten.py` berechnet Wortzeiten ohne Anbieterdaten.
