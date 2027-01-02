@@ -24,11 +24,11 @@ def a_(z): return Z[z]['a']
 def e_(z): return Z[z]['e']
 def weg(*o):
     for x in o: x.location = (0, -50, -60)
-cf = samml('Figuren'); O, M, L = Otto(), Silbon(), Lehrerin(); NOT = [note('n', mat('notengelb', '#ffd84a', 'glueh', 1.15)) for _ in range(12)]; RAUCH = [kugel('rauch', .3, mat('rauch', '#efeaf5', schatten=False), linie=.02, n=16) for _ in range(12)]
+cf = samml('Figuren'); O, M, L, G = Otto(), Silbon(), Lehrerin(), Gerippe(); KN = [knochen('lose', .30 + .05 * (i % 4), .026) for i in range(16)]; KE = keule(None, 1.25); DECKE_ = kugel('bettdecke', (.66, .52, .30), mat('decke_b', '#b8413a'), linie=.014); NOT = [note('n', mat('notengelb', '#ffd84a', 'glueh', 1.15)) for _ in range(12)]; RAUCH = [kugel('rauch', .3, mat('rauch', '#efeaf5', schatten=False), linie=.02, n=16) for _ in range(12)]
 SACK = leer('offensack'); SACK.scale = (1.15,) * 3; drehform('os', [(.30, -.02), (.34, .0), (.36, .25), (.33, .55), (.20, .74), (.18, .72), (.30, .54), (.33, .25)], mat('sack', '#8a6a44'), SACK); drehform('or', [(.285, -.03), (.35, -.03), (.35, .02), (.285, .02)], mat('knochen', '#ece2c4'), SACK, linie=.007)
 GLOB['grp'] = 'B'; LATTE = [quader('latte', (.16, .05, .85), mat('zaun', '#cdbfae'), None, rund=.02, linie=.012) for _ in range(8)]; GLOB['grp'] = 'A'
 CHIPS = [kugel('flieg', (.045, .012, .036), mat('chipgold', '#f2b03c'), None, linie=.006, n=10) for _ in range(9)]
-SETS = dict(zimmer=wohnzimmer(), dorf=dorf(), mond=mond(), schule=schule(), himmel=wolken(), flur=flur(), kueche=kueche(), kind=kinderzimmer()); GLOB['col'] = S.collection
+SETS = dict(zimmer=wohnzimmer(), dorf=dorf(), mond=mond(), schule=schule(), himmel=wolken(), flur=flur(), kueche=kueche(), kind=kinderzimmer(), imsack=imsack()); GLOB['col'] = S.collection
 su = bpy.data.lights.new('s', 'SUN'); su.angle = 0; su.shadow_cascade_count = 2; su.shadow_cascade_max_distance = 60; SO = obj('s', su, linie=0); cam = bpy.data.cameras.new('c'); CO = obj('c', cam, linie=0); S.camera = CO; cam.sensor_fit = 'VERTICAL'; cam.clip_end = 400; cam.clip_start = .04
 def noten(t, t0, t1, start, richt, gr, takt=.16, tempo=1.6, leb=1.3, wob=.12):
     for i, n in enumerate(NOT):
@@ -77,20 +77,34 @@ def stimme(dreh, az, seite=12, gr=68):
     """Kopfhaltung, wenn Otto mit dem unsichtbaren Erzähler redet: Die Stimme kommt immer von schräg oben neben der Kamera."""
     w = (az + seite - dreh + 180) % 360 - 180; return (-13, 0, max(-gr, min(gr, w)))
 def silb(t, **q):
-    l = lippe('silbon', t); g = q.pop('gehen', None); d = dict(ort=(0, 0), huefte=1.2, lehne=18, hals=20, auf=.72, mund=(.12 + .88 * l, .125 + .01 * l, .9, 0), braue=14, atmen=sin(t * 1.7), kopf=(4 * sin(t * 1.1), 3 * sin(t * .8), 4 * sin(t * .7)))
+    """El Silbón. Er bewegt sich nie wie ein Mensch: zu langsam oder zu plötzlich, dazwischen völlig starr. starr=1 friert ihn ein (nur die Augen leben),
+    sonst ruckt er leise wie eine Puppe (acht Haltungen je Sekunde statt fließender Bewegung)."""
+    l = lippe('silbon', t); g = q.pop('gehen', None); starr = q.pop('starr', 0.); d = dict(ort=(0, 0), huefte=1.2, lehne=18, hals=20, auf=1., mund=(.05 + .75 * l, .150 - .02 * l, 1.15, 0), braue=14, atmen=(1 - starr) * sin(t * 1.3), kopf=(0, 0, 0))
     if g: s, we, hub = g[:3]; r = gang(s / (we * 4) * 2 * pi, we, hub, .15, .05); d.update(beine=r['beine'], fuss=r['fuss'], z=r['huep']); d['twist'] = 0
-    d.update(q); mitreden(d, .8 * betonung('silbon', t), .06); leben(d, t, 1.9, .6); M.pose(**d)
+    d.update(q); mitreden(d, .35 * betonung('silbon', t) * (1 - starr), .03); d['brh'] = q.get('brh', 0); leben(d, math.floor(t * 8) / 8, 1.1 * (1 - starr), .6); M.pose(**d)
+def knack(t, a, *stufen, d=.055, halt=.15):
+    """Unnatürliche Kopfdrehung in kurzen Rucken: knack(t, a, 0, 30, 75) springt ab a von 0 auf 30 und weiter auf 75, dazwischen Stillstand."""
+    w = stufen[0]
+    for i, z in enumerate(stufen[1:]): b = a + i * (d + halt); w = mix(w, z, ueber(t, b, b + d, 1.2)) if t > b else w
+    return w
+def vater(t, **q):
+    l = lippe('vater', t); g = q.pop('gehen', None); d = dict(ort=(0, 0), mund=l, kopf=(4 * sin(t * 2.3), 3 * sin(t * 1.7), 0), hr=(-.34, -.10, .62), hl=(.34, -.10, .62))
+    if g: s, we, hub = g[:3]; r_ = gang(s / (we * 4) * 2 * pi, we, hub, .11, .03); d.update(beine=r_['beine'], fuss=r_['fuss'], huep=r_['huep'])
+    d.update(q); b = betonung('vater', t); h = d['kopf']; d['kopf'] = (h[0] + 7 * b, h[1] + 4 * b, h[2]); leben(d, t, 1.2, 1.); G.pose(**d)
+def lokal(ort, dreh, p, z=0., gross=1., roll=0., kipp=0.):
+    """Weltpunkt p in den Raum einer Figur umrechnen, damit eine Hand wirklich dort zugreift."""
+    m = Matrix.Translation((*ort, z)) @ Euler((kipp * RAD, roll * RAD, dreh * RAD)).to_matrix().to_4x4() @ Matrix.Scale(gross, 4); return tuple(m.inverted() @ V(p))
 def ranzen(ort, dreh=0, auf=0., gr=1., glut=0., kipp=0.):
     O.ranzen.location = ort; O.ranzen.rotation_euler = (kipp * RAD, 0, dreh * RAD); O.ranzen.scale = (gr,) * 3; O.klappe.rotation_euler = (-172 * auf * RAD, 0, 0)
     for g in O.glut: g.hide_render = glut < .05; g.scale = (1, 1, max(.08, glut))
 def in_hand(o, fig, i, vor=(0, 0, 0), rot=(0, 0, 0)):
     bpy.context.view_layer.update(); o.location = fig.hand[i].g.matrix_world @ V(vor); o.rotation_euler = [r * RAD for r in rot]
 def blickwinkel(von, nach): return math.degrees(math.atan2(nach[0] - von[0], -(nach[1] - von[1])))     # dreh, damit eine Figur nach `nach` schaut
-LICHT = dict(nacht_innen=((.40, .38, .72), (1.10, 1.02, .92), (.06, .08, .18)), draussen=((.34, .38, .74), (.98, 1.0, 1.14), (.08, .11, .20)), garten=((.24, .29, .58), (.62, .70, .96), (.05, .07, .14)), mond=((.28, .28, .44), (1.12, 1.08, 1.0), (.06, .07, .12)), tag=((.66, .60, .74), (1.08, 1.05, 1.0), (.06, .06, .06)))
-RAUM = dict(zimmer=('nacht_innen', 'garten', ('#33457f', '#0b1030', .9), ('zimmer', 'dorf')), dorf=('draussen', 'garten', ('#40529a', '#0c1234', 1.), ('dorf', 'zimmer')), flur=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('flur',)), kueche=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('kueche',)), kind=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('kind',)), mond=('mond', 'mond', ('#05060f', '#020208', 1.), ('mond',)), schule=('tag', 'tag', ('#bfe6ff', '#7fc4f4', 0.), ('schule',)), himmel=('tag', 'tag', ('#bfe8ff', '#3f9fe8', 0.), ('himmel',)))
-VERST = []; AKT = [None]; letzte, PARK = [None], [M.w, L.w, O.w, O.fern, O.mik, O.chips, O.chip, SACK, O.ranzen, *NOT, *RAUCH, *LATTE, *CHIPS]
+LICHT = dict(grusel=((.16, .17, .43), (.74, .77, 1.0), (.03, .05, .12)), finster=((.07, .08, .22), (.20, .24, .46), (.12, .20, .40)), sack=((.44, .30, .30), (1.08, .90, .70), (.16, .10, .05)), nacht_innen=((.40, .38, .72), (1.10, 1.02, .92), (.06, .08, .18)), draussen=((.34, .38, .74), (.98, 1.0, 1.14), (.08, .11, .20)), garten=((.24, .29, .58), (.62, .70, .96), (.05, .07, .14)), mond=((.28, .28, .44), (1.12, 1.08, 1.0), (.06, .07, .12)), tag=((.66, .60, .74), (1.08, 1.05, 1.0), (.06, .06, .06)))
+RAUM = dict(imsack=('sack', 'garten', ('#0b0705', '#0b0705', 0), ('imsack',)), zimmer=('nacht_innen', 'garten', ('#33457f', '#0b1030', .9), ('zimmer', 'dorf')), dorf=('draussen', 'garten', ('#40529a', '#0c1234', 1.), ('dorf', 'zimmer')), flur=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('flur',)), kueche=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('kueche',)), kind=('nacht_innen', 'garten', ('#0b1030', '#0b1030', 0), ('kind',)), mond=('mond', 'mond', ('#05060f', '#020208', 1.), ('mond',)), schule=('tag', 'tag', ('#bfe6ff', '#7fc4f4', 0.), ('schule',)), himmel=('tag', 'tag', ('#bfe8ff', '#3f9fe8', 0.), ('himmel',)))
+VERST = []; AKT = [None]; letzte, PARK = [None], [M.w, L.w, O.w, O.fern, O.mik, O.chips, O.chip, SACK, O.ranzen, G.w, *KN, KE, DECKE_, *NOT, *RAUCH, *LATTE, *CHIPS]
 # ------------------------------------------------------------------ Bildausschnitt: Die Kamera rechnet ihren Abstand selbst aus
-FIG = dict(otto=(O, O.k), silbon=(M, M.kopf), lehrerin=(L, L.kopf)); _PK = {}
+FIG = dict(otto=(O, O.k), silbon=(M, M.kopf), lehrerin=(L, L.kopf), vater=(G, G.kopf)); _PK = {}
 RICHT = [V((math.cos(a) * math.cos(b), math.sin(a) * math.cos(b), math.sin(b))) for a in [i * pi / 4 for i in range(8)] for b in (-.8, 0, .8)] + [V((0, 0, 1)), V((0, 0, -1))]
 def umriss(name, ab=None):
     """Außenpunkte einer Figur (Hut, Hände, Füße) im Raum. ab = nur Punkte über dieser Höhe in Metern."""
@@ -115,9 +129,9 @@ def passe(pkt, az, el, f):
     X, Y, Z_ = [p.dot(re) for p in pkt], [p.dot(ho) for p in pkt], [p.dot(v) for p in pkt]; s = tx * (1 - 2 * f['seite']); o, n = ty * (1 - 2 * f['oben']), ty * (1 - 2 * f['unten'])
     R_, L_ = max(x - s * z for x, z in zip(X, Z_)), min(x + s * z for x, z in zip(X, Z_)); H_, T_ = max(y - o * z for y, z in zip(Y, Z_)), min(y + n * z for y, z in zip(Y, Z_)); D = max((R_ - L_) / (2 * s), (H_ - T_) / (o + n)); cx = ((R_ - s * D) + (L_ + s * D)) / 2; cy = T_ + n * D if (H_ - T_) / (o + n) < D else ((H_ - o * D) + (T_ + n * D)) / 2
     return re * cx + ho * cy - v * D, v, D
-RAHMEN, IMWEG, DECKE = {}, {}, dict(flur=2.62, kueche=2.72, kind=2.72, zimmer=3.5)
+RAHMEN, IMWEG, DECKE = {}, {}, dict(imsack=2.9, flur=2.62, kueche=2.72, kind=2.72, zimmer=3.5)
 def grund():
-    weg(*PARK); O.fern.scale = O.chips.scale = O.w.scale = (1,) * 3; O.chips.rotation_euler = (0, 0, 0); GLOB['bett'].location = (-.95, -.85, 0); GLOB['bett'].rotation_euler = (0, 0, 0); GLOB['ktuer'].rotation_euler = (0, 0, 0); GLOB['ztuer'].rotation_euler = (0, 0, 90 * RAD)
+    weg(*PARK); O.fern.scale = O.chips.scale = O.w.scale = (1,) * 3; O.chips.rotation_euler = (0, 0, 0); GLOB['bett'].location = (-.95, -.85, 0); GLOB['bett'].rotation_euler = (0, 0, 0); GLOB['ktuer'].rotation_euler = (0, 0, 0); GLOB['ztuer'].rotation_euler = (0, 0, 90 * RAD); SACK.rotation_euler = (0, 0, 0); SACK.scale = (1.15,) * 3; GLOB['klampe'].rotation_euler = (0, 0, 0); [setattr(x, 'rotation_euler', (0, 0, 0)) for x in (*GLOB['flurtueren'], *KN, KE)]; [setattr(x, 'scale', (1, 1, 1)) for x in (*KN, KE, *GLOB['flurlampen'], *GLOB['laternen'])]
     for x, y in zip(LATTE, range(8)): x.location = (-.54 + y * .155, 4.6, .42); x.rotation_euler = (0, 0, 0)
 def rechne(i, raum, fn, a, b, f):
     if i in RAHMEN: return RAHMEN[i]
@@ -160,12 +174,14 @@ def los(SZ):
     art, ziel = ARG[:2]; os.makedirs(ziel, exist_ok=True); S.eevee.shadow_cascade_size = '1024'
     if art == 'plan':                                              # Schnittliste mit Kameradaten für die Qualitätsprüfung
         pl = []
+        teil, von = map(int, ARG[2].split('/')) if len(ARG) > 2 else (0, 1)          # plan x 2/4 = dritter von vier Teilen
         for i, s in enumerate(SZ):
+            if i % von != teil: continue
             b = SZ[i + 1][0] if i + 1 < len(SZ) else ENDE; pr = []
             for u in (.1, .5, .9): t = s[0] + (b - s[0]) * u; stelle(SZ, t); f = CO.rotation_euler.to_quaternion() @ V((0, 0, -1)); pr.append([round(math.degrees(math.atan2(f.x, f.y))), round(math.degrees(math.asin(max(-1, min(1, f.z))))), [round(x, 2) for x in CO.location], round(math.degrees(cam.angle))])
             # Gesichter im Bild: Untertitelzone frei?
             from bpy_extras.object_utils import world_to_camera_view as wv; stelle(SZ, (s[0] + b) / 2); bpy.context.view_layer.update(); S.render.resolution_x, S.render.resolution_y = 1080, 1920; g = {}
-            for na, k_ in (('otto', O.k), ('silbon', M.kopf), ('lehrerin', L.kopf)):
+            for na, k_ in [(n_, x_[1]) for n_, x_ in FIG.items()]:
                 m = k_.matrix_world.translation; c = wv(S, CO, m); r = wv(S, CO, m + CO.rotation_euler.to_quaternion() @ V((0, .31, 0))); g[na] = [round(c.x, 2), round(1 - c.y, 2), round(abs(r.y - c.y), 3), round(c.z, 2)] if c.z > 0 and -.2 < c.x < 1.2 and -.2 < c.y < 1.2 else None
             bx = []                                                # Ausschnitt je Figur an fünf Zeitpunkten, dazu: Ist das Gesicht frei zu sehen?
             for u in (.03, .25, .5, .75, .97):
@@ -189,12 +205,12 @@ def los(SZ):
                     z_[na] = [round(x0, 3), round(y0, 3), round(x1, 3), round(y1, 3), frei, wand]
                 bx.append(z_)
             f = AKT[0].get('rahmen') or {}; pl.append(dict(a=round(s[0], 3), e=round(b, 3), name=s[1], raum=s[2], kamera=pr, koepfe=g, kaesten=bx, wer=list(f.get('wer', [])), nah=bool(f.get('nah')), vorn=list(f.get('vorn', [])), auto=bool(f)))
-        json.dump(pl, open(FOLGE + '/bau/schnitte.json', 'w')); print('PLAN', len(pl)); return
+        json.dump(pl, open(FOLGE + '/bau/schnitte' + (f'_{teil}' if von > 1 else '') + '.json', 'w')); print('PLAN', len(pl)); return
     if art == 'bewegung':                                          # Kopf, Hände und Füße je Bild: findet Sprünge und Stillstand ohne Rendern
         D = []
         for i in range(int(ARG[2]), int(ARG[3])):
             n = stelle(SZ, i / FPS); bpy.context.view_layer.update(); z = dict(i=i, n=n)
-            for na, f, kopf in (('otto', O, O.k), ('silbon', M, M.kopf), ('lehrerin', L, L.kopf)):
+            for na, f, kopf in [(n_, *x_) for n_, x_ in FIG.items()]:
                 if f.w.matrix_world.translation.z < -20: continue
                 p = [kopf.matrix_world.translation] + [h.g.matrix_world.translation for h in f.hand] + [x.matrix_world.translation for x in getattr(f, 'schuh', getattr(f, 'fuss', []))]; d = max(.6, (p[0] - CO.location).length); z[na] = [[round(c, 3) for c in q] for q in p] + [round(d, 2), list(map(lambda e: round(e, 2), kopf.matrix_world.to_euler()))]
             z['cam'] = [round(c, 3) for c in CO.location] + [round(c, 4) for c in CO.rotation_euler]; D.append(z)

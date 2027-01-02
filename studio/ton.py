@@ -33,18 +33,21 @@ class K:                                                        # berechnete Ger
         return hp(x, 1800) * .18
     def plumps(g=.5): ti = np.arange(int(.35 * SR)) / SR; return (tp(rng.normal(0, 1, len(ti)), 600) * 3 + np.sin(2 * np.pi * 70 * ti)) * np.exp(-ti * 16) * g
     def schritt(f=180, g=.3): ti = np.arange(int(.12 * SR)) / SR; return (np.sin(2 * np.pi * f * ti * np.exp(-ti * 6)) + tp(rng.normal(0, 1, len(ti)), 1500) * .6) * np.exp(-ti * 45) * g
+    def herz(n=3, g=.5, takt=.62): x = np.zeros(int((n * takt + .5) * SR)); [x.__setitem__(slice(int((k * takt + d) * SR), int((k * takt + d) * SR) + len(b)), x[int((k * takt + d) * SR):int((k * takt + d) * SR) + len(b)] + b * v) for k in range(n) for d, v in ((0, 1), (.17, .7)) for b in [K.wumm(.3, 75, 42, g)]]; return x
+    def ticken(n=6, takt=.28, g=.5): x = np.zeros(int((n * takt + .3) * SR)); ti = np.arange(int(.09 * SR)) / SR; [x.__setitem__(slice(int(k * takt * SR), int(k * takt * SR) + len(ti)), (np.sin(2 * np.pi * (1150 + 90 * (k % 3)) * ti) + .6 * np.sin(2 * np.pi * 2730 * ti)) * np.exp(-ti * 75) * g) for k in range(n)]; return x
+    def aus(g=.5): ti = np.arange(int(.5 * SR)) / SR; return (np.sin(2 * np.pi * np.cumsum(210 * np.exp(-ti * 5) + 30) / SR) * np.exp(-ti * 7) + hp(rng.normal(0, 1, len(ti)), 3000) * np.exp(-ti * 60) * .5) * g
     def datei(n, a=0, b=None, g=.3): x = lade(f'{ST}/klang/{n}.mp3'); x = x[int(a * SR):int(b * SR) if b else None].copy(); x /= np.abs(x).max() + 1e-9; m = min(len(x) // 3, int(.04 * SR)); x[-m:] *= np.linspace(1, 0, m); return x * g
     tp, hp = staticmethod(tp), staticmethod(hp)
 # ------------------------------------------------------------------ Sprache: Die Aufnahme bestimmt die Länge, nie umgekehrt
 Q = {q: lade(f'{F}/audio/{q}.mp3') for q in {z[2] for z in D.Z}}; zeilen, stuecke, t = [], [], 0; WZ = {}
 glatt = lambda w: ''.join(c for c in w.casefold() if c.isalnum())
 def pegel(x, a, b): y = x[max(0, int(a * SR)):max(0, int(b * SR))]; return np.sqrt((y ** 2).mean()) if len(y) else 0.
-def finde(q, text):
+def finde(q, text, nr=0):
     """Sucht die Zeile Wort für Wort in der Aufnahme (audio/QUELLE.json aus zeiten.py)."""
     if q not in WZ: WZ[q] = json.load(open(f'{F}/audio/{q}.json'))
     w = WZ[q]; g = [glatt(x) for x in text.split() if glatt(x)]; h = [glatt(x[0]) for x in w]
     genau = lambda i: -sum(x.strip('.,!?…') == w[i + k][0].strip('.,!?…') for k, x in enumerate([x for x in text.split() if glatt(x)]))
-    for i in sorted((i for i in range(len(h) - len(g) + 1) if h[i:i + len(g)] == g), key=genau):
+    for i in [sorted((i for i in range(len(h) - len(g) + 1) if h[i:i + len(g)] == g), key=genau)[nr]] if nr else sorted((i for i in range(len(h) - len(g) + 1) if h[i:i + len(g)] == g), key=genau):
         return [[x, w[i + k][1]] for k, x in enumerate([x for x in text.split() if glatt(x)])], w[i + len(g) - 1][2], (w[i - 1][2] if i else 0), (w[i + len(g)][1] if i + len(g) < len(w) else 1e9)
     sys.exit(f'FEHLER  Zeile nicht in {q}.json gefunden: {text}')
 def stille(x, a, b, vor, nach):
@@ -69,7 +72,7 @@ def straffen(x, w, a, lang=.20, kurz=.13):
     return x, [[q_, s_ - sum(min(m, max(0, int((s_ - a) * SR) - p_)) for p_, m in raus_) / SR] for q_, s_ in w]
 for i, wer, q, pause, *r in D.Z:
     o = r[-1] if isinstance(r[-1], dict) else {}
-    w, ende, vor, nach = finde(q, r[0]) if isinstance(r[0], str) else (r[1], r[0], 0, 1e9); a, ende, ok1, ok2 = stille(Q[q], w[0][1], ende, vor, nach); kanten.append((i, ok1 and ok2)); x, w = straffen(Q[q][int(a * SR):int(ende * SR)].copy(), w, a); x = norm(x); f = o.get('tempo', D.TEMPO[wer]); x = norm(tiefer(x, D.TIEFE.get(wer, 0), f), .145); n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); st = T_[o['ueber']]['a'] + pause if (o.get('ueber') and (T_ := {z['id']: z for z in zeilen})) else t + pause; d = len(x) / SR
+    w, ende, vor, nach = finde(q, r[0], o.get('nr', 0)) if isinstance(r[0], str) else (r[1], r[0], 0, 1e9); a, ende, ok1, ok2 = stille(Q[q], w[0][1], ende, vor, nach); kanten.append((i, ok1 and ok2)); x, w = straffen(Q[q][int(a * SR):int(ende * SR)].copy(), w, a); x = norm(x); f = o.get('tempo', D.TEMPO[wer]); x = norm(tiefer(x, D.TIEFE.get(wer, 0), f), .145); n = int(.012 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); st = T_[o['ueber']]['a'] + pause if (o.get('ueber') and (T_ := {z['id']: z for z in zeilen})) else t + pause; d = len(x) / SR
     while len(w) > 1 and w[0][1] < a: w[0][1] = a
     if o.get('fern'): x = hp(x, 300)
     if o.get('dumpf'): x = tp(x, 900)
@@ -86,7 +89,7 @@ spricht = np.clip(np.convolve(np.abs(spr) > .01, np.ones(int(.25 * SR)) / int(.2
 luft = tp(rng.normal(0, 1, len(fx)), 300) * .016 * np.interp(ti, *zip(*D.LUFT(E))); mix = (spr * 1.15 + fx * .5 + mu + luft)[:N]; mix = np.where(np.abs(mix) < .7, mix, np.sign(mix) * (.7 + .28 * np.tanh((np.abs(mix) - .7) / .28))); sf.write(B + '/roh.wav', mix, SR)      # nur Spitzen werden weich begrenzt, sonst keine Kompression
 m = json.loads(subprocess.run(['ffmpeg', '-hide_banner', '-i', B + '/roh.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr.split('[Parsed_loudnorm')[-1].split(']', 1)[1]); gain = -14 - float(m['input_i'])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', B + '/roh.wav', '-af', f'volume={gain:.2f}dB,alimiter=limit=0.84:attack=2:release=60:level=disabled,aresample=48000', '-ac', '2', B + '/ton.wav'], check=True)
-json.dump(dict(fps=FPS, ende=ENDE, zeilen=zeilen, ereignis=E, klaenge=[[round(s, 2), n] for s, n, _, _ in klang], musik=[[a, b, s] for a, b, s, *_ in musik], kanten=[i for i, ok in kanten if not ok], anzeige=D.anzeige(T, lambda z, i: T[z]['worte'][i][1], E) if hasattr(D, 'anzeige') else {}), open(B + '/zeitplan.json', 'w'), ensure_ascii=False)
+json.dump(dict(fps=FPS, ende=ENDE, zeilen=zeilen, ereignis=E, klaenge=[[round(s, 2), n] for s, n, _, _ in klang], musik=[[a, b, s] for a, b, s, *_ in musik], kanten=[i for i, ok in kanten if not ok], taten=[[round(t_, 2), x_] for t_, x_ in (D.taten(T, E) if hasattr(D, 'taten') else [])], an={z[0]: z[-1]['an'] for z in D.Z if isinstance(z[-1], dict) and 'an' in z[-1]}, spuk=D.spuk(T, E) if hasattr(D, 'spuk') else [], absicht=getattr(D, 'ABSICHT', {}), anzeige=D.anzeige(T, lambda z, i: T[z]['worte'][i][1], E) if hasattr(D, 'anzeige') else {}), open(B + '/zeitplan.json', 'w'), ensure_ascii=False)
 open(B + '/ablauf.txt', 'w').write('\n'.join(f"{z['a']:6.2f}-{z['e']:6.2f} {z['id']:4} {z['wer']:10} {' '.join(w for w, _ in z['worte'])}" for z in zeilen) + '\n' + '\n'.join(f'{v:6.2f} {k}' for k, v in sorted(E.items(), key=lambda q: q[1])))
 print('Länge', ENDE, 'Wörter', sum(len(z['worte']) for z in zeilen))
 for i, ok in kanten:

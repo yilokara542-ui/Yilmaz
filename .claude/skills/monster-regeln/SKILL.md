@@ -23,7 +23,8 @@ Das Format „Dein Hund will …“ hat eigene Regeln (Skill `tiktok-video-regel
 |---|---|---|
 | Otto, Held | schwarze Cap verkehrt herum, rote Haare, Goldkette mit „O“, schwarz-goldene Jacke, Brauen-Cut, Pflaster, Ohrring, lila Ranzen | Tibble Tink `pL8iBarQSJexWe9hSHht` |
 | Erzähler | **nie sichtbar**, nur Stimme | Helmut `JiW03c2Gt43XNUQAumRP` |
-| El Silbón | Riesenhut, Schnurrbart, gelbe Augen, Streifenponcho, Knochensack | Troll Eisenkrone `tMneyKCPbNXxw4qvyR0E`, 3,5 Halbtöne tiefer |
+| El Silbón (neu ab Folge 05) | viel zu lange Glieder und Krallen, glühende Punkte in leeren Augenhöhlen, Grinsen von Ohr zu Ohr, zerfetzter Hut und Poncho, Knochenkette, Knochensack | Haunting-Hector `DUAKkudcC2PI6KEqJ60K`, 2 Halbtöne tiefer |
+| Papa (Skelett) | klein, weißer Schnurrbart, Strohhut, ein Bein ist eine Hähnchenkeule | Axel Jones `GVG6vCY93b4R39IDNNer` |
 | Lehrerin | grauer Dutt, rote Brille, Zeigestock | Elinor `gDQfVolj9RbmXgumLcOq` |
 
 Nie Figuren, Sprüche, Szenen oder Gags von Nox, Ren oder David übernehmen („Be like Ren“, „Mach das Fenster zu“, Kuschelhase, Papiertüte).
@@ -33,18 +34,33 @@ Nie Figuren, Sprüche, Szenen oder Gags von Nox, Ren oder David übernehmen („
 Monster.** 4. **Die Pointe ist ein Bild**, das man ohne Ton versteht und Freunden schickt. 5. **Zwei Steigerungen derselben Mechanik**, die Wendung folgt
 logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig die ganze Folge bauen, ohne Rückfragen.
 
+## Das Monster trägt die Geschichte (Nutzer, 2027-01-02, wichtigste Regel)
+„Die Dialoge sind die Würze der Geschichte, nicht die gesamte Geschichte.“ Steht das Monster nur da, ist die Folge nicht fertig.
+- **Steckbrief vor dem Skript, für jedes Monster neu:** Ziel (was will es von Otto?), Persönlichkeit, Regel, 2–3 Fähigkeiten, eigene Bewegungsart, Schwachstelle.
+  Die Besonderheit aus der Legende bestimmt die Handlung (El Silbón: laut = fern, leise = nah, zählt Knochen, verzählt = von vorn). Nie dieselbe Handlung wiederholen.
+- **Mindestens 12 eigene Taten**, die die Lage ändern, höchstens 7 s Abstand: verschwinden, woanders auftauchen, Licht löschen, Weg versperren, packen, zu einer Entscheidung zwingen.
+  Liste `taten()` im Drehbuch. Mindestens 55 % der Zeit im Bild, sonst durch Pfeifen, Licht, Schatten oder Reaktion spürbar (`spuk()`).
+- **Wirklich gruselig im Cartoon-Stil:** bedrohliche Silhouette, falsche Proportionen, verstörende Haltung. Verboten: niedliche Gesichter, Schnurrbart, Kulleraugen, Standardgang.
+  Bewegung: völlig starr (`starr=1`), ruckartige Kopfdrehungen mit Knacken (`knack()`), zu langsam oder plötzlich da. Es rennt nie, es ist schon da.
+- **Otto provoziert auch das Monster direkt** (mindestens 5-mal, `an='silbon'`), und es antwortet sichtbar. Seine Frechheit geht nach hinten los. Wird es ernst, hat er echte Angst.
+- **Während geredet wird, geht die Handlung weiter:** höchstens 7 s Gespräch ohne neue Monsterhandlung. Der Zuschauer sieht die Gefahr vor Otto.
+- **Aufbau:** 0–3 s Hook mit Monster → 3–15 s Monster und Regel zeigen → 15–30 s erste Konfrontation → 30–50 s Eskalation mit Fähigkeiten → 50–70 s Höhepunkt, aktiver Kampf
+  → 70–90 s Wendung und passendes Ende. Zeiten flexibel.
+- **12 Fragen vor jedem Render:** wichtige Rolle? bedrohlich? eigene Aktionen? Handlung entwickelt sich? klare Konfrontation? frech zum Erzähler? frech zum Monster? reagiert es?
+  genug Spannung? Humor und Horror ausgewogen? zu lange Dialoge? ohne Ton verständlich? `qualitaet.py` misst die zählbaren davon und bricht sonst ab.
+
 ## Erzählen durch Handlung (Nutzer, 2027-01-01, Master-Prompt)
 - **Zeigen statt erzählen.** Zu jedem Satz gehört eine sichtbare Handlung. Test: Ist die Geschichte ohne Ton verständlich?
 - **Hook in 1–3 s:** sofort eine laufende Handlung, die zum gesprochenen Satz passt, keine Begrüßung, keine Erklärung. Beide Figuren im ersten Bild.
 - Jede Szene bringt etwas Neues: Problem, Reaktion, Entscheidung, Folge, Überraschung oder Information. Nie dieselbe Situation wiederholen.
 - Spannung in Stufen: Entdeckung → etwas stimmt nicht → Gefahr sichtbar → Lösungsversuch → macht es schlimmer → Wendung → Höhepunkt → Auflösung.
   Reihenfolge von Folge zu Folge ändern. Mindestens einmal gerät der Held wirklich in Not (Flucht, Versteck), sonst fehlt die Spannung.
-- **Otto und der Erzähler sind ein Comedy-Duo (Kern des Accounts).** Der Erzähler erzählt, baut Spannung auf, weiß mehr als Otto, ist eitel und schnell beleidigt.
+- **Otto und der Erzähler sind ein Comedy-Duo.** Der Erzähler erzählt, baut Spannung auf, weiß mehr als Otto, ist eitel und schnell beleidigt.
   Otto lässt sich nichts gefallen: Er unterbricht, widerspricht, kommentiert, gibt Widerworte, nutzt den Erzähler sogar aus („Dann erzähl, dass er stolpert!“).
-- Mindestens 8 direkte Wortwechsel je Video, Otto nie länger als rund 8 s ohne Satz. Jeder Wortwechsel bringt Handlung, Humor oder Spannung, nie ein Witz im Stillstand.
+- 5 bis 12 direkte Wortwechsel je Video (ersetzt: mindestens 8), rund 150 Wörter statt 190. Jeder Wortwechsel bringt Handlung, Humor oder Spannung, nie ein Witz im Stillstand.
 - Nur Otto redet mit dem Erzähler. Er schaut dabei nach schräg oben neben die Kamera (`stimme(dreh, az)`), rollt die Augen, verschränkt die Arme, zuckt die Schultern.
 - Humor ja, aber er darf die Spannung nicht zerstören. Dialoge kurz, beide Figuren zeigen, Reaktion zeigen, Blickwinkel wechseln.
-- Erzähler höchstens 40 % der Zeit, kein Monolog über 4,5 s, mindestens 15 % reine Handlung ohne Sprache. Nichts nur wegen der Länge.
+- Erzähler höchstens 40 % der Zeit, kein Monolog über 4,5 s, mindestens 25 % reine Handlung ohne Sprache. Nichts nur wegen der Länge.
 
 ## Kamera (Nutzer, 2.0)
 - **Standard ist weit:** ganze Figuren mit Kopf, Händen und Füßen, sichtbarer Raum, Abstand zu allen Rändern. Zwei Figuren passen beide ganz ins Bild.
@@ -65,7 +81,7 @@ logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig 
 ## Orte (Nutzer)
 - Mindestens **6 Schauplätze**, keiner über 45 % der Zeit, logisch verbunden (Flur → Küche → Wohnzimmer). Geht jemand hinaus, wechselt der Ort.
 - Fertig gebaut in `studio/kulissen.py`: Flur, Küche, Wohnzimmer, Kinderzimmer, Hausfassade mit Garten und Dorf, Mond, Klassenzimmer, Himmel. Neue Orte je Thema ergänzen.
-- Hell genug, natürliche Farben, glaubwürdige Schatten, nichts grau oder überbunt.
+- Nachtlicht `licht='grusel'` für Monsterszenen, trotzdem gut erkennbar, natürliche Farben, glaubwürdige Schatten, nichts grau oder überbunt.
 
 ## Ton und Untertitel (Nutzer)
 - **Kein Wort wird je angeschnitten, keine Stimmen überlappen.** Die Aufnahme bestimmt die Szenenlänge, nie umgekehrt. `ton.py` sucht echte Stille vor und nach jeder Zeile,
@@ -83,7 +99,7 @@ logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig 
 ## Ablauf: aus einem Thema wird ein Video
 1. Diese Datei und `references/feedback-log.md` lesen, bei Bedarf `references/analyse.md` und `references/schwaechen.md`.
 2. Drei Ideen prüfen, die stärkste nehmen. Szenenplan schreiben: je Szene Handlung, Ort, Figuren, Kamera, Geräusch, was ist neu?
-3. Ordner der letzten Folge kopieren (`videos/04_el_silbon_duo/`; fehlt er, liegt alles im Plugin unter `system/otto/`).
+3. Ordner der letzten Folge kopieren (`videos/05_el_silbon_knochen/`; fehlt er, liegt alles im Plugin unter `system/otto/`).
    `drehbuch.py` = Zeilen, Ereignisse, Geräusche, Musik. `film.py` = Einstellungen `s_…` und Liste `SZ`.
 4. Stimmen über ElevenLabs, je Sprecher ein Aufruf mit `[long pause]`. Status-Ergebnis speichern, dann `python studio/zeiten.py STATUS.json FOLGE/audio NAMEN`.
 5. `python studio/ton.py FOLGE` → `bash studio/pruefen.sh FOLGE` (misst Regie, Bewegung, Ton) → `bash studio/stills.sh FOLGE ZIEL "0.12 0.5 0.88"` ansehen.
@@ -94,7 +110,7 @@ logisch aus der Regel. Gibt der Nutzer nur ein Thema vor, daraus selbstständig 
 ## Checkliste vor Abgabe
 - [ ] Erstes Bild zeigt beide Figuren in Bewegung, Geschichte ohne Ton verständlich, alle 2 s neue Information
 - [ ] `qualitaet.py` ohne FEHLER, mindestens 6 Orte, alle Kameraarten benutzt, kein Stillstand
-- [ ] Erzähler nirgends zu sehen, mindestens 8 Wortwechsel mit Otto, kein Wort angeschnitten (Ton mit Spracherkennung gegenprüfen)
+- [ ] Erzähler nirgends zu sehen, das Monster handelt in jeder Phase, kein Wort angeschnitten (Ton mit Spracherkennung gegenprüfen)
 - [ ] Alle Figuren ganz im Bild, Nahaufnahmen unter 15 %
 - [ ] Held ist ein Junge im Gangster-Look, Erzähler männlich, alles in Blender animiert
 - [ ] Musik wechselt, kein Geräusch öfter als zweimal, Untertitel verdecken keinen Mund

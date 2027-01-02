@@ -47,3 +47,17 @@
 ## 2027-01-02 – Eigene Endkontrolle „El Silbón Duo“ (gilt für alle Videos)
 - „Psst“-Zeigefinger sah im fertigen Bild wie ein Mittelfinger aus → keine einzelnen Finger, flache Hand neben dem Mund (dauerhaft)
 - Lautstärke-Anzeige verdeckte das Mikrofon → bei Anzeigen oben `oben=.32` (dauerhaft)
+
+## 2027-01-02 – Folge 04 „El Silbón Duo“, Master Update Monster (gilt für alle Videos)
+- Lob: „Das neue Dialogsystem zwischen Otto und dem unsichtbaren Erzähler gefällt mir grundsätzlich.“ → bleibt
+- O-Ton: „Otto und der Erzähler reden mittlerweile fast ausschließlich miteinander. Das Monster … hat kaum noch eine richtige Rolle“. Gemessen: Monster 13 % Redezeit, 10 von 46 Zeilen
+- Regel: Monster mit Ziel, Regel und Fähigkeiten, mindestens 12 eigene Taten, höchstens 7 s Gespräch ohne Monsterhandlung (dauerhaft)
+- O-Ton: „Das aktuelle El-Silbón-Monster wirkt zu harmlos.“
+- Regel: neues Aussehen, starre und ruckartige Bewegung, neue Stimme (dauerhaft). Ersetzt: Schnurrbart, große Augen, Troll-Stimme
+- O-Ton: „Bei El Silbón darf das Pfeifen … nicht nur ein gelegentlicher Soundeffekt sein.“
+- Regel: Die Besonderheit des Monsters bestimmt die Handlung, für jedes Monster neu erfinden (dauerhaft)
+- O-Ton: „Er soll auch direkt das Monster provozieren.“ / „Seine Frechheit soll manchmal nach hinten losgehen.“
+- Regel: mindestens 5 Provokationen gegen das Monster, jede mit sichtbarer Antwort, echte Angst bei Gefahr (dauerhaft)
+- O-Ton: „Die Dialoge sind die Würze der Geschichte, nicht die gesamte Geschichte.“
+- Regel: 5 bis 12 Wortwechsel mit dem Erzähler, mindestens 25 % reine Handlung (dauerhaft). Ersetzt: mindestens 8 Wortwechsel, Otto höchstens 8 s ohne Satz
+- Regel: Sechs-Phasen-Aufbau und 12 Prüffragen vor jedem Render (dauerhaft)

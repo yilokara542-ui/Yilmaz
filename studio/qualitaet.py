@@ -22,16 +22,17 @@ n_('Hook', 10 - (SZ[0]['e'] > 3) * 2 - (sum(1 for v in SZ[0]['koepfe'].values() 
 still, lang, spr = 0, [], []
 if B:
     def q(a, b, na): return 0 if na not in a or na not in b else max(math.dist(x, y) for x, y in zip(a[na][:-2], b[na][:-2])) / a[na][-2] + sum(abs(x - y) for x, y in zip(a[na][-1], b[na][-1]) if abs(x - y) < 3) * .25
-    lauf = 0
+    lauf = 0; AB = P.get('absicht', {}); gewollt = 0
     for j, (a, b) in enumerate(zip(B, B[1:])):
         ge = lambda x, y, na: math.dist(x[na][0], y[na][0]) if na in x and na in y and x['n'] == y['n'] else 0
         if a['n'] != b['n']: lauf = 0; continue
-        v = max(q(a, b, na) for na in ('otto', 'silbon', 'lehrerin')); ruhig = v < .0022; still += ruhig; lauf = lauf + 1 if ruhig else 0
+        v = max(q(a, b, na) for na in ('otto', 'silbon', 'lehrerin', 'vater')); ruhig = v < .0022 and a['n'] not in AB.get('starr', ()); still += ruhig; lauf = lauf + 1 if ruhig else 0
         if lauf == 27: lang.append(f"{a['n']} bei {a['i'] / P['fps']:.1f}s")
-        for na in ('otto', 'silbon', 'lehrerin'):
+        for na in ('otto', 'silbon', 'lehrerin', 'vater'):
+            if a['n'] in AB.get('sprung', ()): gewollt += (na in a) != (na in b); continue
             if (na in a) != (na in b): spr.append(f"{na} {'verschwindet' if na in a else 'erscheint'} in {a['n']} bei {b['i'] / P['fps']:.2f}s")
             elif na in a and b[na][-2] < 14 and (m := math.dist(a[na][0], b[na][0])) / b[na][-2] > .12 and m > 3.2 * max(.05, ge(B[j - 1], a, na) if j else 0, ge(b, B[j + 2], na) if j + 2 < len(B) else 0): spr.append(f"{na} springt {m:.2f} m in {a['n']} bei {b['i'] / P['fps']:.2f}s")
-    n_('Charakteranimation', 10 - still / len(B) * 12 - len(lang) * 1.2 - len(spr) * .5, f'{still / len(B) * 100:.0f}% der Bilder fast ohne Bewegung; Stillstand über 0,9 s: {len(lang)}; Sprünge: {len(spr)}'); warn += ['Stillstand: ' + x for x in lang] + ['Sprung: ' + x for x in spr]
+    n_('Charakteranimation', 10 - still / len(B) * 12 - len(lang) * 1.2 - len(spr) * .5, f'{still / len(B) * 100:.0f}% der Bilder fast ohne Bewegung; Stillstand über 0,9 s: {len(lang)}; Sprünge: {len(spr)}' + (f'; gewollt reglos oder plötzlich da: {", ".join(sorted({*AB.get("starr", ()), *AB.get("sprung", ())}))}' if AB else '')); warn += ['Stillstand: ' + x for x in lang] + ['Sprung: ' + x for x in spr]
 # Bildausschnitt: Kopf, Hände und Füße jeder Figur aus dem Plan (fünf Zeitpunkte je Einstellung)
 ganz = nahz = 0; schn, verdeckt = [], []
 for s, x in zip(SZ, d):
@@ -53,7 +54,32 @@ for n in NUR_STIMME:
     if any(n in k for s in SZ for k in s.get('kaesten', [])) or any(n in s['koepfe'] for s in SZ) or any(n in b for b in B): fehler.append(f'{n} ist als Figur sichtbar, darf aber nur Stimme sein')
 # Dialog zwischen Otto und der Stimme, saubere Schnittkanten, keine Überlappung
 zl = P['zeilen']; wechsel = sum(1 for p, q in zip(zl, zl[1:]) if {p['wer'], q['wer']} == {'otto', 'erzaehler'} and q['a'] - p['e'] < 1); oz = [z for z in zl if z['wer'] == 'otto']; stumm = max([oz[0]['a']] + [q['a'] - p['e'] for p, q in zip(oz, oz[1:])] + [END - oz[-1]['e']]); pau = [q['a'] - p['e'] for p, q in zip(zl, zl[1:])]
-n_('Dialog', 10 - max(0, 8 - wechsel) - max(0, stumm - 9) * .7, f'{wechsel} direkte Wortwechsel Otto/Erzähler, Otto höchstens {stumm:.1f}s ohne Satz, Pausen {min(pau):.2f}–{max(pau):.2f}s')
+n_('Dialog', 10 - max(0, 5 - wechsel) * 1.5 - max(0, wechsel - 12) * .6 * bool(P.get('taten')) - max(0, stumm - 19) * .5, f'{wechsel} direkte Wortwechsel Otto/Erzähler (Ziel 5 bis 12), Otto höchstens {stumm:.1f}s ohne Satz, Pausen {min(pau):.2f}–{max(pau):.2f}s')
+# Das Monster treibt die Geschichte (ab Folge 05): eigene Taten, Präsenz, Provokation und Antwort, kein Gespräch im Stillstand
+if P.get('taten'):
+    tt = [t for t, _ in P['taten']]; luecke = max([q - p for p, q in zip(tt, tt[1:])] + [END - tt[-1]]); N_ = int(END * 10); da = [0] * N_
+    for s, x in zip(SZ, d):
+        ks = s['kaesten'] if 'kaesten' in s else []
+        for j, k in enumerate(ks):
+            if 'silbon' in k: 
+                for i in range(int((s['a'] + x * j / 5) * 10), min(N_, int((s['a'] + x * (j + 1) / 5) * 10))): da[i] = 1
+    bild = sum(da) / N_
+    for a_, b_ in P.get('spuk', []):
+        for i in range(int(a_ * 10), min(N_, int(b_ * 10))): da[i] = 1
+    weg_ = lauf = 0
+    for v in da: lauf = 0 if v else lauf + 1; weg_ = max(weg_, lauf / 10)
+    frech = [z for z in zl if P.get('an', {}).get(z['id']) == 'silbon']; antw = sum(1 for z in frech if any(z['a'] <= t <= z['e'] + 2.2 for t in tt)); reden = 0; i = 0
+    while i < len(zl):                                         # längster Abschnitt, in dem nur Otto und die Stimme reden und das Monster nichts tut
+        j = i
+        while j < len(zl) and zl[j]['wer'] in ('otto', 'erzaehler') and not any(zl[i]['a'] < t < zl[j]['e'] for t in tt): reden = max(reden, zl[j]['e'] - zl[i]['a']); j += 1
+        i = max(i + 1, j)
+    hoehe_ = sum(1 for t in tt if .5 * END <= t <= .82 * END)
+    n_('Monster', 10 - max(0, 12 - len(tt)) * .6 - max(0, luecke - 5) * .8 - max(0, .55 - bild) * 12 - max(0, weg_ - 7) * .5, f'{len(tt)} eigene Taten, höchstens {luecke:.1f}s ohne Tat, {bild * 100:.0f}% der Zeit im Bild, höchstens {weg_:.1f}s nicht zu sehen oder zu hören')
+    n_('Konfrontation', 10 - max(0, 5 - len(frech)) * 1.5 - (len(frech) - antw) * 1. - max(0, 6 - hoehe_) * .8, f'Otto provoziert das Monster {len(frech)}-mal, es reagiert {antw}-mal darauf; {hoehe_} Taten im Höhepunkt')
+    n_('Gespräch mit Handlung', 10 - max(0, reden - 5) * 1.5, f'höchstens {reden:.1f}s reines Gespräch ohne neue Monsterhandlung')
+    if len(tt) < 8 or luecke > 9 or bild < .4: fehler.append('Monster ist nur Dekoration: zu wenige oder zu seltene eigene Taten')
+    if reden > 8: fehler.append('Otto und der Erzähler reden zu lange, während das Monster nichts tut')
+    if len(frech) < 3: fehler.append('Otto provoziert das Monster zu selten')
 if P.get('kanten'): fehler.append('Wort angeschnitten: ' + ', '.join(P['kanten']))
 if min(pau) < .04: fehler.append('Stimmen überlappen')
 # Erzählung, Ton, Untertitel
